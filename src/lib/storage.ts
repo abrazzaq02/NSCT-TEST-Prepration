@@ -38,6 +38,10 @@ const shape =
   (value) =>
     isObject(value) && Object.entries(fields).every(([key, check]) => check(value[key]));
 
+const optional =
+  (check: Check): Check =>
+  (value) =>
+    value === undefined || check(value);
 const isProgrammeId: Check = (value) => typeof value === "string" && getProgramme(value) !== undefined;
 const isScore = shape({ correct: isCount, total: isCount });
 const isAttemptQuestions = listOf(
@@ -103,8 +107,11 @@ const CHECKS: Record<StorageKey, Check> = {
       scenarioId: isString,
       text: isString,
       wordCount: isCount,
-      marks: shape({ C1: isCount, C2: isCount, C3: isCount, C4: isCount, C5: isCount }),
-      total: isCount,
+      timedOut: optional(isBoolean),
+      practice: optional(shape({ passed: listOf(isString), total: isCount })),
+      ticked: optional(listOf(isString)),
+      marks: optional(shape({ C1: isCount, C2: isCount, C3: isCount, C4: isCount, C5: isCount })),
+      total: optional(isCount),
     }),
   ),
   draft: shape({

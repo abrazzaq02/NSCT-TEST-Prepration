@@ -92,6 +92,13 @@ It is made on the first visit of each day in Pakistan and then stays the same. T
 - A full mock on every seventh day before the test, and 3 days before it.
 - Part B on every fourth day. Only light revision on the last day.
 
+## Part B practice check
+
+After a student submits a prompt, `src/lib/evaluate.ts` checks it in the browser for clarity, context, specificity,
+instruction quality and expected output. The criteria, points, patterns and feedback texts are in
+`src/config/practice.ts`. It finds words and structure only, so it is a practice aid and never an HEC score.
+The student can also mark the prompt with the Part B rubric. The two totals are never mixed.
+
 ## Part B scenarios
 
 They are in `public/scenarios.json`. Each has an `id`, `title`, `situation`, `details`, `constraints`, `task`,

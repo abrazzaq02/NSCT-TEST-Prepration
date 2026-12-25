@@ -50,6 +50,18 @@
     @apply bg-bad text-card hover:bg-ink;
   }
 
+  /* Shown only if loading lasts 8 seconds. */
+  .slow-note {
+    visibility: hidden;
+    animation: slow-note 0s linear 8s forwards;
+  }
+
+  @keyframes slow-note {
+    to {
+      visibility: visible;
+    }
+  }
+
   .field {
     @apply min-h-11 w-full rounded-xl border border-olive bg-white px-3 py-2 text-base text-ink;
   }

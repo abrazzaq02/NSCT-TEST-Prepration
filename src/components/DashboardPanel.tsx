@@ -6,9 +6,10 @@ import { TaskButton } from "@/components/PlanCard";
 import { ResumeCard } from "@/components/ResumeCard";
 import { ScoreTrend } from "@/components/ScoreTrend";
 import { StartTest } from "@/components/StartTest";
-import { bandFor, courseName, EXAM, getProgramme, getStudentCourses } from "@/config/exam";
+import { courseName, EXAM, getProgramme, getStudentCourses } from "@/config/exam";
 import { daysUntilTest, formatDay, studyStreak } from "@/lib/dates";
 import { MODE_NAMES, percent } from "@/lib/modes";
+import { scoreText } from "@/lib/partB";
 import { describe } from "@/lib/plan";
 import { courseProgress, coverage, MIN_ANSWERS, type CourseProgress } from "@/lib/progress";
 import { write } from "@/lib/storage";
@@ -233,7 +234,7 @@ function PartB({ attempts }: { attempts: PartBAttempt[] }) {
         <p>You have not finished a prompt yet.</p>
       ) : (
         <>
-          <p className="text-sm">Self-assessed, not an HEC score.</p>
+          <p className="text-sm">For practice only. These are not HEC scores.</p>
           <ul className="divide-y divide-sage/50">
             {attempts
               .slice(-RECENT)
@@ -241,8 +242,8 @@ function PartB({ attempts }: { attempts: PartBAttempt[] }) {
               .map((entry) => (
                 <li key={entry.id} className="flex justify-between gap-4 py-2">
                   <span>{formatDay(entry.date)}</span>
-                  <span className="font-semibold">
-                    {entry.total}/{EXAM.partB.marks} · {bandFor(entry.total)}
+                  <span className="text-right font-semibold">
+                    {scoreText(entry)}
                   </span>
                 </li>
               ))}

@@ -9,10 +9,15 @@ export function courseOf(questionId: string): string {
   return questionId.slice(0, questionId.lastIndexOf("-"));
 }
 
+/** A request that never answers must end in an error, not in endless loading. */
+const TIMEOUT_MS = 15_000;
+
 async function fetchCourse(slug: string): Promise<Question[]> {
-  const response = await fetch(`/questions/${slug}.json`);
+  const response = await fetch(`/questions/${slug}.json`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!response.ok) throw new Error(`Could not load ${slug} (${response.status})`);
-  return response.json();
+  const questions: unknown = await response.json();
+  if (!Array.isArray(questions)) throw new Error(`The file for ${slug} is damaged`);
+  return questions;
 }
 
 /** Loads the question files of these courses. Each file is fetched once per visit. */
