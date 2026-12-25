@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PlanCard } from "@/components/PlanCard";
 import { ResumeCard } from "@/components/ResumeCard";
 import { StudentForm } from "@/components/StudentForm";
 import { CORE_COURSES, EXAM, getDomainCourses, getProgramme, type Course } from "@/config/exam";
@@ -71,6 +72,7 @@ function Greeting({ student }: { student: Student }) {
       </div>
 
       <ResumeCard />
+      <PlanCard programmeId={student.programmeId} />
 
       <div className="flex flex-wrap gap-2">
         <Link href="/practice" className="btn btn-primary">
