@@ -12,7 +12,7 @@ const DAY_MS = 86_400_000;
 const WEAK_BELOW = 0.6;
 const SHORT = 10;
 const LONG = 25;
-/** Marking your own prompt and reading the sample answer. */
+/** Reading the feedback and the sample answer. */
 const MARKING_MINUTES = 10;
 
 // Counted back from the test. Every seventh day falls on the same weekday as the test itself.
@@ -72,9 +72,11 @@ export function createPlan(programmeId: string, data: Data, previous: Plan | nul
   };
 }
 
-/** Done means finished since the plan was made, with at least half of the questions answered. */
+/** Done means finished since the plan was made, with at least half of the questions or words written. */
 export function isDone(task: PlanTask, plan: Plan, { stats, history, partB }: Data): boolean {
-  if (task.mode === "partB") return partB.some((entry) => entry.date >= plan.createdAt);
+  if (task.mode === "partB") {
+    return partB.some((entry) => entry.date >= plan.createdAt && entry.wordCount * 2 >= EXAM.partB.minWords);
+  }
   const slugs = slugsOf(plan.programmeId);
   if (task.mode === "mistakes" && mistakeIds(stats, slugs).length === 0) return true;
   if (task.mode === "new" && coverage(stats, slugs).remaining === 0) return true;
@@ -116,7 +118,7 @@ export function describe(task: PlanTask): { title: string; reason: string; actio
     standard: { title: `${questions} from all your courses`, reason: "A mixed test shows where you stand.", action: "Start" },
     weak: { title: `${questions} from your weak courses`, reason: "These courses need more practice.", action: "Start" },
     mock: { title: "Full mock, Part A", reason: "Sit it in one go, as in the real test.", action: "Start" },
-    partB: { title: "Write one prompt for Part B", reason: "Write it, then mark your own work.", action: "Open Part B" },
+    partB: { title: "Write one prompt for Part B", reason: "Write it, then read your feedback.", action: "Open Part B" },
   };
   return texts[task.mode];
 }
