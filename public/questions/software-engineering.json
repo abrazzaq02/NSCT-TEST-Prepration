@@ -1,0 +1,97 @@
+[
+  {
+    "id": "software-engineering-001",
+    "topic": "Design principles",
+    "question": "What is the main advantage of low coupling between modules?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Each module can do many unrelated tasks",
+      "The modules can share all their global data",
+      "The system needs no integration testing",
+      "A change in one module rarely affects the others"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Low coupling means that modules depend on each other as little as possible, so changes stay local. Integration testing is still needed, because modules with few connections can still use those connections wrongly.",
+    "explanationUr": "Low coupling ka matlab hai ke modules aik dosre par kam se kam depend karein, is liye change aik hi jagah tak mehdood rehta hai. Integration testing phir bhi zaroori hai, kyun ke kam connections bhi ghalat use ho sakte hain.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-002",
+    "topic": "Testing",
+    "question": "A form accepts whole-number ages from 18 to 60, inclusive. Which set of test values follows boundary value analysis?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "18, 30, 45, 60",
+      "0, 25, 50, 100",
+      "17, 18, 60, 61",
+      "20, 35, 50, 58"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Boundary value analysis tests values at the limits and just outside them, because errors such as using < instead of <= appear there. The set 18, 30, 45, 60 includes the limits but never checks that 17 and 61 are rejected.",
+    "explanationUr": "Boundary value analysis limits par aur un ke bilkul bahar wali values test karta hai, kyun ke <= ki jagah < likhne jaisi ghaltiyan wahin nazar aati hain. 18, 30, 45, 60 mein limits hain, lekin yeh check nahi hota ke 17 aur 61 reject hote hain ya nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-003",
+    "topic": "UML",
+    "question": "An Order contains OrderLines. An OrderLine belongs to one Order and is deleted with it. Which UML relationship fits best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Aggregation",
+      "Composition",
+      "Generalization",
+      "Dependency"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Composition is a whole-part relationship in which the part belongs to one whole and is destroyed with it. In aggregation the part can exist without the whole, such as a player who stays when a team closes.",
+    "explanationUr": "Composition aisi whole-part relationship hai jis mein part sirf aik whole ka hota hai aur us ke sath hi khatam ho jata hai. Aggregation mein part whole ke baghair bhi reh sakta hai, jaise team band hone par bhi player mojood rehta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-004",
+    "topic": "Maintenance",
+    "question": "A developer fixes the fee module and tests only that fix. After release, the scholarship module, which worked before, starts to fail. Which activity was missing?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Regression testing",
+      "Usability testing",
+      "Load testing",
+      "Requirements elicitation"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Regression testing runs existing tests again after a change, to find features that worked before and are now broken. Load testing checks behaviour under heavy use, and nothing here suggests that heavy use caused the failure.",
+    "explanationUr": "Regression testing change ke baad purane tests dobara chalata hai, taake pata chale ke pehle se chalne wala koi feature toot to nahi gaya. Load testing zyada users ke waqt system ka behaviour check karta hai, aur yahan heavy load ka koi ishara nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-005",
+    "topic": "Requirements",
+    "question": "Which is the best-written performance requirement for a university portal?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The search page must be very fast for all of its users",
+      "The search must use a modern and highly efficient server",
+      "Search results must load quickly, even on the busiest days",
+      "95% of searches finish within 2 seconds with 500 users"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A good requirement can be tested. This one gives a number, a time limit and the load, so a tester can say pass or fail. The requirement about the busiest days sounds specific, but \"quickly\" has no measurable meaning.",
+    "explanationUr": "Achi requirement woh hai jisay test kiya ja sake. Is mein percentage, time limit aur load diya gaya hai, is liye tester pass ya fail bata sakta hai. Busiest days wali requirement specific lagti hai, lekin \"quickly\" ko measure nahi kiya ja sakta.",
+    "reviewed": false
+  }
+]

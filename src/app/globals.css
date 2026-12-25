@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f5f0e3;
+  --color-card: #fffdf6;
+  --color-olive: #667344;
+  --color-olive-dark: #414c2d;
+  --color-sage: #a8b18a;
+  --color-ink: #292b25;
+  --color-good: #3d6638;
+  --color-bad: #96382f;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-olive-dark);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-sage/50 bg-card p-5 shadow-sm sm:p-6;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-5 py-2 text-center font-semibold;
+  }
+
+  .btn-primary {
+    @apply bg-olive-dark text-card hover:bg-ink;
+  }
+
+  .btn-secondary {
+    @apply border border-olive bg-card text-olive-dark hover:bg-sage/25;
+  }
+
+  .btn-danger {
+    @apply bg-bad text-card hover:bg-ink;
+  }
+
+  .field {
+    @apply min-h-11 w-full rounded-xl border border-olive bg-white px-3 py-2 text-base text-ink;
+  }
+}

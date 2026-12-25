@@ -1,0 +1,97 @@
+[
+  {
+    "id": "artificial-neural-networks-and-deep-learning-001",
+    "topic": "Activation functions",
+    "question": "Why does a deep network need non-linear activation functions between its layers?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Linear layers cannot have trainable weights",
+      "Non-linear functions remove the need for data",
+      "Linear layers cannot use more than one input",
+      "Stacked linear layers act like one linear layer"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A combination of linear functions is still linear, so without non-linear activations extra layers add no new power. Linear layers do have trainable weights; the limit is in the kind of functions they can represent.",
+    "explanationUr": "Linear functions ko combine karne se bhi linear function hi banta hai, is liye non-linear activation ke baghair extra layers ka koi faida nahi. Linear layers mein trainable weights hote hain, masla yeh hai ke woh sirf linear functions represent kar sakti hain.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-neural-networks-and-deep-learning-002",
+    "topic": "Convolution",
+    "question": "A 32 × 32 image passes through a convolution layer with a 5 × 5 kernel, padding of 2 and stride of 2. What is the output size of each feature map?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "14 × 14",
+      "28 × 28",
+      "16 × 16",
+      "32 × 32"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The size is floor((32 + 2 × 2 - 5) / 2) + 1 = 15 + 1 = 16. The size 14 × 14 is what you get if you forget the padding.",
+    "explanationUr": "Size floor((32 + 2 × 2 - 5) / 2) + 1 = 15 + 1 = 16 hai. 14 × 14 tab aata hai jab aap padding ko bhool jayen.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-neural-networks-and-deep-learning-003",
+    "topic": "Network parameters",
+    "question": "A fully connected layer has 100 inputs and 20 neurons, and each neuron has a bias. How many trainable parameters does it have?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "2000",
+      "2020",
+      "2100",
+      "120"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "There are 100 × 20 = 2000 weights and one bias for each of the 20 neurons, giving 2020. The value 2000 leaves out the biases, and 2100 wrongly adds one bias for each input.",
+    "explanationUr": "100 × 20 = 2000 weights hain aur 20 neurons mein se har aik ka aik bias hai, is liye total 2020 hai. 2000 mein biases shamil nahi hain, aur 2100 mein ghalti se har input ka aik bias add kiya gaya hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-neural-networks-and-deep-learning-004",
+    "topic": "Training problems",
+    "question": "In a 20-layer network with sigmoid activations, the first layers barely change during training while the last layers learn normally. What is the most likely cause?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Small derivatives multiply and shrink the gradient",
+      "The learning rate increases after every epoch",
+      "The output layer has too many trainable weights",
+      "The training labels are missing for early layers"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The derivative of a sigmoid is at most 0.25. Backpropagation multiplies many such small numbers, so the gradient almost vanishes before it reaches the first layers. Labels are never given to separate layers; they are used only in the loss at the output.",
+    "explanationUr": "Sigmoid ka derivative zyada se zyada 0.25 hota hai. Backpropagation aise bohat se chote numbers multiply karta hai, is liye pehli layers tak pohanchte pohanchte gradient taqreeban khatam ho jata hai. Labels har layer ko alag nahi diye jate, woh sirf output par loss mein use hote hain.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-neural-networks-and-deep-learning-005",
+    "topic": "Transfer learning",
+    "question": "A team has 800 labelled photos of wheat leaves and one ordinary GPU. Which approach is most likely to detect leaf disease well?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Train a very deep network from random weights",
+      "Train a single perceptron on the raw pixels",
+      "Train a recurrent network on the rows of pixels",
+      "Fine-tune a network pretrained on many images"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A pretrained network already knows useful features such as edges and textures, so a small dataset is enough to adapt it. A very deep network trained from random weights would probably overfit on only 800 photos.",
+    "explanationUr": "Pretrained network ko edges aur textures jaise useful features pehle se aate hain, is liye usay adapt karne ke liye chota dataset bhi kaafi hota hai. Random weights se train kiya gaya bohat deep network sirf 800 photos par ghaliban overfit ho jayega.",
+    "reviewed": false
+  }
+]
