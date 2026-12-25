@@ -147,3 +147,16 @@ export function getDomainCourses(programmeId: string): Course[] {
   const domain: string[] = getProgramme(programmeId)?.domain ?? [];
   return DOMAIN_COURSES.filter((course) => domain.includes(course.slug));
 }
+
+/** The 13 courses a student of this programme is tested on. */
+export function getStudentCourses(programmeId: string): Course[] {
+  return [...CORE_COURSES, ...getDomainCourses(programmeId)];
+}
+
+export function courseName(slug: string): string {
+  return ALL_COURSES.find((course) => course.slug === slug)?.name ?? slug;
+}
+
+export function isCore(slug: string): boolean {
+  return CORE_COURSES.some((course) => course.slug === slug);
+}

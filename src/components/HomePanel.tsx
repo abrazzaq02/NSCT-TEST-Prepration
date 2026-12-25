@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ResumeCard } from "@/components/ResumeCard";
 import { StudentForm } from "@/components/StudentForm";
 import { CORE_COURSES, EXAM, getDomainCourses, getProgramme, type Course } from "@/config/exam";
 import { daysUntilTest, formatTestDate } from "@/lib/dates";
@@ -54,6 +55,7 @@ function Welcome() {
 function Greeting({ student }: { student: Student }) {
   const domain = getDomainCourses(student.programmeId);
   const days = daysUntilTest();
+  const history = useStored("history");
   return (
     <div className="space-y-6">
       <div className="space-y-1">
@@ -65,6 +67,19 @@ function Greeting({ student }: { student: Student }) {
             Edit
           </Link>
         </p>
+      </div>
+
+      <ResumeCard />
+
+      <div className="flex flex-wrap gap-2">
+        <Link href="/practice" className="btn btn-primary">
+          Choose a practice test
+        </Link>
+        {history && history.length > 0 && (
+          <Link href="/result" className="btn btn-secondary">
+            See last result
+          </Link>
+        )}
       </div>
 
       <section className="card" aria-labelledby="date-heading">
@@ -85,7 +100,7 @@ function Greeting({ student }: { student: Student }) {
             Your {CORE_COURSES.length + domain.length} courses
           </h2>
           <p className="mt-1">
-            These are the questions written so far. Practice tests will open here soon.
+            This is the real number of questions written for each course so far.
           </p>
         </div>
         <CourseList title="Computing Core" share={EXAM.partA.coreShare} courses={CORE_COURSES} />

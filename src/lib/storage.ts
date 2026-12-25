@@ -18,6 +18,7 @@ type Check = (value: unknown) => boolean;
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 const isString: Check = (value) => typeof value === "string";
+const isBoolean: Check = (value) => typeof value === "boolean";
 const isCount: Check = (value) => typeof value === "number" && Number.isFinite(value) && value >= 0;
 const isOption: Check = (value) => Number.isInteger(value) && Number(value) >= 0 && Number(value) <= 3;
 const oneOf =
@@ -46,7 +47,8 @@ const isAttemptQuestions = listOf(
     optionOrder: (value) =>
       Array.isArray(value) && value.length === 4 && value.every(isOption) && new Set(value).size === 4,
     selected: (value) => value === null || isOption(value),
-    marked: (value) => typeof value === "boolean",
+    marked: isBoolean,
+    revealed: isBoolean,
   }),
 );
 
@@ -65,6 +67,8 @@ const CHECKS: Record<StorageKey, Check> = {
     questions: isAttemptQuestions,
     startedAt: isCount,
     timeAllowedSeconds: (value) => value === null || isCount(value),
+    activeSeconds: isCount,
+    position: isCount,
   }),
   history: listOf(
     shape({
@@ -85,6 +89,7 @@ const CHECKS: Record<StorageKey, Check> = {
   stats: recordOf(
     shape({
       seen: isCount,
+      answered: isCount,
       correct: isCount,
       last: oneOf(["correct", "incorrect", "unanswered"]),
       lastSeen: isCount,
@@ -101,6 +106,7 @@ const CHECKS: Record<StorageKey, Check> = {
       total: isCount,
     }),
   ),
+  language: oneOf(["en", "ur"]),
 };
 
 const KEYS = Object.keys(CHECKS) as StorageKey[];
