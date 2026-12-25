@@ -1,0 +1,97 @@
+[
+  {
+    "id": "db-administration-and-management-001",
+    "topic": "Backups",
+    "question": "What does an incremental backup contain?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A complete copy of the whole database",
+      "Only the changes since the last backup",
+      "Only the names of the tables and columns",
+      "Only the accounts and roles of the users"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "An incremental backup saves what changed since the most recent backup of any type, so it is small and quick. A complete copy is a full backup, which takes more time and space but is simpler to restore.",
+    "explanationUr": "Incremental backup sirf woh changes save karta hai jo pichle kisi bhi backup ke baad aaye, is liye yeh chota aur tez hota hai. Complete copy full backup hoti hai, jo zyada time aur space leti hai lekin restore karna asaan hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "db-administration-and-management-002",
+    "topic": "Recovery",
+    "question": "A full backup runs on Sunday and a differential backup runs every other night. The disk fails on Thursday morning. Which backups are needed?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Sunday's full and Wednesday's differential",
+      "Sunday's full and all three differentials",
+      "Only Wednesday's differential backup",
+      "Only the full backup from Sunday night"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "A differential backup holds all changes since the last full backup, so Wednesday's already includes those of Monday and Tuesday. All three would be needed if they were incremental backups.",
+    "explanationUr": "Differential backup mein pichle full backup ke baad ke sab changes hote hain, is liye Wednesday wale mein Monday aur Tuesday ke changes pehle se hain. Teeno ki zaroorat tab hoti jab woh incremental backups hote.",
+    "reviewed": false
+  },
+  {
+    "id": "db-administration-and-management-003",
+    "topic": "Access control",
+    "question": "A teller must be able to view the accounts table but not change it. Which statement should the administrator run?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "GRANT UPDATE ON accounts TO teller",
+      "GRANT ALL ON accounts TO teller",
+      "REVOKE SELECT ON accounts FROM teller",
+      "GRANT SELECT ON accounts TO teller"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "SELECT gives permission to read rows and nothing more. GRANT ALL would also let the teller view the table, but it adds permission to change and delete rows, which breaks least privilege.",
+    "explanationUr": "SELECT sirf rows read karne ki permission deta hai. GRANT ALL se bhi teller table dekh sakta hai, lekin us ke sath change aur delete karne ki permission bhi mil jati hai, jo least privilege ke khilaf hai.",
+    "reviewed": false
+  },
+  {
+    "id": "db-administration-and-management-004",
+    "topic": "Query tuning",
+    "question": "The orders table has a normal index on order_date, but a query with WHERE YEAR(order_date) = 2026 still reads the whole table. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The index cannot store any values of dates",
+      "The year is a number and cannot be compared",
+      "The function hides the column from the index",
+      "The table has too few rows for that one year"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "The index is sorted by order_date, not by YEAR(order_date), so the database must calculate the year for every row. A range from 1 January 2026 to before 1 January 2027 can use the index. Indexes store dates without any problem.",
+    "explanationUr": "Index order_date ke hisab se sorted hai, YEAR(order_date) ke hisab se nahi, is liye database ko har row ka year calculate karna parta hai. 1 January 2026 se 1 January 2027 se pehle tak ki range index use kar sakti hai. Index mein dates aaram se store hoti hain.",
+    "reviewed": false
+  },
+  {
+    "id": "db-administration-and-management-005",
+    "topic": "Backup strategy",
+    "question": "A shop can afford to lose at most 5 minutes of data after a failure. Which plan meets this need?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "One full backup every night at midnight",
+      "Full backups and a log backup every 5 minutes",
+      "A copy on an external disk every weekend",
+      "A RAID array without any separate backups"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Frequent log backups allow recovery to a point only minutes before the failure. A nightly backup could lose almost a full day. RAID protects against a failed disk, but not against a wrong DELETE or a fire.",
+    "explanationUr": "Baar baar log backup lene se failure se sirf chand minute pehle tak recovery ho sakti hai. Nightly backup mein taqreeban poora din zaya ho sakta hai. RAID kharab disk se bachata hai, lekin ghalat DELETE ya aag se nahi.",
+    "reviewed": false
+  }
+]

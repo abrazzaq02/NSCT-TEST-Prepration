@@ -1,0 +1,97 @@
+[
+  {
+    "id": "video-production-techniques-001",
+    "topic": "Camera work",
+    "question": "Why do film makers follow the 180-degree rule in a conversation scene?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It makes both of the actors look taller",
+      "It keeps left and right clear for viewers",
+      "It reduces the light needed for the scene",
+      "It lets the camera record without sound"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Keeping the camera on one side of an imaginary line means each person stays on the same side of the screen and looks in the same direction. If the camera crosses the line, the two people may seem to change places.",
+    "explanationUr": "Camera ko aik imaginary line ke aik taraf rakhne se har shakhs screen ki same side par rehta hai aur same direction mein dekhta hai. Agar camera line cross kare to lagta hai ke dono logon ne jagah badal li.",
+    "reviewed": false
+  },
+  {
+    "id": "video-production-techniques-002",
+    "topic": "Exposure",
+    "question": "A video is recorded at 25 frames per second. Which shutter speed follows the 180-degree shutter rule for natural motion?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "1/50 second",
+      "1/25 second",
+      "1/100 second",
+      "1/500 second"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The rule says that the shutter should be open for half of each frame: half of 1/25 is 1/50 second. A speed of 1/500 gives very sharp frames, but fast movement then looks jumpy.",
+    "explanationUr": "Rule kehta hai ke shutter har frame ke aadhe time tak open rahe: 1/25 ka aadha 1/50 second hai. 1/500 par frames bohat sharp aate hain, lekin tez movement jhatkon wali lagti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "video-production-techniques-003",
+    "topic": "Storage",
+    "question": "A camera records at 100 Mbps. About how much storage does a 40-minute interview need?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "4 GB",
+      "240 GB",
+      "3 GB",
+      "30 GB"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "40 minutes are 2,400 seconds, so 100 × 2,400 = 240,000 megabits. Dividing by 8 gives 30,000 MB, or 30 GB. The value 240 GB forgets to change bits into bytes.",
+    "explanationUr": "40 minutes mein 2,400 seconds hain, is liye 100 × 2,400 = 240,000 megabits. 8 se divide karne par 30,000 MB, yaani 30 GB aata hai. 240 GB mein bits ko bytes mein change karna bhool gaye hain.",
+    "reviewed": false
+  },
+  {
+    "id": "video-production-techniques-004",
+    "topic": "Lighting",
+    "question": "In an interview, a person's face looks orange, while the side near a window looks blue. What is the cause?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The microphone is too near the window",
+      "The frame rate is too low for daylight",
+      "The lamp and daylight differ in colour",
+      "The lens is focused behind the person"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "An ordinary lamp gives warm light, while daylight is much bluer, and one white balance setting cannot correct both. Using one type of light solves it. A focus error would make the face blurred, not orange.",
+    "explanationUr": "Aam lamp warm light deta hai, jab ke daylight kaafi blue hoti hai, aur aik white balance setting dono ko correct nahi kar sakti. Aik hi qisam ki light use karne se masla hal hota hai. Focus ki ghalti se face blur hota, orange nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "video-production-techniques-005",
+    "topic": "Sound recording",
+    "question": "You must record an interview beside a busy road. Which choice gives the clearest voice?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The camera's own microphone, 5 metres away",
+      "A clip-on microphone near the speaker's mouth",
+      "The camera's microphone, with volume raised later",
+      "Loud background music to cover the traffic noise"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Easy",
+    "explanationEn": "A microphone close to the mouth receives the voice much more strongly than the traffic. Raising the volume later makes the voice louder, but it raises the traffic noise by the same amount.",
+    "explanationUr": "Mouth ke qareeb microphone ko awaaz traffic se kahin zyada strong milti hai. Baad mein volume barhane se awaaz oonchi hoti hai, lekin traffic ka shor bhi utna hi barh jata hai.",
+    "reviewed": false
+  }
+]

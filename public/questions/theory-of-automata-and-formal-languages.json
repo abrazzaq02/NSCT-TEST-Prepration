@@ -1,0 +1,97 @@
+[
+  {
+    "id": "theory-of-automata-and-formal-languages-001",
+    "topic": "Finite automata",
+    "question": "Every NFA can be converted to a DFA that accepts the same language. What is the usual cost of this conversion?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The DFA may need many more states",
+      "The DFA may accept fewer strings",
+      "The DFA may need an extra stack",
+      "The DFA may reject valid input"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "The subset construction makes each DFA state from a set of NFA states, so n states can grow to as many as 2ⁿ. The accepted language stays exactly the same, so the DFA does not accept fewer strings.",
+    "explanationUr": "Subset construction mein har DFA state, NFA states ke aik set se banti hai, is liye n states barh kar 2ⁿ tak ja sakti hain. Accepted language bilkul same rehti hai, is liye DFA kam strings accept nahi karta.",
+    "reviewed": false
+  },
+  {
+    "id": "theory-of-automata-and-formal-languages-002",
+    "topic": "Regular expressions",
+    "question": "Which string is matched in full by the regular expression (ab)*b*a ?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "abaabba",
+      "bbabbab",
+      "aabbaba",
+      "ababbba"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The string ababbba splits into abab from (ab)*, then bb from b*, then the final a. The string bbabbab fails because it ends in b, while every match must end in a.",
+    "explanationUr": "ababbba ko aise tora ja sakta hai: (ab)* se abab, phir b* se bb, aur aakhir mein a. bbabbab match nahi hoti kyun ke woh b par khatam hoti hai, jab ke har match ka aakhri letter a hona chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "theory-of-automata-and-formal-languages-003",
+    "topic": "Minimal DFA",
+    "question": "How many states does the smallest DFA need for binary strings that end in 01?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "It must remember three situations: no useful ending yet, the last symbol was 0, and the last two symbols were 01. Two states are not enough, because the machine must tell a string ending in 0 from one that has made no progress.",
+    "explanationUr": "DFA ko teen situations yaad rakhni hoti hain: abhi koi useful ending nahi, aakhri symbol 0 tha, aur aakhri do symbols 01 thay. Do states kaafi nahi, kyun ke machine ko 0 par khatam hone wali string aur baghair progress wali string mein farq karna hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "theory-of-automata-and-formal-languages-004",
+    "topic": "Non-regular languages",
+    "question": "Why can no finite automaton accept exactly the strings with n copies of a followed by n copies of b?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It cannot read two different symbols",
+      "It would have to count without any limit",
+      "It cannot accept an empty input string",
+      "It must read the input from the right"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The automaton must remember how many a symbols it has read, and n has no upper limit, but it has only a finite number of states. Reading two different symbols is no problem, since a finite automaton easily accepts a*b*.",
+    "explanationUr": "Automaton ko yaad rakhna hota hai ke kitne a parhe gaye, aur n ki koi limit nahi, jab ke us ke paas states mehdood hain. Do alag symbols parhna koi masla nahi, finite automaton a*b* ko aaram se accept karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "theory-of-automata-and-formal-languages-005",
+    "topic": "Choosing a machine",
+    "question": "A tool must check that brackets are correctly nested to any depth. Which is the simplest machine that is powerful enough?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Pushdown automaton",
+      "Finite automaton",
+      "Turing machine",
+      "Combinational circuit"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Its stack stores each opening bracket and removes it when the matching closing bracket arrives, so any depth works. A Turing machine can also do this, but it is more powerful than the task needs. A finite automaton cannot track unlimited depth.",
+    "explanationUr": "Is ka stack har opening bracket ko store karta hai aur matching closing bracket aane par usay nikal deta hai, is liye har depth par kaam karta hai. Turing machine bhi yeh kar sakti hai, lekin woh zaroorat se zyada powerful hai. Finite automaton unlimited depth track nahi kar sakta.",
+    "reviewed": false
+  }
+]

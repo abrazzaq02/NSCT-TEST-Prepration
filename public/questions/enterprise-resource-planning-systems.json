@@ -1,0 +1,97 @@
+[
+  {
+    "id": "enterprise-resource-planning-systems-001",
+    "topic": "ERP basics",
+    "question": "What is the main advantage of an ERP system over a separate program for each department?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Each department can hide its own data",
+      "The company no longer needs any training",
+      "All departments work with the same data",
+      "The software never has to be updated again"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "An ERP system uses one shared database, so a sale updates stock and accounts together. Separate programs need repeated data entry and often disagree. Training is still needed, and is often a large part of the project.",
+    "explanationUr": "ERP system aik shared database use karta hai, is liye sale hote hi stock aur accounts sath update hote hain. Separate programs mein data baar baar enter hota hai aur aksar match nahi karta. Training phir bhi chahiye, aur aksar project ka bara hissa hoti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "enterprise-resource-planning-systems-002",
+    "topic": "Purchasing",
+    "question": "A purchase order is for 100 units, the warehouse received 90, and the supplier's invoice is for 100. What should the ERP system do in a three-way match?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Pay for 100 units, as the order says 100",
+      "Hold the invoice until the gap is settled",
+      "Raise the stock record to 100 units",
+      "Cancel the order and return all 90 units"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "A three-way match compares the order, the goods receipt and the invoice before payment. The receipt shows 10 fewer units, so payment waits. The invoice agrees with the order, but paying it would cover goods that never arrived.",
+    "explanationUr": "Three-way match payment se pehle order, goods receipt aur invoice ko compare karta hai. Receipt mein 10 units kam hain, is liye payment rukti hai. Invoice order se match karta hai, lekin pay karne se un cheezon ke paise jayenge jo aayi hi nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "enterprise-resource-planning-systems-003",
+    "topic": "Material planning",
+    "question": "A factory needs 500 parts. It has 120 in stock, 80 are already on order, and it must keep 50 as safety stock. How many should it order?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "350",
+      "300",
+      "380",
+      "250"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Net requirement = 500 + 50 - 120 - 80 = 350. The value 300 forgets the safety stock, and 250 subtracts the safety stock when it should be added.",
+    "explanationUr": "Net requirement = 500 + 50 - 120 - 80 = 350. 300 mein safety stock bhool gaye hain, aur 250 mein safety stock ko add karne ke bajaye minus kar diya gaya hai.",
+    "reviewed": false
+  },
+  {
+    "id": "enterprise-resource-planning-systems-004",
+    "topic": "Data problems",
+    "question": "After an ERP launch, the system shows -40 units of an item, although 60 are on the shelf. What is the most likely cause?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The warehouse is too large for the system",
+      "Too many users have read access to stock",
+      "The item has a very long name in the system",
+      "Sales were entered before the goods receipt"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "If 100 units arrived but were not entered, selling 40 takes the record from 0 to -40, while 60 stay on the shelf. The numbers fit exactly. Read access lets users see stock but not change it.",
+    "explanationUr": "Agar 100 units aaye lekin enter nahi hue, to 40 bechne se record 0 se -40 ho jata hai, jab ke shelf par 60 bachte hain. Numbers bilkul match karte hain. Read access se users stock dekh sakte hain, change nahi kar sakte.",
+    "reviewed": false
+  },
+  {
+    "id": "enterprise-resource-planning-systems-005",
+    "topic": "ERP customization",
+    "question": "A company's payroll process is ordinary but differs slightly from the standard ERP process. What is usually the wisest choice?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Rewrite the ERP core to match the old forms",
+      "Keep the old and new systems running for ever",
+      "Adjust the process to the standard software",
+      "Let each department buy its own payroll program"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "An ordinary process gives no competitive advantage, so adapting it avoids costly custom code that makes each upgrade harder. Changing the ERP core keeps the old forms, but the company must repeat that work at every update.",
+    "explanationUr": "Aam process se koi competitive advantage nahi milta, is liye usay adjust karne se mehnga custom code bach jata hai jo har upgrade ko mushkil banata hai. ERP core change karne se purane forms to rehte hain, lekin har update par yeh kaam dobara karna parta hai.",
+    "reviewed": false
+  }
+]

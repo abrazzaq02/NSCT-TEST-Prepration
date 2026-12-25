@@ -1,0 +1,97 @@
+[
+  {
+    "id": "mobile-multimedia-001",
+    "topic": "Adaptive streaming",
+    "question": "What does adaptive bitrate streaming do while a video is playing?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It downloads the full video before it starts",
+      "It increases the brightness of dark scenes",
+      "It removes the sound when the battery is low",
+      "It changes the quality to match the network"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "The video is stored in short parts at several qualities, and the player chooses each part according to the present speed. This reduces pauses. It does not need the full video before starting.",
+    "explanationUr": "Video chote hisson mein kai qualities mein store hoti hai, aur player mojooda speed ke hisab se har hissa choose karta hai. Is se video kam rukti hai. Shuru karne se pehle poori video download karna zaroori nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "mobile-multimedia-002",
+    "topic": "Image size",
+    "question": "How much memory does one uncompressed 1920 × 1080 image need with 24-bit colour?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "About 2.1 MB",
+      "About 49.8 MB",
+      "About 6.2 MB",
+      "About 0.8 MB"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "1920 × 1080 = 2,073,600 pixels, and 24 bits are 3 bytes, so it needs about 6.2 million bytes. The value 2.1 MB counts one byte for each pixel, and 49.8 is the size in megabits.",
+    "explanationUr": "1920 × 1080 = 2,073,600 pixels hain, aur 24 bits 3 bytes hote hain, is liye taqreeban 6.2 million bytes chahiye. 2.1 MB mein har pixel ka aik byte gina gaya hai, aur 49.8 megabits mein size hai.",
+    "reviewed": false
+  },
+  {
+    "id": "mobile-multimedia-003",
+    "topic": "Data usage",
+    "question": "A user watches a 10-minute video at 2 Mbps. About how much data is used?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "1200 MB",
+      "150 MB",
+      "20 MB",
+      "15 MB"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "2 megabits × 600 seconds = 1200 megabits, and dividing by 8 gives 150 megabytes. The value 1200 MB forgets that Mbps means megabits, not megabytes.",
+    "explanationUr": "2 megabits × 600 seconds = 1200 megabits, aur 8 se divide karne par 150 megabytes aata hai. 1200 MB mein yeh bhool hai ke Mbps ka matlab megabits hai, megabytes nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "mobile-multimedia-004",
+    "topic": "App performance",
+    "question": "A photo list in a mobile app shakes and pauses while scrolling. Full-size photos are decoded as each row appears. What is the main cause?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Heavy decoding work blocks the main thread",
+      "The photos contain too few different colours",
+      "The rows of the list all have the same height",
+      "The phone's screen is set to high brightness"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The main thread must draw a new frame about every 16 ms, and decoding a large photo there takes longer. Decoding small versions in the background solves it. Rows of equal height make scrolling easier, not harder.",
+    "explanationUr": "Main thread ko taqreeban har 16 ms mein naya frame draw karna hota hai, aur bari photo decode karne mein us se zyada time lagta hai. Background mein chote versions decode karne se masla hal hota hai. Barabar height wali rows scrolling ko asaan karti hain.",
+    "reviewed": false
+  },
+  {
+    "id": "mobile-multimedia-005",
+    "topic": "Video formats",
+    "question": "A learning app has users with old phones and slow, changing mobile networks. Which way of providing videos is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "H.264 video at a single very high bit rate",
+      "AV1 video only, at a single high bit rate",
+      "Uncompressed video at a low frame rate",
+      "H.264 video at several different bit rates"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Almost all old phones can decode H.264 in hardware, and several bit rates let the player follow the network. AV1 compresses better, but many old phones cannot decode it well, and one high bit rate would keep stopping.",
+    "explanationUr": "Taqreeban sab purane phones H.264 ko hardware mein decode kar sakte hain, aur kai bit rates se player network ke sath chal sakta hai. AV1 behtar compress karta hai, lekin bohat se purane phones usay theek decode nahi kar sakte, aur aik high bit rate par video baar baar rukegi.",
+    "reviewed": false
+  }
+]

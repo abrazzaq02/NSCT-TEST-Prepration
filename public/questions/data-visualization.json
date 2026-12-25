@@ -1,0 +1,97 @@
+[
+  {
+    "id": "data-visualization-001",
+    "topic": "Choosing charts",
+    "question": "Why is a pie chart a poor choice for comparing 15 categories?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A pie chart cannot display percentages",
+      "A pie chart needs a time value for each slice",
+      "People cannot read charts without an axis",
+      "People judge small angle differences badly"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "With 15 slices, many angles look almost equal, so a sorted bar chart is far easier to compare. A pie chart can display percentages; the problem is comparing many of them.",
+    "explanationUr": "15 slices mein bohat se angles taqreeban barabar lagte hain, is liye sorted bar chart se compare karna kaafi asaan hai. Pie chart percentages dikha sakta hai, masla bohat si percentages ko compare karne ka hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-visualization-002",
+    "topic": "Choosing charts",
+    "question": "You want to show how study hours relate to marks for 200 students. Which chart fits best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Pie chart",
+      "Stacked bar chart",
+      "Scatter plot",
+      "Line chart"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "A scatter plot shows one point for each student, so the relationship, its strength and any outliers become visible. A line chart would join unrelated students, as if they formed a sequence.",
+    "explanationUr": "Scatter plot har student ka aik point dikhata hai, is liye relationship, us ki strength aur outliers nazar aa jate hain. Line chart alag alag students ko jor dega, jaise woh koi sequence hon.",
+    "reviewed": false
+  },
+  {
+    "id": "data-visualization-003",
+    "topic": "Colour scales",
+    "question": "A map shows how far each city's temperature is above or below normal. Which colour scale fits best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A rainbow scale with many bright colours",
+      "A diverging scale with a neutral middle",
+      "A random colour for each separate city",
+      "A single colour with no change of shade"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The data has a meaningful middle, which is normal temperature, and two directions. A diverging scale shows both directions and how far each value is. A rainbow scale has no natural order, so readers must keep checking the legend.",
+    "explanationUr": "Data ka aik meaningful middle hai, yaani normal temperature, aur do directions hain. Diverging scale dono directions aur doori dikhata hai. Rainbow scale ka koi natural order nahi hota, is liye readers ko baar baar legend dekhna parta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-visualization-004",
+    "topic": "Misleading charts",
+    "question": "A bar chart shows sales of 98 and 100, but its axis starts at 96. How does this mislead readers?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A gap of about 2% looks like double",
+      "The smaller value looks like the larger",
+      "The two bars look exactly the same height",
+      "The sales look like categories, not numbers"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Above 96, the bars have heights of 2 and 4, so the second looks twice as tall, although sales grew by only about 2%. Bars should start at zero, because readers compare their lengths. The order of the values is still shown correctly.",
+    "explanationUr": "96 se upar bars ki height 2 aur 4 hai, is liye dosra bar do guna lamba lagta hai, halan ke sales sirf taqreeban 2% barhi hain. Bars zero se start hone chahiye, kyun ke log un ki lambai compare karte hain. Values ka order phir bhi sahi nazar aata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-visualization-005",
+    "topic": "Accessibility",
+    "question": "A dashboard shows pass and fail only with green and red dots. Which change helps colour-blind readers most?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Make the red and green much brighter",
+      "Put a soft shadow behind each dot",
+      "Change the page background to black",
+      "Add a word or icon to each status"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A word or icon carries the meaning without colour, so everyone can read it, even in a black and white print. Brighter red and green can still look alike to a person with red-green colour blindness.",
+    "explanationUr": "Word ya icon colour ke baghair bhi matlab bata deta hai, is liye har koi parh sakta hai, black and white print mein bhi. Zyada bright red aur green bhi red-green colour blindness wale shakhs ko aik jaise lag sakte hain.",
+    "reviewed": false
+  }
+]

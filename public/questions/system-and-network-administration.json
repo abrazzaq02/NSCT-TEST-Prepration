@@ -1,0 +1,97 @@
+[
+  {
+    "id": "system-and-network-administration-001",
+    "topic": "DHCP",
+    "question": "What does a DHCP server give to a laptop that joins the network?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A domain name for the laptop's own website",
+      "A new password for each user account",
+      "An IP address and other network settings",
+      "A copy of the latest operating system"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "DHCP automatically provides an IP address, subnet mask, default gateway and DNS server. It saves the administrator from setting each device by hand. Names of websites are handled by DNS, which is a different service.",
+    "explanationUr": "DHCP khud IP address, subnet mask, default gateway aur DNS server deta hai. Is se administrator ko har device haath se set nahi karni parti. Websites ke naam DNS handle karta hai, jo alag service hai.",
+    "reviewed": false
+  },
+  {
+    "id": "system-and-network-administration-002",
+    "topic": "File permissions",
+    "question": "A Linux file has the permission 640. What does this allow?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Owner reads and writes, group and others only read",
+      "Owner reads and writes, group reads, others nothing",
+      "Owner does everything, group reads, others nothing",
+      "Owner only reads, group writes, others do nothing"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The digit 6 is 4 + 2, read and write, for the owner. The digit 4 is read for the group, and 0 gives others nothing. If others could also read, the permission would be 644.",
+    "explanationUr": "6 ka matlab 4 + 2 hai, yaani owner ke liye read aur write. 4 group ke liye read hai, aur 0 ka matlab others ko kuch nahi. Agar others bhi read kar sakte to permission 644 hoti.",
+    "reviewed": false
+  },
+  {
+    "id": "system-and-network-administration-003",
+    "topic": "Storage",
+    "question": "A server uses four 2 TB disks in RAID 5. How much space is available for data?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "6 TB",
+      "8 TB",
+      "4 TB",
+      "2 TB"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "RAID 5 uses the space of one disk for parity, so (4 - 1) × 2 = 6 TB is left. The value 8 TB ignores parity, and 4 TB would be the result for RAID 10 with the same disks.",
+    "explanationUr": "RAID 5 aik disk jitni jagah parity ke liye use karta hai, is liye (4 - 1) × 2 = 6 TB bachta hai. 8 TB mein parity ka khayal nahi rakha gaya, aur 4 TB inhi disks ke sath RAID 10 mein milta.",
+    "reviewed": false
+  },
+  {
+    "id": "system-and-network-administration-004",
+    "topic": "Troubleshooting",
+    "question": "A website is down. Its server answers ping by IP address, but connections to port 443 of that address are refused. What is the most likely cause?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The network cable is unplugged",
+      "The DNS record has expired",
+      "The server has lost its IP address",
+      "The web service is not running"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The ping reply shows that the server, its address and the network work. A refused connection usually means that no program is listening on that port. DNS is not involved, because the test used the IP address.",
+    "explanationUr": "Ping ka reply dikhata hai ke server, us ka address aur network theek hain. Refused connection ka aam matlab hai ke us port par koi program sun nahi raha. DNS ka is mein koi kaam nahi, kyun ke test IP address se kiya gaya.",
+    "reviewed": false
+  },
+  {
+    "id": "system-and-network-administration-005",
+    "topic": "Patch management",
+    "question": "A critical security update is released for 30 servers that customers use every day. Which plan is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Install it on all servers now, without a backup",
+      "Wait for the yearly maintenance in ten months",
+      "Test it on one server, then update the rest soon",
+      "Skip it, as no attack has been noticed so far"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A short test finds serious problems before they reach all customers, and the rest are still protected quickly. Installing everywhere at once is faster, but a faulty update could stop all 30 servers with no way back.",
+    "explanationUr": "Chote test se bara masla sab customers tak pohanchne se pehle mil jata hai, aur baqi servers bhi jaldi protect ho jate hain. Sab par aik sath install karna tez hai, lekin kharab update 30 ke 30 servers rok sakta hai aur wapsi ka rasta nahi hoga.",
+    "reviewed": false
+  }
+]

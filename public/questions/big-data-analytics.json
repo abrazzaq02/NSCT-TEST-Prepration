@@ -1,0 +1,97 @@
+[
+  {
+    "id": "big-data-analytics-001",
+    "topic": "HDFS",
+    "question": "Why does HDFS normally keep three copies of each data block?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The data survives when a machine fails",
+      "Each file then needs less disk space",
+      "Every query then returns three answers",
+      "The data is compressed three times over"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "The copies are placed on different machines, so the block is still available if one of them stops. Replication uses three times more disk space, not less; that is the price of reliability.",
+    "explanationUr": "Copies alag alag machines par hoti hain, is liye aik machine band ho jaye to block phir bhi mil jata hai. Replication teen guna zyada disk space leti hai, kam nahi, aur yahi reliability ki qeemat hai.",
+    "reviewed": false
+  },
+  {
+    "id": "big-data-analytics-002",
+    "topic": "HDFS",
+    "question": "A 500 MB file is stored in HDFS with 128 MB blocks and a replication factor of 3. How many block copies are stored?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "4",
+      "3",
+      "15",
+      "12"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The file needs 4 blocks, since 500 / 128 ≈ 3.9 is rounded up, and each has 3 copies: 4 × 3 = 12. The value 4 counts the blocks but forgets their copies.",
+    "explanationUr": "File ko 4 blocks chahiye, kyun ke 500 / 128 ≈ 3.9 ko upar round karte hain, aur har block ki 3 copies hain: 4 × 3 = 12. 4 mein sirf blocks gine gaye hain, copies nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "big-data-analytics-003",
+    "topic": "MapReduce",
+    "question": "A word count job reads the lines \"a b a\" and \"b c a\". With no combiner, how many key-value pairs do the mappers send out?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "3",
+      "2",
+      "6",
+      "9"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The mapper sends one pair, such as (a, 1), for every word it reads, and there are 6 words. The value 3 is the number of different words, which is the number of results after the reduce step.",
+    "explanationUr": "Mapper har word ke liye aik pair bhejta hai, jaise (a, 1), aur total 6 words hain. 3 alag alag words ki tadaad hai, jo reduce step ke baad results ki tadaad hoti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "big-data-analytics-004",
+    "topic": "Data skew",
+    "question": "In a MapReduce job, 49 reducers finish in 2 minutes, but one runs for 2 hours. What is the most likely cause?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The input files are stored as text",
+      "One key holds most of the records",
+      "The mappers finished their work early",
+      "The job has too many small keys"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "All records with the same key go to one reducer, so a very common key overloads it. This is called data skew. Many small keys would be spread over the reducers and would balance the work.",
+    "explanationUr": "Same key ke sab records aik hi reducer ke paas jate hain, is liye bohat common key us par bojh dal deti hai. Isay data skew kehte hain. Bohat si choti keys reducers mein bat jatin aur kaam balance ho jata.",
+    "reviewed": false
+  },
+  {
+    "id": "big-data-analytics-005",
+    "topic": "Processing models",
+    "question": "A bank wants an alert within seconds of a suspicious card payment. Which approach fits best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Stream processing of each payment",
+      "A nightly batch job over all payments",
+      "A weekly report from a data warehouse",
+      "A larger disk on every storage machine"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Stream processing examines each payment as it arrives, so an alert can be sent in seconds. A nightly batch job can use more data and heavier analysis, but the money would be gone before it runs.",
+    "explanationUr": "Stream processing har payment ko aate hi check karti hai, is liye alert seconds mein bheja ja sakta hai. Nightly batch job zyada data aur bhari analysis use kar sakti hai, lekin us ke chalne se pehle paisa ja chuka hoga.",
+    "reviewed": false
+  }
+]
