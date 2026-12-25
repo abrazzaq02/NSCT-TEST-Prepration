@@ -1,0 +1,97 @@
+[
+  {
+    "id": "programming-fundamentals-001",
+    "topic": "Functions",
+    "question": "In C, a function changes the value of its int parameter, but the variable in the caller stays the same. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The function received a copy of the value",
+      "The parameter was kept in read-only memory",
+      "The caller's variable was declared as global",
+      "The function ended before saving the change"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "C passes arguments by value, so the parameter is a separate copy and changing it does not affect the caller. To change the caller's variable, pass its address through a pointer. Parameters are not kept in read-only memory; the function can change its own copy freely.",
+    "explanationUr": "C mein arguments by value pass hote hain, is liye parameter aik alag copy hota hai aur usay change karne se caller ka variable change nahi hota. Caller ka variable change karna ho to pointer ke zariye uska address pass karein. Parameter read-only memory mein nahi hota, function apni copy ko aaram se change kar sakta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-002",
+    "topic": "Control flow",
+    "question": "What is the output of this C program?",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int sum = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 3 == 0) continue;\n        if (i == 8) break;\n        sum += i;\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "27",
+      "28",
+      "37",
+      "19"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The loop skips multiples of 3 and stops when i is 8, so it adds 1 + 2 + 4 + 5 + 7 = 19. The value 28 comes from forgetting that continue skips 3 and 6.",
+    "explanationUr": "Loop 3 ke multiples ko skip karta hai aur jab i 8 hota hai to ruk jata hai, is liye sum 1 + 2 + 4 + 5 + 7 = 19 banta hai. 28 tab aata hai jab aap bhool jayen ke continue 3 aur 6 ko skip karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-003",
+    "topic": "Pointers",
+    "question": "What is the output of this C program?",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {10, 20, 30, 40};\n    int *p = a + 1;\n    printf(\"%d %d\", *(p + 2), *p + 2);\n    return 0;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "30 22",
+      "40 30",
+      "40 22",
+      "40 40"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "p points to a[1]. *(p + 2) moves two elements ahead to a[3], which is 40. *p + 2 reads a[1] first and then adds 2, giving 22. The output 40 40 comes from treating *p + 2 as if it were *(p + 2).",
+    "explanationUr": "p a[1] ko point karta hai. *(p + 2) do elements aage a[3] par jata hai, jo 40 hai. *p + 2 pehle a[1] ki value leta hai aur phir 2 add karta hai, is liye 22 aata hai. 40 40 tab lagta hai jab *p + 2 ko *(p + 2) samajh liya jaye.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-004",
+    "topic": "Data types",
+    "question": "This C function should return 3.5 for the array {3, 4}, but it returns 3.0. What is the cause?",
+    "code": "double average(int a[], int n) {\n    int sum = 0;\n    for (int i = 0; i < n; i++)\n        sum += a[i];\n    return sum / n;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "The loop stops before it reaches the last element",
+      "Integer division happens before the conversion to double",
+      "The variable sum is too small to hold the total",
+      "The return type changes the result back to an int"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Both sum and n are int, so 7 / 2 gives 3, and only then is it converted to 3.0. Writing (double)sum / n fixes it. The loop is fine: it visits both elements and sum becomes 7.",
+    "explanationUr": "sum aur n dono int hain, is liye 7 / 2 ka result 3 aata hai aur us ke baad 3.0 mein convert hota hai. (double)sum / n likhne se masla hal ho jata hai. Loop bilkul theek hai, woh dono elements par jata hai aur sum 7 banta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-005",
+    "topic": "Recursion",
+    "question": "A student's recursive Fibonacci function calls fib(n - 1) + fib(n - 2) and is far too slow for n = 45. Which change improves it the most?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Store each computed value and reuse it",
+      "Change the return type from int to long",
+      "Replace the if statement with a switch",
+      "Pass n through a pointer, not by value"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "The slow part is computing the same Fibonacci values again and again. Storing each result means each value is computed once, so the time drops from exponential to linear. A long return type only allows bigger numbers; it does not reduce the number of calls.",
+    "explanationUr": "Function is liye slow hai ke same Fibonacci values baar baar compute hoti hain. Har result store karne se har value sirf aik dafa compute hoti hai, aur time exponential se linear ho jata hai. long return type sirf bari values store karta hai, calls ki tadaad kam nahi karta.",
+    "reviewed": false
+  }
+]

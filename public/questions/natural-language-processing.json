@@ -1,0 +1,97 @@
+[
+  {
+    "id": "natural-language-processing-001",
+    "topic": "Text normalization",
+    "question": "How does lemmatization usually differ from stemming?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It returns a valid dictionary form of the word",
+      "It removes the most common words from the text",
+      "It splits a sentence into its separate words",
+      "It cuts word endings without using a dictionary"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Lemmatization uses vocabulary and grammar to find the base form, so \"studies\" becomes \"study\". Stemming simply cuts endings by rules and may give a non-word such as \"studi\".",
+    "explanationUr": "Lemmatization vocabulary aur grammar use kar ke base form nikalta hai, is liye \"studies\" se \"study\" banta hai. Stemming sirf rules se word ka end kaat deta hai aur \"studi\" jaisa word bana sakta hai jo dictionary mein nahi hota.",
+    "reviewed": false
+  },
+  {
+    "id": "natural-language-processing-002",
+    "topic": "Tokenization",
+    "question": "How does subword tokenization help a language model with rare or new words?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It replaces each of them with a synonym",
+      "It deletes them before the training starts",
+      "It translates them into common English words",
+      "It builds them from smaller known pieces"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Methods such as byte pair encoding split a rare word into smaller units that are in the vocabulary, so the model can still process it. Deleting rare words would lose information that may be important, such as names.",
+    "explanationUr": "Byte pair encoding jaise methods rare word ko chote units mein tor dete hain jo vocabulary mein mojood hote hain, is liye model usay phir bhi process kar sakta hai. Rare words ko delete karne se zaroori information zaya ho sakti hai, jaise logon ke naam.",
+    "reviewed": false
+  },
+  {
+    "id": "natural-language-processing-003",
+    "topic": "Language models",
+    "question": "A corpus has three sentences: \"I like tea\", \"I like coffee\" and \"I drink tea\". Without smoothing, what is the bigram probability P(like | I)?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "1/3",
+      "1/2",
+      "2/3",
+      "2/9"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The word \"I\" appears 3 times and is followed by \"like\" 2 times, so the probability is 2/3. The value 2/9 divides by all 9 words, but a conditional probability divides only by the count of \"I\".",
+    "explanationUr": "\"I\" 3 dafa aata hai aur us ke baad \"like\" 2 dafa aata hai, is liye probability 2/3 hai. 2/9 mein total 9 words se divide kiya gaya hai, jab ke conditional probability mein sirf \"I\" ke count se divide karte hain.",
+    "reviewed": false
+  },
+  {
+    "id": "natural-language-processing-004",
+    "topic": "Text representation",
+    "question": "A bag-of-words model gives \"dog bites man\" and \"man bites dog\" exactly the same vector. What causes this?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The model removes all verbs before counting",
+      "The model counts words but ignores their order",
+      "The model gives every word the same meaning",
+      "The model reads only the first word of a text"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Easy",
+    "explanationEn": "Both sentences contain the same three words once each, so their count vectors are equal even though the meanings differ. The verb \"bites\" is still counted; what is lost is the order of the words. Bigrams or sequence models can keep that order.",
+    "explanationUr": "Dono sentences mein wohi teen words aik aik dafa hain, is liye count vectors same hain, chahe matlab alag ho. Verb \"bites\" bhi count hota hai, sirf words ka order zaya hota hai. Bigrams ya sequence models yeh order rakh sakte hain.",
+    "reviewed": false
+  },
+  {
+    "id": "natural-language-processing-005",
+    "topic": "Feature design",
+    "question": "Roman Urdu reviews spell one word in many ways, such as \"acha\", \"achha\" and \"achaa\". With a small dataset, which features suit a sentiment classifier best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Character n-grams of the review text",
+      "Exact counts of each full word",
+      "Words left after an English spell check",
+      "Total number of words in each review"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Hard",
+    "explanationEn": "Different spellings share many character n-grams, such as \"ach\", so the classifier can link them without a Roman Urdu dictionary. Exact word counts treat every spelling as an unrelated word, which spreads a small dataset too thin.",
+    "explanationUr": "Alag spellings mein bohat se character n-grams common hote hain, jaise \"ach\", is liye classifier unhein Roman Urdu dictionary ke baghair bhi jor sakta hai. Exact word counts har spelling ko bilkul alag word samajhte hain, jis se chota dataset aur bikhar jata hai.",
+    "reviewed": false
+  }
+]

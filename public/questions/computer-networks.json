@@ -1,0 +1,97 @@
+[
+  {
+    "id": "computer-networks-001",
+    "topic": "TCP and UDP",
+    "question": "Why do live voice calls often use UDP instead of TCP?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "UDP delivers all packets in the correct order",
+      "UDP encrypts voice data without extra setup",
+      "A late packet is less useful than a lost one",
+      "TCP cannot carry audio data over the Internet"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "In a live call, waiting for a lost packet to be sent again causes delay, so it is better to skip it and continue. UDP does not guarantee order or delivery; that is what TCP provides, at the cost of possible delay.",
+    "explanationUr": "Live call mein lost packet ke dobara aane ka wait karne se delay hota hai, is liye usay skip kar ke aage barhna behtar hai. UDP order ya delivery ki guarantee nahi deta. Yeh guarantee TCP deta hai, lekin us mein delay ho sakta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-002",
+    "topic": "DNS",
+    "question": "A laptop can open a website by typing its IP address but not by typing its domain name. What should be checked first?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The default gateway setting",
+      "The DNS server setting",
+      "The network cable",
+      "The web server's software"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "Reaching the site by IP address proves that the cable, gateway and web server work. Only the step that turns a name into an IP address fails, and that is the job of DNS. A wrong default gateway would block the IP address too.",
+    "explanationUr": "IP address se site khulna sabit karta hai ke cable, gateway aur web server theek hain. Sirf name ko IP address mein convert karne wala step fail ho raha hai, jo DNS ka kaam hai. Default gateway ghalat hota to IP address se bhi site na khulti.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-003",
+    "topic": "Subnetting",
+    "question": "What is the network address of the host 192.168.10.70/26?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "192.168.10.64",
+      "192.168.10.0",
+      "192.168.10.127",
+      "192.168.10.32"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "A /26 mask creates blocks of 64 addresses: 0, 64, 128 and 192. The host 70 falls in the block from 64 to 127, so the network address is 192.168.10.64. The address 192.168.10.127 is the broadcast address of that block.",
+    "explanationUr": "/26 mask 64 addresses ke blocks banata hai: 0, 64, 128 aur 192. Host 70, 64 se 127 wale block mein aata hai, is liye network address 192.168.10.64 hai. 192.168.10.127 us block ka broadcast address hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-004",
+    "topic": "Routing",
+    "question": "A router has these routes: 10.0.0.0/8 to R1, 10.1.0.0/16 to R2, 10.1.4.0/22 to R3 and 0.0.0.0/0 to R4. Where does it send a packet for 10.1.8.5?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "To R1",
+      "To R3",
+      "To R4",
+      "To R2"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "A router uses the longest prefix that matches. The /22 route covers only 10.1.4.0 to 10.1.7.255, so it does not match 10.1.8.5. The next longest match is 10.1.0.0/16, which leads to R2. R3 is tempting because it has the longest prefix, but a route must match first.",
+    "explanationUr": "Router woh route use karta hai jis ka matching prefix sab se lamba ho. /22 route sirf 10.1.4.0 se 10.1.7.255 tak hai, is liye 10.1.8.5 us mein nahi aata. Agla sab se lamba match 10.1.0.0/16 hai, jo R2 par jata hai. R3 ka prefix sab se lamba hai, lekin pehle route ka match hona zaroori hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-005",
+    "topic": "Routing protocols",
+    "question": "A company's network of 30 routers has backup links that often change state. Which routing choice handles failures best with little manual work?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Static routes set on each router",
+      "One default route on every router",
+      "A link-state protocol such as OSPF",
+      "A single large switched network"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "OSPF routers share link information and calculate new paths soon after a link fails, and it scales well to 30 routers. Static routes are simple in a small network, but somebody would have to edit them by hand after each failure.",
+    "explanationUr": "OSPF routers link ki information share karte hain aur link fail hone ke foran baad naya path calculate kar lete hain, aur 30 routers tak yeh aaram se scale karta hai. Static routes chote network mein simple hain, lekin har failure ke baad unhein haath se change karna parega.",
+    "reviewed": false
+  }
+]

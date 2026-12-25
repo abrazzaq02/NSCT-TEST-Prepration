@@ -1,0 +1,97 @@
+[
+  {
+    "id": "machine-learning-001",
+    "topic": "Model evaluation",
+    "question": "Why is a test set kept separate while a model is being trained and tuned?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "To give the model more data to learn from",
+      "To make each training step run faster",
+      "To estimate performance on unseen data",
+      "To remove noisy labels from the data"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "The test set stands in for new data, so it gives an honest estimate only if the model has never used it. Adding it to training would provide more examples, but then the score would no longer show how well the model generalises.",
+    "explanationUr": "Test set naye data ki jagah hota hai, is liye honest estimate tabhi milta hai jab model ne usay kabhi use na kiya ho. Usay training mein dalne se examples to barh jate hain, lekin phir score yeh nahi batata ke model naye data par kaisa chalega.",
+    "reviewed": false
+  },
+  {
+    "id": "machine-learning-002",
+    "topic": "Classification metrics",
+    "question": "A classifier gives 40 true positives, 10 false positives, 20 false negatives and 30 true negatives. What is its recall, to two decimal places?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "0.80",
+      "0.67",
+      "0.70",
+      "0.73"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Recall = TP / (TP + FN) = 40 / 60 = 0.67. The value 0.80 is precision, which divides by all predicted positives: 40 / 50.",
+    "explanationUr": "Recall = TP / (TP + FN) = 40 / 60 = 0.67. 0.80 precision hai, jis mein sab predicted positives se divide karte hain: 40 / 50.",
+    "reviewed": false
+  },
+  {
+    "id": "machine-learning-003",
+    "topic": "Gradient descent",
+    "question": "The loss is L(w) = (w - 1)², the current weight is w = 4 and the learning rate is 0.1. What is w after one step of gradient descent?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "3.4",
+      "4.6",
+      "3.7",
+      "3.1"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The gradient is 2(w - 1) = 6, so the new weight is 4 - 0.1 × 6 = 3.4. The value 4.6 comes from adding the gradient, which moves away from the minimum.",
+    "explanationUr": "Gradient 2(w - 1) = 6 hai, is liye naya weight 4 - 0.1 × 6 = 3.4 hai. 4.6 tab aata hai jab gradient ko minus karne ke bajaye add kar diya jaye, jis se hum minimum se door chale jate hain.",
+    "reviewed": false
+  },
+  {
+    "id": "machine-learning-004",
+    "topic": "Overfitting",
+    "question": "A decision tree scores 99% on training data and 71% on validation data. Which change is most likely to reduce this gap?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Allow the tree to grow much deeper",
+      "Train the tree on far fewer examples",
+      "Remove the validation set completely",
+      "Limit the maximum depth of the tree"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The large gap shows overfitting: the tree has memorised details of the training data. Limiting its depth makes it simpler and helps it generalise. Growing it deeper may raise the training score, but it usually makes the gap wider.",
+    "explanationUr": "Itna bara gap overfitting dikhata hai, yaani tree ne training data ki details yaad kar li hain. Depth limit karne se tree simple hota hai aur behtar generalise karta hai. Tree ko mazeed deep karne se training score barh sakta hai, lekin gap aam tor par aur bara ho jata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "machine-learning-005",
+    "topic": "Choosing metrics",
+    "question": "Only 1% of people screened have a disease, and missing a sick person is far worse than an extra follow-up test. Which metric matters most?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Accuracy",
+      "Precision",
+      "Recall",
+      "Specificity"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Recall measures the share of sick people that the model finds, and missing them is the costly error here. Accuracy is misleading: a model that calls everyone healthy would be 99% accurate and find nobody.",
+    "explanationUr": "Recall batata hai ke model ne kitne beemar logon ko dhoond liya, aur yahan unhein miss karna sab se mehngi ghalti hai. Accuracy dhoka de sakti hai: jo model sab ko healthy kahe woh 99% accurate hoga lekin kisi beemar ko nahi dhoondega.",
+    "reviewed": false
+  }
+]

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "flood-warning",
+    "title": "Flood early warning for a river district",
+    "situation": "A district disaster office looks after 42 villages along a river. Last monsoon, warnings reached some villages after the water did. The office wants a system that tells each village at least 6 hours before a flood. The staff have asked you to use an AI assistant to help design it.",
+    "details": [
+      "Six river gauges send the water level every 15 minutes, but two of them stop working in heavy rain.",
+      "Rainfall is recorded by hand at 3 stations and sent as photos of a register.",
+      "There are 9 years of records, with only 5 real floods in them.",
+      "A false alarm last year moved 3,000 people for nothing, and many now ignore warnings.",
+      "Some elders say the river behaves differently since a new road embankment was built."
+    ],
+    "constraints": [
+      "The office has one ordinary computer and no data scientist.",
+      "Mobile signal is weak in 11 villages.",
+      "The system must work before the next monsoon, in 4 months."
+    ],
+    "task": "Write a prompt that asks an AI assistant to help you design this warning system.",
+    "missing": [
+      "The height or location of each village compared with the river",
+      "How many false alarms the office can accept for each missed flood",
+      "Whether the gauge upstream gives enough travel time for a 6-hour warning"
+    ],
+    "sampleAnswer": "You are helping a district disaster office design a flood warning system. The user is an office team with one ordinary computer and no data scientist, so keep the design simple.\n\nContext: 42 villages lie along one river. Six gauges send water levels every 15 minutes, but two fail in heavy rain. Three stations record rainfall by hand and send photos. We have 9 years of records with only 5 floods. A new embankment may have changed the flow. A false alarm last year made people lose trust, and 11 villages have weak mobile signal. We have 4 months.\n\nProblem: For each village, estimate the chance that water will pass its danger level in the next 6 to 12 hours, and turn this into one of three alert levels. A missed flood is worse than a false alarm, but false alarms also have a real cost.\n\nBefore designing, list the information that is missing. I already know that we lack village elevations, the water travel time between gauges, and an agreed limit on false alarms. For each gap, suggest how to get it, or state a clear assumption. Do not invent local data.\n\nThen do the following:\n1. Compare three options: fixed level thresholds, a travel-time or regression model from upstream gauges, and a machine learning model. Explain how each copes with only 5 floods, and recommend one.\n2. Say what the system does when a gauge stops, when a rainfall photo is late, and when two gauges disagree.\n3. Design the alert path for villages with weak signal, for example a mosque loudspeaker or a named contact person.\n4. Give a 4-month plan with a simple version working by the end of month 2.\n\nEvaluation: Test on past years by leaving out one flood at a time. Report floods caught, false alarms per season and average warning time for each village. Compare everything with the simple threshold method. Accuracy alone is not acceptable, because floods are rare.\n\nLimits: Explain what cannot be trusted, especially records from before the embankment. Keep the final evacuation decision with an officer.\n\nOutput: a table comparing the options, a data flow in numbered steps, the plan, and a list of risks. Mark every number as given, assumed or calculated. Finish with five checks that our staff can do by hand to confirm your advice, such as recalculating one past flood from the register.",
+    "whyEn": "It turns a messy story into one measurable problem, asks for missing facts instead of guessing them, and compares methods against a simple baseline. It also knows that 5 floods are too few for blind trust in machine learning.",
+    "whyUr": "Yeh prompt uljhi hui kahani ko aik measurable problem mein badalta hai, missing facts ka andaza lagane ke bajaye un ke baare mein poochta hai, aur methods ko simple baseline se compare karta hai. Yeh bhi samajhta hai ke sirf 5 floods machine learning par poora bharosa karne ke liye kaafi nahi."
+  },
+  {
+    "id": "hospital-queues",
+    "title": "Long queues in a public hospital OPD",
+    "situation": "The outpatient department of a public hospital sees about 1,800 patients a day. People start lining up at 5 a.m., and many leave without seeing a doctor. The medical superintendent wants waiting times cut and has asked you to use an AI assistant to plan a solution.",
+    "details": [
+      "Patients get a paper slip at one of 4 counters, then wait outside one of 14 clinics.",
+      "Some doctors arrive an hour late, but nobody wants this written in a report.",
+      "The computer system stores the slip time, but not the time when the doctor sees the patient.",
+      "Many patients come from villages and cannot read or use an app.",
+      "Staff say Mondays are the worst, while a guard says it is the day after every public holiday."
+    ],
+    "constraints": [
+      "No new doctors can be hired this year.",
+      "The budget covers only small changes, such as screens or printers.",
+      "Patient information must stay private."
+    ],
+    "task": "Write a prompt that asks an AI assistant to help you reduce waiting times.",
+    "missing": [
+      "How long a consultation takes in each clinic",
+      "How many patients leave without being seen",
+      "What waiting time the hospital would accept as success"
+    ],
+    "sampleAnswer": "Act as an operations analyst who helps public hospitals with small budgets. I need a practical plan to reduce outpatient waiting time, not a general essay.\n\nSituation: About 1,800 patients come each day. They take a paper slip at one of 4 counters and then wait at one of 14 clinics. Lines begin at 5 a.m. and some patients leave without being seen. The system stores the slip time but not the consultation time. Some doctors start late. Many patients cannot read or use an app. Staff disagree about whether Mondays or the days after holidays are busiest.\n\nGoal: Reduce the time from slip to consultation, and reduce the number of patients who leave unseen. Treat these as two separate measures. Also check that elderly patients and those from far away do not end up worse off.\n\nConstraints: no new doctors, a small budget for items such as screens or printers, and strict patient privacy. Any solution must work for people who cannot read.\n\nStep 1: Tell me what data is missing. I know we lack consultation length, the number who leave, and a target time. Design a one-week manual data collection that two clerks can do without recording names.\nStep 2: Explain how to use that data to find the real bottleneck: counters, clinics, doctor start times or patient arrivals. Use queueing ideas, and show the formula with one worked example using clearly labelled sample numbers.\nStep 3: Compare at least three changes, such as time-slot tokens, moving counter staff at peak hours, and a separate line for repeat visits. For each, give the cost, expected effect, risk and who may object.\nStep 4: Recommend one change to try first in two clinics for three weeks.\n\nEvaluation: Compare the two trial clinics with two similar clinics that did not change. Report the median wait and the longest 10% of waits, not only the average, because a few very long waits can be hidden. Tell me which result would mean that the change failed.\n\nBe honest about limits. If late doctors are the main cause, say how to raise this fairly using clinic-level data and not personal blame.\n\nOutput: a table of missing data, a comparison table and a one-page trial plan. Label every number as given, assumed or calculated. Finally, list three points in your answer that I should verify with hospital staff before acting.",
+    "whyEn": "It separates two goals that are easy to mix up, collects the missing data before choosing a solution, and tests one change against clinics that did not change. It also respects people who cannot use an app.",
+    "whyUr": "Yeh do alag goals ko alag rakhta hai, solution choose karne se pehle missing data collect karta hai, aur aik change ko un clinics se compare karta hai jahan change nahi hua. Yeh un logon ka bhi khayal rakhta hai jo app use nahi kar sakte."
+  },
+  {
+    "id": "crop-disease",
+    "title": "Finding wheat disease from phone photos",
+    "situation": "An agriculture office wants farmers to send a phone photo of a wheat leaf and get advice within a day. Last season a fungal disease spread before officers could visit the farms. You have been asked to use an AI assistant to plan the service.",
+    "details": [
+      "Officers have 2,600 old photos. About 1,900 are healthy leaves, and some labels are wrong.",
+      "Most photos were taken with one good camera, but farmers have cheap phones.",
+      "Two of the diseases look nearly the same in the early stage.",
+      "Farmers write in Urdu, Punjabi or Roman Urdu, and some send only voice notes.",
+      "A dealer has offered to pay for the service if it recommends the dealer's spray."
+    ],
+    "constraints": [
+      "Only 6 officers can check doubtful cases.",
+      "Internet in the villages is slow, so photos must be small.",
+      "Wrong advice can waste money or destroy a crop."
+    ],
+    "task": "Write a prompt that asks an AI assistant to help you design this photo service.",
+    "missing": [
+      "How many photos exist for each separate disease",
+      "How many photos farmers will send on a busy day",
+      "Which treatments are officially approved for each disease"
+    ],
+    "sampleAnswer": "I am planning a service where wheat farmers send a phone photo of a leaf and receive advice within one day. Help me design it as an experienced machine learning engineer who also understands farming limits. Use simple language.\n\nWhat we have: 2,600 labelled photos, of which about 1,900 show healthy leaves. Some labels are wrong. Most photos came from one good camera, while farmers use cheap phones. Two diseases look nearly the same at an early stage. Farmers write in Urdu, Punjabi or Roman Urdu, or send voice notes. Six officers can check doubtful cases. Internet is slow.\n\nTask: For each photo, give one of these outputs: healthy, a named disease with a confidence level, or \"not sure, send to an officer\". The third output is important, because wrong advice can destroy a crop.\n\nFirst, ask me about anything you need. I do not yet know the number of photos for each disease, the daily number of photos expected, or the list of approved treatments. Continue with stated assumptions, but show how your design changes if they are wrong.\n\nThen cover:\n1. Data: how to find wrong labels, how to collect about 500 photos from cheap phones, and how to handle the large share of healthy leaves.\n2. Model: compare fine-tuning a small pretrained image model with a simpler method, and with officers checking everything. Explain why training a large model from zero is unsuitable here.\n3. Process: how a photo travels from the farmer to the reply, including blurred photos and voice notes.\n4. Advice: take treatments only from an approved list that I will supply. Do not name a brand, because a dealer has offered money for recommendations and this is a conflict of interest.\n\nEvaluation: Keep all photos from the same farm in the same split, so that the test is honest. Test separately on cheap-phone photos. Report recall and precision for each disease and a confusion matrix, not only accuracy, because guessing \"healthy\" every time would already score about 73%. Show how the confidence limit changes the number of cases sent to the 6 officers.\n\nOutput: a short design, a table of options, a list of risks and an 8-week plan. State what the system cannot do, such as detecting a disease that is not in the training photos. End with a small test that I can run on 50 new photos to check whether your main recommendation is right.",
+    "whyEn": "It adds a safe \"not sure\" output, notices that always guessing healthy would score about 73%, and avoids a split that would leak photos from one farm into the test. It also deals with the dealer's conflict of interest.",
+    "whyUr": "Yeh \"not sure\" ka safe output add karta hai, notice karta hai ke har dafa healthy kehne se bhi taqreeban 73% score aa jayega, aur aise split se bachta hai jis mein aik hi farm ki photos training aur test dono mein aa jayen. Yeh dealer ke conflict of interest ko bhi handle karta hai."
+  },
+  {
+    "id": "electricity-load",
+    "title": "Planning electricity load in summer",
+    "situation": "A city electricity office must plan power cuts when summer demand is higher than supply. Residents complain that cuts are unfair and come without notice. The office wants to predict the next day's demand and publish a fair schedule. You will use an AI assistant to help.",
+    "details": [
+      "There are 60 feeders with hourly readings for 3 years, but 8% of the readings are missing or zero.",
+      "A zero can mean a power cut, a broken meter or a real value.",
+      "Demand rises with heat, and it changes in Ramzan and on Eid.",
+      "Two hospitals and a water pumping station share feeders with houses.",
+      "Many homes added solar panels in the last year, so old patterns may be wrong."
+    ],
+    "constraints": [
+      "The schedule must be published by 8 p.m. for the next day.",
+      "Hospitals and water pumping must not lose power.",
+      "The engineers must be able to explain each decision to the public."
+    ],
+    "task": "Write a prompt that asks an AI assistant to help you predict demand and plan fair cuts.",
+    "missing": [
+      "The supply expected for the next day and how certain it is",
+      "What the city means by a fair schedule",
+      "Which homes have solar panels, and on which feeders"
+    ],
+    "sampleAnswer": "Help me design a day-ahead electricity demand forecast and a fair schedule of power cuts for one city. Treat these as two linked problems: first forecast, then schedule.\n\nFacts: There are 60 feeders with hourly readings for 3 years. About 8% of readings are missing or zero, and a zero can mean a power cut, a broken meter or a true value. Demand depends on heat and changes in Ramzan and on Eid, which move each year. Two hospitals and one pumping station share feeders with houses. Many homes added solar panels last year. The schedule must be ready by 8 p.m., and engineers must be able to explain it.\n\nMissing information: I do not have the expected supply for the next day, an agreed meaning of \"fair\", or the location of solar homes. Tell me what else is missing. Offer two or three possible definitions of fairness, with one advantage and one problem for each, and let me choose. Do not choose silently.\n\nPart 1, forecast: Explain how to separate the three kinds of zero readings. Remember that demand during a cut is hidden, so recorded use is lower than real demand. Compare a simple baseline (the same hour last week), a regression with temperature and calendar features, and a tree-based model. Recommend one that engineers can explain.\n\nPart 2, schedule: Write the problem with decision variables, an objective and constraints. Hospitals and pumping must always have power. As they share feeders with houses, state clearly what this means for those houses and whether a separate line should be studied. Limit consecutive hours without power for any feeder.\n\nEvaluation: Train on older data and test on the most recent summer, never on randomly mixed days. Report the average error, the error in the top 5% of demand hours, and results for Ramzan separately. For the schedule, report total hours cut for each feeder, and the gap between the best and worst feeder.\n\nLimitations: Explain how solar growth can make old data misleading and how often to retrain. Include a manual fallback for the day when data arrives late.\n\nOutput: assumptions, a comparison table, the scheduling formulation in plain words and symbols, and a sample schedule for 4 imaginary feeders, clearly labelled as an example. Then check your sample schedule against every constraint, one by one, so that I can confirm it by hand.",
+    "whyEn": "It splits forecasting from scheduling, notices that recorded use during a cut hides real demand, and asks for a choice about fairness instead of hiding it. The small sample schedule makes the answer easy to verify.",
+    "whyUr": "Yeh forecasting aur scheduling ko alag karta hai, notice karta hai ke cut ke dauran recorded use asal demand ko chhupa deta hai, aur fairness ka faisla chhupane ke bajaye user se poochta hai. Chota sample schedule answer ko verify karna asaan bana deta hai."
+  },
+  {
+    "id": "traffic-signals",
+    "title": "Traffic jams at city junctions",
+    "situation": "A traffic department controls 12 connected junctions on a busy road. Signals use fixed times that were set 7 years ago. The jam near a school at 1:30 p.m. now blocks ambulances. The department wants better signal timing, and you will use an AI assistant to help plan it.",
+    "details": [
+      "Cameras count vehicles at 7 junctions, but they miss many motorcycles.",
+      "At 5 junctions, a constable counted vehicles by hand for a single day.",
+      "Rickshaws stop anywhere, and one lane is often used for parking.",
+      "A shopkeepers' union says a one-way plan would destroy business.",
+      "Drivers often ignore signals after 11 p.m."
+    ],
+    "constraints": [
+      "There is no money for new roads or new cameras this year.",
+      "Signal times can be changed only by visiting each junction.",
+      "People on foot, especially children, must be able to cross safely."
+    ],
+    "task": "Write a prompt that asks an AI assistant to help you improve traffic at these junctions.",
+    "missing": [
+      "Where vehicles go after each junction",
+      "How long ambulances are delayed today",
+      "The distances between junctions and the present signal times"
+    ],
+    "sampleAnswer": "You are a traffic engineer advising a city department with almost no budget. Help me improve signal timing at 12 connected junctions. I need a plan that can be tried safely, not a futuristic smart city.\n\nSituation: Signals follow fixed times that are 7 years old. The worst jam is near a school at 1:30 p.m., and it blocks ambulances. Cameras count vehicles at 7 junctions but miss many motorcycles. The other 5 junctions have only one day of hand counts. Rickshaws stop in the road, one lane is often used for parking, and shopkeepers oppose a one-way plan. Times can be changed only by visiting each junction.\n\nObjective: Reduce average travel time along the road at peak hours and reduce ambulance delay, without giving people on foot less time to cross. If these goals conflict, safety comes first.\n\nGaps: We do not know turning movements, distances between junctions, present signal times or the current ambulance delay. For each gap, tell me the cheapest way to measure it in two weeks with 6 constables. Also suggest how to estimate the motorcycles that cameras miss, for example by comparing camera and hand counts for one hour.\n\nMethod:\n1. Explain whether the jam is really caused by signals, or by parking and school pick-up. Say what evidence would separate these causes.\n2. Compare three options: new fixed times for each period of the day, coordinated timing along the road, and non-signal changes such as a school pick-up area and parking control.\n3. For the best option, show how to calculate the cycle length and green time for one junction. Use example numbers, labelled as examples, and show each step.\n\nEvaluation: Record travel time by driving the road 10 times at the same hours, before and after the change, on similar school days. Also record queue length, crossing time for children and ambulance delay. Do not judge by one good day. Tell me when we should return to the old settings.\n\nLimitations: State how weak the one-day counts are, and why a computer simulation could mislead us if drivers do not follow lanes.\n\nOutput: a cause-and-evidence table, a comparison table, the worked calculation and a 6-week trial plan that starts with 3 junctions. Include a short, fair reply to the shopkeepers. End by listing the assumptions that would change your recommendation if they are wrong.",
+    "whyEn": "It questions whether signals are the real cause before trying to optimise them. It protects people on foot, asks for a worked calculation that can be checked, and says when to go back to the old settings.",
+    "whyUr": "Yeh signals ko optimise karne se pehle poochta hai ke asal wajah signals hain bhi ya nahi. Yeh paidal logon ki safety ka khayal rakhta hai, aisi calculation maangta hai jo check ho sake, aur batata hai ke purani settings par kab wapas jana hai."
+  },
+  {
+    "id": "university-timetable",
+    "title": "Clash-free university timetable",
+    "situation": "A university makes its timetable by hand in a spreadsheet. It takes 3 weeks, and students still find clashes after classes begin. The registrar wants a better method for next semester and has asked you to use an AI assistant.",
+    "details": [
+      "There are 140 courses, 85 teachers, 31 rooms and 4 computer labs.",
+      "About 300 students are repeating courses from earlier semesters.",
+      "Visiting teachers can come only on certain days, and they often reply late.",
+      "One head of department always asks for \"morning classes only\".",
+      "The spreadsheet uses different names for the same course, such as \"DB\" and \"Database Sys\"."
+    ],
+    "constraints": [
+      "Classes run from 8:30 a.m. to 4:30 p.m., with a longer break on Friday.",
+      "Labs have 40 seats, but some sections have 55 students.",
+      "The registrar's staff know spreadsheets but not programming."
+    ],
+    "task": "Write a prompt that asks an AI assistant to help you create a clash-free timetable.",
+    "missing": [
+      "The number of weekly hours for each course",
+      "Which requests are strict rules and which are only wishes",
+      "The exact list of courses for each repeating student"
+    ],
+    "sampleAnswer": "Help me design a method to build a clash-free university timetable. The people who will use it know spreadsheets but do not program, so explain how they will run it and correct it.\n\nContext: 140 courses, 85 teachers, 31 rooms and 4 labs. Classes run from 8:30 a.m. to 4:30 p.m., with a longer break on Friday. Labs have 40 seats, but some sections have 55 students. About 300 students repeat older courses. Visiting teachers come only on certain days and reply late. The spreadsheet uses different names for the same course. The present manual work takes 3 weeks and still leaves clashes.\n\nDefine the problem as constraint satisfaction with an objective. Please separate:\n- Hard rules: no teacher, room or student group in two places at once, room capacity, teacher availability and the Friday break.\n- Soft wishes: fewer gaps for students, and preferences such as morning classes only.\nTell me if you think any item is in the wrong group. One department head presents a wish as a rule, so suggest a fair way to handle this.\n\nMissing information: weekly hours for each course, which requests are strict, and the course list of each repeating student. Ask for anything else you need. Do not assume that repeating students can be ignored.\n\nTasks:\n1. Give steps to clean the course names, with a check that finds names that may be the same.\n2. Explain two ways to handle a 55-student section in a 40-seat lab, with the extra lab hours each one needs.\n3. Compare a greedy method, a constraint solver such as OR-Tools, and existing timetabling software. Consider quality, cost, time to learn and what happens when a teacher changes days at the last minute.\n4. Recommend one, and describe the input sheets column by column.\n\nEvaluation: First test on last semester's data and compare with the real timetable. Report the number of hard clashes, which must be zero, then student gaps, repeating students with a clash, and time needed. If no timetable satisfies every hard rule, the method must say which rules conflict instead of quietly breaking one.\n\nLimits: Explain what the method cannot know, such as teachers who agree and later refuse.\n\nOutput: a table of rules, the comparison table, sheet designs and a 5-week plan. Include a tiny example with 4 courses, 2 teachers and 2 rooms, solved completely, so that I can check by hand that every hard rule is respected.",
+    "whyEn": "It separates hard rules from wishes, which is the heart of a timetable problem. It includes repeating students, demands a clear message when no solution exists, and asks for a tiny solved example that can be checked by hand.",
+    "whyUr": "Yeh hard rules ko wishes se alag karta hai, jo timetable problem ki asal baat hai. Yeh repeating students ko shamil karta hai, solution na milne par clear message maangta hai, aur aik choti solved example maangta hai jo haath se check ho sake."
+  },
+  {
+    "id": "dengue-hotspots",
+    "title": "Finding dengue hotspots early",
+    "situation": "A city health office fights dengue with 25 spray teams. Teams go where the most complaints come from, which is not always where the disease is. The office wants to know which areas to visit each week and has asked you to use an AI assistant to plan this.",
+    "details": [
+      "Hospitals report cases 4 to 9 days late, and some send only a phone number and a street name.",
+      "Private clinics often do not report at all.",
+      "Richer areas complain more through the mobile app.",
+      "Workers record places with standing water, but each team uses a different form.",
+      "After heavy rain, cases usually rise a few weeks later."
+    ],
+    "constraints": [
+      "Each team can visit about 40 houses a day.",
+      "Patient names and addresses must not be shared with teams or shown on a public map.",
+      "The weekly plan must be ready every Sunday night."
+    ],
+    "task": "Write a prompt that asks an AI assistant to help you choose areas for the teams each week.",
+    "missing": [
+      "The population of each area, needed to calculate a rate",
+      "How many cases private clinics do not report",
+      "Whether earlier spraying reduced cases in the areas visited"
+    ],
+    "sampleAnswer": "Act as a public health data analyst. Help me design a weekly method that tells 25 dengue teams which areas to visit. Explain it so that a health officer without statistics training can use it.\n\nBackground: Hospital reports arrive 4 to 9 days late, and some have incomplete addresses. Private clinics often do not report. Richer areas complain more through the app, so complaints do not show where the disease is. Teams record standing water on different forms. Cases usually rise a few weeks after heavy rain. A team visits about 40 houses a day, and the plan is due every Sunday night.\n\nProblem: Rank areas by expected risk over the next two weeks and divide the teams among them. The goal is to prevent cases, not to answer the most complaints.\n\nMissing information: population by area, the share of cases that private clinics do not report, and evidence on whether past spraying worked. Tell me what else is needed and how the ranking may be biased without it. Do not fill gaps with invented figures.\n\nPlease do the following:\n1. Suggest one standard form for standing water with no more than 8 fields.\n2. Explain how to correct for late reports, so that last week does not look falsely safe.\n3. Compare three methods: a simple risk score from cases, rain and standing water; a statistical count model; and a machine learning model. Recommend a starting point for our data quality.\n4. Reserve some visits for areas with few reports, because silence may mean missing data and not safety. Suggest a percentage and explain why.\n5. Describe how to protect privacy, for example by showing only area totals and hiding very small counts.\n\nEvaluation: Use last year's data and hide the future weeks. Measure what share of later cases fell in the top 10 areas, and compare this with the present complaint-based method. Check whether poorer areas are systematically missed. Explain why a fall in cases after spraying does not by itself prove that spraying worked.\n\nLimitations: List the decisions that this method should not make alone.\n\nOutput: a flow of steps from Friday to Sunday night, the form, the comparison table, and a worked example with 5 imaginary areas, clearly marked as invented. Show the score calculation for each one, so that I can repeat it on a calculator. Finish with questions that I should take to a disease specialist.",
+    "whyEn": "It sees that complaints measure who has the app, not where dengue is. It corrects for late reports, keeps visits for silent areas, protects patients' privacy, and does not claim that a fall in cases proves the spraying worked.",
+    "whyUr": "Yeh samajhta hai ke complaints se app use karne walon ka pata chalta hai, dengue ki jagah ka nahi. Yeh late reports ko correct karta hai, khamosh areas ke liye bhi visits rakhta hai, patients ki privacy bachata hai, aur yeh dawa nahi karta ke cases kam hone se spray ka asar sabit ho gaya."
+  },
+  {
+    "id": "water-tankers",
+    "title": "Water tankers and leaking pipes",
+    "situation": "A town water office supplies 90,000 people through old pipes and 18 tankers. Some streets get no water for days, while others receive it twice. The office wants to find leaks and send tankers fairly. You will use an AI assistant to help plan this.",
+    "details": [
+      "The office pumps 9 million litres a day, but only about 60% can be accounted for.",
+      "There are flow meters at the pumping station and at 5 of the 22 zones.",
+      "Residents report leaks on WhatsApp, often with a photo and no address.",
+      "Tanker drivers write their trips in notebooks, and some trips are not written.",
+      "Some people have illegal connections, and local leaders do not want to discuss them."
+    ],
+    "constraints": [
+      "Only two repair teams are available.",
+      "Diesel for tankers is limited to a fixed amount each week.",
+      "A hospital and 14 schools must always have water."
+    ],
+    "task": "Write a prompt that asks an AI assistant to help you find leaks and share tankers fairly.",
+    "missing": [
+      "The population and storage available in each zone",
+      "How much of the lost water is leakage and how much is unrecorded use",
+      "The weekly diesel limit and the distance of each trip"
+    ],
+    "sampleAnswer": "I work with a town water office and need help with two connected problems: finding where water is lost, and sending tankers fairly. Please act as a water systems engineer and answer in clear steps.\n\nKnown facts: The office supplies 90,000 people and pumps 9 million litres a day, but only about 60% can be accounted for. So about 3.6 million litres a day are not. Flow meters exist at the pumping station and in 5 of 22 zones. Leak reports come on WhatsApp, often without an address. There are 18 tankers, and drivers' notebooks are incomplete. Two repair teams are available, and weekly diesel is fixed. A hospital and 14 schools must always have water.\n\nBe careful: the missing 40% is not all leakage. It may include illegal connections, meter errors and unrecorded use. Keep these separate and explain how each could be estimated. Local leaders are sensitive about illegal connections, so suggest neutral wording and zone-level reporting without naming people.\n\nInformation I lack: population and storage in each zone, the division of the lost water, the exact diesel limit and trip distances. Ask me about other gaps. If you must assume a value, label it and show how the result changes if it is 20% higher or lower.\n\nPart A, leaks: Compare night-time flow measurement, a ranking based on complaints and pipe age, and moving a few portable meters between zones. Recommend an order of work for two teams over 8 weeks, starting where the likely saving per repair day is highest.\n\nPart B, tankers: Define a fair rule, such as minimum litres per person per day in zones without piped supply. Then write the weekly plan as an optimisation problem with diesel, tanker capacity and priority places as constraints. Give a simple version that works in a spreadsheet.\n\nPart C, data: Design a trip record that a driver can complete in 30 seconds, and a WhatsApp reply that asks for a location.\n\nEvaluation: Track the unaccounted share each week, litres per person in the worst-served zone, days without water, and diesel per 1,000 litres delivered. Compare with two weeks recorded before any change.\n\nLimits: Say what cannot be concluded with meters in only 5 zones.\n\nOutput: a table of causes, the 8-week plan, the tanker rule with a worked example for 3 zones, and the two forms. Recheck your arithmetic and show it, so that I can confirm each figure.",
+    "whyEn": "It does the simple calculation (40% of 9 million is 3.6 million litres) but does not call all of it leakage. It joins two linked problems, defines fairness in litres per person, and tests how results change when an assumption is wrong.",
+    "whyUr": "Yeh simple calculation karta hai (9 million ka 40%, yaani 3.6 million litres) lekin is sab ko leakage nahi kehta. Yeh do jure hue problems ko sath handle karta hai, fairness ko litres per person mein define karta hai, aur check karta hai ke assumption ghalat ho to result kitna badlega."
+  },
+  {
+    "id": "school-dropout",
+    "title": "Children at risk of leaving school",
+    "situation": "An education office runs 210 government schools. Many children, especially girls after Class 5, stop coming. The office wants to find children at risk early enough to help the family. It has asked you to use an AI assistant to design the system.",
+    "details": [
+      "Attendance is on paper in 130 schools and in an app in the other 80.",
+      "Some teachers mark absent children as present, because low attendance looks bad.",
+      "A child who moves to another school is recorded as having left.",
+      "Reasons for leaving are written in free text, such as \"ghar ka masla\".",
+      "A donor wants a list of names of all children at risk within one month."
+    ],
+    "constraints": [
+      "There are only 35 field workers for home visits.",
+      "Children's personal information must be protected.",
+      "A child must never be punished or labelled because of a prediction."
+    ],
+    "task": "Write a prompt that asks an AI assistant to help you design this early support system.",
+    "missing": [
+      "How many children really left, not counting those who moved",
+      "What support the office can offer after a visit",
+      "Whether parents have agreed to the use of this information"
+    ],
+    "sampleAnswer": "Help me design an early support system for children who may leave school. You are an education data adviser who puts the safety of children first. The system must lead to help for a family, never to punishment or public labels.\n\nSituation: An office runs 210 government schools. Many children leave, especially girls after Class 5. Attendance is on paper in 130 schools and in an app in 80. Some teachers record absent children as present. Children who change schools are recorded as having left. Reasons are short free text, such as \"ghar ka masla\". We have 35 field workers.\n\nProblem: Each month, identify children who need a supportive visit within the next 4 weeks. Separate three things: true dropout, transfer to another school and long absence.\n\nMissing: the real number who left, the support available after a visit, and whether parents have agreed to this use of information. List other gaps. If finding a child would lead to no help, tell me plainly whether the system should be built at all.\n\nTasks:\n1. Define dropout precisely, and show how to separate transfers.\n2. Suggest how to detect false attendance records without blaming single teachers, such as unusual patterns at school level.\n3. Compare a simple rule (for example, absent more than 6 days in a month), a scoring checklist and a machine learning model. Consider paper records, explanation to parents and the risk of bias.\n4. Plan the work of 35 workers. Calculate how many visits they can make each month, and set the size of the list from that number. State your assumption about visits per day.\n5. Design privacy rules: who sees names, how long data is kept, and what is removed. A donor has asked for a list of names. Explain how to refuse politely and offer totals instead.\n\nEvaluation: Test on last year's records. Among the children on the list, report how many really left, and among all who left, how many were on the list. Report both separately for girls and boys and for paper and app schools. Then pilot in 10 schools and record whether visits helped, not only whether predictions were right.\n\nLimitations: Explain why false attendance makes every method weaker, and which children will stay invisible.\n\nOutput: definitions, a comparison table, the visit calculation, one page of privacy rules and a 3-month pilot plan. Use respectful language about families. Finish with the three weakest parts of your own plan and how I can check each one.",
+    "whyEn": "It asks whether help exists before predicting who needs it, sets the list size from the real number of visits possible, and refuses to share children's names. It also checks results separately for girls and boys.",
+    "whyUr": "Yeh predict karne se pehle poochta hai ke madad mojood bhi hai ya nahi, list ka size visits ki asal tadaad se set karta hai, aur bachon ke naam share karne se inkar karta hai. Yeh results ko girls aur boys ke liye alag alag bhi check karta hai."
+  },
+  {
+    "id": "wallet-fraud",
+    "title": "Fraud on a mobile wallet",
+    "situation": "A mobile wallet company has millions of users in small towns. Callers pretend to be bank staff, get a code from the user and empty the account. The company wants to stop suspicious transfers without blocking honest people. You will use an AI assistant to help design the solution.",
+    "details": [
+      "About 4 in every 10,000 transfers are reported as fraud, and many victims never report.",
+      "Reports arrive 1 to 5 days after the transfer.",
+      "A shopkeeper often uses one wallet for many customers, which looks suspicious.",
+      "Transfers rise sharply near Eid and on salary days.",
+      "The marketing team wants no extra step, because extra steps reduce use."
+    ],
+    "constraints": [
+      "A decision must be made in less than 1 second.",
+      "The help centre can call at most 400 users a day.",
+      "Customer data cannot be given to an outside AI service."
+    ],
+    "task": "Write a prompt that asks an AI assistant to help you design this fraud protection.",
+    "missing": [
+      "The number of transfers in a day",
+      "The cost of blocking an honest user compared with missing a fraud",
+      "Which details are recorded for each transfer, such as a new device"
+    ],
+    "sampleAnswer": "Act as a fraud prevention specialist. Help me design protection for a mobile wallet used by millions of people in small towns. I will not share customer data, and your design must not send any to an outside AI service. Give advice for defence only, without instructions that would help a fraudster.\n\nFacts: Callers pretend to be bank staff, get a code from the user and move the money. About 4 in 10,000 transfers are reported as fraud, and many victims do not report. Reports arrive 1 to 5 days late. Shopkeepers send money for many customers, so honest use can look strange. Transfers rise near Eid and on salary days. A decision must take less than 1 second. The help centre can call 400 users a day.\n\nProblem: For each transfer, choose one action: allow, show a warning, delay for a short time, or send to the help centre. Reduce money lost while keeping the number of honest users disturbed below a limit that we will agree.\n\nUnknown: the number of transfers per day, the cost of disturbing an honest user compared with missing a fraud, and the exact fields that we record. Ask for these first. Then continue with labelled assumptions, and give a formula so that I can insert the real numbers later.\n\nWork:\n1. List useful signals, such as a new device, a new receiver, an unusual amount or a call during the transfer. Mark which ones raise privacy concerns.\n2. Compare fixed rules, a supervised model and unusual-behaviour detection. Explain how late and missing reports affect each one.\n3. Suggest how to treat shopkeepers and Eid fairly.\n4. Write a warning message in simple Urdu and in Roman Urdu that a worried user can understand in 5 seconds.\n5. Answer the marketing team: where is an extra step worth its cost?\n\nEvaluation: Do not use accuracy, because allowing everything would be about 99.96% accurate. Use precision among the 400 daily cases, the share of fraud money stopped, and the share of honest users disturbed. Train on older months and test on later ones, leaving a gap for late reports. Begin by recording decisions silently for two weeks before blocking anything.\n\nLimitations: Explain how fraudsters may adapt, how often to review the rules, and how a blocked honest user can get quick help.\n\nOutput: a decision table, the comparison, the messages and a 10-week plan. Show the calculation behind any number. Finally, give me five made-up test transfers with the expected action for each, so that our team can check the logic.",
+    "whyEn": "It rejects accuracy because allowing every transfer would be about 99.96% accurate, and it fits the plan to 400 calls a day. It keeps customer data private, treats shopkeepers fairly and starts in silent mode before blocking anyone.",
+    "whyUr": "Yeh accuracy ko reject karta hai kyun ke har transfer allow karne se bhi taqreeban 99.96% accuracy aa jati hai, aur plan ko rozana 400 calls ke hisab se banata hai. Yeh customer data private rakhta hai, shopkeepers ke sath fair hai, aur kisi ko block karne se pehle silent mode mein test karta hai."
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "id": "object-oriented-programming-001",
+    "topic": "Encapsulation",
+    "question": "A BankAccount class keeps balance private and changes it only through deposit() and withdraw(). What is the main benefit?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Each object uses less memory at run time",
+      "Invalid changes can be blocked in one place",
+      "Subclasses can edit the balance directly",
+      "Every call to the methods runs much faster"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Encapsulation forces all changes through methods that can check the rules, such as refusing a negative deposit. Private fields are not directly editable by subclasses, so that choice describes the opposite effect.",
+    "explanationUr": "Encapsulation ki wajah se har change methods ke zariye hota hai, jahan rules check ho sakte hain, jaise negative deposit ko reject karna. Subclasses private field ko directly edit nahi kar sakti, is liye woh option ulta effect batata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-002",
+    "topic": "Polymorphism",
+    "question": "What is the output of this Java program?",
+    "code": "class Animal {\n    String name = \"Animal\";\n    String sound() { return \"Silent\"; }\n}\n\nclass Dog extends Animal {\n    String name = \"Dog\";\n    String sound() { return \"Bark\"; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        System.out.print(a.name + \" \" + a.sound());\n    }\n}",
+    "codeLanguage": "Java",
+    "options": [
+      "Animal Bark",
+      "Dog Bark",
+      "Animal Silent",
+      "Dog Silent"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Fields are chosen by the reference type, so a.name comes from Animal. Overridden methods are chosen by the actual object, so a.sound() runs the Dog version. Dog Bark is tempting, but fields are not overridden in Java.",
+    "explanationUr": "Java mein field reference type se select hoti hai, is liye a.name Animal class se aata hai. Overridden method asal object ke hisab se chalta hai, is liye a.sound() Dog wala version chalata hai. Dog Bark theek lagta hai, lekin Java mein fields override nahi hotin.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-003",
+    "topic": "Inheritance",
+    "question": "What is the output of this Java program?",
+    "code": "class A {\n    A() { System.out.print(\"A\"); }\n}\n\nclass B extends A {\n    B() { System.out.print(\"B\"); }\n}\n\nclass C extends B {\n    C() { System.out.print(\"C\"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new C();\n    }\n}",
+    "codeLanguage": "Java",
+    "options": [
+      "CBA",
+      "C",
+      "AC",
+      "ABC"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "Each constructor calls its parent's constructor first, even when super() is not written. So A runs, then B, then C. CBA reverses the order, which would be the order of destructors in C++.",
+    "explanationUr": "Har constructor pehle apne parent ka constructor call karta hai, chahe super() likha na ho. Is liye pehle A, phir B, phir C chalta hai. CBA ulta order hai, jo C++ mein destructors ka hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-004",
+    "topic": "Exceptions",
+    "question": "What is the output of this Java program?",
+    "code": "public class Main {\n    static int test() {\n        try {\n            System.out.print(\"T\");\n            throw new RuntimeException();\n        } catch (RuntimeException e) {\n            System.out.print(\"C\");\n            return 1;\n        } finally {\n            System.out.print(\"F\");\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.print(test());\n    }\n}",
+    "codeLanguage": "Java",
+    "options": [
+      "TC1F",
+      "TC1",
+      "TCF1",
+      "TF1"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "The try block prints T and throws, so the catch block prints C. Before the method actually returns 1, the finally block runs and prints F. Then main prints the returned 1. TC1F is wrong because the value is printed only after the method, including finally, has finished.",
+    "explanationUr": "try block T print karta hai aur exception throw karta hai, phir catch block C print karta hai. Method ke 1 return karne se pehle finally block chalta hai aur F print karta hai. Us ke baad main returned value 1 print karta hai. TC1F ghalat hai kyun ke value tab print hoti hai jab method, finally samet, khatam ho chuka hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-005",
+    "topic": "Class design",
+    "question": "Square extends Rectangle, and its setWidth() also changes the height. Code written for Rectangle now computes wrong areas. Which redesign is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Declare the Square class final so nobody can extend it",
+      "Let both classes implement a Shape interface with area()",
+      "Recalculate the area again in every place that uses it",
+      "Make the width and height fields public in both classes"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Hard",
+    "explanationEn": "A Square does not behave like a Rectangle whose sides change independently, so the inheritance breaks the Liskov Substitution Principle. A shared Shape interface keeps what they truly have in common. Making Square final only stops further subclasses; the wrong relationship stays.",
+    "explanationUr": "Square us Rectangle ki tarah behave nahi karta jis ki sides alag alag change hoti hain, is liye yeh inheritance Liskov Substitution Principle ko torti hai. Shape interface sirf woh cheez share karta hai jo dono mein waqai common hai. Square ko final karne se sirf mazeed subclasses rukti hain, ghalat relationship wahin rehta hai.",
+    "reviewed": false
+  }
+]

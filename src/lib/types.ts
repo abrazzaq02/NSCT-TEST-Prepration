@@ -1,0 +1,131 @@
+import type { CriterionCode, Level } from "@/config/exam";
+
+export const SEMESTERS = ["7th", "8th", "Graduated / Other"] as const;
+export type Semester = (typeof SEMESTERS)[number];
+
+export type Student = { name: string; programmeId: string; semester: Semester };
+
+export const MODES = ["quick", "standard", "course", "weak", "mistakes", "new", "mock"] as const;
+export type Mode = (typeof MODES)[number];
+
+export type Question = {
+  id: string;
+  topic: string;
+  question: string;
+  code: string | null;
+  codeLanguage: string | null;
+  options: string[];
+  correctIndex: number;
+  level: Level;
+  difficulty: "Easy" | "Medium" | "Hard";
+  explanationEn: string;
+  explanationUr: string;
+  reviewed: boolean;
+};
+
+export type AttemptQuestion = {
+  id: string;
+  course: string;
+  /** Original option indexes in the order the student sees them. */
+  optionOrder: number[];
+  /** Original index of the chosen option, never its position on screen. */
+  selected: number | null;
+  marked: boolean;
+  /** True once the answer has been shown, after which it cannot change. */
+  revealed: boolean;
+};
+
+export type CurrentAttempt = {
+  id: string;
+  mode: Mode;
+  programmeId: string;
+  feedback: "each" | "end";
+  questions: AttemptQuestion[];
+  /** Milliseconds since 1970. */
+  startedAt: number;
+  /** null means untimed. */
+  timeAllowedSeconds: number | null;
+  /** Time spent with the test open. Used for untimed tests, which may be left for days. */
+  activeSeconds: number;
+  /** Index of the question on screen. */
+  position: number;
+};
+
+export type Score = { correct: number; total: number };
+
+export type HistoryEntry = {
+  id: string;
+  date: number;
+  mode: Mode;
+  programmeId: string;
+  score: Score;
+  unanswered: number;
+  core: Score;
+  domain: Score;
+  courses: Record<string, Score>;
+  levels: Partial<Record<Level, Score>>;
+  timeUsedSeconds: number;
+  /** True when the time ran out and the test was submitted automatically. */
+  timedOut?: boolean;
+  /** Full answers. Kept only for the latest attempts. */
+  questions?: AttemptQuestion[];
+};
+
+export type QuestionStat = {
+  seen: number;
+  answered: number;
+  correct: number;
+  last: "correct" | "incorrect" | "unanswered";
+  lastSeen: number;
+};
+
+export type Scenario = {
+  id: string;
+  title: string;
+  situation: string;
+  details: string[];
+  constraints: string[];
+  task: string;
+  /** Shown only after self-marking. */
+  missing: string[];
+  sampleAnswer: string;
+  whyEn: string;
+  whyUr: string;
+};
+
+/** A Part B answer that is being written or marked. */
+export type Draft = {
+  id: string;
+  scenarioId: string;
+  text: string;
+  startedAt: number;
+  /** null while the student is still writing. */
+  submittedAt: number | null;
+  /** Ticked checklist lines, such as "C1-0". */
+  ticked: string[];
+};
+
+export type PartBAttempt = {
+  id: string;
+  date: number;
+  scenarioId: string;
+  text: string;
+  wordCount: number;
+  marks: Record<CriterionCode, number>;
+  total: number;
+};
+
+export type Language = "en" | "ur";
+
+/** Everything the site saves, by storage key. */
+export type StoredData = {
+  student: Student;
+  attempt: CurrentAttempt;
+  history: HistoryEntry[];
+  stats: Record<string, QuestionStat>;
+  partB: PartBAttempt[];
+  draft: Draft;
+  language: Language;
+  /** Id of the past attempt opened on the result page. The latest one if missing. */
+  viewing: string;
+};
