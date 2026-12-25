@@ -1,0 +1,97 @@
+[
+  {
+    "id": "data-structures-001",
+    "topic": "Stacks",
+    "question": "Which structure best supports the Undo feature in a text editor?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Queue",
+      "Hash table",
+      "Binary tree",
+      "Stack"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "Undo reverses the most recent action first, which matches the Last In, First Out order of a stack. A queue would reverse the oldest action first.",
+    "explanationUr": "Undo sab se recent action ko pehle reverse karta hai, jo stack ke Last In, First Out order se match karta hai. Queue sab se purane action ko pehle reverse karti.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-002",
+    "topic": "Trees",
+    "question": "The keys 50, 30, 70, 20 and 40 are inserted in this order into an empty binary search tree. What is its postorder traversal?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "20, 30, 40, 50, 70",
+      "50, 30, 20, 40, 70",
+      "20, 40, 30, 70, 50",
+      "50, 30, 70, 20, 40"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Postorder visits the left subtree, then the right subtree, then the root. The left subtree gives 20, 40, 30, the right gives 70, and the root 50 comes last. The sorted sequence 20, 30, 40, 50, 70 is the inorder traversal.",
+    "explanationUr": "Postorder pehle left subtree, phir right subtree, aur aakhir mein root visit karta hai. Left subtree se 20, 40, 30 aata hai, right se 70, aur root 50 sab se aakhir mein. Sorted sequence 20, 30, 40, 50, 70 inorder traversal hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-003",
+    "topic": "Hashing",
+    "question": "A hash table with chaining usually finds a key in O(1) time. When does a search take O(n) time?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "When the table size is a prime number",
+      "When all the keys fall into the same bucket",
+      "When every bucket holds at most one key",
+      "When the keys are inserted in sorted order"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "If every key lands in one bucket, that bucket becomes a linked list of n items and must be searched one by one. Sorted insertion order does not matter by itself, because the hash function decides the bucket.",
+    "explanationUr": "Agar sab keys aik hi bucket mein chali jayen to woh bucket n items ki linked list ban jata hai aur har item check karna parta hai. Sorted order mein insert karna khud koi masla nahi, kyun ke bucket ka faisla hash function karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-004",
+    "topic": "Lists",
+    "question": "What is the total running time of this Python function for a list of n items?",
+    "code": "def empty(items):\n    while items:\n        items.pop(0)",
+    "codeLanguage": "Python",
+    "options": [
+      "O(n²)",
+      "O(n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "A Python list is an array, so pop(0) shifts every remaining item one place. The shifts add up to about n + (n - 1) + ... + 1, which is O(n²). O(n) would be right if removing the first item took constant time, as it does with collections.deque.",
+    "explanationUr": "Python list aik array hoti hai, is liye pop(0) baqi har item ko aik jagah shift karta hai. Total shifts taqreeban n + (n - 1) + ... + 1 hain, yaani O(n²). O(n) tab theek hota jab pehla item remove karna constant time leta, jaise collections.deque mein.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-005",
+    "topic": "Heaps",
+    "question": "A hospital must always call the most urgent patient next, while new patients keep arriving. Which structure is the best choice for thousands of patients?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Sorted array",
+      "Linked list queue",
+      "Unsorted array",
+      "Binary heap"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A binary heap adds a patient and removes the most urgent one in O(log n) time each. A sorted array finds the most urgent patient quickly, but each arrival may shift many entries, which costs O(n).",
+    "explanationUr": "Binary heap mein naya patient add karna aur sab se urgent patient nikalna, dono O(log n) time lete hain. Sorted array mein urgent patient jaldi mil jata hai, lekin har naye patient par bohat si entries shift ho sakti hain, jis ka cost O(n) hai.",
+    "reviewed": false
+  }
+]

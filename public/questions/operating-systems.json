@@ -1,0 +1,97 @@
+[
+  {
+    "id": "operating-systems-001",
+    "topic": "Threads",
+    "question": "Which resources are shared by the threads of one process?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Heap memory and open files",
+      "Stack and CPU registers",
+      "Program counter and stack",
+      "CPU registers and return addresses"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Threads of a process share its address space, including the heap and global data, and its open files. Each thread has its own stack, registers and program counter, so that it can follow its own path of execution.",
+    "explanationUr": "Aik process ke threads us ka address space share karte hain, jis mein heap aur global data shamil hain, aur open files bhi. Har thread ka apna stack, registers aur program counter hota hai, taake woh apna execution alag chala sake.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-002",
+    "topic": "Scheduling",
+    "question": "Processes P1, P2 and P3 arrive at time 0 in this order, with burst times of 6, 3 and 1 ms. What is the average waiting time under First Come, First Served?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "1.67 ms",
+      "8.33 ms",
+      "3.33 ms",
+      "5 ms"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "P1 waits 0 ms, P2 waits 6 ms and P3 waits 9 ms, so the average is 15 / 3 = 5 ms. The value 8.33 ms is the average turnaround time, which also includes each process's own burst time.",
+    "explanationUr": "P1 0 ms, P2 6 ms aur P3 9 ms wait karta hai, is liye average 15 / 3 = 5 ms hai. 8.33 ms average turnaround time hai, jis mein har process ka apna burst time bhi shamil hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-003",
+    "topic": "Memory management",
+    "question": "A process has 3 empty frames and uses FIFO page replacement. How many page faults occur for the reference string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "10",
+      "7",
+      "9",
+      "12"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The first seven references (1, 2, 3, 4, 1, 2, 5) all cause faults. Then 1 and 2 are hits, 3 and 4 cause faults, and 5 is a hit, giving 9 faults. The value 10 is the result of LRU here, and also of FIFO with 4 frames, which is an example of Belady's anomaly.",
+    "explanationUr": "Pehle saat references (1, 2, 3, 4, 1, 2, 5) sab par fault aata hai. Phir 1 aur 2 hit hain, 3 aur 4 par fault aata hai, aur 5 hit hai, is liye total 9 faults hain. 10 yahan LRU ka jawab hai, aur 4 frames ke sath FIFO ka bhi, jo Belady's anomaly ki misal hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-004",
+    "topic": "Deadlock",
+    "question": "Thread 1 locks X and then Y, while Thread 2 locks Y and then X, and the program sometimes freezes. The team changes both threads to lock X first. Which deadlock condition does this remove?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Mutual exclusion",
+      "Circular wait",
+      "Hold and wait",
+      "No preemption"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "When all threads take locks in the same order, they cannot form a circle in which each waits for the other. Hold and wait is still possible, because a thread can hold X while it waits for Y.",
+    "explanationUr": "Jab sab threads same order mein lock lete hain to aisa circle nahi ban sakta jis mein har thread dosre ka wait kare. Hold and wait ab bhi mumkin hai, kyun ke thread X ko hold kar ke Y ka wait kar sakta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-005",
+    "topic": "Scheduling",
+    "question": "Many students share one server and type commands at the same time. Which scheduling choice gives the best response time for everyone?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Round robin with a short time slice",
+      "Round robin with a very long time slice",
+      "First Come, First Served scheduling",
+      "Non-preemptive shortest job first"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A short time slice gives each user the CPU regularly, so typed commands get a quick response. It must still be much longer than a context switch. With a very long time slice, round robin behaves almost like First Come, First Served and users wait behind long jobs.",
+    "explanationUr": "Short time slice har user ko thori thori der baad CPU deta hai, is liye commands ka response jaldi milta hai. Yeh slice phir bhi context switch ke time se kaafi bara hona chahiye. Bohat lambe time slice ke sath round robin taqreeban First Come, First Served ban jata hai aur users lambi jobs ke peeche wait karte hain.",
+    "reviewed": false
+  }
+]

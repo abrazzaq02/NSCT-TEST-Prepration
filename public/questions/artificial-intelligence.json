@@ -1,0 +1,97 @@
+[
+  {
+    "id": "artificial-intelligence-001",
+    "topic": "Heuristics",
+    "question": "What makes a heuristic admissible for A* search?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It always equals the true cost of the full path",
+      "It never overestimates the true remaining cost",
+      "It never underestimates the true remaining cost",
+      "It gives the same value for every state"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "An admissible heuristic is optimistic: its estimate is less than or equal to the real cost to the goal. This lets A* tree search guarantee an optimal path. A heuristic that never underestimates can hide the best path by making it look too expensive.",
+    "explanationUr": "Admissible heuristic optimistic hota hai, yaani us ka estimate goal tak ki asal cost se kam ya barabar hota hai. Isi wajah se A* tree search optimal path ki guarantee deta hai. Jo heuristic kabhi underestimate na kare woh best path ko zyada mehnga dikha kar chhupa sakta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-002",
+    "topic": "A* search",
+    "question": "The A* frontier holds P (g = 4, h = 5), Q (g = 6, h = 2), R (g = 3, h = 7) and S (g = 9, h = 1). Which node is expanded next?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Node Q",
+      "Node P",
+      "Node R",
+      "Node S"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "A* expands the node with the lowest f = g + h. The values are P = 9, Q = 8, R = 10 and S = 10, so Q is next. S has the lowest h, but choosing by h alone is greedy best-first search.",
+    "explanationUr": "A* us node ko expand karta hai jis ka f = g + h sab se kam ho. Values hain P = 9, Q = 8, R = 10 aur S = 10, is liye Q agla node hai. S ka h sab se kam hai, lekin sirf h dekh kar choose karna greedy best-first search hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-003",
+    "topic": "Game search",
+    "question": "A MAX root has three MIN children with leaf values [3, 12, 8], [2, 4, 6] and [14, 5, 2]. What is the minimax value of the root?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "14",
+      "2",
+      "12",
+      "3"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Each MIN node picks its smallest leaf, giving 3, 2 and 2. MAX then picks the largest of these, which is 3. The value 14 ignores that the MIN player would never allow it.",
+    "explanationUr": "Har MIN node apna sab se chota leaf choose karta hai, yaani 3, 2 aur 2. Phir MAX in mein se sab se bara choose karta hai, jo 3 hai. 14 choose karna ghalat hai kyun ke MIN player us move ki ijazat nahi dega.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-004",
+    "topic": "Uninformed search",
+    "question": "In a maze where every move costs the same, depth-first search finds a 9-move path while breadth-first search finds a 5-move path. What explains this?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Breadth-first search uses a heuristic to find the goal",
+      "Depth-first search visits every state before stopping",
+      "Breadth-first search checks all nearer states first",
+      "Depth-first search cannot return to an earlier state"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Breadth-first search explores level by level, so the first time it reaches the goal it has used the fewest moves. Depth-first search follows one branch deeply and accepts the first path it finds. Breadth-first search does not use a heuristic; it is an uninformed method.",
+    "explanationUr": "Breadth-first search level by level explore karta hai, is liye jab pehli dafa goal milta hai to moves sab se kam hote hain. Depth-first search aik branch mein gehra jata hai aur pehla milne wala path le leta hai. Breadth-first search heuristic use nahi karta, yeh uninformed method hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-005",
+    "topic": "Knowledge representation",
+    "question": "A bank must give the exact written rule behind every loan rejection. The policy has 40 stable rules. Which approach fits best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A deep neural network",
+      "A rule-based expert system",
+      "A genetic algorithm",
+      "A k-means clustering model"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "The rules are known, few and stable, so an expert system can apply them directly and show which rule caused each decision. A deep neural network could learn to predict decisions, but it cannot reliably point to the exact written rule.",
+    "explanationUr": "Rules maloom hain, thore hain aur stable hain, is liye expert system unhein seedha apply kar sakta hai aur bata sakta hai ke kis rule ki wajah se decision hua. Deep neural network decision predict karna seekh sakta hai, lekin exact written rule reliably nahi bata sakta.",
+    "reviewed": false
+  }
+]

@@ -1,1 +1,102 @@
-# NSCT-TEST-Prepration
+# NSCT Prep
+
+A free practice website for Pakistani computing students preparing for HEC's National Skill Competency
+Test (NSCT) 2027. No login, database or API keys. Each student's progress is saved only in their own browser.
+
+Independent practice platform. Not affiliated with or endorsed by HEC. The questions are practice content,
+not real HEC questions.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22.18 or newer.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Checks the questions, then starts the site for development |
+| `npm run check` | Checks the questions and scenarios, and updates the counts |
+| `npm run lint` | Checks the code style |
+| `npm run build` | Checks the questions, then builds the site for the web |
+
+## Add questions
+
+1. Open the course file in `public/questions/`, such as `data-structures.json`. If the course has no file yet,
+   create one that contains `[]`. The file name must be the course `slug` from `src/config/exam.ts`.
+2. Add your questions at the end of the list, and continue the numbering of the ids.
+3. Run `npm run check`. If something is wrong, it names the file and the question.
+4. Commit the question file and `public/questions/manifest.json`, then push.
+
+The site reads its question counts from `manifest.json`. The check writes that file, so do not edit it by hand.
+
+### Question format
+
+```json
+{
+  "id": "data-structures-001",
+  "topic": "Stacks",
+  "question": "Which structure best supports the Undo feature in a text editor?",
+  "code": null,
+  "codeLanguage": null,
+  "options": ["Stack", "Queue", "Hash table", "Binary tree"],
+  "correctIndex": 0,
+  "level": "Apply",
+  "difficulty": "Easy",
+  "explanationEn": "Undo reverses the most recent action first, which matches the Last In, First Out order of a stack. A queue would reverse the oldest action first.",
+  "explanationUr": "Undo sab se recent action ko pehle reverse karta hai, jo stack ke Last In, First Out order se match karta hai. Queue sab se purane action ko pehle reverse karti.",
+  "reviewed": false
+}
+```
+
+| Field | Rule |
+|---|---|
+| `id` | The course slug, a dash and at least 3 digits. Never reuse or change an id, because saved progress depends on it |
+| `code` | The program text, with `\n` for a new line, or `null` |
+| `codeLanguage` | `C`, `C++`, `Java`, `Python` or `SQL`, or `null` when there is no code |
+| `options` | Four different texts. They are shuffled on screen |
+| `correctIndex` | Position of the right option: 0, 1, 2 or 3 |
+| `level` | `Understand`, `Apply`, `Analyze` or `Evaluate` |
+| `difficulty` | `Easy`, `Medium` or `Hard` |
+| `reviewed` | `false` until a person has checked the question. Only a human changes it to `true` |
+
+Good questions have one clearly correct answer, believable wrong options of similar length, and explanations that
+name an option by its content, never by its letter. Run every program and query before you add it.
+
+The full mock opens for a programme when each of its 13 courses has at least 5 questions.
+
+## Part B scenarios
+
+They are in `public/scenarios.json`. Each has an `id`, `title`, `situation`, `details`, `constraints`, `task`,
+`missing` (information the student should have asked for), `sampleAnswer` (300 to 600 words), `whyEn` and `whyUr`.
+`npm run check` checks these too.
+
+## Change exam facts
+
+Test date, question count, time, weights, courses, programmes, and the Part B rubric and bands are all in
+`src/config/exam.ts`.
+
+## Put it online
+
+1. Sign in to [vercel.com](https://vercel.com) with GitHub, add a new project and import this repository.
+2. Leave every setting at its default and deploy. No environment variables are needed.
+
+Every later push to the main branch is published automatically. If a build fails, the previous version stays online.
+
+## Where things are
+
+| Folder | Contents |
+|---|---|
+| `src/app` | One folder for each page |
+| `src/components` | The parts of each page |
+| `src/lib` | Choosing questions, scoring, progress and saving. Only `storage.ts` touches localStorage |
+| `src/config` | Exam facts |
+| `public` | Questions and scenarios |
+| `scripts` | The question checker |
