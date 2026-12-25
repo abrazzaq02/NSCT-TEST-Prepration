@@ -1,4 +1,4 @@
-// Checks every question file and writes public/questions/manifest.json.
+// Checks every question file and the Part B scenarios, and writes public/questions/manifest.json.
 // Uses only built-in Node features. Any problem stops the build.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -9,7 +9,7 @@ if (major < 22 || (major === 22 && minor < 18)) {
   console.error(`Node 22.18 or newer is needed. You have ${process.versions.node}.`);
   process.exit(1);
 }
-const { ALL_COURSES } = await import("../src/config/exam.ts");
+const { ALL_COURSES, EXAM } = await import("../src/config/exam.ts");
 
 const folder =
   process.argv[2] ?? join(fileURLToPath(new URL("..", import.meta.url)), "public", "questions");
@@ -116,6 +116,43 @@ for (const file of files) {
   counts[slug] = questions.length;
 }
 
+// Part B scenarios are checked too, except when another folder is given for a trial run.
+let scenarioCount = 0;
+if (!process.argv[2]) {
+  const file = "scenarios.json";
+  let scenarios = [];
+  try {
+    scenarios = JSON.parse(readFileSync(join(folder, "..", file), "utf8"));
+    if (!Array.isArray(scenarios)) throw new Error("must contain an array");
+  } catch (error) {
+    errors.push(`${file}: ${error.message}`);
+    scenarios = [];
+  }
+  const ids = new Set();
+  scenarios.forEach((scenario, index) => {
+    const report = (message) => errors.push(`${file} > ${scenario?.id ?? `item ${index + 1}`}: ${message}`);
+    for (const field of ["id", "title", "situation", "task", "sampleAnswer", "whyEn", "whyUr"]) {
+      if (!isText(scenario?.[field])) report(`"${field}" is missing or empty`);
+    }
+    for (const field of ["details", "constraints", "missing"]) {
+      const list = scenario?.[field];
+      if (!Array.isArray(list) || list.length === 0 || !list.every(isText)) {
+        report(`"${field}" must be a list of texts`);
+      }
+    }
+    if (isText(scenario?.sampleAnswer)) {
+      const words = scenario.sampleAnswer.trim().split(/\s+/).length;
+      const { minWords, maxWords } = EXAM.partB;
+      if (words < minWords || words > maxWords) {
+        report(`"sampleAnswer" has ${words} words, but must have ${minWords} to ${maxWords}`);
+      }
+    }
+    if (ids.has(scenario?.id)) report("id is already used");
+    ids.add(scenario?.id);
+  });
+  scenarioCount = scenarios.length;
+}
+
 if (errors.length > 0) {
   console.error(`\nQuestion check failed with ${errors.length} problem(s):\n`);
   for (const error of errors) console.error(`  - ${error}`);
@@ -129,3 +166,4 @@ writeFileSync(
   `${JSON.stringify({ total, reviewed, courses: counts }, null, 2)}\n`,
 );
 console.log(`Question check passed: ${total} questions in ${files.length} courses, ${reviewed} reviewed.`);
+if (scenarioCount > 0) console.log(`Scenario check passed: ${scenarioCount} Part B scenarios.`);

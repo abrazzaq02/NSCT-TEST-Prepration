@@ -1,4 +1,4 @@
-import type { Level } from "@/config/exam";
+import type { CriterionCode, Level } from "@/config/exam";
 
 export const SEMESTERS = ["7th", "8th", "Graduated / Other"] as const;
 export type Semester = (typeof SEMESTERS)[number];
@@ -79,13 +79,39 @@ export type QuestionStat = {
   lastSeen: number;
 };
 
+export type Scenario = {
+  id: string;
+  title: string;
+  situation: string;
+  details: string[];
+  constraints: string[];
+  task: string;
+  /** Shown only after self-marking. */
+  missing: string[];
+  sampleAnswer: string;
+  whyEn: string;
+  whyUr: string;
+};
+
+/** A Part B answer that is being written or marked. */
+export type Draft = {
+  id: string;
+  scenarioId: string;
+  text: string;
+  startedAt: number;
+  /** null while the student is still writing. */
+  submittedAt: number | null;
+  /** Ticked checklist lines, such as "C1-0". */
+  ticked: string[];
+};
+
 export type PartBAttempt = {
   id: string;
   date: number;
   scenarioId: string;
   text: string;
   wordCount: number;
-  marks: { C1: number; C2: number; C3: number; C4: number; C5: number };
+  marks: Record<CriterionCode, number>;
   total: number;
 };
 
@@ -98,6 +124,7 @@ export type StoredData = {
   history: HistoryEntry[];
   stats: Record<string, QuestionStat>;
   partB: PartBAttempt[];
+  draft: Draft;
   language: Language;
   /** Id of the past attempt opened on the result page. The latest one if missing. */
   viewing: string;

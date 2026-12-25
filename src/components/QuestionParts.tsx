@@ -61,12 +61,13 @@ const LANGUAGES: { id: Language; label: string }[] = [
   { id: "ur", label: "Roman Urdu" },
 ];
 
-export function Explanation({ question }: { question: Question }) {
+/** Text in English or Roman Urdu, with a switch that remembers the choice. */
+export function Bilingual({ title, en, ur }: { title: string; en: string; ur: string }) {
   const language = useStored("language") ?? "en";
   return (
-    <div className="space-y-3 rounded-xl bg-sage/25 p-4">
+    <>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-bold text-olive-dark">Explanation</h3>
+        <h3 className="font-bold text-olive-dark">{title}</h3>
         <div role="group" aria-label="Explanation language" className="flex gap-1">
           {LANGUAGES.map(({ id, label }) => (
             <button
@@ -84,8 +85,16 @@ export function Explanation({ question }: { question: Question }) {
         </div>
       </div>
       <p lang={language === "ur" ? "ur-Latn" : "en"} className="break-words">
-        {language === "ur" ? question.explanationUr : question.explanationEn}
+        {language === "ur" ? ur : en}
       </p>
+    </>
+  );
+}
+
+export function Explanation({ question }: { question: Question }) {
+  return (
+    <div className="space-y-3 rounded-xl bg-sage/25 p-4">
+      <Bilingual title="Explanation" en={question.explanationEn} ur={question.explanationUr} />
       {!question.reviewed && (
         <p className="text-sm">
           <span className="rounded-md border border-olive px-2 py-0.5 font-medium">Not yet reviewed</span>
