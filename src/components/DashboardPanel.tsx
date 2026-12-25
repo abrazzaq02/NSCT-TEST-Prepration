@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { Empty, Loading } from "@/components/Notice";
+import { TaskButton } from "@/components/PlanCard";
 import { ResumeCard } from "@/components/ResumeCard";
 import { ScoreTrend } from "@/components/ScoreTrend";
 import { StartTest } from "@/components/StartTest";
 import { bandFor, courseName, EXAM, getProgramme, getStudentCourses } from "@/config/exam";
 import { daysUntilTest, formatDay, studyStreak } from "@/lib/dates";
 import { MODE_NAMES, percent } from "@/lib/modes";
+import { describe } from "@/lib/plan";
 import { courseProgress, coverage, MIN_ANSWERS, type CourseProgress } from "@/lib/progress";
 import { write } from "@/lib/storage";
 import { suggestNext } from "@/lib/suggest";
 import type { HistoryEntry, PartBAttempt, QuestionStat, Student } from "@/lib/types";
+import { usePlan } from "@/lib/usePlan";
 import { useStored } from "@/lib/useStored";
 
 const RECENT = 5;
@@ -106,6 +109,8 @@ function Progress({ programmeId, stats, history, partB, hideNext }: ProgressProp
   const { attempted, remaining } = coverage(stats, slugs);
   const streak = studyStreak([...history, ...partB].map((entry) => entry.date));
   const mocks = history.filter((entry) => entry.mode === "mock");
+  const today = usePlan(programmeId);
+  const planned = today?.tasks.find(({ done }) => !done)?.task;
   const next = suggestNext(programmeId, stats, history);
 
   const facts = [
@@ -117,13 +122,29 @@ function Progress({ programmeId, stats, history, partB, hideNext }: ProgressProp
 
   return (
     <>
-      {!hideNext && (
+      {!hideNext && today && (
         <section className="card space-y-4 border-2 border-olive" aria-labelledby="next-heading">
           <h2 id="next-heading" className="text-xl font-bold text-olive-dark">
             What to do next
           </h2>
-          <p>{next.text}</p>
-          <StartTest programmeId={programmeId} setup={next.setup} label={next.label} />
+          {planned ? (
+            <>
+              <p>
+                From today&apos;s plan: <strong>{describe(planned).title}</strong>. {describe(planned).reason}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <TaskButton programmeId={programmeId} task={planned} label={describe(planned).action} />
+                <Link href="/" className="btn btn-secondary">
+                  See the whole plan
+                </Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <p>{next.text}</p>
+              <StartTest programmeId={programmeId} setup={next.setup} label={next.label} />
+            </>
+          )}
         </section>
       )}
 

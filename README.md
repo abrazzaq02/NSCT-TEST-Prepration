@@ -84,6 +84,14 @@ not the student's name or answers, and nothing is sent until the student submits
 If you move the site to another repository, change the address in `src/config/site.ts`. The repository must be
 public and have Issues turned on.
 
+## Daily study plan
+
+The Home page shows a plan for the day, made from the days left, weak courses, old mistakes and unseen questions.
+It is made on the first visit of each day in Pakistan and then stays the same. The rules are in `src/lib/plan.ts`:
+
+- A full mock on every seventh day before the test, and 3 days before it.
+- Part B on every fourth day. Only light revision on the last day.
+
 ## Part B scenarios
 
 They are in `public/scenarios.json`. Each has an `id`, `title`, `situation`, `details`, `constraints`, `task`,

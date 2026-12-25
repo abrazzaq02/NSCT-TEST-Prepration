@@ -115,6 +115,18 @@ const CHECKS: Record<StorageKey, Check> = {
     submittedAt: (value) => value === null || isCount(value),
     ticked: listOf(isString),
   }),
+  plan: shape({
+    date: isString,
+    programmeId: isProgrammeId,
+    createdAt: isCount,
+    tasks: listOf(
+      shape({
+        mode: oneOf([...MODES, "partB"]),
+        course: (value) => value === undefined || isString(value),
+        size: isCount,
+      }),
+    ),
+  }),
   language: oneOf(["en", "ur"]),
   viewing: isString,
 };

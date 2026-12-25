@@ -115,6 +115,18 @@ export type PartBAttempt = {
   total: number;
 };
 
+/** One line of the daily plan. `size` is the number of questions, or 1 prompt for Part B. */
+export type PlanTask = { mode: Mode | "partB"; course?: string; size: number };
+
+export type Plan = {
+  /** The day in Pakistan, as YYYY-MM-DD. */
+  date: string;
+  programmeId: string;
+  /** Milliseconds since 1970. Only work finished after this counts. */
+  createdAt: number;
+  tasks: PlanTask[];
+};
+
 export type Language = "en" | "ur";
 
 /** Everything the site saves, by storage key. */
@@ -125,6 +137,8 @@ export type StoredData = {
   stats: Record<string, QuestionStat>;
   partB: PartBAttempt[];
   draft: Draft;
+  /** Today's plan. */
+  plan: Plan;
   language: Language;
   /** Id of the past attempt opened on the result page. The latest one if missing. */
   viewing: string;
