@@ -1,0 +1,42 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/settings", label: "Settings" },
+];
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  return (
+    <header className="bg-olive-dark text-card">
+      <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 px-4 py-2">
+        <Link href="/" className="py-2 text-lg font-bold focus-visible:outline-card">
+          NSCT Prep
+        </Link>
+        <nav aria-label="Main">
+          <ul className="flex flex-wrap gap-1">
+            {LINKS.map(({ href, label }) => {
+              const current = pathname === href;
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={current ? "page" : undefined}
+                    className={`flex min-h-11 items-center rounded-lg px-3 focus-visible:outline-card ${
+                      current ? "bg-card font-semibold text-olive-dark" : "hover:underline"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}

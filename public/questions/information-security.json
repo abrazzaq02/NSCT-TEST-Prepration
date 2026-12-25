@@ -1,0 +1,97 @@
+[
+  {
+    "id": "information-security-001",
+    "topic": "CIA triad",
+    "question": "On the last day of admissions, an attacker floods a university portal with traffic and applicants cannot open it. Which security goal is mainly affected?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Availability",
+      "Confidentiality",
+      "Integrity",
+      "Non-repudiation"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Availability means that authorised users can reach the system when they need it, and a denial of service attack removes that. Integrity would be affected if application records were changed without permission.",
+    "explanationUr": "Availability ka matlab hai ke authorised users zaroorat ke waqt system use kar saken, aur denial of service attack isi ko khatam karta hai. Integrity tab affect hoti jab application records baghair ijazat change kiye jate.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-002",
+    "topic": "Cryptography",
+    "question": "Ali wants to send Sara a message that only Sara can read, using public key encryption. Which key should Ali use to encrypt it?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Sara's private key",
+      "Ali's public key",
+      "Ali's private key",
+      "Sara's public key"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "Data encrypted with Sara's public key can be decrypted only with Sara's private key. Using Ali's private key would act like a signature, and anyone with Ali's public key could read the message.",
+    "explanationUr": "Jo data Sara ki public key se encrypt ho, woh sirf Sara ki private key se decrypt ho sakta hai. Ali ki private key use karna signature jaisa hai, aur jis ke paas Ali ki public key ho woh message parh sakta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-003",
+    "topic": "Common attacks",
+    "question": "A login page builds its query with this Python line. Which change best removes the weakness?",
+    "code": "query = \"SELECT * FROM users WHERE name = '\" + name + \"'\"",
+    "codeLanguage": "Python",
+    "options": [
+      "Hide database error messages",
+      "Limit the name to 50 characters",
+      "Use a parameterised query",
+      "Encrypt the database connection"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The input is joined directly into the SQL text, so an attacker can type SQL inside name. A parameterised query sends the value separately, so it is never treated as SQL. Hiding error messages makes the attack harder to notice, but injection still works.",
+    "explanationUr": "Input seedha SQL text mein join ho raha hai, is liye attacker name mein SQL likh sakta hai. Parameterised query value ko alag bhejti hai, is liye woh kabhi SQL nahi samjhi jati. Error messages chhupane se attack thora mushkil hota hai, lekin injection phir bhi kaam karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-004",
+    "topic": "Password storage",
+    "question": "In a leaked user table, everyone who chose the same password also has the same stored hash. What does this show?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The passwords were stored as readable text",
+      "The hashes were created without a unique salt",
+      "The hash function gives random output each time",
+      "The passwords were encrypted with a public key"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "A hash function gives the same output for the same input, so equal passwords have equal hashes unless each user has a unique salt. The passwords are not stored as readable text, but without salts one cracked hash reveals the password of every matching user.",
+    "explanationUr": "Hash function same input par same output deta hai, is liye same passwords ke hashes bhi same honge jab tak har user ka unique salt na ho. Passwords readable text mein store nahi hain, lekin salt ke baghair aik hash crack hone se us jaise sab users ka password pata chal jata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-005",
+    "topic": "Authentication",
+    "question": "University staff keep entering their passwords and codes on fake login pages. Which control protects their accounts best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Security keys that work only on the real site",
+      "One-time codes sent to the user by SMS",
+      "Longer passwords that must change monthly",
+      "Security questions asked at every login"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Hard",
+    "explanationEn": "A FIDO2 security key checks the website's address, so it does not respond to a fake page. SMS codes help against stolen passwords, but a user can still type the code into the fake page and the attacker can use it immediately.",
+    "explanationUr": "FIDO2 security key website ka address check karti hai, is liye fake page par kaam nahi karti. SMS code chori shuda password ke khilaf madad karta hai, lekin user woh code bhi fake page par likh sakta hai aur attacker usay foran use kar sakta hai.",
+    "reviewed": false
+  }
+]

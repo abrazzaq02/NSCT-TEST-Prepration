@@ -1,0 +1,97 @@
+[
+  {
+    "id": "analysis-of-algorithms-001",
+    "topic": "Asymptotic notation",
+    "question": "Insertion sort is O(n²) and merge sort is O(n log n), yet insertion sort is often faster on 10 items. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Big O shows the exact time for each input size",
+      "Constant factors matter more when n is small",
+      "Merge sort becomes O(n²) for small lists",
+      "Insertion sort becomes O(1) for small lists"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Big O describes growth for large n and hides constant factors. Merge sort has extra work for recursion and copying, which outweighs its better growth on tiny inputs. Merge sort does not change to O(n²); its growth stays O(n log n).",
+    "explanationUr": "Big O bari n ke liye growth batata hai aur constant factors ko chhupa deta hai. Merge sort mein recursion aur copying ka extra kaam hota hai, jo choti input par us ke faide se zyada hota hai. Merge sort O(n²) nahi banta, us ki growth O(n log n) hi rehti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-002",
+    "topic": "Loop analysis",
+    "question": "What is the time complexity of this C code in terms of n?",
+    "code": "int count = 0;\nfor (int i = 1; i < n; i *= 2)\n    for (int j = 0; j < n; j++)\n        count++;",
+    "codeLanguage": "C",
+    "options": [
+      "O(n log n)",
+      "O(n²)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The outer loop doubles i each time, so it runs about log n times. The inner loop runs n times for each of these, giving O(n log n). O(n²) would be right if the outer loop used i++ instead of i *= 2.",
+    "explanationUr": "Outer loop har dafa i ko double karta hai, is liye taqreeban log n dafa chalta hai. Har dafa inner loop n martaba chalta hai, is liye total O(n log n) hai. O(n²) tab theek hota jab outer loop mein i *= 2 ki jagah i++ hota.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-003",
+    "topic": "Recurrences",
+    "question": "What is the tight bound for the recurrence T(n) = 2T(n/2) + n²?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Θ(n log n)",
+      "Θ(n² log n)",
+      "Θ(n³)",
+      "Θ(n²)"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "By the Master Theorem, a = 2 and b = 2, so the subproblems contribute n^(log₂2) = n. The n² work outside the recursion grows faster and dominates, giving Θ(n²). Θ(n log n) is the answer when the extra work is n, as in merge sort.",
+    "explanationUr": "Master Theorem mein a = 2 aur b = 2 hai, is liye subproblems ka hissa n^(log₂2) = n hai. Recursion ke bahar ka n² kaam zyada tezi se barhta hai aur dominate karta hai, is liye jawab Θ(n²) hai. Θ(n log n) tab aata hai jab extra kaam n ho, jaise merge sort mein.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-004",
+    "topic": "Greedy algorithms",
+    "question": "Coins of value 1, 3 and 4 are available. A greedy method always takes the largest coin that fits. What happens for the amount 6?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It uses 2 coins, and this is the minimum",
+      "It uses 4 coins, but 3 coins are enough",
+      "It uses 3 coins, but 2 coins are enough",
+      "It stops before it reaches the exact amount"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Greedy takes 4, then 1, then 1, which is 3 coins. The best answer is 3 + 3, which is 2 coins, so greedy is not always optimal for this coin system. It does reach the exact amount, because a coin of value 1 is available.",
+    "explanationUr": "Greedy pehle 4 leta hai, phir 1 aur phir 1, yaani 3 coins. Best jawab 3 + 3 hai, yaani 2 coins, is liye is coin system mein greedy hamesha optimal nahi hota. Exact amount poori ho jati hai, kyun ke 1 ka coin mojood hai.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-005",
+    "topic": "Graph algorithms",
+    "question": "A graph has some negative edge weights but no negative cycles. Which algorithm is the best choice for shortest paths from one source?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Dijkstra's algorithm",
+      "Bellman-Ford algorithm",
+      "Breadth-first search",
+      "Kruskal's algorithm"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Bellman-Ford relaxes every edge repeatedly, so it gives correct results with negative weights. Dijkstra's algorithm is faster, but it assumes that a finished vertex can never get a shorter path, and a negative edge can break this.",
+    "explanationUr": "Bellman-Ford har edge ko baar baar relax karta hai, is liye negative weights ke sath bhi sahi result deta hai. Dijkstra's algorithm tez hai, lekin woh maan leta hai ke finish hone wale vertex ka is se chota path nahi mil sakta, aur negative edge is baat ko tor sakti hai.",
+    "reviewed": false
+  }
+]

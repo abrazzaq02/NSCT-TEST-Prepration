@@ -1,0 +1,97 @@
+[
+  {
+    "id": "database-systems-001",
+    "topic": "Indexing",
+    "question": "Adding an index made SELECT queries faster but INSERT operations slower. Why did the INSERT operations slow down?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The index locks the table until the next query",
+      "The table must be fully sorted after each insert",
+      "The index must also be updated on every insert",
+      "The index removes the primary key of the table"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "An index is a separate structure, usually a B+ tree, that must stay in step with the table, so each insert also writes to the index. A normal secondary index does not require the whole table to be sorted again.",
+    "explanationUr": "Index aik alag structure hota hai, aam tor par B+ tree, jo table ke sath updated rehna chahiye, is liye har insert par index mein bhi likhna parta hai. Aam secondary index ke liye poori table ko dobara sort nahi karna parta.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-002",
+    "topic": "SQL joins",
+    "question": "What single value does the final SELECT return?",
+    "code": "CREATE TABLE students (id INT, name VARCHAR(20));\nCREATE TABLE enrolments (student_id INT, course VARCHAR(20));\n\nINSERT INTO students VALUES (1, 'Ali'), (2, 'Sara'), (3, 'Omar');\nINSERT INTO enrolments VALUES (1, 'DB'), (1, 'OS'), (2, 'DB');\n\nSELECT COUNT(*)\nFROM students s\nLEFT JOIN enrolments e ON s.id = e.student_id;",
+    "codeLanguage": "SQL",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "9"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Ali matches two rows and Sara matches one. A LEFT JOIN also keeps Omar, with NULL values, so there are 2 + 1 + 1 = 4 rows. The value 3 would be the result of an INNER JOIN.",
+    "explanationUr": "Ali ki do rows match hoti hain aur Sara ki aik. LEFT JOIN Omar ko bhi NULL values ke sath rakhta hai, is liye total 2 + 1 + 1 = 4 rows hain. 3 ka jawab INNER JOIN mein aata.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-003",
+    "topic": "SQL grouping",
+    "question": "Which cities does the final SELECT return?",
+    "code": "CREATE TABLE orders (city VARCHAR(20), amount INT);\n\nINSERT INTO orders VALUES\n  ('Lahore', 100), ('Lahore', 300),\n  ('Karachi', 500), ('Quetta', 250),\n  ('Multan', 50), ('Multan', 100);\n\nSELECT city\nFROM orders\nGROUP BY city\nHAVING SUM(amount) > 200 AND COUNT(*) > 1;",
+    "codeLanguage": "SQL",
+    "options": [
+      "Only Lahore",
+      "Lahore and Karachi",
+      "Lahore and Multan",
+      "Karachi and Quetta"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Lahore has two orders with a total of 400, so it meets both conditions. Karachi has a large total but only one order, and Multan has two orders but a total of only 150. Lahore and Karachi is tempting if you check only the SUM condition.",
+    "explanationUr": "Lahore ke do orders hain jin ka total 400 hai, is liye dono conditions poori hoti hain. Karachi ka total bara hai lekin order sirf aik hai, aur Multan ke do orders hain lekin total sirf 150 hai. Lahore and Karachi tab theek lagta hai jab aap sirf SUM wali condition check karein.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-004",
+    "topic": "Normalization",
+    "question": "A table Result(StudentID, CourseID, StudentName, Grade) has the key (StudentID, CourseID), and StudentID determines StudentName. Which statement is correct?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It breaks 1NF, as StudentName repeats in several rows",
+      "It breaks 2NF, as Grade depends on the whole of the key",
+      "It meets BCNF, as the key is made of two attributes",
+      "It breaks 2NF, as StudentName depends on part of the key"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "StudentName depends on StudentID alone, which is only part of the composite key. This partial dependency breaks 2NF. Repeated values across rows do not break 1NF, because each cell still holds a single value.",
+    "explanationUr": "StudentName sirf StudentID par depend karta hai, jo composite key ka aik hissa hai. Is partial dependency ki wajah se 2NF toot jata hai. Rows mein value repeat hone se 1NF nahi tootta, kyun ke har cell mein phir bhi aik hi value hoti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-005",
+    "topic": "Transactions",
+    "question": "A banking app debits one account and then credits another. A crash between the two steps loses money. Which solution is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Run the credit first, in its own transaction",
+      "Compare all balances in a nightly report",
+      "Run both updates inside one transaction",
+      "Add an index on the account number column"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "One transaction makes the two updates atomic: either both are saved or both are rolled back. Running the credit first in its own transaction only changes the error, because a crash would then create extra money.",
+    "explanationUr": "Aik transaction dono updates ko atomic bana deti hai: ya dono save hote hain ya dono rollback ho jate hain. Credit ko pehle alag transaction mein chalane se sirf error badalta hai, kyun ke crash hone par extra paisa ban jayega.",
+    "reviewed": false
+  }
+]
