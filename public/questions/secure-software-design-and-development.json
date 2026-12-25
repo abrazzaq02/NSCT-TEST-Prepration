@@ -1,0 +1,97 @@
+[
+  {
+    "id": "secure-software-design-and-development-001",
+    "topic": "Least privilege",
+    "question": "A web application's database account can only read and insert orders. What is the main security benefit?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The account never needs a password",
+      "The database answers queries faster",
+      "A stolen account can do less damage",
+      "The application needs no input checks"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "This is the principle of least privilege: an attacker who takes the account still cannot delete tables or read other data. Input checks are still needed, because the attacker could insert harmful orders.",
+    "explanationUr": "Yeh least privilege ka principle hai: agar attacker account hasil bhi kar le to tables delete ya dosra data read nahi kar sakta. Input checks phir bhi zaroori hain, kyun ke attacker ghalat orders insert kar sakta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "secure-software-design-and-development-002",
+    "topic": "Cross-site scripting",
+    "question": "A visitor posts a comment with a script in it, and the script runs in other visitors' browsers. Which fix is the most direct?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Encrypt the comment before it is stored",
+      "Encode the comment when it is displayed",
+      "Limit each comment to 500 characters",
+      "Ask visitors to log in before they post"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Encoding turns characters such as < into harmless text, so the browser shows the script and does not run it. Encryption protects stored data, but the comment is decrypted before display, so the script would still run.",
+    "explanationUr": "Encoding < jaise characters ko harmless text bana deti hai, is liye browser script ko dikhata hai, chalata nahi. Encryption stored data ko protect karti hai, lekin display se pehle comment decrypt hota hai, is liye script phir bhi chalegi.",
+    "reviewed": false
+  },
+  {
+    "id": "secure-software-design-and-development-003",
+    "topic": "Access control",
+    "question": "A user changes id=1001 to id=1002 in the address of an invoice page and sees another customer's invoice. What is missing?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A server check of who owns the invoice",
+      "A valid HTTPS certificate for the website",
+      "A script in the browser that hides the id",
+      "A longer title on each invoice page"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The server must confirm that the logged-in user owns the requested invoice. Hiding the id in the browser does not help, because the user can still send any request directly. HTTPS protects data on the way, not access rights.",
+    "explanationUr": "Server ko confirm karna chahiye ke logged-in user hi us invoice ka owner hai. Browser mein id chhupane se faida nahi, kyun ke user seedha koi bhi request bhej sakta hai. HTTPS raste mein data ko protect karta hai, access rights ko nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "secure-software-design-and-development-004",
+    "topic": "Input validation",
+    "question": "The value of name comes from the user. What is the main weakness in this Python code?",
+    "code": "def read_report(name):\n    with open(\"/var/app/files/\" + name) as report:\n        return report.read()",
+    "codeLanguage": "Python",
+    "options": [
+      "A user can guess the password of others",
+      "A user can run SQL in the database",
+      "A user can fill the disk with new files",
+      "A user can read files outside the folder"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "A name such as ../../../etc/passwd climbs out of the folder, which is called path traversal. The code opens files only for reading, so it cannot create new files, and it does not use a database.",
+    "explanationUr": "../../../etc/passwd jaisa name folder se bahar nikal jata hai, isay path traversal kehte hain. Code files ko sirf read karne ke liye open karta hai, is liye nayi files nahi ban saktin, aur database use hi nahi hota.",
+    "reviewed": false
+  },
+  {
+    "id": "secure-software-design-and-development-005",
+    "topic": "Secure development",
+    "question": "Which activity finds serious design flaws at the lowest cost?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A penetration test after the release",
+      "A bug reward programme for the public",
+      "Threat modelling during the design stage",
+      "Antivirus software on the live server"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Threat modelling asks what can go wrong before code exists, so a design change costs little. A penetration test after release is valuable, but fixing a flawed design at that point can mean rewriting large parts.",
+    "explanationUr": "Threat modelling code banne se pehle poochti hai ke kya ghalat ho sakta hai, is liye design change karna sasta hota hai. Release ke baad penetration test bhi useful hai, lekin us waqt ghalat design theek karne ke liye bare hisse dobara likhne par sakte hain.",
+    "reviewed": false
+  }
+]

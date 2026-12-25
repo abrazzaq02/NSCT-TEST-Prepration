@@ -1,0 +1,97 @@
+[
+  {
+    "id": "data-mining-001",
+    "topic": "Mining tasks",
+    "question": "A shop wants to divide customers into natural groups, and it has no labels. Which task is this?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Classification",
+      "Regression",
+      "Clustering",
+      "Association mining"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Clustering finds groups of similar records without known labels. Classification also assigns records to groups, but it must first learn from examples whose correct group is already known.",
+    "explanationUr": "Clustering baghair labels ke milte julte records ke groups dhoondti hai. Classification bhi records ko groups mein rakhti hai, lekin pehle usay aisi examples se seekhna parta hai jin ka sahi group maloom ho.",
+    "reviewed": false
+  },
+  {
+    "id": "data-mining-002",
+    "topic": "Association rules",
+    "question": "In 10 baskets, 6 have bread, 5 have butter and 4 have both. What is the confidence of the rule bread → butter?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "0.40",
+      "0.67",
+      "0.80",
+      "0.60"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Confidence = baskets with both ÷ baskets with bread = 4 / 6 ≈ 0.67. The value 0.80 is the confidence of the opposite rule, butter → bread, and 0.40 is the support.",
+    "explanationUr": "Confidence = dono wali baskets ÷ bread wali baskets = 4 / 6 ≈ 0.67. 0.80 ulte rule butter → bread ka confidence hai, aur 0.40 support hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-mining-003",
+    "topic": "Association rules",
+    "question": "Of 100 baskets, 40 have tea, 50 have biscuits and 30 have both. What is the lift of tea → biscuits?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "1.50",
+      "0.75",
+      "0.30",
+      "0.60"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Lift = 0.30 / (0.40 × 0.50) = 1.5, so the two items appear together more often than chance would suggest. The value 0.75 is the confidence, 30 / 40, before comparing it with how common biscuits are.",
+    "explanationUr": "Lift = 0.30 / (0.40 × 0.50) = 1.5, yaani dono items chance se zyada dafa sath aate hain. 0.75 confidence hai, yaani 30 / 40, jisay abhi biscuits ki aam tadaad se compare nahi kiya gaya.",
+    "reviewed": false
+  },
+  {
+    "id": "data-mining-004",
+    "topic": "Data preparation",
+    "question": "K-means groups people by age (18 to 70) and income (20,000 to 500,000). The clusters depend almost only on income. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The number of clusters was even",
+      "The ages were stored as numbers",
+      "The starting centres were random",
+      "The two features were not scaled"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "K-means uses distances, and income differences are thousands of times larger than age differences, so they decide the result. Random starting centres can change the clusters between runs, but they do not favour one feature.",
+    "explanationUr": "K-means distance use karta hai, aur income ka farq age ke farq se hazaron guna bara hai, is liye wohi result decide karta hai. Random starting centres se har run mein clusters badal sakte hain, lekin woh kisi aik feature ko favour nahi karte.",
+    "reviewed": false
+  },
+  {
+    "id": "data-mining-005",
+    "topic": "Missing data",
+    "question": "Income is missing for 40% of customers, and rich customers skip it more often. Which step is the most sensible?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Delete every row that has no income value",
+      "Replace each missing income with a zero",
+      "Study the pattern and add a \"missing\" flag",
+      "Fill all of the gaps with the average income"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Hard",
+    "explanationEn": "The values are not missing at random, so the fact that income is missing carries information that a flag can keep. Deleting the rows would remove 40% of the data and leave out many rich customers, which biases the result.",
+    "explanationUr": "Values random tareeqe se missing nahi hain, is liye income ka missing hona khud aik information hai jo flag mein mehfooz rehti hai. Rows delete karne se 40% data chala jayega aur bohat se ameer customers nikal jayenge, jis se result biased hoga.",
+    "reviewed": false
+  }
+]

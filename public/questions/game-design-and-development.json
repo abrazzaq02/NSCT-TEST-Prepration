@@ -1,0 +1,97 @@
+[
+  {
+    "id": "game-design-and-development-001",
+    "topic": "Game loop",
+    "question": "Why do games multiply movement speed by the time since the last frame (delta time)?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "So that movement is the same at any frame rate",
+      "So that every frame takes exactly the same time",
+      "So that the graphics use fewer polygons",
+      "So that players cannot pause the game"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A fast computer draws more frames, so each frame must move the object a shorter distance. Delta time gives this balance. It does not make the frames equal in length; it corrects for the fact that they are not.",
+    "explanationUr": "Tez computer zyada frames draw karta hai, is liye har frame mein object ko kam distance move karna chahiye. Delta time yeh balance deta hai. Yeh frames ki length barabar nahi karta, balke un ke farq ko correct karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "game-design-and-development-002",
+    "topic": "Movement",
+    "question": "An object moves at 5 units per second using delta time. How far does it move in 120 frames at a steady 60 frames per second?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "600 units",
+      "5 units",
+      "24 units",
+      "10 units"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "120 frames at 60 frames per second take 2 seconds, so the distance is 5 × 2 = 10 units. The value 600 multiplies speed by frames, which happens when delta time is forgotten.",
+    "explanationUr": "60 frames per second par 120 frames 2 seconds lete hain, is liye distance 5 × 2 = 10 units hai. 600 mein speed ko frames se multiply kiya gaya hai, jo delta time bhoolne par hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "game-design-and-development-003",
+    "topic": "Collision detection",
+    "question": "Each box is (x, y, width, height). What is the output of this Python program?",
+    "code": "def overlap(a, b):\n    ax, ay, aw, ah = a\n    bx, by, bw, bh = b\n    return (ax < bx + bw and bx < ax + aw and\n            ay < by + bh and by < ay + ah)\n\nprint(overlap((0, 0, 4, 4), (3, 3, 2, 2)),\n      overlap((0, 0, 4, 4), (4, 0, 2, 2)))",
+    "codeLanguage": "Python",
+    "options": [
+      "True True",
+      "False True",
+      "True False",
+      "False False"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The first two boxes overlap from 3 to 4 on both axes, so the result is True. The second pair only touches at x = 4, and the strict < sign does not count touching, so the result is False. True True would need <=.",
+    "explanationUr": "Pehle do boxes dono axes par 3 se 4 tak overlap karte hain, is liye True aata hai. Dosra pair sirf x = 4 par touch karta hai, aur strict < sign touching ko count nahi karta, is liye False aata hai. True True ke liye <= chahiye hota.",
+    "reviewed": false
+  },
+  {
+    "id": "game-design-and-development-004",
+    "topic": "Physics problems",
+    "question": "A very fast bullet sometimes passes through a thin wall without hitting it. What is the most likely cause?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It is drawn in the same colour as the wall",
+      "It jumps past the wall between two frames",
+      "It has a lower score value than the wall",
+      "It is loaded into memory after the wall"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The game checks for collisions only at each frame. If the bullet moves farther than the wall's thickness in one frame, no check ever sees them overlap. This is called tunnelling, and continuous collision detection prevents it.",
+    "explanationUr": "Game collision sirf har frame par check karta hai. Agar bullet aik frame mein wall ki motai se zyada distance move kare to kisi check mein overlap nazar nahi aata. Isay tunnelling kehte hain, aur continuous collision detection isay rokti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "game-design-and-development-005",
+    "topic": "Playtesting",
+    "question": "Test data shows that 70% of players quit at level 3, where the difficulty jumps suddenly. What should the designer do first?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Smooth out level 3 and test it again",
+      "Add a longer story before the first level",
+      "Make the later levels harder than level 3",
+      "Advertise the game to many more players"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "The data points to one clear place, so the designer should change that and measure again. Advertising would bring in more players, but most of them would quit at the same level.",
+    "explanationUr": "Data aik clear jagah ki taraf ishara karta hai, is liye designer ko wohi change kar ke dobara measure karna chahiye. Advertising se zyada players aayenge, lekin un mein se zyada tar usi level par chhor denge.",
+    "reviewed": false
+  }
+]

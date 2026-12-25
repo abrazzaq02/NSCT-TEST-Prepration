@@ -1,0 +1,97 @@
+[
+  {
+    "id": "digital-forensics-001",
+    "topic": "Evidence collection",
+    "question": "Why does an investigator connect a suspect's hard disk through a write blocker?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "To copy the disk at a much higher speed",
+      "To recover the owner's forgotten password",
+      "To remove harmful software from the disk",
+      "To stop any change to the original disk"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Simply connecting a disk can change it, because an operating system may write to it automatically. A write blocker allows reading only. Removing harmful software would itself change the evidence.",
+    "explanationUr": "Disk ko sirf connect karne se bhi us mein change aa sakta hai, kyun ke operating system khud us par likh sakta hai. Write blocker sirf read karne deta hai. Harmful software hatana khud evidence ko change kar dega.",
+    "reviewed": false
+  },
+  {
+    "id": "digital-forensics-002",
+    "topic": "Order of volatility",
+    "question": "An investigator finds a computer that is still running. What should normally be collected first?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The files on the hard disk",
+      "The papers on the desk",
+      "The contents of the RAM",
+      "The backups in the store room"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The most volatile evidence comes first, and RAM is lost when the power goes off. It may hold running programs, network connections and keys. Files on the hard disk usually remain after a shutdown, so they can wait.",
+    "explanationUr": "Sab se pehle woh evidence lete hain jo sab se jaldi khatam ho sakta hai, aur RAM power band hote hi khali ho jati hai. Us mein running programs, network connections aur keys ho sakti hain. Hard disk ki files aam tor par shutdown ke baad bhi rehti hain.",
+    "reviewed": false
+  },
+  {
+    "id": "digital-forensics-003",
+    "topic": "Evidence integrity",
+    "question": "The SHA-256 hash of a disk image differs from the hash of the original disk. What does this show?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The original disk holds a virus",
+      "The image is not an exact copy",
+      "The image is compressed but valid",
+      "The hash was calculated only once"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "Even one changed bit gives a completely different hash, so different hashes mean the data is not identical. It does not say why, and it certainly does not prove a virus. The image should be made again.",
+    "explanationUr": "Aik bit bhi change ho to hash bilkul alag aata hai, is liye different hashes ka matlab hai ke data identical nahi. Is se wajah pata nahi chalti, aur virus to bilkul sabit nahi hota. Image dobara banani chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "digital-forensics-004",
+    "topic": "File timestamps",
+    "question": "On a Windows disk, a file's creation time is later than its last modified time. What is the most common innocent explanation?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The file was copied to this disk later",
+      "The file was opened but never changed",
+      "The file was encrypted by its owner",
+      "The file was printed several times"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "Copying a file on Windows normally gives the copy a new creation time but keeps the old modified time. Opening a file does not change its creation time, so it cannot explain this order.",
+    "explanationUr": "Windows par file copy karne se copy ko naya creation time milta hai lekin purana modified time wahi rehta hai. File ko sirf open karne se creation time change nahi hota, is liye woh is order ki wajah nahi ho sakta.",
+    "reviewed": false
+  },
+  {
+    "id": "digital-forensics-005",
+    "topic": "Chain of custody",
+    "question": "Nobody can say who held a seized laptop for three days. How does this affect it as evidence?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Its contents are proved to be false",
+      "It is stronger, as few people touched it",
+      "It is unaffected if the laptop still works",
+      "Its integrity can be challenged in court"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "The chain of custody must show who held the evidence at every moment. A gap means that someone could have changed it, so the other side can question it. A gap does not prove that the contents are false.",
+    "explanationUr": "Chain of custody mein har waqt ka record hona chahiye ke evidence kis ke paas tha. Gap ka matlab hai ke koi usay change kar sakta tha, is liye dosri party sawal utha sakti hai. Gap se yeh sabit nahi hota ke contents jhoote hain.",
+    "reviewed": false
+  }
+]

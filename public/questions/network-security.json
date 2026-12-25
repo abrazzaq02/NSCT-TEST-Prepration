@@ -1,0 +1,97 @@
+[
+  {
+    "id": "network-security-001",
+    "topic": "Firewalls",
+    "question": "What can a stateful firewall do that a simple packet filter cannot?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Block packets by their destination port",
+      "Track which connection a packet belongs to",
+      "Encrypt all of the traffic that it passes",
+      "Work without any rules set by an admin"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "A stateful firewall remembers open connections, so it can allow a reply only when an inside user started the conversation. A simple packet filter can already block by port, but it judges each packet alone.",
+    "explanationUr": "Stateful firewall open connections yaad rakhta hai, is liye reply ko sirf tab allow kar sakta hai jab andar ke user ne baat shuru ki ho. Simple packet filter port se block kar sakta hai, lekin woh har packet ko akela dekhta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "network-security-002",
+    "topic": "Firewall rules",
+    "question": "A firewall uses the first rule that matches. Rule 1 allows traffic to 10.0.0.5 on port 443. Rule 2 denies all traffic to 10.0.0.5. Rule 3 allows everything. What happens to a packet for 10.0.0.5 on port 22?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It is denied by rule 2",
+      "It is allowed by rule 1",
+      "It is allowed by rule 3",
+      "It is denied by no rule"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Rule 1 does not match, because the port is 22 and not 443. Rule 2 matches next and denies the packet, so rule 3 is never reached. Rule 3 would allow it only if it came before rule 2.",
+    "explanationUr": "Rule 1 match nahi karta, kyun ke port 22 hai, 443 nahi. Us ke baad rule 2 match karta hai aur packet deny ho jata hai, is liye rule 3 tak baat pohanchti hi nahi. Rule 3 tab allow karta jab woh rule 2 se pehle hota.",
+    "reviewed": false
+  },
+  {
+    "id": "network-security-003",
+    "topic": "Secure remote access",
+    "question": "An employee must reach the office network through airport Wi-Fi. What protects all of the traffic on the way?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A private window in the browser",
+      "A filter for the laptop's MAC address",
+      "A stronger signal from the access point",
+      "A VPN connection to the office"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "A VPN encrypts all traffic between the laptop and the office, so others on the Wi-Fi cannot read it. A private browser window only avoids saving history on the laptop and does not hide network traffic.",
+    "explanationUr": "VPN laptop aur office ke darmiyan sari traffic encrypt karta hai, is liye Wi-Fi par koi aur usay parh nahi sakta. Private browser window sirf laptop par history save nahi karti, network traffic ko nahi chhupati.",
+    "reviewed": false
+  },
+  {
+    "id": "network-security-004",
+    "topic": "Attack detection",
+    "question": "A server's log shows thousands of SYN packets from many addresses, but the final ACK never arrives. New users cannot connect. Which attack is this?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "ARP spoofing",
+      "DNS poisoning",
+      "SYN flood",
+      "Password guessing"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Each SYN makes the server reserve space for a half-open connection, and when this space is full, real users are refused. Password guessing needs completed connections, so the final ACK would be seen.",
+    "explanationUr": "Har SYN par server half-open connection ke liye jagah reserve karta hai, aur jab jagah bhar jati hai to asal users refuse ho jate hain. Password guessing mein connection poora hona zaroori hai, is liye final ACK nazar aata.",
+    "reviewed": false
+  },
+  {
+    "id": "network-security-005",
+    "topic": "Network design",
+    "question": "A company must place a public web server. Which position limits the damage most if the server is attacked?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Inside the network, next to the staff PCs",
+      "In a DMZ, apart from the internal network",
+      "On the same machine as the main database",
+      "On the Internet, with no firewall in front"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A DMZ is a separate zone, so an attacker who takes over the web server still faces a firewall before the internal network. A place next to the staff PCs would give the attacker a direct path to them.",
+    "explanationUr": "DMZ aik alag zone hai, is liye jo attacker web server par qabza kar le usay internal network se pehle phir firewall ka samna hota hai. Staff PCs ke sath rakhne se attacker ko un tak seedha rasta mil jata hai.",
+    "reviewed": false
+  }
+]
