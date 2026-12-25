@@ -8,6 +8,21 @@ export type Student = { name: string; programmeId: string; semester: Semester };
 export const MODES = ["quick", "standard", "course", "weak", "mistakes", "new", "mock"] as const;
 export type Mode = (typeof MODES)[number];
 
+export type Question = {
+  id: string;
+  topic: string;
+  question: string;
+  code: string | null;
+  codeLanguage: string | null;
+  options: string[];
+  correctIndex: number;
+  level: Level;
+  difficulty: "Easy" | "Medium" | "Hard";
+  explanationEn: string;
+  explanationUr: string;
+  reviewed: boolean;
+};
+
 export type AttemptQuestion = {
   id: string;
   course: string;
@@ -16,6 +31,8 @@ export type AttemptQuestion = {
   /** Original index of the chosen option, never its position on screen. */
   selected: number | null;
   marked: boolean;
+  /** True once the answer has been shown, after which it cannot change. */
+  revealed: boolean;
 };
 
 export type CurrentAttempt = {
@@ -28,6 +45,10 @@ export type CurrentAttempt = {
   startedAt: number;
   /** null means untimed. */
   timeAllowedSeconds: number | null;
+  /** Time spent with the test open. Used for untimed tests, which may be left for days. */
+  activeSeconds: number;
+  /** Index of the question on screen. */
+  position: number;
 };
 
 export type Score = { correct: number; total: number };
@@ -50,6 +71,7 @@ export type HistoryEntry = {
 
 export type QuestionStat = {
   seen: number;
+  answered: number;
   correct: number;
   last: "correct" | "incorrect" | "unanswered";
   lastSeen: number;
@@ -65,6 +87,8 @@ export type PartBAttempt = {
   total: number;
 };
 
+export type Language = "en" | "ur";
+
 /** Everything the site saves, by storage key. */
 export type StoredData = {
   student: Student;
@@ -72,4 +96,5 @@ export type StoredData = {
   history: HistoryEntry[];
   stats: Record<string, QuestionStat>;
   partB: PartBAttempt[];
+  language: Language;
 };
