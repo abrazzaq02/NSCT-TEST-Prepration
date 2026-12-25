@@ -6,6 +6,8 @@ export function reportUrl(question: Question): string {
   const body = [
     `**Question id:** ${question.id}`,
     `**Question:** ${question.question}`,
+    ...(question.code ? [`\`\`\`\n${question.code}\n\`\`\``] : []),
+    `**Options:**\n${question.options.map((option) => `- ${option}`).join("\n")}`,
     `**Answer marked as correct:** ${question.options[question.correctIndex]}`,
     "**What is wrong?** (answer, explanation, Roman Urdu or spelling)",
     "",
