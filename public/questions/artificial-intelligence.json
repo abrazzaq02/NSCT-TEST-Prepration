@@ -93,5 +93,385 @@
     "explanationEn": "The rules are known, few and stable, so an expert system can apply them directly and show which rule caused each decision. A deep neural network could learn to predict decisions, but it cannot reliably point to the exact written rule.",
     "explanationUr": "Rules maloom hain, thore hain aur stable hain, is liye expert system unhein seedha apply kar sakta hai aur bata sakta hai ke kis rule ki wajah se decision hua. Deep neural network decision predict karna seekh sakta hai, lekin exact written rule reliably nahi bata sakta.",
     "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-006",
+    "topic": "Intelligent agents",
+    "question": "What makes an agent rational?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It always knows what will happen after an action",
+      "It copies the way that a human expert would think",
+      "It picks the action with the best expected result",
+      "It never makes a choice that turns out to be wrong"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A rational agent does the best it can with what it has perceived and knows. It cannot see the future, so even a rational choice sometimes turns out badly.",
+    "explanationUr": "Rational agent apni maloomat ke mutabiq behtareen action choose karta hai. Woh future nahi dekh sakta, is liye rational choice ka result bhi kabhi kabhi kharab ho sakta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-007",
+    "topic": "Game search",
+    "question": "What does alpha-beta pruning change in a minimax search?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The minimax value found at the root",
+      "The number of nodes that are examined",
+      "The rules that the two players follow",
+      "The depth at which the game must end"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Pruning skips branches that cannot affect the decision, so fewer nodes are examined. The value at the root is exactly the same as with plain minimax.",
+    "explanationUr": "Pruning un branches ko skip karti hai jo decision par asar nahi daal saktin, is liye kam nodes check hote hain. Root ki value bilkul wohi rehti hai jo plain minimax mein hoti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-008",
+    "topic": "Learning types",
+    "question": "What separates supervised learning from unsupervised learning?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The computer is watched by a person all the time",
+      "The training examples come with correct answers",
+      "The program needs no data before it can be used",
+      "The data must be made only of pictures or sound"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Supervised learning uses labelled examples, such as emails marked spam or not spam. The word supervised does not mean that a person watches the computer while it learns.",
+    "explanationUr": "Supervised learning labelled examples use karti hai, jaise emails jin par spam ya not spam likha ho. Supervised ka matlab yeh nahi ke koi shakhs computer ko dekhta rehta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-009",
+    "topic": "Local search",
+    "question": "Why can simple hill climbing stop before it finds the best solution?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Every neighbour looks worse at a local peak",
+      "It must remember all the states it has visited",
+      "It moves to a random state after each step",
+      "It begins again from the start at every step"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Hill climbing moves only to better neighbours, so it stops at a local peak even if a higher one exists elsewhere. It keeps only the present state, so memory is not the problem.",
+    "explanationUr": "Hill climbing sirf behtar neighbour par jati hai, is liye local peak par ruk jati hai chahe kahin aur is se oonchi peak ho. Yeh sirf mojooda state rakhti hai, is liye memory masla nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-010",
+    "topic": "Constraint satisfaction",
+    "question": "In a constraint satisfaction problem such as making a timetable, what is a solution?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The shortest list of moves from start to the goal",
+      "The single variable that has the most constraints",
+      "A set of constraints with the hardest ones removed",
+      "Values for all variables that break no constraint"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Every variable, such as a class, must get a value, such as a time, and every constraint must hold. The order of the steps does not matter, which is different from finding a path.",
+    "explanationUr": "Har variable, jaise class, ko value, jaise time, milni chahiye aur har constraint poori honi chahiye. Steps ka order matter nahi karta, jo path dhoondne se alag baat hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-011",
+    "topic": "Uninformed search",
+    "question": "Every node of a search tree has 3 children. How many nodes are there from the root (depth 0) down to depth 3?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "27",
+      "39",
+      "40",
+      "12"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "The levels have 1, 3, 9 and 27 nodes, and the total is 40. The value 27 counts only the last level, and 39 forgets the root.",
+    "explanationUr": "Levels mein 1, 3, 9 aur 27 nodes hain, aur total 40 hai. 27 sirf aakhri level ka count hai, aur 39 mein root ko bhool gaye hain.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-012",
+    "topic": "Heuristics",
+    "question": "A robot moves on a grid only up, down, left and right. It is at (2, 3) and the goal is at (7, 1). What is the Manhattan distance?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "5",
+      "3",
+      "7",
+      "10"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Manhattan distance = |7 - 2| + |1 - 3| = 5 + 2 = 7. The value 3 comes from subtracting 2 from 5, and 5 counts only the horizontal part.",
+    "explanationUr": "Manhattan distance = |7 - 2| + |1 - 3| = 5 + 2 = 7. 3 tab aata hai jab 5 mein se 2 minus kar dein, aur 5 sirf horizontal hissa hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-013",
+    "topic": "Probability",
+    "question": "Of all emails, 20% are spam. The word \"prize\" is in 50% of spam emails and in 5% of the others. An email has this word. What is the probability that it is spam?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "About 50%",
+      "About 71%",
+      "About 10%",
+      "About 91%"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Spam with the word is 0.2 × 0.5 = 0.10, and other mail with the word is 0.8 × 0.05 = 0.04. So the probability is 0.10 / 0.14, about 71%. The value 50% ignores how common spam is.",
+    "explanationUr": "Word wali spam 0.2 × 0.5 = 0.10 hai, aur word wali doosri mail 0.8 × 0.05 = 0.04 hai. Is liye probability 0.10 / 0.14, yani taqreeban 71% hai. 50% mein yeh nahi dekha gaya ke spam kitni aam hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-014",
+    "topic": "Uninformed search",
+    "question": "The roads are S to A (1), S to B (4), A to B (2), A to G (7) and B to G (3). Which path does uniform-cost search return from S to G?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "S, A, B, G with cost 6",
+      "S, B, G with cost 7",
+      "S, A, G with cost 8",
+      "S, A, B, G with cost 7"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The path S, A, B, G costs 1 + 2 + 3 = 6, which is the lowest total. The path S, B, G has fewer roads, but uniform-cost search compares cost and not the number of roads.",
+    "explanationUr": "S, A, B, G ka cost 1 + 2 + 3 = 6 hai, jo sab se kam hai. S, B, G mein roads kam hain, lekin uniform-cost search cost compare karti hai, roads ki tadaad nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-015",
+    "topic": "Logic",
+    "question": "The rules are: if it rains, the match is cancelled; if the match is cancelled, tickets are refunded. It is known that tickets were not refunded. What follows?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It rained later",
+      "The match was cancelled",
+      "Nothing can be concluded",
+      "It did not rain"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "No refund means the match was not cancelled, and so it did not rain. This applies the rule backwards through its negation, which is called modus tollens.",
+    "explanationUr": "Refund nahi hua, is liye match cancel nahi hua, aur is liye barish nahi hui. Yahan rule ko negation ke zariye ulta apply kiya gaya hai, jisay modus tollens kehte hain.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-016",
+    "topic": "Constraint satisfaction",
+    "question": "Regions A, B and C all touch each other, and region D touches only B and C. What is the smallest number of colours so that touching regions differ?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "4",
+      "2",
+      "1",
+      "3"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "A, B and C need three different colours because each touches the other two. D does not touch A, so it can use A's colour, and a fourth colour is not needed.",
+    "explanationUr": "A, B aur C ko teen alag colours chahiye kyun ke har aik baqi do ko touch karta hai. D, A ko touch nahi karta, is liye A wala colour le sakta hai, aur chautha colour nahi chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-017",
+    "topic": "Informed search",
+    "question": "Greedy best-first search reaches a goal quickly, but its path costs 20 while the best path costs 14. What explains this?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It overestimates how many goals exist",
+      "It visits every node before it stops",
+      "It ignores the cost already spent",
+      "It can be used only on small graphs"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Greedy search looks only at the estimated distance to the goal, h, so an expensive road may look good. A* adds the cost so far, g, which avoids this when the heuristic is admissible.",
+    "explanationUr": "Greedy search sirf goal tak ka andaza, h, dekhti hai, is liye mehnga rasta bhi acha lag sakta hai. A* ab tak ka cost, g, bhi add karti hai, jo admissible heuristic ke sath is masle se bachati hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-018",
+    "topic": "Game search",
+    "question": "In a MAX root, the first MIN child has the value 5. The first leaf of the second MIN child is 3. What can alpha-beta pruning do?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Skip the first child and keep the second",
+      "Skip the other leaves of the second child",
+      "Set the value of the root to 3 at once",
+      "Stop only after all the leaves are checked"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "The second child is a MIN node, so its value is at most 3. MAX already has 5, so the other leaves there cannot change the decision. The root is at least 5, so its value cannot be 3.",
+    "explanationUr": "Dosra child MIN node hai, is liye us ki value zyada se zyada 3 hai. MAX ke paas pehle se 5 hai, is liye wahan ke baqi leaves decision nahi badal sakte. Root kam az kam 5 hai, is liye 3 nahi ho sakta.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-019",
+    "topic": "Bias in AI",
+    "question": "A hiring model was trained on ten years of a company's past decisions. It gives women lower scores for the same skills. What is the most likely cause?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The past decisions in the data were biased",
+      "The model was trained on too many examples",
+      "The computer was too slow for this training",
+      "The skills were written in a wrong language"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The model learns the pattern in its examples, including unfair ones. More examples from the same source would repeat the bias and not remove it.",
+    "explanationUr": "Model apne examples ka pattern seekhta hai, ghair munsifana pattern bhi. Usi source se mazeed examples lene se bias khatam nahi hota balke dohraya jata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-020",
+    "topic": "Agent environments",
+    "question": "How does poker differ from chess as an environment for an AI agent?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Part of the state is hidden from the agent",
+      "Only one agent acts in a game of poker",
+      "The agent has no goal in a poker game",
+      "The cards can take any continuous value"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "In poker, the other players' cards are hidden, so it is partially observable, while the whole chess board is visible. Both games have more than one player and a clear goal.",
+    "explanationUr": "Poker mein doosre players ke cards chhupe hote hain, is liye yeh partially observable hai, jab ke chess ka poora board nazar aata hai. Dono games mein aik se zyada players aur saaf goal hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-021",
+    "topic": "Language models",
+    "question": "A chatbot based on a large language model gives a confident answer with a book title that does not exist. What best explains this?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It was told to give wrong answers on purpose",
+      "It has copied the title from a private file",
+      "It ran out of memory while it was writing",
+      "It produces likely text, not checked facts"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "A language model predicts text that looks probable, so a made-up title can sound real. This is often called hallucination, and it is the reason to check sources.",
+    "explanationUr": "Language model aisa text predict karta hai jo probable lage, is liye banaya hua title bhi asli lag sakta hai. Isay aksar hallucination kehte hain, aur isi wajah se sources check karne chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-022",
+    "topic": "Choosing search",
+    "question": "A puzzle has very many states, and the solution is known to be near the start. Memory is limited. Which uninformed search is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Depth-first search with no limit",
+      "Breadth-first search of all states",
+      "Iterative deepening depth-first",
+      "Random moves until it is solved"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Iterative deepening finds the nearest solution as breadth-first search does, but it needs little memory, like depth-first search. Depth-first search with no limit may go down a very deep wrong branch.",
+    "explanationUr": "Iterative deepening breadth-first ki tarah sab se qareeb solution dhoondti hai, lekin depth-first ki tarah kam memory leti hai. Baghair limit depth-first search kisi bohat gehri ghalat branch mein ja sakti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-023",
+    "topic": "Heuristics",
+    "question": "Two admissible heuristics for the same puzzle need equal time. For every state, h2 is at least as large as h1. Which is the better choice for A*?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "h1, as smaller values are always safer",
+      "h2, as it is closer to the true cost",
+      "h1, as it makes A* examine more states",
+      "Neither, as A* works only when h is zero"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Both never overestimate, so both give the best path, but h2 is nearer to the true cost and usually leads to fewer expanded nodes. With h equal to zero, A* works but becomes uniform-cost search.",
+    "explanationUr": "Dono kabhi overestimate nahi kartin, is liye dono best path deti hain, lekin h2 asal cost ke zyada qareeb hai aur aam tor par kam nodes expand hote hain. h zero ho to A* chalti hai lekin uniform-cost search ban jati hai.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-024",
+    "topic": "Responsible AI",
+    "question": "An AI tool reads chest X-rays and is right in 94% of cases. How should a hospital use it at first?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "As a full replacement for all of its doctors",
+      "As a second opinion that a doctor confirms",
+      "Only for the patients who cannot see a doctor",
+      "Without telling any of the patients about it"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "With 94% accuracy, about 6 in 100 results are wrong, so a doctor must make the final decision. Patients who cannot see a doctor would have nobody to notice such errors.",
+    "explanationUr": "94% accuracy ka matlab hai ke 100 mein se taqreeban 6 results ghalat hain, is liye final decision doctor ka hona chahiye. Jo patients doctor se nahi mil sakte un ke case mein ghalti pakarne wala koi nahi hoga.",
+    "reviewed": false
+  },
+  {
+    "id": "artificial-intelligence-025",
+    "topic": "Choosing methods",
+    "question": "A delivery company must plan routes for 200 stops in a few minutes. A very good route is enough. Which approach is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A local search that improves a first route",
+      "A check of every possible order of the stops",
+      "A chatbot that is asked to guess the best route",
+      "A fixed route that is used again every day"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Hard",
+    "explanationEn": "Local search improves a route quickly and gives good results, though not always the perfect one. Checking every order is impossible in practice, because 200 stops have far too many orders.",
+    "explanationUr": "Local search route ko tezi se behtar karti hai aur achay results deti hai, agarche hamesha perfect nahi. Har order check karna amalan namumkin hai, kyun ke 200 stops ke orders bohat hi zyada hain.",
+    "reviewed": false
   }
 ]

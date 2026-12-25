@@ -93,5 +93,385 @@
     "explanationEn": "A binary heap adds a patient and removes the most urgent one in O(log n) time each. A sorted array finds the most urgent patient quickly, but each arrival may shift many entries, which costs O(n).",
     "explanationUr": "Binary heap mein naya patient add karna aur sab se urgent patient nikalna, dono O(log n) time lete hain. Sorted array mein urgent patient jaldi mil jata hai, lekin har naye patient par bohat si entries shift ho sakti hain, jis ka cost O(n) hai.",
     "reviewed": false
+  },
+  {
+    "id": "data-structures-006",
+    "topic": "Arrays",
+    "question": "Why can an array reach its element number i in constant time?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The elements are always kept in order",
+      "The array stores a link to each element",
+      "The address can be calculated directly",
+      "The search begins from the middle item"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "All elements have the same size and lie next to each other, so the address is start + i × size. A sorted order helps with searching for a value, but it is not needed for reaching a position.",
+    "explanationUr": "Sab elements ka size same hota hai aur woh sath sath hote hain, is liye address start + i × size hota hai. Sorted order value search karne mein madad karta hai, lekin position tak pohanchne ke liye zaroori nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-007",
+    "topic": "Balanced trees",
+    "question": "Why does an AVL tree rotate its nodes after some insertions?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "To store its keys in less memory",
+      "To keep its height close to log n",
+      "To allow the same key more than once",
+      "To change the tree into a linked list"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Rotations keep the heights of the two sides nearly equal, so searching stays O(log n). An AVL tree uses slightly more memory than a plain tree, because each node also stores its height or balance.",
+    "explanationUr": "Rotations dono sides ki height taqreeban barabar rakhti hain, is liye searching O(log n) rehti hai. AVL tree plain tree se thori zyada memory leta hai, kyun ke har node height ya balance bhi store karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-008",
+    "topic": "Queues",
+    "question": "What is the advantage of a circular queue over a simple queue in an array?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Items can be removed in any order at all",
+      "Freed places at the front are used again",
+      "The queue can grow without any size limit",
+      "The items are kept in sorted order inside"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "In a simple array queue, places at the front stay empty after items leave. A circular queue wraps around and uses them. It still has a fixed size, and items still leave in the order they arrived.",
+    "explanationUr": "Simple array queue mein items nikalne ke baad front ki jagah khali rehti hai. Circular queue ghoom kar unhein dobara use karti hai. Us ka size phir bhi fixed hota hai, aur items usi order mein nikalte hain jis mein aaye.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-009",
+    "topic": "Graphs",
+    "question": "Why does an adjacency list suit a graph with many nodes but few edges?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It stores only the edges that exist",
+      "It finds any single edge in one step",
+      "It keeps all the nodes in sorted order",
+      "It needs no memory for the nodes"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "An adjacency list uses memory for nodes plus edges, while a matrix needs a cell for every pair of nodes. The matrix is better for checking one edge in a single step.",
+    "explanationUr": "Adjacency list nodes aur edges jitni memory leti hai, jab ke matrix ko nodes ke har pair ke liye cell chahiye. Aik edge ko aik step mein check karne ke liye matrix behtar hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-010",
+    "topic": "Heaps",
+    "question": "What does a max-heap guarantee about its keys?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Each left child is smaller than the right",
+      "The keys are sorted from left to right",
+      "All of the leaves hold the same key",
+      "No parent is smaller than its children"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "The heap property compares only parents with children, so the largest key is at the root. It says nothing about the order of two children, which is why a heap is not fully sorted.",
+    "explanationUr": "Heap property sirf parent ko children se compare karti hai, is liye sab se bari key root par hoti hai. Yeh do children ke order ke baare mein kuch nahi kehti, isi liye heap poora sorted nahi hota.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-011",
+    "topic": "Stacks",
+    "question": "What is the value of the postfix expression 6 2 3 + * 4 - ?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "11",
+      "14",
+      "26",
+      "8"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "2 + 3 = 5, then 6 × 5 = 30, then 30 - 4 = 26. The value 11 comes from reading it as 6 × 2 + 3 - 4, but in postfix each operator uses the two values just before it.",
+    "explanationUr": "2 + 3 = 5, phir 6 × 5 = 30, phir 30 - 4 = 26. 11 tab aata hai jab isay 6 × 2 + 3 - 4 parha jaye, lekin postfix mein har operator apne se pehle wali do values use karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-012",
+    "topic": "Hashing",
+    "question": "A hash table of size 7 uses h(k) = k mod 7 with linear probing. The keys 10, 17, 24 and 3 are inserted in this order. At which index is the key 3 stored?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "3",
+      "4",
+      "6",
+      "5"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "All four keys hash to 3. The keys 10, 17 and 24 take the indexes 3, 4 and 5, so key 3 goes to 6. Index 3 is its home position, but it is already full.",
+    "explanationUr": "Chaaron keys ka hash 3 hai. 10, 17 aur 24 indexes 3, 4 aur 5 le lete hain, is liye key 3 index 6 par jati hai. Index 3 us ki asal jagah hai, lekin woh pehle se bhari hui hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-013",
+    "topic": "Heaps",
+    "question": "A max-heap is stored as [50, 30, 40, 10, 20]. What is the array after 45 is inserted?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "[50, 30, 40, 10, 20, 45]",
+      "[50, 30, 45, 10, 20, 40]",
+      "[50, 45, 40, 30, 20, 10]",
+      "[50, 45, 40, 10, 20, 30]"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "45 is placed at the end, where its parent is 40. As 45 is larger, they swap, and then 45 is below 50, so it stops. Leaving 45 at the end would break the heap property.",
+    "explanationUr": "45 aakhir mein rakha jata hai, jahan us ka parent 40 hai. 45 bara hai, is liye dono swap hote hain, aur phir 45, 50 ke neeche aa kar ruk jata hai. 45 ko aakhir mein chhorne se heap property toot jati hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-014",
+    "topic": "Trees",
+    "question": "A binary search tree is built from the keys 50, 30, 70, 60 and 80. If 50 is deleted and replaced by its inorder successor, which key becomes the root?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "60",
+      "70",
+      "30",
+      "80"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The inorder successor is the smallest key in the right subtree, which holds 70, 60 and 80, so it is 60. The key 70 is the right child, but 60 is smaller and must stay on its left side.",
+    "explanationUr": "Inorder successor right subtree ki sab se choti key hoti hai. Right subtree mein 70, 60 aur 80 hain, is liye yeh 60 hai. 70 right child hai, lekin 60 us se choti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-015",
+    "topic": "Graph traversal",
+    "question": "A graph has the edges P→Q, P→R, Q→S, R→S and R→T. What is the breadth-first order from P, visiting neighbours in alphabetical order?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "P, Q, S, R, T",
+      "P, R, T, S, Q",
+      "P, S, T, Q, R",
+      "P, Q, R, S, T"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Breadth-first search visits P, then its neighbours Q and R, and then the nodes two steps away, S and T. The order P, Q, S, R, T is depth-first, which follows Q down to S before it visits R.",
+    "explanationUr": "Breadth-first search pehle P, phir us ke neighbours Q aur R, aur phir do steps door S aur T visit karta hai. P, Q, S, R, T depth-first order hai, jo R se pehle Q ke raste S tak jata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-016",
+    "topic": "Stacks",
+    "question": "What is the output of this Python program?",
+    "code": "stack = []\nstack.append(1)\nstack.append(2)\nstack.pop()\nstack.append(3)\nstack.append(4)\nstack.pop()\nprint(stack)",
+    "codeLanguage": "Python",
+    "options": [
+      "[1, 2]",
+      "[3, 4]",
+      "[1, 4]",
+      "[1, 3]"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "After 1 and 2 are added, the first pop removes 2. Then 3 and 4 are added and the second pop removes 4, so 1 and 3 are left. The output [3, 4] would come from removing at the front, as a queue does.",
+    "explanationUr": "1 aur 2 add hone ke baad pehla pop 2 ko hatata hai. Phir 3 aur 4 add hote hain aur dosra pop 4 ko hatata hai, is liye 1 aur 3 bachte hain. [3, 4] tab aata jab front se remove hota, jaise queue mein.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-017",
+    "topic": "Dynamic arrays",
+    "question": "A dynamic array copies all its items when it is full, yet adding an item is O(1) on average. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Copying many items takes no real time",
+      "The array never becomes completely full",
+      "Doubling the size makes copies rare",
+      "New items are always put at the front"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "If the size doubles each time, n additions need fewer than 2n copies in total, so the average cost is constant. One particular addition can still be slow, because copying does take time.",
+    "explanationUr": "Agar size har dafa double ho to n additions mein total 2n se kam copies hoti hain, is liye average cost constant hai. Koi aik addition phir bhi slow ho sakti hai, kyun ke copying mein time lagta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-018",
+    "topic": "Trees",
+    "question": "The keys 1 to 1000 are inserted in increasing order into a plain binary search tree. A search then needs up to 1000 steps. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Every key is stored in the root node",
+      "Every node has only a right child",
+      "The tree has become perfectly balanced",
+      "The search visits both sides each time"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Each new key is larger than all the others, so it goes to the right and the tree becomes a chain. A balanced tree of 1000 keys would need only about 10 steps.",
+    "explanationUr": "Har nayi key pichli sab keys se bari hoti hai, is liye right par jati hai aur tree aik chain ban jata hai. 1000 keys ke balanced tree mein sirf taqreeban 10 steps lagte.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-019",
+    "topic": "Linked lists",
+    "question": "This C code should free every node of a linked list. What is wrong with it?",
+    "code": "while (p != NULL) {\n    free(p);\n    p = p->next;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "It reads a node after it has been freed",
+      "It frees only the final node of the list",
+      "It never frees the first node of the list",
+      "It changes the data stored in each node"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "After free(p), the memory no longer belongs to the program, so reading p->next is undefined. The next pointer must be saved before the node is freed. The first node is freed, in the first step of the loop.",
+    "explanationUr": "free(p) ke baad memory program ki nahi rehti, is liye p->next read karna undefined hai. Next pointer ko free se pehle save karna chahiye. Pehla node loop ke pehle step mein hi free ho jata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-020",
+    "topic": "Linked lists",
+    "question": "What does this Python function return for a linked list with an odd number of nodes?",
+    "code": "def find(head):\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow",
+    "codeLanguage": "Python",
+    "options": [
+      "The middle node of the list",
+      "The final node of the list",
+      "The second node of the list",
+      "The first repeated node"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The fast pointer moves two nodes while the slow one moves one, so when fast reaches the end, slow is in the middle. The final node is where fast stops, but the function returns slow.",
+    "explanationUr": "fast pointer do nodes chalta hai jab ke slow aik, is liye jab fast end par pohanchta hai to slow middle mein hota hai. Final node par fast rukta hai, lekin function slow return karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-021",
+    "topic": "Hashing",
+    "question": "A hash table with chaining keeps 100 buckets while its keys grow from 50 to 50,000. Searches become slow. What is the reason?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The hash function has stopped working",
+      "The keys are now stored in sorted order",
+      "The table has too many empty buckets",
+      "Each bucket now holds a long chain"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "With 50,000 keys in 100 buckets, a chain has about 500 keys, and each search may walk through it. A larger table with rehashing solves this. The hash function still works; there are simply too few buckets.",
+    "explanationUr": "100 buckets mein 50,000 keys hon to aik chain mein taqreeban 500 keys hoti hain, aur har search ko us mein se guzarna parta hai. Bari table aur rehashing se masla hal hota hai. Hash function theek hai, sirf buckets kam hain.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-022",
+    "topic": "Tries",
+    "question": "A phone must suggest names from 100,000 contacts as the user types the first letters. Which structure fits best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Stack",
+      "Hash table of full names",
+      "Trie",
+      "Max-heap of the names"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "In a trie, all names with the same beginning are under one node, so the matches are found by following the typed letters. A hash table is very fast for a complete name, but it cannot find names by their first letters.",
+    "explanationUr": "Trie mein same shuruaat wale sab names aik node ke neeche hote hain, is liye typed letters follow karne se matches mil jate hain. Hash table poore naam ke liye bohat tez hai, lekin pehle letters se names nahi dhoond sakti.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-023",
+    "topic": "Stacks",
+    "question": "A browser needs Back and Forward buttons. Which structure is the most natural choice?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "One queue of all the visited pages",
+      "Two stacks, one for each direction",
+      "One hash table of the page titles",
+      "A binary heap ordered by page size"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Back takes the most recent page from one stack and puts the present page on the other, and Forward does the opposite. A queue would return the oldest page first, which is not what Back should do.",
+    "explanationUr": "Back aik stack se sab se recent page leta hai aur mojooda page dosre stack par rakhta hai, aur Forward is ka ulta karta hai. Queue sab se purana page pehle deti, jo Back ka kaam nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-024",
+    "topic": "Caching",
+    "question": "A cache must find an item quickly and also remove the least recently used item quickly. Which combination is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Sorted array with a binary search",
+      "Hash table with a doubly linked list",
+      "Two stacks that share the same items",
+      "Binary search tree ordered by the key"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Hard",
+    "explanationEn": "The hash table finds an item in O(1) on average, and the linked list moves or removes it in O(1). A sorted array finds items fairly fast, but changing the order of use needs many shifts.",
+    "explanationUr": "Hash table average O(1) mein item dhoondti hai, aur linked list usay O(1) mein move ya remove karti hai. Sorted array mein search theek hai, lekin use ka order badalne ke liye bohat si shifts chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "data-structures-025",
+    "topic": "Choosing structures",
+    "question": "A shop often adds products and often asks for all products priced between two values. Which structure suits both tasks?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Balanced binary search tree on price",
+      "Hash table that uses price as the key",
+      "Unsorted array of all the products",
+      "Stack with the newest product on top"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A balanced tree adds a product in O(log n) and lists a price range in order. A hash table adds quickly too, but it keeps no order, so a range needs a check of every product.",
+    "explanationUr": "Balanced tree O(log n) mein product add karta hai aur price range ko order mein list karta hai. Hash table mein bhi add tez hai, lekin us mein order nahi hota, is liye range ke liye har product check karna parta hai.",
+    "reviewed": false
   }
 ]

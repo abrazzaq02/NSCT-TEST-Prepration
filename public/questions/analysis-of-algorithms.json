@@ -93,5 +93,385 @@
     "explanationEn": "Bellman-Ford relaxes every edge repeatedly, so it gives correct results with negative weights. Dijkstra's algorithm is faster, but it assumes that a finished vertex can never get a shorter path, and a negative edge can break this.",
     "explanationUr": "Bellman-Ford har edge ko baar baar relax karta hai, is liye negative weights ke sath bhi sahi result deta hai. Dijkstra's algorithm tez hai, lekin woh maan leta hai ke finish hone wale vertex ka is se chota path nahi mil sakta, aur negative edge is baat ko tor sakti hai.",
     "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-006",
+    "topic": "Asymptotic notation",
+    "question": "What does it mean that an algorithm's worst-case time is O(n²)?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Its time is exactly n² seconds for every input",
+      "Its time grows no faster than a multiple of n²",
+      "Its time is always slower than an O(n) method",
+      "Its time can never be smaller than n² steps"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Big O gives an upper bound on growth for large n, and it ignores constant factors. It does not give seconds, and the algorithm may take fewer steps on some inputs.",
+    "explanationUr": "Big O bari n ke liye growth ki upper bound deta hai aur constant factors ko ignore karta hai. Yeh seconds nahi batata, aur kuch inputs par algorithm kam steps le sakta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-007",
+    "topic": "Dynamic programming",
+    "question": "Which property makes dynamic programming better than plain divide and conquer?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The same subproblems appear again and again",
+      "The input is always given in a sorted order",
+      "The problem can be solved in just one step",
+      "The subproblems have nothing in common at all"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Dynamic programming stores each answer once and uses it again, so it helps when subproblems overlap. If they are independent, as in merge sort, there is nothing to reuse.",
+    "explanationUr": "Dynamic programming har jawab aik dafa store kar ke dobara use karti hai, is liye tab faida deti hai jab subproblems overlap hon. Agar woh independent hon, jaise merge sort mein, to reuse ke liye kuch nahi hota.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-008",
+    "topic": "Complexity classes",
+    "question": "What does it mean that a problem is in the class NP?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A given solution can be checked in polynomial time",
+      "No computer will ever be able to solve the problem",
+      "Every solution of it must take exponential time",
+      "The problem can be solved only by a random guess"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "For problems in NP, a proposed answer can be checked quickly. NP does not mean non-polynomial: every problem in P is also in NP, and those can be solved quickly.",
+    "explanationUr": "NP ke problems mein diye gaye jawab ko tezi se check kiya ja sakta hai. NP ka matlab non-polynomial nahi: P ka har problem NP mein bhi hai, aur woh tezi se solve ho jate hain.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-009",
+    "topic": "Sorting",
+    "question": "When does quicksort with the first element as pivot take O(n²) time?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "When the array has an odd length",
+      "When the array fits in the memory",
+      "When the pivots divide it in half",
+      "When the array is already sorted"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "In a sorted array, the first element is the smallest, so each step removes only one item. If the pivots divide the array in half, the time is O(n log n), which is the best case.",
+    "explanationUr": "Sorted array mein pehla element sab se chota hota hai, is liye har step mein sirf aik item kam hota hai. Agar pivot array ko aadha aadha kare to time O(n log n) hota hai, jo best case hai.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-010",
+    "topic": "Searching",
+    "question": "Why does binary search need a sorted array?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The items must be numbers and not any other type",
+      "The array must have a length that is a power of 2",
+      "One comparison must rule out half of the items",
+      "The search must compare every item at least once"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "If the middle item is too small, sorted order guarantees that everything before it is also too small. Any type with an order works, and any length is allowed.",
+    "explanationUr": "Agar middle item chota ho to sorted order guarantee deta hai ke us se pehle wale sab bhi chote hain. Har type jis mein order ho chal jati hai, aur length koi bhi ho sakti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-011",
+    "topic": "Loop analysis",
+    "question": "What is the time complexity of this C code in terms of n?",
+    "code": "for (int i = 1; i <= n; i *= 3)\n    total += i;",
+    "codeLanguage": "C",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The variable i becomes 1, 3, 9, 27 and so on, so the loop runs about log₃ n times. It would be O(n) if a fixed number were added to i at each step.",
+    "explanationUr": "i ki value 1, 3, 9, 27 hoti jati hai, is liye loop taqreeban log₃ n dafa chalta hai. O(n) tab hota jab har step mein i mein fixed number add hota.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-012",
+    "topic": "Recurrences",
+    "question": "What is the tight bound for the recurrence T(n) = 4T(n/2) + n?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Θ(n log n)",
+      "Θ(n²)",
+      "Θ(n)",
+      "Θ(n² log n)"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "By the master theorem, n raised to log₂ 4 is n², which grows faster than n, so T(n) = Θ(n²). The bound Θ(n log n) belongs to 2T(n/2) + n.",
+    "explanationUr": "Master theorem ke mutabiq n ki power log₂ 4, yani n², n se tez grow karta hai, is liye T(n) = Θ(n²). Θ(n log n), 2T(n/2) + n ka jawab hai.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-013",
+    "topic": "Searching",
+    "question": "At most how many comparisons with array items does binary search need in a sorted array of 1000 items, if each step makes one three-way comparison?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "10",
+      "1000",
+      "500",
+      "32"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "Each step leaves at most half of the items, and 2¹⁰ = 1024 is the first power of 2 above 1000, so 10 steps are enough. The value 500 would be the average for a linear search.",
+    "explanationUr": "Har step ke baad zyada se zyada aadhe items bachte hain, aur 2¹⁰ = 1024 pehli power hai jo 1000 se bari hai, is liye 10 steps kaafi hain. 500 linear search ka average hota.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-014",
+    "topic": "Dynamic programming",
+    "question": "What is the length of the longest common subsequence of ABCBDAB and BDCABA?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Hard",
+    "explanationEn": "One longest common subsequence is BCBA, with 4 letters. The letters must keep their order but need not be next to each other. No common subsequence of 5 letters exists.",
+    "explanationUr": "Aik longest common subsequence BCBA hai, jis mein 4 letters hain. Letters ka order same rehna chahiye lekin sath sath hona zaroori nahi. 5 letters ki koi common subsequence nahi hai.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-015",
+    "topic": "Dynamic programming",
+    "question": "A bag holds 5 kg. The items are A (2 kg, value 3), B (3 kg, value 4), C (4 kg, value 5) and D (5 kg, value 6). Each item is taken whole or not at all. What is the best value?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "6",
+      "8",
+      "7",
+      "5"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "A and B weigh 5 kg together and have the value 7. Item D alone also fills the bag but gives only 6. A value of 8 would need A and C, which weigh 6 kg.",
+    "explanationUr": "A aur B ka mila kar wazan 5 kg aur value 7 hai. Akela D bhi bag bhar deta hai lekin value sirf 6 hai. 8 ke liye A aur C chahiye, jin ka wazan 6 kg hai.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-016",
+    "topic": "Graph algorithms",
+    "question": "A graph has the edges AB (1), BC (2), AC (3), CD (4) and BD (5). What is the total weight of its minimum spanning tree?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "6",
+      "8",
+      "7",
+      "15"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Kruskal's method takes AB (1) and BC (2), skips AC because it makes a cycle, and takes CD (4), for a total of 7. A total of 6 comes from taking the three smallest edges, which leaves D unconnected.",
+    "explanationUr": "Kruskal AB (1) aur BC (2) leta hai, AC ko skip karta hai kyun ke cycle banti hai, aur CD (4) leta hai, total 7. 6 tab aata hai jab teen sab se choti edges le lein, lekin phir D connect nahi hota.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-017",
+    "topic": "Loop analysis",
+    "question": "What is the time complexity of this C code in terms of n?",
+    "code": "int j = 0;\nfor (int i = 0; i < n; i++)\n    while (j < n && a[j] < b[i])\n        j++;",
+    "codeLanguage": "C",
+    "options": [
+      "O(n²)",
+      "O(n)",
+      "O(n log n)",
+      "O(log n)"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The variable j is never set back to 0, so it increases at most n times in the whole run, and the total is O(n). Two nested loops do not always mean O(n²).",
+    "explanationUr": "j kabhi wapas 0 nahi hota, is liye poore run mein zyada se zyada n dafa barhta hai, aur total O(n) hai. Do nested loops ka matlab hamesha O(n²) nahi hota.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-018",
+    "topic": "Measuring algorithms",
+    "question": "A program takes 2 seconds for 10,000 items, 8 seconds for 20,000 and 32 seconds for 40,000. Which growth does this suggest?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Quadratic",
+      "Linear",
+      "Logarithmic",
+      "Cubic"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Each time the input doubles, the time becomes 4 times larger, which matches n². Linear growth would double the time, and cubic growth would make it 8 times larger.",
+    "explanationUr": "Har dafa input double hone par time 4 guna ho jata hai, jo n² se match karta hai. Linear growth mein time double hota, aur cubic growth mein 8 guna.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-019",
+    "topic": "Graph algorithms",
+    "question": "Dijkstra's algorithm gives a wrong distance on a road graph where one edge has the weight -5. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The algorithm works only when a graph is a tree",
+      "The graph must have the same weight on all edges",
+      "The algorithm always ignores the smallest edge",
+      "A finished node may later get a shorter path"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Dijkstra's algorithm treats a node's distance as final when it is taken from the queue. A negative edge can make a later path shorter, which breaks this idea.",
+    "explanationUr": "Dijkstra node ko queue se nikalte waqt us ka distance final samajhta hai. Negative edge baad wale path ko chota bana sakti hai, jis se yeh idea toot jata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-020",
+    "topic": "Space complexity",
+    "question": "How much extra memory do the calls of this Python function need for a list of n items, if the list itself is not counted?",
+    "code": "def total(a, i=0):\n    if i == len(a):\n        return 0\n    return a[i] + total(a, i + 1)",
+    "codeLanguage": "Python",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n²)",
+      "O(n)"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Each call waits for the next one, so n calls are on the stack at the same time. A simple loop would do the same work with O(1) extra memory.",
+    "explanationUr": "Har call agli call ka wait karti hai, is liye stack par aik waqt mein n calls hoti hain. Simple loop yehi kaam O(1) extra memory mein kar deta.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-021",
+    "topic": "Greedy algorithms",
+    "question": "Meetings are given as (start, end): (1, 9), (2, 3), (4, 5) and (6, 7). A greedy method that always takes the earliest start selects only one. Which rule selects three?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Take the longest meeting first",
+      "Take the latest end first",
+      "Take the earliest end first",
+      "Take them in the given order"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Taking the earliest end leaves the most time for the rest, and it selects (2, 3), (4, 5) and (6, 7). Taking the longest meeting or the latest end first selects (1, 9), which blocks all the others.",
+    "explanationUr": "Earliest end lene se baqi ke liye sab se zyada time bachta hai, aur (2, 3), (4, 5) aur (6, 7) select hoti hain. Longest meeting ya latest end pehle lene se (1, 9) aati hai, jo baqi sab ko block kar deti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-022",
+    "topic": "Sorting",
+    "question": "A list of a million exam marks, all whole numbers from 0 to 100, must be sorted. Which method is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Insertion sort",
+      "Counting sort",
+      "Selection sort",
+      "Bubble sort"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "There are only 101 possible values, so counting sort finishes in O(n + 101) time. The other three compare items and take O(n²) time on average.",
+    "explanationUr": "Sirf 101 values mumkin hain, is liye counting sort O(n + 101) time mein kaam karti hai. Baqi teeno items compare karti hain aur average O(n²) time leti hain.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-023",
+    "topic": "Sorting",
+    "question": "A file of 200 GB must be sorted on a computer with 16 GB of memory. Which approach is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "External merge sort with sorted runs",
+      "Heapsort on the file loaded in memory",
+      "Quicksort with a randomly chosen pivot",
+      "Insertion sort of the lines on the disk"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "External merge sort sorts parts that fit in memory, writes them out and then merges them while reading in order. Heapsort and quicksort expect all the data in memory, and insertion sort would take far too long.",
+    "explanationUr": "External merge sort memory mein aane wale hisse sort kar ke likhti hai, phir unhein order mein read karte hue merge karti hai. Heapsort aur quicksort ko sara data memory mein chahiye, aur insertion sort bohat zyada time leti.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-024",
+    "topic": "NP-complete problems",
+    "question": "A manager asks for an exact and fast algorithm for a large problem that is known to be NP-complete. What is the best advice?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Use an approximation or a good heuristic",
+      "Promise a polynomial method by next month",
+      "Say that no answer of any kind is possible",
+      "Buy a computer that is two times as fast"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Hard",
+    "explanationEn": "No fast exact algorithm is known for such problems, but near-best answers can often be found quickly. A computer that is twice as fast allows only slightly larger inputs when the time grows exponentially.",
+    "explanationUr": "Aise problems ke liye koi fast exact algorithm maloom nahi, lekin best ke qareeb jawab aksar jaldi mil jate hain. Time exponential barhta ho to double tez computer sirf thora sa bara input sambhal sakta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "analysis-of-algorithms-025",
+    "topic": "Choosing algorithms",
+    "question": "An app checks thousands of times per second whether a username exists in a list that rarely changes. Which method is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Scan the whole list for every check",
+      "Sort the whole list before every check",
+      "Compare the name with a random item",
+      "Look the name up in a hash set"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A hash set answers in O(1) time on average, and building it once is cheap for a list that rarely changes. Sorting before every check would repeat the same O(n log n) work for no reason.",
+    "explanationUr": "Hash set average O(1) time mein jawab deta hai, aur kam change hone wali list ke liye usay aik dafa banana sasta hai. Har check se pehle sort karna wohi O(n log n) kaam bila wajah dohrata hai.",
+    "reviewed": false
   }
 ]
