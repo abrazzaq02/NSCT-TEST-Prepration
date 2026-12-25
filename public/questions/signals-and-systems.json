@@ -1,0 +1,97 @@
+[
+  {
+    "id": "signals-and-systems-001",
+    "topic": "Sampling",
+    "question": "What happens when a signal is sampled at less than twice its highest frequency?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "High frequencies appear as false low ones",
+      "The signal becomes louder at all frequencies",
+      "The samples contain only the lowest frequency",
+      "The signal changes from digital to analogue"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "This effect is called aliasing: after sampling, the high frequencies cannot be told apart from lower ones. The other frequencies are still present, so the samples do not contain only the lowest one.",
+    "explanationUr": "Is effect ko aliasing kehte hain: sampling ke baad high frequencies ko lower frequencies se alag nahi kiya ja sakta. Baqi frequencies bhi mojood rehti hain, is liye samples mein sirf sab se low frequency nahi hoti.",
+    "reviewed": false
+  },
+  {
+    "id": "signals-and-systems-002",
+    "topic": "Sampling",
+    "question": "A signal is the sum of a 100 Hz cosine and a 250 Hz cosine. What is its Nyquist rate?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "200 Hz",
+      "250 Hz",
+      "700 Hz",
+      "500 Hz"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "The Nyquist rate is twice the highest frequency: 2 × 250 = 500 Hz. The value 700 Hz comes from doubling the sum of the frequencies, but only the highest one matters.",
+    "explanationUr": "Nyquist rate highest frequency ka do guna hota hai: 2 × 250 = 500 Hz. 700 Hz tab aata hai jab frequencies ke sum ko double karein, lekin sirf highest frequency matter karti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "signals-and-systems-003",
+    "topic": "Convolution",
+    "question": "What is the convolution of the sequences [1, 2] and [1, 1, 1]?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "[1, 3, 3]",
+      "[2, 3, 3, 1]",
+      "[1, 3, 3, 2]",
+      "[1, 2, 2, 1]"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Adding [1, 1, 1, 0] and the shifted, doubled copy [0, 2, 2, 2] gives [1, 3, 3, 2]. The result must have 2 + 3 - 1 = 4 values, so [1, 3, 3] is too short. The sequence [2, 3, 3, 1] is the result in reverse.",
+    "explanationUr": "[1, 1, 1, 0] aur shifted double copy [0, 2, 2, 2] ko add karne se [1, 3, 3, 2] aata hai. Result mein 2 + 3 - 1 = 4 values honi chahiye, is liye [1, 3, 3] chota hai. [2, 3, 3, 1] result ka ulta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "signals-and-systems-004",
+    "topic": "System properties",
+    "question": "A system is defined by y(t) = x(t) + 2. Which statement about it is correct?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It is linear, as the output follows the input",
+      "It is not linear, as zero input gives 2",
+      "It is not causal, as it uses future input",
+      "It changes with time, as 2 is a constant"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "A linear system must give zero output for zero input, but this one gives 2. It looks linear because its graph is a straight line, but the line does not pass through the origin. It uses only the present input, so it is causal.",
+    "explanationUr": "Linear system ko zero input par zero output dena chahiye, lekin yeh 2 deta hai. Graph straight line hone ki wajah se yeh linear lagta hai, lekin line origin se nahi guzarti. Yeh sirf present input use karta hai, is liye causal hai.",
+    "reviewed": false
+  },
+  {
+    "id": "signals-and-systems-005",
+    "topic": "Filters",
+    "question": "A heart signal has useful content from 0.5 to 100 Hz, but 50 Hz noise from the mains covers it. Which filter is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A narrow notch filter at 50 Hz",
+      "A low-pass filter at 10 Hz",
+      "A high-pass filter at 100 Hz",
+      "A low-pass filter at 200 Hz"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A notch filter removes a narrow band around 50 Hz and keeps almost everything else. A low-pass filter at 10 Hz would also remove the noise, but it would destroy most of the useful signal.",
+    "explanationUr": "Notch filter 50 Hz ke aas paas ka chota sa band hatata hai aur baqi taqreeban sab kuch rakhta hai. 10 Hz ka low-pass filter bhi noise hata dega, lekin zyada tar useful signal bhi khatam kar dega.",
+    "reviewed": false
+  }
+]

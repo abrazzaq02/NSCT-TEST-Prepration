@@ -1,0 +1,97 @@
+[
+  {
+    "id": "software-requirement-engineering-001",
+    "topic": "Requirement types",
+    "question": "Which of these is a non-functional requirement for a university portal?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The portal lets a student register for a course",
+      "The portal recovers from a crash within 5 minutes",
+      "The portal prints a fee challan for each student",
+      "The portal sends an email when a result is ready"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Recovery time describes how well the system must work, so it is a quality requirement. Registering, printing and sending email describe what the system does, so they are functional requirements.",
+    "explanationUr": "Recovery time batata hai ke system ko kitna acha kaam karna chahiye, is liye yeh quality requirement hai. Register karna, print karna aur email bhejna batate hain ke system kya karta hai, is liye yeh functional requirements hain.",
+    "reviewed": false
+  },
+  {
+    "id": "software-requirement-engineering-002",
+    "topic": "User stories",
+    "question": "Which statement is a well-formed user story?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "As a student, I want a fee reminder so that I avoid a fine",
+      "The system shall keep all the fee records in a MySQL table",
+      "Add a fee reminder button at the top right of the home page",
+      "Fee reminders must be completed by the end of sprint two"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "A user story names the user, the need and the reason. The MySQL statement is a design decision, and the button statement describes a screen without saying who needs it or why.",
+    "explanationUr": "User story mein user, us ki zaroorat aur wajah hoti hai. MySQL wala statement design decision hai, aur button wala statement screen batata hai lekin yeh nahi batata ke kis ko aur kyun zaroorat hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-requirement-engineering-003",
+    "topic": "Elicitation",
+    "question": "Nurses use many unwritten shortcuts and find it hard to explain them. Which technique will discover these best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Sending an online survey to all nurses",
+      "Studying the websites of similar products",
+      "Holding a meeting with the hospital owners",
+      "Watching the nurses while they work"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Observation shows what people really do, including steps they do not think of mentioning. A survey can only collect what the nurses are able to describe, and here they find that difficult.",
+    "explanationUr": "Observation se pata chalta hai ke log asal mein kya karte hain, un steps samet jo woh batana bhool jate hain. Survey se sirf wohi milta hai jo nurses bayan kar saken, aur yahan unhein yahi mushkil hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-requirement-engineering-004",
+    "topic": "Requirement analysis",
+    "question": "One requirement says \"Login must need only one tap\". Another says \"Every login must use a password and an SMS code\". What is the main problem?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "They cannot be tested at all",
+      "They describe the same need",
+      "They cannot both be satisfied",
+      "They do not mention any user"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "A login with a password and a code needs more than one tap, so the two requirements conflict and must be discussed with stakeholders. Each one can be tested easily by itself, so testability is not the problem.",
+    "explanationUr": "Password aur code wala login aik tap mein nahi ho sakta, is liye dono requirements mein conflict hai aur stakeholders se baat karni chahiye. Har requirement alag se aaram se test ho sakti hai, is liye testability masla nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "software-requirement-engineering-005",
+    "topic": "Prioritization",
+    "question": "An online exam system must launch in 4 weeks. Which requirement should have the highest priority?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Students can change the page colours",
+      "Submitted answers are saved safely",
+      "Teachers can export marks as a chart",
+      "Students can share results with friends"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Easy",
+    "explanationEn": "Without safely saved answers the exam has no value, so this is a must-have. Exporting marks as a chart is useful for teachers, but it can be added after launch without harming the exam.",
+    "explanationUr": "Agar answers safely save na hon to exam ka koi faida nahi, is liye yeh must-have hai. Marks ko chart mein export karna teachers ke liye useful hai, lekin launch ke baad bhi add ho sakta hai.",
+    "reviewed": false
+  }
+]

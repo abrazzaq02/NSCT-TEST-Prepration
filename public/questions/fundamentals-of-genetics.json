@@ -1,0 +1,97 @@
+[
+  {
+    "id": "fundamentals-of-genetics-001",
+    "topic": "Inheritance",
+    "question": "How can two healthy parents have a child with a recessive genetic disease?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The disease allele is dominant in each parent",
+      "The child received no alleles from the father",
+      "Both parents carry one hidden copy of the allele",
+      "The healthy allele turns recessive in children"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Each parent has one normal and one disease allele, so both are healthy carriers. A child who receives the disease allele from both is affected. If the allele were dominant, a parent with it would normally be ill too.",
+    "explanationUr": "Har parent ke paas aik normal aur aik disease allele hota hai, is liye dono healthy carriers hain. Jis bachay ko dono se disease allele mile woh affected hota hai. Agar allele dominant hota to jis parent mein hota woh bhi aam tor par beemar hota.",
+    "reviewed": false
+  },
+  {
+    "id": "fundamentals-of-genetics-002",
+    "topic": "Dihybrid cross",
+    "question": "Two AaBb parents have a child, and the two genes assort independently. What is the probability that the child is aabb?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "1/4",
+      "1/16",
+      "3/16",
+      "9/16"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The chance of aa is 1/4 and the chance of bb is 1/4, so together it is 1/4 × 1/4 = 1/16. The value 9/16 is the chance of showing both dominant traits.",
+    "explanationUr": "aa ka chance 1/4 hai aur bb ka bhi 1/4, is liye dono ka sath chance 1/4 × 1/4 = 1/16 hai. 9/16 dono dominant traits dikhane ka chance hai.",
+    "reviewed": false
+  },
+  {
+    "id": "fundamentals-of-genetics-003",
+    "topic": "Transcription",
+    "question": "A DNA template strand reads 3'-TACGGA-5'. What is the mRNA made from it?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "5'-AUGCCU-3'",
+      "5'-ATGCCT-3'",
+      "5'-UACGGA-3'",
+      "5'-UCCGUA-3'"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "mRNA is complementary to the template and runs in the opposite direction, so TACGGA gives AUGCCU. ATGCCT has the right order but uses T, while RNA uses U.",
+    "explanationUr": "mRNA template ka complement hota hai aur ulti direction mein chalta hai, is liye TACGGA se AUGCCU banta hai. ATGCCT ka order theek hai lekin us mein T hai, jab ke RNA mein U hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "fundamentals-of-genetics-004",
+    "topic": "Sex-linked inheritance",
+    "question": "Red-green colour blindness is recessive and X-linked. A colour-blind mother and a father with normal vision have children. What is expected?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "All daughters affected, all sons healthy",
+      "Half the sons affected, no daughter a carrier",
+      "No child affected, as the father is healthy",
+      "All sons affected, all daughters carriers"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Every son gets his only X from the mother, so he is affected. Every daughter gets one affected X from the mother and one normal X from the father, so she is a carrier. The father's normal X never goes to a son.",
+    "explanationUr": "Har bete ko apna wahid X maa se milta hai, is liye woh affected hota hai. Har beti ko aik affected X maa se aur aik normal X baap se milta hai, is liye woh carrier hoti hai. Baap ka normal X kabhi bete ko nahi jata.",
+    "reviewed": false
+  },
+  {
+    "id": "fundamentals-of-genetics-005",
+    "topic": "Mutations",
+    "question": "Which mutation is most likely to destroy the function of a protein?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "One base changed so that the amino acid is the same",
+      "Three bases deleted just before the final stop codon",
+      "One base deleted near the start of the coding region",
+      "One base changed in the middle of a long intron"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Deleting one base shifts the reading frame, so nearly every amino acid after it changes. Deleting three bases near the end removes about one amino acid and keeps the frame, so the protein may still work.",
+    "explanationUr": "Aik base delete hone se reading frame shift ho jata hai, is liye us ke baad taqreeban har amino acid badal jata hai. Aakhir ke qareeb teen bases delete hone se taqreeban aik amino acid kam hota hai aur frame wahi rehta hai, is liye protein phir bhi kaam kar sakta hai.",
+    "reviewed": false
+  }
+]

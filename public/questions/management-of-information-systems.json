@@ -1,0 +1,97 @@
+[
+  {
+    "id": "management-of-information-systems-001",
+    "topic": "Information needs",
+    "question": "Which information does a chief executive usually need most from an information system?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Every receipt from today's sales",
+      "The login time of each clerk",
+      "The shelf number of every item",
+      "Summaries of long-term trends"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Senior managers make long-term, strategic decisions, so they need summaries, trends and outside information. Individual receipts are needed at the operational level, for example to correct a customer's bill.",
+    "explanationUr": "Senior managers long-term, strategic decisions lete hain, is liye unhein summaries, trends aur bahar ki information chahiye. Individual receipts operational level par kaam aati hain, jaise kisi customer ka bill theek karna.",
+    "reviewed": false
+  },
+  {
+    "id": "management-of-information-systems-002",
+    "topic": "System types",
+    "question": "A manager wants to test how profit would change if prices rose by 5%. Which type of system fits best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Transaction processing system",
+      "Office email system",
+      "Decision support system",
+      "Employee attendance system"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "A decision support system lets a manager change assumptions in a model and compare results. A transaction processing system records daily sales. It supplies the data for the model but does not explore what-if questions.",
+    "explanationUr": "Decision support system mein manager model ke assumptions badal kar results compare kar sakta hai. Transaction processing system rozana ki sales record karta hai. Woh model ko data deta hai, lekin what-if sawal explore nahi karta.",
+    "reviewed": false
+  },
+  {
+    "id": "management-of-information-systems-003",
+    "topic": "Performance measures",
+    "question": "An online shop had 5,000 visitors and 150 orders last week, each from a different visitor. What was its conversion rate?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "0.3%",
+      "3%",
+      "30%",
+      "33%"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "Conversion rate = 150 / 5,000 = 0.03, which is 3%. The value 33 comes from 5,000 / 150, which is the number of visitors for each order and not a percentage.",
+    "explanationUr": "Conversion rate = 150 / 5,000 = 0.03, yaani 3%. 33 tab aata hai jab 5,000 / 150 karein, jo har order par visitors ki tadaad hai, percentage nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "management-of-information-systems-004",
+    "topic": "Data consistency",
+    "question": "For March, the sales team reports Rs 9 million and the finance team Rs 7 million. Sales counts orders placed, and finance counts payments received. What is the real problem?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "They define a sale in different ways",
+      "One team must be hiding some orders",
+      "The database cannot add large numbers",
+      "The month of March has too many days"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Both numbers can be correct, because they measure different things. The company needs one agreed definition, or two clearly named figures. The different counting methods explain the gap, so there is no reason to accuse a team.",
+    "explanationUr": "Dono numbers sahi ho sakte hain, kyun ke woh alag cheezein measure karte hain. Company ko aik agreed definition chahiye, ya do figures jin ke naam clear hon. Counting ka farq gap ki wajah bata deta hai, is liye kisi team par ilzam ki zaroorat nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "management-of-information-systems-005",
+    "topic": "Dashboards",
+    "question": "Store managers ignore a new dashboard that shows 60 figures. Which change is most likely to make it useful?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Add more charts so nothing is left out",
+      "Email the same 60 figures twice a day",
+      "Let only the head office see the dashboard",
+      "Show a few figures tied to their decisions"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "People use information that helps them act, such as stock that will run out tomorrow. Adding charts makes the overload worse. Emailing the same figures more often repeats the problem without solving it.",
+    "explanationUr": "Log wohi information use karte hain jo unhein kuch karne mein madad de, jaise kaun sa stock kal khatam hoga. Zyada charts se overload aur barhta hai. Wohi figures baar baar email karne se masla sirf repeat hota hai, hal nahi hota.",
+    "reviewed": false
+  }
+]

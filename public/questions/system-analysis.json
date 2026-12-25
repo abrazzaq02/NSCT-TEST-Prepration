@@ -1,0 +1,97 @@
+[
+  {
+    "id": "system-analysis-001",
+    "topic": "Data flow diagrams",
+    "question": "What does a data flow diagram mainly show?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The exact time when each process will start",
+      "How data moves between processes and stores",
+      "How classes inherit methods from each other",
+      "The cost of building each part of the system"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A data flow diagram shows processes, data stores, outside entities and the data moving between them. It does not show timing or order; a sequence or activity diagram is better for that.",
+    "explanationUr": "Data flow diagram processes, data stores, external entities aur un ke darmiyan data ka flow dikhata hai. Yeh timing ya order nahi dikhata, us ke liye sequence ya activity diagram behtar hai.",
+    "reviewed": false
+  },
+  {
+    "id": "system-analysis-002",
+    "topic": "Economic feasibility",
+    "question": "A system costs Rs 600,000 to build. It saves Rs 250,000 a year and costs Rs 50,000 a year to run. What is its payback period?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "3 years",
+      "2.4 years",
+      "2 years",
+      "12 years"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The net saving is 250,000 - 50,000 = 200,000 a year, so payback takes 600,000 / 200,000 = 3 years. The value 2.4 years forgets the yearly running cost.",
+    "explanationUr": "Net saving 250,000 - 50,000 = 200,000 saalana hai, is liye payback 600,000 / 200,000 = 3 saal hai. 2.4 saal mein yearly running cost ko bhula diya gaya hai.",
+    "reviewed": false
+  },
+  {
+    "id": "system-analysis-003",
+    "topic": "Feasibility study",
+    "question": "A new system is affordable and technically possible, but the staff will not be able or willing to use it. Which kind of feasibility fails?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Technical",
+      "Economic",
+      "Legal",
+      "Operational"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "Operational feasibility asks whether the system will work in the organisation with its people and procedures. Technical feasibility asks whether it can be built with the available technology, and here that is possible.",
+    "explanationUr": "Operational feasibility poochti hai ke kya system organisation mein us ke logon aur procedures ke sath chalega. Technical feasibility poochti hai ke kya mojood technology se yeh ban sakta hai, aur yahan yeh mumkin hai.",
+    "reviewed": false
+  },
+  {
+    "id": "system-analysis-004",
+    "topic": "Data flow diagrams",
+    "question": "In a data flow diagram, the process \"Check fee\" receives two data flows but sends none out. What does this suggest?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The process should be a data store",
+      "The two inputs must be the same data",
+      "An output flow has been left out",
+      "The process has been drawn correctly"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "A process must transform its input into some output, so one without output is an error known as a black hole. A data store only holds data and does no checking, so changing the process into a store would be wrong.",
+    "explanationUr": "Process ko input se koi output banana hota hai, is liye baghair output wala process aik error hai jisay black hole kehte hain. Data store sirf data rakhta hai, check nahi karta, is liye process ko store banana ghalat hoga.",
+    "reviewed": false
+  },
+  {
+    "id": "system-analysis-005",
+    "topic": "System changeover",
+    "question": "A hospital pharmacy is replacing its system, and a failure could harm patients. Which changeover method is the safest?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Switch everything to the new system in one night",
+      "Run the old and new systems together for a time",
+      "Remove the old system before staff are trained",
+      "Switch in the busiest week to test it fully"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "With parallel running, results can be compared and the old system is ready if the new one fails. It costs extra work, but the risk justifies it. A switch in one night is cheaper but leaves nothing to fall back on.",
+    "explanationUr": "Parallel running mein results compare ho sakte hain aur naya system fail ho to purana tayyar hota hai. Is mein extra kaam lagta hai, lekin risk ki wajah se yeh munasib hai. Aik raat mein switch sasta hai, lekin wapsi ka koi rasta nahi hota.",
+    "reviewed": false
+  }
+]

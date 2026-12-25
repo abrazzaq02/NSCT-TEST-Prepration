@@ -1,0 +1,97 @@
+[
+  {
+    "id": "evolutionary-biology-001",
+    "topic": "Natural selection",
+    "question": "After years of antibiotic use, most bacteria in a hospital are resistant. What explains this best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Resistant bacteria survived and multiplied",
+      "Bacteria chose to become resistant in time",
+      "The antibiotic told bacteria how to mutate",
+      "Each bacterium slowly got used to the drug"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Some bacteria already carried or gained resistance by chance, and the antibiotic killed the others, so resistant ones left more offspring. Populations evolve; a single bacterium does not adapt its genes because it needs to.",
+    "explanationUr": "Kuch bacteria mein resistance chance se pehle se thi ya aa gayi, aur antibiotic ne baqi ko maar diya, is liye resistant bacteria ki nasal zyada barhi. Evolution population mein hoti hai, aik bacterium zaroorat ki wajah se apne genes nahi badalta.",
+    "reviewed": false
+  },
+  {
+    "id": "evolutionary-biology-002",
+    "topic": "Hardy-Weinberg",
+    "question": "In a population in Hardy-Weinberg equilibrium, 16% of people show a recessive trait. What percentage are heterozygous?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "24%",
+      "36%",
+      "84%",
+      "48%"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Hard",
+    "explanationEn": "q² = 0.16, so q = 0.4 and p = 0.6. Heterozygous people are 2pq = 2 × 0.6 × 0.4 = 0.48. The value 24% forgets the 2, and 36% is p², the homozygous dominant group.",
+    "explanationUr": "q² = 0.16 hai, is liye q = 0.4 aur p = 0.6. Heterozygous log 2pq = 2 × 0.6 × 0.4 = 0.48 hain. 24% mein 2 bhool gaye hain, aur 36% p² hai, yaani homozygous dominant group.",
+    "reviewed": false
+  },
+  {
+    "id": "evolutionary-biology-003",
+    "topic": "Convergent evolution",
+    "question": "Bird wings and insect wings do the same job, but they have different structures and origins. What does this illustrate?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Divergent evolution",
+      "Genetic drift",
+      "Convergent evolution",
+      "Gene flow"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Unrelated groups faced a similar challenge and evolved similar solutions separately. Divergent evolution is the opposite: related species become different, like the human arm and the whale flipper.",
+    "explanationUr": "Alag groups ko aik jaisa challenge mila aur unhon ne alag alag milte julte solutions evolve kiye. Divergent evolution is ka ulta hai: related species mukhtalif ho jati hain, jaise insaan ka bazu aur whale ka flipper.",
+    "reviewed": false
+  },
+  {
+    "id": "evolutionary-biology-004",
+    "topic": "Phylogenetic trees",
+    "question": "Species P and Q separated 5 million years ago. Their shared line separated from species R 12 million years ago. Which conclusion is correct?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "P is the direct ancestor of the species Q",
+      "P and Q are closer relatives than P and R",
+      "Q and R share the most recent ancestor",
+      "R is older than both P and Q as a species"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Relationship depends on how recent the common ancestor is: 5 million years for P and Q, but 12 million for either of them and R. The tree shows living relatives, so it does not say that P is the ancestor of Q.",
+    "explanationUr": "Rishta is par depend karta hai ke common ancestor kitna recent hai: P aur Q ka 5 million saal pehle, lekin R ke sath in dono ka 12 million saal pehle. Tree relatives dikhata hai, is liye yeh nahi kehta ke P, Q ka ancestor hai.",
+    "reviewed": false
+  },
+  {
+    "id": "evolutionary-biology-005",
+    "topic": "Genetic drift",
+    "question": "A storm kills most lizards on a small island, and one gene variant disappears. Which evidence best supports genetic drift and not natural selection?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Survival did not depend on the variant",
+      "Carriers of the variant were slower to hide",
+      "The variant had helped lizards find food",
+      "Lizards without the variant had more young"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Hard",
+    "explanationEn": "Drift is a change by chance, so survivors must not have been favoured because of the variant. If carriers were slower to hide, the variant itself would have reduced survival, and that would be selection.",
+    "explanationUr": "Drift chance se hone wala change hai, is liye survivors ko variant ki wajah se faida nahi hona chahiye. Agar variant wale lizards chhupne mein slow hote to variant khud survival kam karta, aur yeh selection hota.",
+    "reviewed": false
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "id": "intro-to-bioinformatics-and-computational-biology-001",
+    "topic": "Database search",
+    "question": "A BLAST search returns a match with a very small E-value. What does this mean?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The two sequences share very few letters",
+      "The match is unlikely to be due to chance",
+      "The search has failed and must be repeated",
+      "The two genes have exactly the same length"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "The E-value is the number of matches this good that we would expect by chance in a database of that size, so a small one is strong evidence. It says nothing directly about equal length.",
+    "explanationUr": "E-value batata hai ke itne bare database mein itne ache matches chance se kitne mil sakte hain, is liye choti value strong evidence hai. Yeh length barabar hone ke baare mein seedha kuch nahi batati.",
+    "reviewed": false
+  },
+  {
+    "id": "intro-to-bioinformatics-and-computational-biology-002",
+    "topic": "Sequence analysis",
+    "question": "What is the output of this Python program?",
+    "code": "seq = \"ATGCGCTA\"\ngc = seq.count(\"G\") + seq.count(\"C\")\nprint(gc / len(seq) * 100)",
+    "codeLanguage": "Python",
+    "options": [
+      "50.0",
+      "25.0",
+      "4.0",
+      "0.5"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "The sequence has 8 letters, of which 2 are G and 2 are C, so the GC content is 4 / 8 × 100 = 50.0. The value 0.5 leaves out the multiplication by 100.",
+    "explanationUr": "Sequence mein 8 letters hain, jin mein 2 G aur 2 C hain, is liye GC content 4 / 8 × 100 = 50.0 hai. 0.5 mein 100 se multiply nahi kiya gaya.",
+    "reviewed": false
+  },
+  {
+    "id": "intro-to-bioinformatics-and-computational-biology-003",
+    "topic": "DNA sequences",
+    "question": "What is the reverse complement of the DNA sequence ATTGC, with both written from 5' to 3'?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "TAACG",
+      "CGTTA",
+      "GCAAU",
+      "GCAAT"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The complement of ATTGC is TAACG, and reading it backwards gives GCAAT. TAACG is only the complement, and CGTTA is only the reverse. GCAAU contains U, which belongs to RNA.",
+    "explanationUr": "ATTGC ka complement TAACG hai, aur usay ulta parhne se GCAAT aata hai. TAACG sirf complement hai, aur CGTTA sirf reverse. GCAAU mein U hai, jo RNA mein hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "intro-to-bioinformatics-and-computational-biology-004",
+    "topic": "Sequence alignment",
+    "question": "Two proteins of 900 amino acids share only one similar region of 80. A global alignment gives a poor score, but a local alignment gives a good one. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Global alignment ignores all the matches",
+      "Local alignment works only for short DNA",
+      "Global alignment must align the full lengths",
+      "Local alignment never uses any gap penalty"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Global alignment matches the sequences from end to end, so the 820 unrelated positions lower the score. Local alignment reports only the best matching region. Local alignment also uses gap penalties and works for proteins.",
+    "explanationUr": "Global alignment sequences ko shuru se aakhir tak align karta hai, is liye 820 unrelated positions score ko gira deti hain. Local alignment sirf best matching region batata hai. Local alignment bhi gap penalty use karta hai aur proteins par chalta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "intro-to-bioinformatics-and-computational-biology-005",
+    "topic": "Statistics",
+    "question": "A study tests 20,000 genes separately and calls every gene with p < 0.05 important. Which change improves it most?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Report the genes that look most interesting",
+      "Correct the p-values for multiple testing",
+      "Remove the samples that do not fit the idea",
+      "Raise the limit to p < 0.10 to find more genes"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Hard",
+    "explanationEn": "Even if no gene mattered, about 20,000 × 0.05 = 1,000 genes would pass by chance. A correction such as the false discovery rate controls this. Raising the limit to 0.10 would double these false results.",
+    "explanationUr": "Agar koi gene bhi important na ho, tab bhi taqreeban 20,000 × 0.05 = 1,000 genes chance se pass ho jayenge. False discovery rate jaisi correction isay control karti hai. Limit ko 0.10 karne se yeh ghalat results do guna ho jayenge.",
+    "reviewed": false
+  }
+]

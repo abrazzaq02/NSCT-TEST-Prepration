@@ -1,0 +1,97 @@
+[
+  {
+    "id": "computer-architecture-001",
+    "topic": "Cache memory",
+    "question": "A loop reads an array from start to end. Why does the cache make this so fast?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "All the elements are kept in the CPU registers",
+      "Nearby elements are loaded together in one block",
+      "The loop never needs to use the main memory",
+      "The CPU guesses the value of each new element"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "When one element is read, the cache loads the whole block around it, so the next few reads are hits. This is spatial locality. The array still comes from main memory the first time, so main memory is not avoided completely.",
+    "explanationUr": "Jab aik element read hota hai to cache us ke aas paas ka poora block load kar leta hai, is liye agle kuch reads hit hote hain. Isay spatial locality kehte hain. Array pehli dafa main memory se hi aata hai, is liye main memory ka use bilkul khatam nahi hota.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-architecture-002",
+    "topic": "Cache performance",
+    "question": "A cache has a hit time of 2 ns, a miss rate of 5% and a miss penalty of 100 ns. What is the average memory access time?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "7 ns",
+      "5 ns",
+      "12 ns",
+      "102 ns"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Average time = hit time + miss rate × miss penalty = 2 + 0.05 × 100 = 7 ns. The value 5 ns leaves out the hit time, and 102 ns is the time of a single miss.",
+    "explanationUr": "Average time = hit time + miss rate × miss penalty = 2 + 0.05 × 100 = 7 ns. 5 ns mein hit time shamil nahi, aur 102 ns sirf aik miss ka time hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-architecture-003",
+    "topic": "Pipelining",
+    "question": "An ideal 5-stage pipeline runs 100 instructions with no stalls. How many clock cycles does it need?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "500",
+      "100",
+      "105",
+      "104"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The first instruction takes 5 cycles, and each of the other 99 finishes one cycle later: 5 + 99 = 104. The value 500 is the time without a pipeline, when each instruction waits for the previous one to finish.",
+    "explanationUr": "Pehli instruction 5 cycles leti hai, aur baqi 99 mein se har aik us ke aik cycle baad finish hoti hai: 5 + 99 = 104. 500 cycles baghair pipeline ke lagte hain, jab har instruction pichli ke khatam hone ka wait karti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-architecture-004",
+    "topic": "Memory access patterns",
+    "question": "This C code runs much slower than a version that swaps the two loops. What is the main reason?",
+    "code": "static int a[4000][4000];\n\nlong total(void) {\n    long sum = 0;\n    for (int col = 0; col < 4000; col++)\n        for (int row = 0; row < 4000; row++)\n            sum += a[row][col];\n    return sum;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "The column loop performs more additions",
+      "The compiler checks the bounds of columns",
+      "Each step jumps to a different cache block",
+      "The sum needs more bits when columns go first"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "C stores a 2D array row by row, so moving down a column jumps 4000 numbers each time and causes many cache misses. The number of additions is exactly the same in both versions.",
+    "explanationUr": "C mein 2D array row by row store hota hai, is liye column mein neeche jane se har dafa 4000 numbers ka jump hota hai aur bohat se cache misses aate hain. Additions ki tadaad dono versions mein bilkul same hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-architecture-005",
+    "topic": "CPU performance",
+    "question": "Two machines run the same program with the same instruction count. Machine A has a 2 GHz clock and a CPI of 2. Machine B has a 3 GHz clock and a CPI of 4. Which is the better choice for speed?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Machine B, as its clock rate is much higher",
+      "Machine A, as it takes less time per instruction",
+      "Machine B, as a higher CPI does more work",
+      "Either one, as both take the same total time"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Time per instruction = CPI ÷ clock rate. A needs 2 ÷ 2 GHz = 1 ns, while B needs 4 ÷ 3 GHz ≈ 1.33 ns. Clock rate alone is misleading, because B uses more cycles for each instruction.",
+    "explanationUr": "Time per instruction = CPI ÷ clock rate. A ko 2 ÷ 2 GHz = 1 ns chahiye, jab ke B ko 4 ÷ 3 GHz ≈ 1.33 ns. Sirf clock rate dekhna dhoka de sakta hai, kyun ke B har instruction par zyada cycles leta hai.",
+    "reviewed": false
+  }
+]
