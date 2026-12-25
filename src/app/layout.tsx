@@ -26,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <footer className="border-t border-sage/60 px-4 py-6 text-center text-sm text-ink">
           <p>Independent practice platform. Not affiliated with or endorsed by HEC.</p>
+          <p className="mt-2 font-semibold text-olive-dark">Developed By Raza</p>
         </footer>
       </body>
     </html>
