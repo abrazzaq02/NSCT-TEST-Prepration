@@ -5,13 +5,13 @@ import { Empty, Loading } from "@/components/Notice";
 import { ResumeCard } from "@/components/ResumeCard";
 import { ScoreTrend } from "@/components/ScoreTrend";
 import { StartTest } from "@/components/StartTest";
-import { courseName, EXAM, getProgramme, getStudentCourses } from "@/config/exam";
+import { bandFor, courseName, EXAM, getProgramme, getStudentCourses } from "@/config/exam";
 import { daysUntilTest, formatDay, studyStreak } from "@/lib/dates";
 import { MODE_NAMES, percent } from "@/lib/modes";
 import { courseProgress, coverage, MIN_ANSWERS, type CourseProgress } from "@/lib/progress";
 import { write } from "@/lib/storage";
 import { suggestNext } from "@/lib/suggest";
-import type { HistoryEntry, QuestionStat, Student } from "@/lib/types";
+import type { HistoryEntry, PartBAttempt, QuestionStat, Student } from "@/lib/types";
 import { useStored } from "@/lib/useStored";
 
 const RECENT = 5;
@@ -20,7 +20,8 @@ export function DashboardPanel() {
   const student = useStored("student");
   const stats = useStored("stats");
   const history = useStored("history");
-  if (student === undefined || stats === undefined || history === undefined) return <Loading />;
+  const partB = useStored("partB");
+  if (student === undefined || stats === undefined || history === undefined || partB === undefined) return <Loading />;
   if (student === null) {
     return (
       <Empty
@@ -31,12 +32,12 @@ export function DashboardPanel() {
       />
     );
   }
-  return <Dashboard student={student} stats={stats ?? {}} history={history ?? []} />;
+  return <Dashboard student={student} stats={stats ?? {}} history={history ?? []} partB={partB ?? []} />;
 }
 
-type Props = { student: Student; stats: Record<string, QuestionStat>; history: HistoryEntry[] };
+type Props = { student: Student; stats: Record<string, QuestionStat>; history: HistoryEntry[]; partB: PartBAttempt[] };
 
-function Dashboard({ student, stats, history }: Props) {
+function Dashboard({ student, stats, history, partB }: Props) {
   const attempt = useStored("attempt");
   const days = daysUntilTest();
   return (
@@ -57,8 +58,15 @@ function Dashboard({ student, stats, history }: Props) {
       {history.length === 0 ? (
         !attempt && <NewStudent programmeId={student.programmeId} />
       ) : (
-        <Progress programmeId={student.programmeId} stats={stats} history={history} hideNext={Boolean(attempt)} />
+        <Progress
+          programmeId={student.programmeId}
+          stats={stats}
+          history={history}
+          partB={partB}
+          hideNext={Boolean(attempt)}
+        />
       )}
+      <PartB attempts={partB} />
     </div>
   );
 }
@@ -86,16 +94,17 @@ type ProgressProps = {
   programmeId: string;
   stats: Record<string, QuestionStat>;
   history: HistoryEntry[];
+  partB: PartBAttempt[];
   hideNext: boolean;
 };
 
-function Progress({ programmeId, stats, history, hideNext }: ProgressProps) {
+function Progress({ programmeId, stats, history, partB, hideNext }: ProgressProps) {
   const slugs = getStudentCourses(programmeId).map((course) => course.slug);
   const courses = courseProgress(stats, slugs);
   const answered = courses.reduce((sum, course) => sum + course.answered, 0);
   const correct = courses.reduce((sum, course) => sum + course.correct, 0);
   const { attempted, remaining } = coverage(stats, slugs);
-  const streak = studyStreak(history.map((entry) => entry.date));
+  const streak = studyStreak([...history, ...partB].map((entry) => entry.date));
   const mocks = history.filter((entry) => entry.mode === "mock");
   const next = suggestNext(programmeId, stats, history);
 
@@ -188,6 +197,40 @@ function Courses({ courses }: { courses: CourseProgress[] }) {
           );
         })}
       </ul>
+    </section>
+  );
+}
+
+/** Always separate from Part A scores. */
+function PartB({ attempts }: { attempts: PartBAttempt[] }) {
+  return (
+    <section className="card space-y-3" aria-labelledby="part-b-heading">
+      <h2 id="part-b-heading" className="text-xl font-bold text-olive-dark">
+        Part B prompt writing
+      </h2>
+      {attempts.length === 0 ? (
+        <p>You have not finished a prompt yet.</p>
+      ) : (
+        <>
+          <p className="text-sm">Self-assessed, not an HEC score.</p>
+          <ul className="divide-y divide-sage/50">
+            {attempts
+              .slice(-RECENT)
+              .reverse()
+              .map((entry) => (
+                <li key={entry.id} className="flex justify-between gap-4 py-2">
+                  <span>{formatDay(entry.date)}</span>
+                  <span className="font-semibold">
+                    {entry.total}/{EXAM.partB.marks} · {bandFor(entry.total)}
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </>
+      )}
+      <Link href="/prompt-writing" className="btn btn-secondary">
+        {attempts.length === 0 ? "Try Part B" : "Open Part B"}
+      </Link>
     </section>
   );
 }

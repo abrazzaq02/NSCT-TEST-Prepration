@@ -107,6 +107,14 @@ const CHECKS: Record<StorageKey, Check> = {
       total: isCount,
     }),
   ),
+  draft: shape({
+    id: isString,
+    scenarioId: isString,
+    text: isString,
+    startedAt: isCount,
+    submittedAt: (value) => value === null || isCount(value),
+    ticked: listOf(isString),
+  }),
   language: oneOf(["en", "ur"]),
   viewing: isString,
 };

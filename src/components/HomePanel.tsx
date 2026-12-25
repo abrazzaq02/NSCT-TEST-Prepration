@@ -56,6 +56,7 @@ function Greeting({ student }: { student: Student }) {
   const domain = getDomainCourses(student.programmeId);
   const days = daysUntilTest();
   const history = useStored("history");
+  const draft = useStored("draft");
   return (
     <div className="space-y-6">
       <div className="space-y-1">
@@ -74,6 +75,9 @@ function Greeting({ student }: { student: Student }) {
       <div className="flex flex-wrap gap-2">
         <Link href="/practice" className="btn btn-primary">
           Choose a practice test
+        </Link>
+        <Link href="/prompt-writing" className="btn btn-secondary">
+          {draft ? "Resume prompt writing (Part B)" : "Prompt writing (Part B)"}
         </Link>
         {history && history.length > 0 && (
           <Link href="/dashboard" className="btn btn-secondary">

@@ -39,6 +39,79 @@ export const EXAM = {
   },
 };
 
+export type CriterionCode = "C1" | "C2" | "C3" | "C4" | "C5";
+
+/** Part B self-marking. Each ticked line is worth POINTS_PER_CHECK marks. */
+export const POINTS_PER_CHECK = 5;
+export const RUBRIC: { code: CriterionCode; name: string; marks: number; checks: string[] }[] = [
+  {
+    code: "C1",
+    name: "Knowledge application and abstraction",
+    marks: 20,
+    checks: [
+      "I used correct computing ideas that fit this problem.",
+      "I kept the important facts and left out the unimportant ones.",
+      "I broke the problem into clear parts.",
+      "I explained how the facts affect the solution, not only listed them.",
+    ],
+  },
+  {
+    code: "C2",
+    name: "Problem identification and formulation",
+    marks: 25,
+    checks: [
+      "I stated the exact problem in one or two sentences.",
+      "I named the inputs and the outputs.",
+      "I included the main constraints from the scenario.",
+      "I pointed out information that is missing.",
+      "I stated assumptions, or asked the AI to label its assumptions.",
+    ],
+  },
+  {
+    code: "C3",
+    name: "Design and evaluation",
+    marks: 25,
+    checks: [
+      "I asked for two or more approaches to be compared.",
+      "I gave reasons or criteria for choosing between them.",
+      "I asked for a simple baseline or the present method as a comparison.",
+      "I named measures of success that suit this problem.",
+      "I said how the solution should be tested before full use.",
+    ],
+  },
+  {
+    code: "C4",
+    name: "Tools, techniques and limitations",
+    marks: 20,
+    checks: [
+      "I named suitable tools or techniques.",
+      "The solution fits the people, budget and equipment available.",
+      "I asked about limits, risks or what happens when something fails.",
+      "I covered privacy, safety or fairness where it matters.",
+    ],
+  },
+  {
+    code: "C5",
+    name: "Prompt craft and verifiability",
+    marks: 10,
+    checks: [
+      "My prompt is well organised and says what form the answer should take.",
+      "I asked for something I can use to check the answer, such as a worked example.",
+    ],
+  },
+];
+
+const BANDS = [
+  { from: 80, name: "Distinguished" },
+  { from: 65, name: "Proficient" },
+  { from: 50, name: "Competent" },
+  { from: 0, name: "Not yet competent" },
+];
+
+export function bandFor(total: number): string {
+  return BANDS.find((band) => total >= band.from)?.name ?? BANDS[BANDS.length - 1].name;
+}
+
 export const CORE_COURSES: Course[] = [
   { slug: "programming-fundamentals", name: "Programming Fundamentals" },
   { slug: "object-oriented-programming", name: "Object Oriented Programming" },
