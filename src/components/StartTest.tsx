@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Confirm } from "@/components/Confirm";
-import { startTest, type TestSetup } from "@/lib/attempt";
+import { isExpired, startTest, type TestSetup } from "@/lib/attempt";
 import { read } from "@/lib/storage";
 
 type Props = {
@@ -50,7 +50,11 @@ export function StartTest({ programmeId, setup, label, description, className = 
         className={`btn ${className} disabled:cursor-not-allowed disabled:opacity-60`}
         aria-label={description}
         disabled={disabled || state === "starting"}
-        onClick={() => (read("attempt") ? setState("asking") : start())}
+        onClick={() => {
+          const unfinished = read("attempt");
+          if (unfinished && !isExpired(unfinished)) setState("asking");
+          else start();
+        }}
       >
         {state === "starting" ? "Starting…" : label}
       </button>

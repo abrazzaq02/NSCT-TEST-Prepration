@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/", label: "Home" },
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/practice", label: "Practice" },
   { href: "/settings", label: "Settings" },
 ];
@@ -18,7 +19,7 @@ export function SiteHeader() {
           NSCT Prep
         </Link>
         <nav aria-label="Main">
-          <ul className="flex flex-wrap sm:gap-1">
+          <ul className="flex flex-wrap sm:gap-1 max-sm:-mx-2">
             {LINKS.map(({ href, label }) => {
               const current = pathname === href;
               return (
@@ -26,7 +27,7 @@ export function SiteHeader() {
                   <Link
                     href={href}
                     aria-current={current ? "page" : undefined}
-                    className={`flex min-h-11 items-center rounded-lg px-2.5 focus-visible:outline-card ${
+                    className={`flex min-h-11 items-center rounded-lg px-2 focus-visible:outline-card ${
                       current ? "bg-card font-semibold text-olive-dark" : "hover:underline"
                     }`}
                   >

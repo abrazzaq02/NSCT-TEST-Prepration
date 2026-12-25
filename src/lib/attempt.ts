@@ -1,12 +1,30 @@
-import { getStudentCourses, isCore, type Level } from "@/config/exam";
+import { EXAM, getStudentCourses, isCore, type Level } from "@/config/exam";
 import { questionCount } from "@/lib/manifest";
+import { buildMock } from "@/lib/mock";
 import { mistakeIds, weakCourses } from "@/lib/progress";
 import { loadQuestions, type QuestionMap } from "@/lib/questions";
 import { pickQuestions, toAttemptQuestions } from "@/lib/select";
 import { read, write } from "@/lib/storage";
-import type { CurrentAttempt, HistoryEntry, Mode, QuestionStat, Score } from "@/lib/types";
+import type {
+  AttemptQuestion,
+  CurrentAttempt,
+  HistoryEntry,
+  Mode,
+  QuestionStat,
+  Score,
+} from "@/lib/types";
 
-export type TestSetup = {
+/** When a timed test ends, in milliseconds since 1970. Null for untimed tests. */
+export function endTime(attempt: CurrentAttempt): number | null {
+  return attempt.timeAllowedSeconds === null ? null : attempt.startedAt + attempt.timeAllowedSeconds * 1000;
+}
+
+export function isExpired(attempt: CurrentAttempt, now: number = Date.now()): boolean {
+  const end = endTime(attempt);
+  return end !== null && now >= end;
+}
+
+export type PracticeSetup = {
   mode: Exclude<Mode, "mock">;
   /** Only for course practice. */
   course?: string;
@@ -14,22 +32,60 @@ export type TestSetup = {
   feedback: CurrentAttempt["feedback"];
 };
 
+export type TestSetup = PracticeSetup | { mode: "mock" };
+
 export type StartResult = { ok: true } | { ok: false; error: string };
+
+const LOAD_ERROR = "The questions could not be loaded. Check your connection and try again.";
 
 /** Creates and saves a new test. Replaces any unfinished one. */
 export async function startTest(programmeId: string, setup: TestSetup): Promise<StartResult> {
+  try {
+    // A test whose time has ended is scored, never thrown away.
+    await submitIfExpired();
+    const result = await (setup.mode === "mock" ? chooseMock(programmeId) : choosePractice(programmeId, setup));
+    if (!Array.isArray(result)) return { ok: false, error: result.error };
+    const mock = setup.mode === "mock";
+    write("attempt", {
+      // Not crypto.randomUUID, which is missing on plain http pages.
+      id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`,
+      mode: setup.mode,
+      programmeId,
+      feedback: mock ? "end" : setup.feedback,
+      questions: result,
+      startedAt: Date.now(),
+      timeAllowedSeconds: mock ? EXAM.partA.minutes * 60 : null,
+      activeSeconds: 0,
+      position: 0,
+    });
+    return { ok: true };
+  } catch {
+    return { ok: false, error: LOAD_ERROR };
+  }
+}
+
+type Chosen = AttemptQuestion[] | { error: string };
+
+function loadCourses(slugs: string[]): Promise<QuestionMap> {
+  return loadQuestions(slugs.filter((slug) => questionCount(slug) > 0));
+}
+
+async function chooseMock(programmeId: string): Promise<Chosen> {
+  const bank = await loadCourses(getStudentCourses(programmeId).map((course) => course.slug));
+  return (
+    buildMock(programmeId, [...bank.values()], read("stats") ?? {}) ?? {
+      error: "Some courses do not have enough questions for a mock.",
+    }
+  );
+}
+
+async function choosePractice(programmeId: string, setup: PracticeSetup): Promise<Chosen> {
   const stats = read("stats") ?? {};
   let slugs = getStudentCourses(programmeId).map((course) => course.slug);
   if (setup.mode === "course") slugs = slugs.filter((slug) => slug === setup.course);
   if (setup.mode === "weak") slugs = weakCourses(stats, slugs);
 
-  let bank: QuestionMap;
-  try {
-    bank = await loadQuestions(slugs.filter((slug) => questionCount(slug) > 0));
-  } catch {
-    return { ok: false, error: "The questions could not be loaded. Check your connection and try again." };
-  }
-
+  const bank = await loadCourses(slugs);
   let candidates = [...bank.values()];
   if (setup.mode === "mistakes") {
     const mistakes = new Set(mistakeIds(stats, slugs));
@@ -38,22 +94,7 @@ export async function startTest(programmeId: string, setup: TestSetup): Promise<
   if (setup.mode === "new") candidates = candidates.filter((question) => !stats[question.id]);
 
   const questions = toAttemptQuestions(pickQuestions(candidates, setup.size, stats));
-  if (questions.length === 0) {
-    return { ok: false, error: "There are no questions for this choice right now." };
-  }
-  write("attempt", {
-    // Not crypto.randomUUID, which is missing on plain http pages.
-    id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`,
-    mode: setup.mode,
-    programmeId,
-    feedback: setup.feedback,
-    questions,
-    startedAt: Date.now(),
-    timeAllowedSeconds: null,
-    activeSeconds: 0,
-    position: 0,
-  });
-  return { ok: true };
+  return questions.length > 0 ? questions : { error: "There are no questions for this choice right now." };
 }
 
 const addTo = (score: Score | undefined, correct: boolean): Score => ({
@@ -90,7 +131,12 @@ export function scoreAttempt(attempt: CurrentAttempt, bank: QuestionMap, now: nu
     domain,
     courses,
     levels,
-    timeUsedSeconds: Math.round(attempt.activeSeconds),
+    // The clock of a timed test never stops, even when the page is closed.
+    timeUsedSeconds: Math.max(
+      Math.round(attempt.timeAllowedSeconds === null ? attempt.activeSeconds : (now - attempt.startedAt) / 1000),
+      0,
+    ),
+    timedOut: isExpired(attempt, now),
     questions: attempt.questions,
   };
 }
@@ -123,9 +169,17 @@ export function submitTest(attemptId: string, bank: QuestionMap): void {
   if (!attempt || attempt.id !== attemptId) return;
   const history = read("history") ?? [];
   if (!history.some((entry) => entry.id === attempt.id)) {
-    const now = Date.now();
+    const now = Math.min(Date.now(), endTime(attempt) ?? Infinity);
     write("stats", updateStats(read("stats") ?? {}, attempt, bank, now));
     write("history", [...history, scoreAttempt(attempt, bank, now)]);
   }
   write("attempt", null);
+  write("viewing", null);
+}
+
+/** Scores the saved test if its time ended while the site was closed. */
+export async function submitIfExpired(): Promise<void> {
+  const attempt = read("attempt");
+  if (!attempt || !isExpired(attempt)) return;
+  submitTest(attempt.id, await loadCourses([...new Set(attempt.questions.map((item) => item.course))]));
 }
