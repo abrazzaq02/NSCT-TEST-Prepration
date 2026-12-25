@@ -1,0 +1,97 @@
+[
+  {
+    "id": "software-construction-and-development-001",
+    "topic": "Refactoring",
+    "question": "What must stay the same when a developer refactors a module?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The number of classes in the code",
+      "The names of its private methods",
+      "The length of every source file",
+      "The behaviour that its users can see"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Refactoring improves the internal structure while the external behaviour stays the same. Classes and private methods may be split, renamed or removed, because nothing outside the module depends on them.",
+    "explanationUr": "Refactoring internal structure ko behtar karti hai jab ke external behaviour same rehta hai. Classes aur private methods split, rename ya remove ho sakte hain, kyun ke module ke bahar koi cheez un par depend nahi karti.",
+    "reviewed": false
+  },
+  {
+    "id": "software-construction-and-development-002",
+    "topic": "Object equality",
+    "question": "What is the output of this Java program?",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String a = new String(\"hi\");\n        String b = new String(\"hi\");\n        System.out.print((a == b) + \" \" + a.equals(b));\n    }\n}",
+    "codeLanguage": "Java",
+    "options": [
+      "true true",
+      "true false",
+      "false true",
+      "false false"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "The == operator compares references, and new creates two separate objects, so it gives false. The equals() method of String compares the characters, so it gives true. The output true true would need both variables to refer to one object.",
+    "explanationUr": "== operator references compare karta hai, aur new do alag objects banata hai, is liye false aata hai. String ka equals() method characters compare karta hai, is liye true aata hai. true true tab aata jab dono variables aik hi object ko refer karte.",
+    "reviewed": false
+  },
+  {
+    "id": "software-construction-and-development-003",
+    "topic": "Common coding errors",
+    "question": "What is the output of this Python program?",
+    "code": "def add(item, items=[]):\n    items.append(item)\n    return items\n\nadd(1)\nprint(add(2))",
+    "codeLanguage": "Python",
+    "options": [
+      "[2]",
+      "[1, 2]",
+      "[1]",
+      "[2, 1]"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Python creates the default list once, when the function is defined, so both calls share it. The first call leaves 1 in the list and the second adds 2. The output [2] would be right if a new list were made for each call.",
+    "explanationUr": "Python default list sirf aik dafa banata hai, jab function define hota hai, is liye dono calls usi ko share karti hain. Pehli call list mein 1 chhor jati hai aur dosri 2 add karti hai. [2] tab aata jab har call par nayi list banti.",
+    "reviewed": false
+  },
+  {
+    "id": "software-construction-and-development-004",
+    "topic": "Design improvement",
+    "question": "The same switch on payment type appears in six classes, so each new type needs six edits. Which change solves this best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Create one class for each payment type",
+      "Copy the new case into a shared comment",
+      "Move all six classes into one large file",
+      "Store the payment type in a global variable"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "With one class per type behind a common interface, a new type needs only one new class, and the switches disappear. Moving everything into one file puts the copies closer together, but there are still six of them.",
+    "explanationUr": "Common interface ke sath har type ki aik class ho to naye type ke liye sirf aik nayi class chahiye, aur switches khatam ho jate hain. Sab kuch aik file mein dalne se copies qareeb aa jati hain, lekin phir bhi chhe hi rehti hain.",
+    "reviewed": false
+  },
+  {
+    "id": "software-construction-and-development-005",
+    "topic": "Version control",
+    "question": "A team of 8 developers merges their work once a month and loses days to conflicts. Which practice will help the most?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Let one person merge at the project's end",
+      "Give each developer a separate repository",
+      "Stop all coding for a week before a merge",
+      "Merge small tested changes every day"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Small daily merges keep the differences small, and automated tests find problems while the change is still fresh. Separate repositories would only hide the conflicts and make the final merge even larger.",
+    "explanationUr": "Rozana chote merges se farq chota rehta hai, aur automated tests masle ko foran pakar lete hain jab change abhi taza hota hai. Separate repositories conflicts ko sirf chhupati hain aur aakhri merge ko mazeed bara bana deti hain.",
+    "reviewed": false
+  }
+]

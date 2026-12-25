@@ -1,0 +1,97 @@
+[
+  {
+    "id": "web-technologies-001",
+    "topic": "HTTP",
+    "question": "Why does a website need something like a session cookie to keep a user logged in?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "HTTP does not link one request to the next",
+      "HTTP cannot send any text to the server",
+      "Browsers delete each page after it loads",
+      "Servers accept only one request per user"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "HTTP is stateless, so each request arrives without memory of earlier ones. The cookie sends an identifier each time, so the server can recognise the user. A server accepts many requests from one user.",
+    "explanationUr": "HTTP stateless hai, is liye har request pichli requests ki yaad ke baghair aati hai. Cookie har dafa aik identifier bhejti hai, jis se server user ko pehchan leta hai. Server aik user ki bohat si requests accept karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "web-technologies-002",
+    "topic": "HTTP status codes",
+    "question": "A logged-in student opens a page that only admins may use. Which status code should the server return?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "401 Unauthorized",
+      "404 Not Found",
+      "500 Internal Server Error",
+      "403 Forbidden"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The server knows who the student is but refuses access, which is the meaning of 403. The code 401 is tempting, but it means that the user has not logged in or that the login is not valid.",
+    "explanationUr": "Server ko pata hai ke student kaun hai lekin access nahi deta, aur 403 ka yahi matlab hai. 401 theek lagta hai, lekin us ka matlab hai ke user ne login nahi kiya ya login valid nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "web-technologies-003",
+    "topic": "CSS",
+    "question": "A paragraph has the id main and the class note. The stylesheet makes all paragraphs red, the class note green and the id main blue. What colour is its text?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Green",
+      "Red",
+      "Blue",
+      "Black"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "An id selector is more specific than a class selector, and a class is more specific than an element name, so blue wins. The order of the rules matters only when their specificity is equal.",
+    "explanationUr": "Id selector class selector se zyada specific hota hai, aur class element name se zyada specific hoti hai, is liye blue jeet jata hai. Rules ka order sirf tab matter karta hai jab specificity barabar ho.",
+    "reviewed": false
+  },
+  {
+    "id": "web-technologies-004",
+    "topic": "Browser behaviour",
+    "question": "A web page stops reacting to clicks for 4 seconds while its JavaScript sorts a huge list. What explains this?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The server is sending the page too slowly",
+      "The sorting blocks the page's main thread",
+      "The browser has run out of session cookies",
+      "The stylesheet is loaded again on each click"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "JavaScript on a page normally runs on one main thread, which also handles clicks, so long work delays everything else. Moving the sort to a web worker helps. The page is already loaded, so a slow server does not explain it.",
+    "explanationUr": "Page par JavaScript aam tor par aik main thread par chalti hai, jo clicks bhi handle karta hai, is liye lamba kaam baqi sab ko rok deta hai. Sort ko web worker mein dalne se faida hota hai. Page pehle hi load ho chuka hai, is liye slow server wajah nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "web-technologies-005",
+    "topic": "Form validation",
+    "question": "Where should the data of an online admission form be validated?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "On the server, with extra checks in the browser",
+      "In the browser only, as this gives fast replies",
+      "In the database only, after the data is saved",
+      "Nowhere, if the website already uses HTTPS"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Anyone can skip browser checks by sending a request directly, so the server must always validate. Browser checks are a useful addition for quick feedback. HTTPS protects data on the way but does not check that it is correct.",
+    "explanationUr": "Koi bhi seedha request bhej kar browser checks ko skip kar sakta hai, is liye server ko hamesha validate karna chahiye. Browser checks foran feedback ke liye achi addition hain. HTTPS raste mein data protect karta hai, lekin yeh check nahi karta ke data sahi hai.",
+    "reviewed": false
+  }
+]

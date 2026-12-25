@@ -1,0 +1,97 @@
+[
+  {
+    "id": "digital-logic-design-001",
+    "topic": "Sequential circuits",
+    "question": "How does a sequential circuit differ from a combinational circuit?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Its output never depends on present inputs",
+      "It is built without using any logic gates",
+      "It can work only with a single input bit",
+      "Its output also depends on a stored state"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A sequential circuit has memory, such as flip-flops, so its output depends on past inputs as well. Its present inputs usually still matter. Flip-flops themselves are built from logic gates.",
+    "explanationUr": "Sequential circuit mein memory hoti hai, jaise flip-flops, is liye output pichle inputs par bhi depend karta hai. Present inputs ka asar aam tor par phir bhi hota hai. Flip-flops khud logic gates se bante hain.",
+    "reviewed": false
+  },
+  {
+    "id": "digital-logic-design-002",
+    "topic": "Boolean algebra",
+    "question": "What is the simplest form of A + A'B ?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "AB",
+      "A' + B",
+      "A + B",
+      "B"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "A + A'B = (A + A')(A + B) = A + B. The answer B is wrong, because the expression is also 1 when A = 1 and B = 0.",
+    "explanationUr": "A + A'B = (A + A')(A + B) = A + B. B ghalat jawab hai, kyun ke jab A = 1 aur B = 0 ho tab bhi expression 1 hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "digital-logic-design-003",
+    "topic": "Number systems",
+    "question": "What is the 8-bit two's complement form of -20?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "11101011",
+      "11101100",
+      "10010100",
+      "00010100"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "20 is 00010100. Inverting the bits gives 11101011, and adding 1 gives 11101100. The value 11101011 is only the one's complement, before adding 1.",
+    "explanationUr": "20 ka binary 00010100 hai. Bits ko invert karne se 11101011 aata hai, aur 1 add karne se 11101100. 11101011 sirf one's complement hai, jis mein abhi 1 add nahi hua.",
+    "reviewed": false
+  },
+  {
+    "id": "digital-logic-design-004",
+    "topic": "Arithmetic circuits",
+    "question": "In a 4-bit adder, each bit of B passes through an XOR gate with a control line M, and M is also the first carry-in. What does the circuit calculate when M = 1?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A minus B",
+      "A plus B",
+      "B minus A",
+      "A plus B plus 1"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "With M = 1, each XOR gate inverts its bit of B, and the carry-in adds 1. This gives A plus the two's complement of B, which is A minus B. A plus B plus 1 forgets that the XOR gates invert B.",
+    "explanationUr": "M = 1 par har XOR gate B ka bit invert karta hai, aur carry-in 1 add karta hai. Is se A plus B ka two's complement banta hai, yaani A minus B. A plus B plus 1 mein yeh bhool hai ke XOR gates B ko invert karte hain.",
+    "reviewed": false
+  },
+  {
+    "id": "digital-logic-design-005",
+    "topic": "Counters",
+    "question": "A 16-bit counter must run at a very high clock speed. Which type is the better choice?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Synchronous, as it needs no clock signal",
+      "Ripple, as its delays do not add together",
+      "Ripple, as every bit shares the same clock",
+      "Synchronous, as all bits change together"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "In a synchronous counter, all flip-flops share one clock, so the delay does not grow with each bit in a chain. In a ripple counter, each flip-flop triggers the next one, so 16 delays add up. The ripple counter is simpler, but slower.",
+    "explanationUr": "Synchronous counter mein sab flip-flops aik hi clock share karte hain, is liye delay chain ki tarah har bit ke sath nahi barhta. Ripple counter mein har flip-flop agle ko trigger karta hai, is liye 16 delays jama ho jate hain. Ripple counter simple hai lekin slow hai.",
+    "reviewed": false
+  }
+]

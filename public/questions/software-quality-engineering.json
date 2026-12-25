@@ -1,0 +1,97 @@
+[
+  {
+    "id": "software-quality-engineering-001",
+    "topic": "Verification and validation",
+    "question": "What does validation check, compared with verification?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "That the product meets the real needs of its users",
+      "That the source code follows the design document",
+      "That every function has at least one unit test",
+      "That each review meeting was properly recorded"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Validation asks whether we built the right product, while verification asks whether we built it according to its specification. Comparing code with the design document is therefore verification.",
+    "explanationUr": "Validation poochta hai ke kya humne sahi product banaya, jab ke verification poochta hai ke kya product specification ke mutabiq bana. Is liye code ko design document se compare karna verification hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-quality-engineering-002",
+    "topic": "Test coverage",
+    "question": "What is the smallest number of tests that gives 100% branch coverage of this C function?",
+    "code": "int score(int a, int b) {\n    int result = 0;\n    if (a > 0) result += 1;\n    if (b > 0) result += 2;\n    return result;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "1",
+      "4",
+      "3",
+      "2"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "One test with a and b both positive takes both true branches, and one with both zero takes both false branches. One test gives full statement coverage but misses the false branches. Four tests would be needed for full path coverage.",
+    "explanationUr": "Aik test jis mein a aur b dono positive hon, dono true branches leta hai, aur aik jis mein dono zero hon, dono false branches. Aik test se poori statement coverage milti hai lekin false branches reh jati hain. Chaar tests poori path coverage ke liye chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "software-quality-engineering-003",
+    "topic": "Quality metrics",
+    "question": "Testers find 45 defects in a program of 15,000 lines. What is its defect density?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "0.3 defects per KLOC",
+      "30 defects per KLOC",
+      "3 defects per KLOC",
+      "333 defects per KLOC"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "KLOC means one thousand lines of code, so the density is 45 / 15 = 3. The value 333 comes from dividing 15,000 lines by 45 defects, which gives lines per defect.",
+    "explanationUr": "KLOC ka matlab hai aik hazar lines of code, is liye density 45 / 15 = 3 hai. 333 tab aata hai jab 15,000 lines ko 45 defects se divide karein, jo lines per defect hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-quality-engineering-004",
+    "topic": "Root cause analysis",
+    "question": "60% of the defects found in system testing come from unclear requirements. Which action attacks the root cause?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Hire more testers for the final test phase",
+      "Review the requirements before design starts",
+      "Automate the tests of the user interface",
+      "Buy faster servers for the testing team"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Reviewing requirements early removes the source of these defects, when a correction is still cheap. More testers might find more of the defects, but they would still be created in the same way.",
+    "explanationUr": "Requirements ko shuru mein review karne se in defects ki jar khatam hoti hai, jab theek karna sasta hota hai. Zyada testers shayad zyada defects dhoond lein, lekin defects phir bhi usi tarah bante rahenge.",
+    "reviewed": false
+  },
+  {
+    "id": "software-quality-engineering-005",
+    "topic": "Test automation",
+    "question": "A team has time to automate only one group of tests. Which group should it choose?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Stable checks repeated in every release",
+      "One-time checks of a temporary screen",
+      "Checks of whether a design looks attractive",
+      "Checks of a screen that changes every day"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Automation pays back when the same stable test runs many times. A screen that changes every day needs constant repair of its scripts, so its automation can cost more than manual testing.",
+    "explanationUr": "Automation ka faida tab hota hai jab same stable test baar baar chale. Jo screen roz badalti hai us ke scripts ko baar baar theek karna parta hai, is liye us ki automation manual testing se bhi mehngi ho sakti hai.",
+    "reviewed": false
+  }
+]
