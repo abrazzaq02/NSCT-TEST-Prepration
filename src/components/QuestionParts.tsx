@@ -1,5 +1,6 @@
 "use client";
 
+import { reportUrl } from "@/lib/report";
 import { write } from "@/lib/storage";
 import type { AttemptQuestion, Language, Question } from "@/lib/types";
 import { useStored } from "@/lib/useStored";
@@ -100,6 +101,18 @@ export function Explanation({ question }: { question: Question }) {
           <span className="rounded-md border border-olive px-2 py-0.5 font-medium">Not yet reviewed</span>
         </p>
       )}
+      <div>
+        <a
+          href={reportUrl(question)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center font-semibold text-olive-dark underline underline-offset-4"
+        >
+          Report a mistake
+          <span className="sr-only"> in question {question.id} (opens in a new tab)</span>
+        </a>
+        <p className="text-sm">Opens GitHub in a new tab. You need a free account, and reports are public.</p>
+      </div>
     </div>
   );
 }

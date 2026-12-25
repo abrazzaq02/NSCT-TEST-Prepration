@@ -93,5 +93,385 @@
     "explanationEn": "OSPF routers share link information and calculate new paths soon after a link fails, and it scales well to 30 routers. Static routes are simple in a small network, but somebody would have to edit them by hand after each failure.",
     "explanationUr": "OSPF routers link ki information share karte hain aur link fail hone ke foran baad naya path calculate kar lete hain, aur 30 routers tak yeh aaram se scale karta hai. Static routes chote network mein simple hain, lekin har failure ke baad unhein haath se change karna parega.",
     "reviewed": false
+  },
+  {
+    "id": "computer-networks-006",
+    "topic": "Network devices",
+    "question": "What information does a switch use to forward a frame inside a local network?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The destination MAC address",
+      "The destination domain name",
+      "The destination port number",
+      "The source IP address only"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A switch keeps a table of MAC addresses and ports, and it sends the frame to the matching port. IP addresses are used by routers to move packets between networks.",
+    "explanationUr": "Switch MAC addresses aur ports ki table rakhta hai aur frame ko matching port par bhejta hai. IP addresses routers use karte hain taake packets networks ke darmiyan ja sakein.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-007",
+    "topic": "TCP and UDP",
+    "question": "What is the purpose of the three-way handshake in TCP?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Both sides check each other's user password",
+      "Both sides choose the shortest path between them",
+      "Both sides encrypt the data that they will send",
+      "Both sides agree on starting sequence numbers"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "SYN, SYN-ACK and ACK let both sides confirm the connection and share their starting sequence numbers. TCP itself does not encrypt data; TLS does that later.",
+    "explanationUr": "SYN, SYN-ACK aur ACK se dono sides connection confirm karti hain aur apne starting sequence numbers share karti hain. TCP khud data encrypt nahi karta, yeh kaam baad mein TLS karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-008",
+    "topic": "NAT",
+    "question": "A home router uses NAT with port translation. What does this make possible?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Each device gets its own public address",
+      "The Wi-Fi signal reaches a longer distance",
+      "The devices no longer need any IP address",
+      "Many devices share one public IP address"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "The router replaces the private addresses with its public address and uses port numbers to tell the connections apart. Each device still has its own private IP address at home.",
+    "explanationUr": "Router private addresses ki jagah apna public address lagata hai aur port numbers se connections ko pehchanta hai. Ghar mein har device ka apna private IP address phir bhi hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-009",
+    "topic": "ARP",
+    "question": "Which question does the ARP protocol answer in an IPv4 local network?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Which IP address belongs to this website name?",
+      "Which route is the shortest to this network?",
+      "Which MAC address belongs to this IP address?",
+      "Which program is using this port number?"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A device knows the IP address of its neighbour but needs the MAC address to send a frame, and ARP finds it. Finding the IP address of a website name is the job of DNS.",
+    "explanationUr": "Device ko neighbour ka IP address pata hota hai lekin frame bhejne ke liye MAC address chahiye, jo ARP dhoondta hai. Website name ka IP address dhoondna DNS ka kaam hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-010",
+    "topic": "Congestion control",
+    "question": "How does TCP flow control differ from congestion control?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Flow control protects the routers from overload",
+      "Flow control protects the receiver from overload",
+      "Flow control finds a new path around bad links",
+      "Flow control hides the data from other users"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Flow control uses the receiver's window, so a fast sender does not fill a slow receiver. Congestion control protects the network between them, including its routers.",
+    "explanationUr": "Flow control receiver ki window use karta hai taake tez sender slow receiver ko na bhar de. Congestion control darmiyan ke network ko, routers samet, overload se bachata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-011",
+    "topic": "Subnetting",
+    "question": "How many host addresses can be used in a /27 IPv4 subnet?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "30",
+      "32",
+      "62",
+      "27"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "A /27 leaves 5 host bits, so there are 2⁵ = 32 addresses. Two of them, the network and broadcast addresses, cannot be given to hosts, which leaves 30.",
+    "explanationUr": "/27 mein 5 host bits bachte hain, is liye 2⁵ = 32 addresses hain. Un mein se do, network aur broadcast address, hosts ko nahi diye ja sakte, is liye 30 bachte hain.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-012",
+    "topic": "Subnetting",
+    "question": "What is the broadcast address of the network 172.16.20.0/22?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "172.16.23.255",
+      "172.16.20.255",
+      "172.16.22.255",
+      "172.16.255.255"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "A /22 covers 4 blocks in the third part of the address, from 20 to 23, so the last address is 172.16.23.255. The address 172.16.20.255 would be right for a /24.",
+    "explanationUr": "/22 address ke teesre hisse mein 4 blocks cover karta hai, 20 se 23 tak, is liye aakhri address 172.16.23.255 hai. 172.16.20.255 /24 ke liye theek hota.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-013",
+    "topic": "Delay",
+    "question": "How long does it take to put a file of 10 megabytes (MB) onto a link of 20 megabits per second (Mbps)?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "0.5 seconds",
+      "2 seconds",
+      "40 seconds",
+      "4 seconds"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "10 MB = 80 megabits, and 80 / 20 = 4 seconds. The value 0.5 comes from dividing 10 by 20 without changing bytes into bits.",
+    "explanationUr": "10 MB = 80 megabits, aur 80 / 20 = 4 seconds. 0.5 tab aata hai jab bytes ko bits mein badle baghair 10 ko 20 se divide kar dein.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-014",
+    "topic": "Subnetting",
+    "question": "A company divides 192.168.1.0/24 into equal subnets, and each must hold at least 50 hosts. What is the largest number of subnets?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "5",
+      "2",
+      "4",
+      "8"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Fifty hosts need 6 host bits, since 2⁶ - 2 = 62, so each subnet is a /26 and there are 4 of them. With 8 subnets, each would be a /27 with only 30 hosts.",
+    "explanationUr": "50 hosts ke liye 6 host bits chahiye, kyun ke 2⁶ - 2 = 62, is liye har subnet /26 hai aur aise 4 hain. 8 subnets hon to har aik /27 hoga jis mein sirf 30 hosts aate hain.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-015",
+    "topic": "IP addressing",
+    "question": "Two computers have the addresses 10.0.5.20/24 and 10.0.6.20/24. What do they need to communicate through IP?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A longer cable between them",
+      "A router between their networks",
+      "The same computer name on each",
+      "An address ending in 255 for one"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "With a /24 mask, their networks are 10.0.5.0 and 10.0.6.0, which are different, so a router must forward the packets. A cable alone does not put them in the same network.",
+    "explanationUr": "/24 mask ke sath un ke networks 10.0.5.0 aur 10.0.6.0 hain, jo alag hain, is liye packets router ko forward karne hote hain. Sirf cable se dono aik network mein nahi aate.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-016",
+    "topic": "Error detection",
+    "question": "A sender uses even parity and must send the data bits 1011001. Which parity bit is added?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "1",
+      "0",
+      "1011001",
+      "7"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The data already has four ones, which is an even number, so the parity bit is 0. The parity bit would be 1 if the number of ones were odd.",
+    "explanationUr": "Data mein pehle se chaar ones hain, jo even number hai, is liye parity bit 0 hai. Agar ones ki tadaad odd hoti to parity bit 1 hota.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-017",
+    "topic": "Troubleshooting",
+    "question": "A computer gets the address 169.254.12.7 and cannot reach the internet. What is the most likely cause?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "No reply came from a DHCP server",
+      "The DNS server gave a wrong name",
+      "The website has blocked the computer",
+      "The computer has a very old browser"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Addresses that begin with 169.254 are chosen by the computer itself when no DHCP server answers. A DNS problem would leave the computer with a normal address.",
+    "explanationUr": "169.254 se shuru hone wale addresses computer khud choose karta hai jab koi DHCP server jawab na de. DNS ka masla hota to computer ka address normal hota.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-018",
+    "topic": "Switching",
+    "question": "Two switches are joined by two cables for safety, and spanning tree is turned off. Soon the whole network becomes unusable. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The two cables give each computer two names",
+      "The switches change all of the IP addresses",
+      "The second cable makes the first one shorter",
+      "Broadcast frames circle in the loop without end"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Ethernet frames have no hop limit, so broadcasts are copied around the loop until the network is full. Spanning tree blocks one link and opens it only if the other fails.",
+    "explanationUr": "Ethernet frames mein hop limit nahi hoti, is liye broadcasts loop mein ghoom kar copy hote rehte hain jab tak network bhar na jaye. Spanning tree aik link ko block rakhta hai aur doosra fail ho to hi usay kholta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-019",
+    "topic": "Traceroute",
+    "question": "A traceroute shows replies from hops 1 to 4, stars at hop 5, and normal replies from hops 6 to 9. What is the best conclusion?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The connection is completely broken at hop 5",
+      "Hop 5 is the final destination of the packets",
+      "Router 5 forwards packets but does not reply",
+      "The packets go back to the sender after hop 4"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Replies from later hops prove that packets pass through hop 5. Many routers are set to ignore or limit such test packets, so stars alone do not show a fault.",
+    "explanationUr": "Baad wale hops ke replies sabit karte hain ke packets hop 5 se guzar rahe hain. Bohat se routers aise test packets ko ignore ya limit karte hain, is liye sirf stars fault nahi dikhate.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-020",
+    "topic": "Throughput",
+    "question": "A TCP connection has a window of 64 KB and a round-trip time of 200 ms on a 1 Gbps link. It never gets faster than about 2.6 Mbps. What limits it?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The link is too slow for a TCP connection",
+      "The packets are too large for the network",
+      "The window is too small for this delay",
+      "The receiver has a wrong port number open"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "At most one window can be sent per round trip, so 64 KB per 0.2 s is about 2.6 Mbps. The link could carry far more, and a larger window would use it.",
+    "explanationUr": "Aik round trip mein zyada se zyada aik window bheji ja sakti hai, is liye 64 KB per 0.2 s taqreeban 2.6 Mbps hai. Link is se kahin zyada le ja sakta hai, aur bari window usay use kar sakti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-021",
+    "topic": "Wireless networks",
+    "question": "Laptops A and C both reach the access point but cannot hear each other. Their frames often collide at the access point. What is this called?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Exposed terminal problem",
+      "Hidden terminal problem",
+      "Broadcast storm",
+      "Routing loop"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "A and C each think that the channel is free, because they cannot hear each other, so they send together. In the exposed terminal problem, a device waits although its sending would harm nobody.",
+    "explanationUr": "A aur C dono ko lagta hai ke channel free hai, kyun ke woh aik doosre ko nahi sun sakte, is liye sath send karte hain. Exposed terminal mein device bila wajah wait karta hai, halan ke us ke send karne se nuqsan nahi hota.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-022",
+    "topic": "Transport choice",
+    "question": "A bank's app sends money transfer orders. Which transport is the best choice?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "TCP, as lost data is sent again in order",
+      "UDP, as it has the smallest possible header",
+      "UDP, as orders may arrive more than once",
+      "TCP, as it removes the need for encryption"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A transfer order must arrive complete and in order, which TCP provides. TCP does not encrypt anything, so TLS is still needed on top of it.",
+    "explanationUr": "Transfer order ko poora aur sahi order mein pohanchna chahiye, jo TCP deta hai. TCP kuch encrypt nahi karta, is liye us ke upar TLS phir bhi zaroori hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-023",
+    "topic": "Network media",
+    "question": "A university must link two buildings 800 metres apart with a fast connection that also resists electrical noise. Which cable is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "One run of Cat 6 copper",
+      "Coaxial TV cable",
+      "Telephone cable",
+      "Fibre-optic cable"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Fibre covers this distance easily and carries light, so electrical noise does not affect it. One run of Cat 6 copper is limited to 100 metres for Ethernet.",
+    "explanationUr": "Fibre yeh distance aasani se cover karta hai aur light le jata hai, is liye electrical noise ka asar nahi hota. Ethernet ke liye Cat 6 copper ka aik run 100 metres tak limited hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-024",
+    "topic": "Network design",
+    "question": "Guests at an office need Wi-Fi, but they must not reach the office's file server. Which design is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The same Wi-Fi with a very long password",
+      "The same network with the server's name hidden",
+      "A stronger antenna placed near the guests",
+      "A separate guest network with firewall rules"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A separate network, such as a VLAN, lets the firewall allow the internet and block the file server. With one shared Wi-Fi, every guest who gets the password is inside the office network.",
+    "explanationUr": "Alag network, jaise VLAN, ho to firewall internet allow aur file server block kar sakta hai. Aik hi shared Wi-Fi ho to password lene wala har guest office network ke andar hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "computer-networks-025",
+    "topic": "Performance",
+    "question": "A Pakistani news site is hosted in Europe, and its photos open slowly for readers in Lahore. Which change helps them most?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Change the domain name to a shorter one",
+      "Give the server in Europe a second IP address",
+      "Serve the photos from nearby CDN servers",
+      "Ask the readers to restart their home routers"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A content delivery network keeps copies near the readers, so the long round trip to Europe is avoided. A second IP address on the same server does not shorten the distance.",
+    "explanationUr": "Content delivery network readers ke qareeb copies rakhta hai, is liye Europe tak ka lamba round trip bach jata hai. Usi server par doosra IP address distance kam nahi karta.",
+    "reviewed": false
   }
 ]

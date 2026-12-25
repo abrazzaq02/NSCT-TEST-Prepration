@@ -93,5 +93,385 @@
     "explanationEn": "A Square does not behave like a Rectangle whose sides change independently, so the inheritance breaks the Liskov Substitution Principle. A shared Shape interface keeps what they truly have in common. Making Square final only stops further subclasses; the wrong relationship stays.",
     "explanationUr": "Square us Rectangle ki tarah behave nahi karta jis ki sides alag alag change hoti hain, is liye yeh inheritance Liskov Substitution Principle ko torti hai. Shape interface sirf woh cheez share karta hai jo dono mein waqai common hai. Square ko final karne se sirf mazeed subclasses rukti hain, ghalat relationship wahin rehta hai.",
     "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-006",
+    "topic": "Interfaces",
+    "question": "In Java, what can a class do with interfaces that it cannot do with classes?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Create objects from them with the word new",
+      "Inherit their private fields and methods",
+      "Implement several of them at the same time",
+      "Use them without writing any method code"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A Java class can extend only one class but implement many interfaces. An interface cannot be created directly with new, because it may have methods with no body.",
+    "explanationUr": "Java mein class sirf aik class ko extend kar sakti hai lekin kai interfaces implement kar sakti hai. Interface ka object seedha new se nahi ban sakta, kyun ke us mein baghair body ke methods ho sakte hain.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-007",
+    "topic": "Static members",
+    "question": "What does it mean when a field of a class is static?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Its value can never be changed again",
+      "One copy is shared by all the objects",
+      "Each object receives its own new copy",
+      "It can be read only inside constructors"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A static field belongs to the class itself, so a change made through one object is seen by all. A value that cannot change is declared final in Java, which is a different idea.",
+    "explanationUr": "Static field class ka hota hai, kisi aik object ka nahi, is liye aik object se kiya gaya change sab ko nazar aata hai. Jo value change na ho sake woh Java mein final hoti hai, jo alag cheez hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-008",
+    "topic": "Overloading",
+    "question": "Which description matches method overloading?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A subclass method that replaces its parent's method",
+      "Methods with one name but different parameters",
+      "A method that calls itself with smaller values",
+      "Two methods whose names differ by only one letter"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Overloaded methods share a name, and the compiler chooses one by looking at the arguments. A subclass method that replaces the parent's version is overriding, which is decided at run time.",
+    "explanationUr": "Overloaded methods ka naam same hota hai aur compiler arguments dekh kar choose karta hai. Jo subclass method parent ke method ki jagah leta hai woh overriding hai, jis ka faisla run time par hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-009",
+    "topic": "Destructors",
+    "question": "In C++, why should a base class used through pointers have a virtual destructor?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "So deleting by a base pointer cleans the derived part",
+      "So that the base class can never be deleted by mistake",
+      "So the object is created faster on the program's heap",
+      "So the derived class does not need its own constructor"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Hard",
+    "explanationEn": "Without virtual, deleting a derived object through a base pointer is undefined and usually runs only the base destructor, so resources leak. A virtual destructor does not prevent deletion; it makes it complete.",
+    "explanationUr": "virtual ke baghair base pointer se derived object delete karna undefined hai aur aam tor par sirf base destructor chalta hai, is liye resources leak ho jate hain. Virtual destructor delete hone se nahi rokta, balke usay complete karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-010",
+    "topic": "Constructors",
+    "question": "In a Java constructor, what does the line super(name); do?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It creates a second object of the same class",
+      "It makes the field name visible to all classes",
+      "It returns name to the code that used new",
+      "It calls the parent's constructor with name"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "The call lets the parent class set up its own part of the object first. It does not create a second object; both constructors work on the same one.",
+    "explanationUr": "Is call se parent class pehle object ka apna hissa set karti hai. Is se dosra object nahi banta, dono constructors aik hi object par kaam karte hain.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-011",
+    "topic": "Static members",
+    "question": "What is the output of this Java program?",
+    "code": "class Counter {\n    static int total = 0;\n    int own = 0;\n    Counter() { total++; own++; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new Counter();\n        new Counter();\n        Counter c = new Counter();\n        System.out.print(Counter.total + \" \" + c.own);\n    }\n}",
+    "codeLanguage": "Java",
+    "options": [
+      "3 3",
+      "1 1",
+      "3 1",
+      "1 3"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The field total is static, so all three constructors increase the same variable to 3. The field own belongs to each object and is increased once, so it is 1. The output 3 3 would need both fields to be static.",
+    "explanationUr": "total static hai, is liye teeno constructors aik hi variable ko 3 tak barhate hain. own har object ka apna hai aur sirf aik dafa barhta hai, is liye 1 hai. 3 3 ke liye dono fields static hone chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-012",
+    "topic": "Overloading",
+    "question": "What is the output of this Java program?",
+    "code": "public class Main {\n    static void show(Object o) { System.out.print(\"O\"); }\n    static void show(String s) { System.out.print(\"S\"); }\n\n    public static void main(String[] args) {\n        Object x = \"hi\";\n        show(x);\n        show(\"hi\");\n    }\n}",
+    "codeLanguage": "Java",
+    "options": [
+      "SS",
+      "OO",
+      "OS",
+      "SO"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Hard",
+    "explanationEn": "Overloads are chosen at compile time from the declared type. The variable x is declared as Object, so the first call prints O. The second argument is a String, so it prints S. SS assumes that the choice is made at run time.",
+    "explanationUr": "Overload compile time par declared type se choose hota hai. x Object declare hua hai, is liye pehli call O print karti hai. Dosra argument String hai, is liye S print hota hai. SS mein yeh samjha gaya hai ke choice run time par hoti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-013",
+    "topic": "Virtual functions",
+    "question": "What is the output of this C++ program?",
+    "code": "#include <iostream>\n\nstruct Base {\n    void f() { std::cout << \"B\"; }\n    virtual void g() { std::cout << \"B\"; }\n    virtual ~Base() {}\n};\n\nstruct Derived : Base {\n    void f() { std::cout << \"D\"; }\n    void g() override { std::cout << \"D\"; }\n};\n\nint main() {\n    Base *p = new Derived();\n    p->f();\n    p->g();\n    delete p;\n    return 0;\n}",
+    "codeLanguage": "C++",
+    "options": [
+      "DD",
+      "BD",
+      "BB",
+      "DB"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The function f is not virtual, so the pointer type Base decides and B is printed. The function g is virtual, so the real object decides and D is printed. DD would need both functions to be virtual.",
+    "explanationUr": "f virtual nahi hai, is liye pointer ki type Base decide karti hai aur B print hota hai. g virtual hai, is liye asal object decide karta hai aur D print hota hai. DD ke liye dono functions virtual hone chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-014",
+    "topic": "Abstract classes",
+    "question": "In Java, Shape is an abstract class and Circle is a normal class that extends it. Which line does not compile?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Shape s = new Shape();",
+      "Shape s = new Circle();",
+      "Circle c = new Circle();",
+      "Shape[] s = new Shape[3];"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "An abstract class cannot be used to create an object directly. The line with new Shape[3] looks similar, but it creates only an array of three empty references, which is allowed.",
+    "explanationUr": "Abstract class ka object seedha nahi ban sakta. new Shape[3] wali line milti julti lagti hai, lekin woh sirf teen empty references ka array banati hai, jo allowed hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-015",
+    "topic": "Inheritance",
+    "question": "What is the output of this Python program?",
+    "code": "class Parent:\n    def __init__(self):\n        self.x = 1\n\nclass Child(Parent):\n    def __init__(self):\n        super().__init__()\n        self.x += 1\n\nprint(Child().x)",
+    "codeLanguage": "Python",
+    "options": [
+      "1",
+      "3",
+      "0",
+      "2"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "The constructor of Child first runs the constructor of Parent, which sets x to 1, and then adds 1. The value 1 would be printed if Child did not have its own constructor.",
+    "explanationUr": "Child ka constructor pehle Parent ka constructor chalata hai, jo x ko 1 set karta hai, aur phir 1 add karta hai. 1 tab print hota jab Child ka apna constructor na hota.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-016",
+    "topic": "Object references",
+    "question": "What is the output of this Java program?",
+    "code": "public class Main {\n    static void add(StringBuilder s, String t) {\n        s.append(\"!\");\n        t += \"!\";\n    }\n\n    public static void main(String[] args) {\n        StringBuilder a = new StringBuilder(\"Hi\");\n        String b = \"Hi\";\n        add(a, b);\n        System.out.print(a + \" \" + b);\n    }\n}",
+    "codeLanguage": "Java",
+    "options": [
+      "Hi! Hi!",
+      "Hi Hi",
+      "Hi Hi!",
+      "Hi! Hi"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Both parameters refer to the caller's objects. The append call changes the StringBuilder itself, so the caller sees it. A String cannot change, so t += \"!\" creates a new String that only the method knows.",
+    "explanationUr": "Dono parameters caller ke objects ko refer karte hain. append StringBuilder ko khud change karta hai, is liye caller ko nazar aata hai. String change nahi ho sakti, is liye t += \"!\" nayi String banata hai jo sirf method ke paas hoti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-017",
+    "topic": "Exceptions",
+    "question": "What is the output of this Java program?",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        try {\n            Integer.parseInt(\"12a\");\n            System.out.print(\"A\");\n        } catch (NumberFormatException e) {\n            System.out.print(\"B\");\n        } catch (Exception e) {\n            System.out.print(\"C\");\n        }\n        System.out.print(\"D\");\n    }\n}",
+    "codeLanguage": "Java",
+    "options": [
+      "BCD",
+      "ABD",
+      "BD",
+      "CD"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "parseInt fails on \"12a\", so A is skipped. Only the first matching catch block runs, which prints B, and then the program continues with D. BCD assumes that every matching catch block runs.",
+    "explanationUr": "\"12a\" par parseInt fail hota hai, is liye A skip ho jata hai. Sirf pehla matching catch block chalta hai jo B print karta hai, phir program D par jata hai. BCD mein yeh samjha gaya hai ke har matching catch block chalta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-018",
+    "topic": "Object slicing",
+    "question": "This C++ program prints Base, although name() is virtual and the object is Derived. Why?",
+    "code": "#include <iostream>\n\nstruct Base {\n    virtual const char *name() const { return \"Base\"; }\n};\n\nstruct Derived : Base {\n    const char *name() const override { return \"Derived\"; }\n};\n\nvoid show(Base b) { std::cout << b.name(); }\n\nint main() {\n    show(Derived());\n    return 0;\n}",
+    "codeLanguage": "C++",
+    "options": [
+      "Virtual functions work only in constructors",
+      "Passing by value copies only the Base part",
+      "The Derived class has no name() function",
+      "The program calls the function before main"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "The parameter b is a new Base object, so the Derived part is cut off. This is called object slicing. Using const Base &b keeps the original object, and then Derived is printed.",
+    "explanationUr": "Parameter b aik naya Base object hai, is liye Derived wala hissa kat jata hai. Isay object slicing kehte hain. const Base &b use karne se asal object rehta hai aur Derived print hota hai. Derived mein name() function mojood hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-019",
+    "topic": "Object equality",
+    "question": "A Java Student class overrides equals() to compare roll numbers. A HashSet still keeps two students with the same roll number. What is the most likely cause?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The class does not override hashCode()",
+      "The HashSet can store only text values",
+      "The equals() method must be static here",
+      "The roll numbers are stored as integers"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "A HashSet first uses hashCode() to choose a bucket. With different hash codes, the two objects usually land in different buckets, so equals() is never called. Both methods must be overridden together.",
+    "explanationUr": "HashSet pehle hashCode() se bucket choose karta hai. Hash codes alag hon to dono objects aam tor par alag buckets mein jate hain, is liye equals() call hi nahi hota. Dono methods sath override karne chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-020",
+    "topic": "Design principles",
+    "question": "One class connects to the database, prints invoices, sends emails and checks passwords. Which principle does it break most clearly?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Single responsibility principle",
+      "Liskov substitution principle",
+      "Dynamic method dispatch",
+      "Constructor overloading"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The class has four different reasons to change, so it should be divided. Liskov substitution is about whether a subclass can replace its parent, and there is no subclass here.",
+    "explanationUr": "Class ke change hone ki chaar alag wajahein hain, is liye usay divide karna chahiye. Liskov substitution is baare mein hai ke subclass parent ki jagah le sakti hai ya nahi, aur yahan koi subclass nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-021",
+    "topic": "Type casting",
+    "question": "Cat and Dog both extend Animal in Java. What happens with Animal a = new Cat(); Dog d = (Dog) a; ?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It does not compile because of the cast",
+      "It changes the cat object into a dog",
+      "It gives d the value null without error",
+      "It compiles but fails at run time"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The compiler allows the cast, since an Animal could be a Dog. At run time the object is a Cat, so Java throws a ClassCastException. A cast never changes the object itself.",
+    "explanationUr": "Compiler cast allow karta hai, kyun ke Animal, Dog ho sakta hai. Run time par object Cat hota hai, is liye Java ClassCastException throw karta hai. Cast object ko khud kabhi change nahi karta.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-022",
+    "topic": "Composition",
+    "question": "A Car class needs the features of an Engine class. Which design is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Car is written as a subclass of Engine",
+      "Engine is written as a subclass of Car",
+      "Car holds an Engine object as a field",
+      "Car copies all of the code from Engine"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Easy",
+    "explanationEn": "A car has an engine, so composition fits, and another type of engine can be used later. Making Car a subclass would say that a car is an engine, which is wrong and exposes methods that a car should not have.",
+    "explanationUr": "Car ke paas engine hota hai, is liye composition theek hai, aur baad mein dosra engine bhi lag sakta hai. Car ko subclass banane ka matlab hoga ke car khud engine hai, jo ghalat hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-023",
+    "topic": "Interfaces",
+    "question": "An app sends messages by SMS and email, and WhatsApp will be added soon. Which design makes this easiest?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "One method with a long if-else for all channels",
+      "A Notifier interface with one class per channel",
+      "A separate copy of the app for each new channel",
+      "A public global variable that stores the channel"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "With an interface, WhatsApp needs one new class, and the tested code stays the same. The long if-else works at first, but it must be edited and tested again for every new channel.",
+    "explanationUr": "Interface ke sath WhatsApp ke liye sirf aik nayi class chahiye aur tested code same rehta hai. Lamba if-else shuru mein chalta hai, lekin har naye channel ke liye usay edit aur dobara test karna parta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-024",
+    "topic": "Immutability",
+    "question": "Many threads share objects of a DateRange class. Which design avoids most problems?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Make all fields public for faster access",
+      "Make it immutable, with final fields only",
+      "Give every field its own setter method",
+      "Keep one static object for all date ranges"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "An object that never changes can be read by many threads without locks. Setter methods would let one thread change a range while another is reading it.",
+    "explanationUr": "Jo object kabhi change na ho usay kai threads baghair lock ke read kar sakte hain. Setter methods hon to aik thread range ko change kar sakta hai jab dosra usay read kar raha ho.",
+    "reviewed": false
+  },
+  {
+    "id": "object-oriented-programming-025",
+    "topic": "Exceptions",
+    "question": "A library method cannot find the settings file that the caller asked for. What should it do?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Throw a specific exception with a clear message",
+      "Catch the error and continue without any notice",
+      "Return made-up settings, so the caller can go on",
+      "End the whole program from inside the library"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "The caller knows best what to do, so the library should report exactly what went wrong. Continuing silently hides the problem, and it appears later in a place that is much harder to explain.",
+    "explanationUr": "Caller behtar jaanta hai ke kya karna hai, is liye library ko saaf batana chahiye ke kya ghalat hua. Khamoshi se aage barhne se masla chhup jata hai aur baad mein aisi jagah nikalta hai jahan samajhna mushkil hota hai.",
+    "reviewed": false
   }
 ]

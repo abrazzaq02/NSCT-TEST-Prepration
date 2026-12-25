@@ -93,5 +93,385 @@
     "explanationEn": "A FIDO2 security key checks the website's address, so it does not respond to a fake page. SMS codes help against stolen passwords, but a user can still type the code into the fake page and the attacker can use it immediately.",
     "explanationUr": "FIDO2 security key website ka address check karti hai, is liye fake page par kaam nahi karti. SMS code chori shuda password ke khilaf madad karta hai, lekin user woh code bhi fake page par likh sakta hai aur attacker usay foran use kar sakta hai.",
     "reviewed": false
+  },
+  {
+    "id": "information-security-006",
+    "topic": "Digital signatures",
+    "question": "What does a valid digital signature on a document show?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "That nobody else has read the document",
+      "That the document contains no mistakes",
+      "That the document was sent very quickly",
+      "Who signed it and that it is unchanged"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "The signature is made with the signer's private key over a hash of the document, so it shows origin and integrity. It does not hide the content; encryption is needed for that.",
+    "explanationUr": "Signature signer ki private key se document ke hash par banta hai, is liye yeh origin aur integrity dikhata hai. Yeh content ko nahi chhupata, us ke liye encryption chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-007",
+    "topic": "Cryptography",
+    "question": "HTTPS uses public key methods at the start and symmetric encryption for the page data. Why does it change to symmetric encryption?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It needs no secret key on either of the sides",
+      "It is the only kind that browsers can support",
+      "It is much faster for large amounts of data",
+      "It also protects the user from fake websites"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Symmetric ciphers encrypt data far faster, so public key methods are used only to agree on a shared key and check the server. Symmetric encryption does need a secret key, and both sides must have it.",
+    "explanationUr": "Symmetric ciphers data ko kahin zyada tezi se encrypt karte hain, is liye public key methods sirf shared key tay karne aur server check karne ke liye use hote hain. Symmetric encryption mein secret key zaroori hai, aur dono sides ke paas honi chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-008",
+    "topic": "Access control",
+    "question": "What does authorization decide?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Whether the user is really that person",
+      "How long the user's password must be",
+      "What a known user is allowed to do",
+      "When the user last changed the password"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Authorization comes after login and sets the permitted actions, such as viewing but not editing. Checking whether the user is really that person is authentication.",
+    "explanationUr": "Authorization login ke baad aati hai aur tay karti hai ke kya karne ki ijazat hai, jaise dekhna lekin edit nahi karna. User waqai wohi shakhs hai ya nahi, yeh check karna authentication hai.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-009",
+    "topic": "Authentication",
+    "question": "Which login uses two different kinds of authentication factor?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A password and a secret security question",
+      "A password and a code from a phone app",
+      "A PIN code and a second longer password",
+      "A username and a password with 12 letters"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A password is something you know, and the phone is something you have. A security question is also something you know, so together with a password it is still only one kind of factor.",
+    "explanationUr": "Password woh cheez hai jo aap jaante hain, aur phone woh cheez jo aap ke paas hai. Security question bhi jaanne wali cheez hai, is liye password ke sath mil kar bhi aik hi qisam ka factor hai.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-010",
+    "topic": "Vulnerabilities",
+    "question": "What is a zero-day vulnerability?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A flaw attackers can use before a fix exists",
+      "A flaw that was repaired on the release day",
+      "A virus that deletes itself after one day",
+      "A password that expires in less than a day"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "The name means that the maker has had zero days to repair the flaw. Once a fix is released, it is a known vulnerability, although systems that are not updated remain in danger.",
+    "explanationUr": "Is naam ka matlab hai ke banane wale ko flaw theek karne ke liye zero days mile. Fix aane ke baad yeh known vulnerability hai, agarche jo systems update nahi hote woh khatre mein rehte hain.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-011",
+    "topic": "Classical ciphers",
+    "question": "The text VWXGB was encrypted with a Caesar cipher that shifts each letter 3 places forward. What is the original text?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "YZAJE",
+      "TUVEZ",
+      "RSTCX",
+      "STUDY"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "Each letter must move 3 places back: V to S, W to T, X to U, G to D and B to Y. The text YZAJE comes from moving 3 places forward again.",
+    "explanationUr": "Har letter ko 3 jagah peeche le jana hai: V se S, W se T, X se U, G se D aur B se Y. YZAJE tab aata hai jab dobara 3 jagah aage le jayen.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-012",
+    "topic": "Password strength",
+    "question": "How many times more combinations does a 6-digit PIN have than a 4-digit PIN?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "2",
+      "20",
+      "1000",
+      "100"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "There are 10⁶ = 1,000,000 against 10⁴ = 10,000, so the difference is 100 times. Each extra digit multiplies the number by 10; it does not only add to it.",
+    "explanationUr": "10⁶ = 1,000,000 aur 10⁴ = 10,000 hain, is liye farq 100 guna hai. Har extra digit tadaad ko 10 se multiply karta hai, sirf add nahi karta.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-013",
+    "topic": "Risk analysis",
+    "question": "A certain failure costs Rs 200,000 each time and is expected once every two years. What is the annual loss expectancy?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Rs 400,000",
+      "Rs 200,000",
+      "Rs 100,000",
+      "Rs 50,000"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Annual loss = cost of one event × events per year = 200,000 × 0.5 = 100,000. The value 400,000 multiplies by 2, which would mean two failures every year.",
+    "explanationUr": "Annual loss = aik event ka cost × saal mein events = 200,000 × 0.5 = 100,000. 400,000 mein 2 se multiply kiya gaya hai, jis ka matlab hota ke saal mein do failures hain.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-014",
+    "topic": "RSA",
+    "question": "In a small RSA example, the public key is e = 7 and n = 33. What is the ciphertext of the message m = 2?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "14",
+      "29",
+      "8",
+      "26"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Hard",
+    "explanationEn": "Ciphertext = 2⁷ mod 33 = 128 mod 33 = 29, since 33 × 3 = 99 and 128 - 99 = 29. The value 14 comes from multiplying 2 by 7 when it should be raised to the power 7.",
+    "explanationUr": "Ciphertext = 2⁷ mod 33 = 128 mod 33 = 29, kyun ke 33 × 3 = 99 aur 128 - 99 = 29. 14 tab aata hai jab 2 ko 7 se multiply kar dein, jab ke power 7 leni hoti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-015",
+    "topic": "Access control",
+    "question": "A company uses role-based access control. An employee moves from finance to HR. What should the administrator do?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Remove the finance role and add the HR role",
+      "Add the HR role and keep the finance role too",
+      "Give the employee an administrator account",
+      "Create a new role with the employee's name"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The employee should have only the access that the new job needs. Keeping the finance role is a common mistake: people slowly collect rights that they no longer need.",
+    "explanationUr": "Employee ke paas sirf naye kaam ki access honi chahiye. Finance role rehne dena aam ghalti hai: is tarah logon ke paas aise rights jama hote jate hain jin ki ab zaroorat nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-016",
+    "topic": "Digital signatures",
+    "question": "Ali wants to sign an email so that Sara can check it came from Ali. Which key does Ali use to sign?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Ali's private key",
+      "Ali's public key",
+      "Sara's public key",
+      "Sara's private key"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Only Ali has Ali's private key, so only Ali can make the signature, and Sara checks it with Ali's public key. Sara's public key is used to encrypt a message for Sara, not to sign it.",
+    "explanationUr": "Ali ki private key sirf Ali ke paas hai, is liye signature sirf Ali bana sakta hai, aur Sara usay Ali ki public key se check karti hai. Sara ki public key message ko Sara ke liye encrypt karne mein use hoti hai, sign karne mein nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-017",
+    "topic": "Attack detection",
+    "question": "A log shows that one common password was tried once on each of 5,000 accounts. Which attack is this?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Brute force on one account",
+      "Session hijacking",
+      "SQL injection",
+      "Password spraying"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Trying one password on many accounts avoids the lock that comes after several failures on one account. A brute force attack on one account would show many different passwords for the same user.",
+    "explanationUr": "Aik password bohat se accounts par try karne se woh lock nahi lagta jo aik account par kai failures ke baad lagta hai. Aik account par brute force hota to same user ke liye bohat se alag passwords nazar aate.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-018",
+    "topic": "Block ciphers",
+    "question": "A picture is encrypted with AES in ECB mode, but its outline can still be seen. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "AES can encrypt text but not any pictures",
+      "The key was longer than the picture itself",
+      "Equal blocks give equal encrypted blocks",
+      "ECB mode leaves half the data unencrypted"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "ECB encrypts every block separately with the same key, so repeated areas make a repeated pattern. Modes such as GCM add a changing value to prevent this. Every block is encrypted, so no part was left out.",
+    "explanationUr": "ECB har block ko same key se alag alag encrypt karta hai, is liye repeat hone wale areas ka pattern bhi repeat hota hai. GCM jaise modes aik badalti value add karte hain taake aisa na ho. Har block encrypt hota hai, koi hissa reh nahi jata.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-019",
+    "topic": "Phishing",
+    "question": "A fake bank website shows the padlock sign in the browser. What explains this?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The padlock proves that the bank owns the site",
+      "The padlock shows only an encrypted connection",
+      "The browser has already checked it for fraud",
+      "The site must have stolen the bank's own server"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Anyone can get a certificate for a domain that they control, including a fake one. The padlock means that data travels encrypted to that domain, so the user must still read the address carefully.",
+    "explanationUr": "Koi bhi apne domain ka certificate le sakta hai, fake domain ka bhi. Padlock ka matlab hai ke data us domain tak encrypted jata hai, is liye user ko address phir bhi ghaur se parhna chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-020",
+    "topic": "Ransomware",
+    "question": "Ransomware encrypted a company's files and also its only backup. What was the most likely weakness?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The backup was made on a different day",
+      "The backup drive was always connected",
+      "The backup files were too small to use",
+      "The backup was stored in another city"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Malware can encrypt every drive that the computer can write to, including a connected backup. A copy kept offline or in another city would have survived.",
+    "explanationUr": "Malware har us drive ko encrypt kar sakta hai jis par computer likh sakta hai, connected backup ko bhi. Offline ya dosre sheher mein rakhi copy bach jati.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-021",
+    "topic": "Secure tokens",
+    "question": "A website creates password reset codes with this Python line. What is the main weakness?",
+    "code": "code = random.randint(1000, 9999)",
+    "codeLanguage": "Python",
+    "options": [
+      "Too few values, so a code can be guessed",
+      "The code is too long for a user to type",
+      "The code can never be sent by any email",
+      "The same code is always given to everyone"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "There are only 9,000 possible codes, and the random module is not made for security, so an attacker can try them all. Python's secrets module and a longer code are better. The codes do change; they are just easy to guess.",
+    "explanationUr": "Sirf 9,000 codes mumkin hain, aur random module security ke liye nahi bana, is liye attacker sab try kar sakta hai. Python ka secrets module aur lamba code behtar hai. Codes badalte zaroor hain, lekin guess karna asaan hai.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-022",
+    "topic": "Password storage",
+    "question": "Which way of storing user passwords is the best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A fast hash such as MD5 with no salt",
+      "AES encryption with the key in the code",
+      "Base64 encoding of each user's password",
+      "A slow, salted hash such as bcrypt"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A slow, salted hash makes every guess expensive, even after a leak. Encryption sounds strong, but anyone who steals the code also gets the key and can read all of the passwords.",
+    "explanationUr": "Slow, salted hash har guess ko mehnga bana deta hai, leak hone ke baad bhi. Encryption strong lagti hai, lekin jo code chori kare usay key bhi mil jati hai aur woh sab passwords parh sakta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-023",
+    "topic": "Data protection",
+    "question": "Doctors carry patient records on laptops that are sometimes stolen. Which control protects the records best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A screen lock that starts after an hour",
+      "Antivirus software that updates each day",
+      "Full-disk encryption with a strong login",
+      "A label with the hospital's phone number"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "With full-disk encryption, a thief cannot read the disk, even by moving it to another computer. A screen lock can be avoided in exactly that way, because the data itself is not protected.",
+    "explanationUr": "Full-disk encryption ho to chor disk ko dosre computer mein laga kar bhi nahi parh sakta. Screen lock se isi tarah bacha ja sakta hai, kyun ke data khud protected nahi hota.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-024",
+    "topic": "Business continuity",
+    "question": "Which plan gives an office the best chance to recover from ransomware without paying?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "One shared folder that everybody can edit",
+      "A second antivirus program on every PC",
+      "Offline backups that are tested regularly",
+      "A promise by staff to open emails carefully"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "An offline copy cannot be encrypted by the malware, and testing proves that it can be restored. More antivirus software may stop some attacks, but it does not bring back files that are already lost.",
+    "explanationUr": "Offline copy ko malware encrypt nahi kar sakta, aur testing se pakka hota hai ke restore ho sakti hai. Zyada antivirus kuch attacks rok sakta hai, lekin jo files ja chuki hon unhein wapas nahi laata.",
+    "reviewed": false
+  },
+  {
+    "id": "information-security-025",
+    "topic": "Social engineering",
+    "question": "An employee finds a USB drive labelled \"Salaries\" in the car park. What is the safest action?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Open it on an old computer in the office",
+      "Give it to IT security without using it",
+      "Scan it with antivirus on a home laptop",
+      "Connect it and look for the owner's name"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Easy",
+    "explanationEn": "Attackers leave such drives on purpose, and some attack as soon as they are connected. An antivirus scan sounds careful, but the drive must be connected first and new malware may not be found.",
+    "explanationUr": "Attackers aise drives jaan boojh kar chhorte hain, aur kuch connect hote hi attack kar dete hain. Antivirus scan ehtiyat lagta hai, lekin pehle drive connect karni parti hai aur naya malware shayad pakra na jaye.",
+    "reviewed": false
   }
 ]

@@ -93,5 +93,385 @@
     "explanationEn": "One transaction makes the two updates atomic: either both are saved or both are rolled back. Running the credit first in its own transaction only changes the error, because a crash would then create extra money.",
     "explanationUr": "Aik transaction dono updates ko atomic bana deti hai: ya dono save hote hain ya dono rollback ho jate hain. Credit ko pehle alag transaction mein chalane se sirf error badalta hai, kyun ke crash hone par extra paisa ban jayega.",
     "reviewed": false
+  },
+  {
+    "id": "database-systems-006",
+    "topic": "Keys",
+    "question": "What does a foreign key from orders to customers prevent?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Customers who have more than one order",
+      "Two orders that have the same total price",
+      "Customers who have not ordered anything",
+      "Orders that point to a missing customer"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A foreign key makes sure that every order refers to a customer that exists. A customer may have many orders or none at all; the foreign key does not limit this.",
+    "explanationUr": "Foreign key yeh pakka karti hai ke har order kisi mojood customer ko refer kare. Customer ke bohat se orders ho sakte hain ya koi bhi nahi, foreign key is par pabandi nahi lagati.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-007",
+    "topic": "SQL filtering",
+    "question": "How does WHERE differ from HAVING in SQL?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "WHERE can be used only with numeric values",
+      "WHERE sorts the groups after they are made",
+      "WHERE filters rows before they are grouped",
+      "WHERE works only when HAVING is also used"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "WHERE removes single rows first, then the groups are formed, and HAVING filters the groups. Sorting is the job of ORDER BY, and WHERE works well without HAVING.",
+    "explanationUr": "WHERE pehle single rows ko hatata hai, phir groups bante hain, aur HAVING groups ko filter karta hai. Sorting ORDER BY ka kaam hai, aur WHERE baghair HAVING ke bhi chalta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-008",
+    "topic": "Transactions",
+    "question": "What does isolation mean in the ACID properties?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Each transaction runs on its own separate server",
+      "A finished transaction survives a power failure",
+      "Parallel transactions do not disturb each other",
+      "All of the steps are saved, or none of them are"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Isolation makes transactions that run together behave as if they ran one after another. Surviving a power failure is durability, and saving all steps or none is atomicity.",
+    "explanationUr": "Isolation ka matlab hai ke sath chalne wali transactions aise behave karein jaise aik ke baad aik chali hon. Power failure se bachna durability hai, aur sab steps ya koi bhi nahi, atomicity hai.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-009",
+    "topic": "Views",
+    "question": "What is a normal (not materialized) view in a database?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A full copy of a table kept on another disk",
+      "A saved query that is used like a table",
+      "A report that is printed at a fixed time",
+      "A list of users who may open a table"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A view stores only the query, so it shows the present data each time it is used. It is not a copy of the data, which is why changes in the base table appear in it at once.",
+    "explanationUr": "View sirf query store karta hai, is liye har dafa use karne par mojooda data dikhata hai. Yeh data ki copy nahi, isi liye base table ke changes foran nazar aate hain.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-010",
+    "topic": "Keys",
+    "question": "What is always true of a primary key, but not always of a column that is only declared UNIQUE?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It can never contain NULL",
+      "It can never be a number",
+      "It must be a single column",
+      "It must increase by one"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Both prevent repeated values, but only the primary key also forbids NULL. A primary key may be made of several columns, and its values need not increase by one.",
+    "explanationUr": "Dono repeated values ko rokte hain, lekin sirf primary key NULL ko bhi mana karti hai. Primary key kai columns se mil kar ban sakti hai, aur us ki values ka aik aik barhna zaroori nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-011",
+    "topic": "NULL values",
+    "question": "What value does the final SELECT return?",
+    "code": "CREATE TABLE tests (name VARCHAR(20), marks INT);\n\nINSERT INTO tests VALUES ('Ali', 10), ('Sara', NULL), ('Omar', 20);\n\nSELECT AVG(marks) FROM tests;",
+    "codeLanguage": "SQL",
+    "options": [
+      "10",
+      "30",
+      "20",
+      "15"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "AVG ignores NULL values, so it calculates (10 + 20) / 2 = 15. The value 10 comes from dividing by all 3 rows, as if NULL were zero.",
+    "explanationUr": "AVG NULL values ko ignore karta hai, is liye (10 + 20) / 2 = 15 aata hai. 10 tab aata hai jab 3 rows se divide karein, jaise NULL zero ho.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-012",
+    "topic": "Subqueries",
+    "question": "Which employees does the final SELECT return?",
+    "code": "CREATE TABLE staff (name VARCHAR(20), salary INT);\n\nINSERT INTO staff VALUES\n  ('Ali', 50), ('Sara', 70), ('Omar', 90), ('Hina', 30);\n\nSELECT name\nFROM staff\nWHERE salary > (SELECT AVG(salary) FROM staff);",
+    "codeLanguage": "SQL",
+    "options": [
+      "Only Omar",
+      "Ali, Sara and Omar",
+      "Ali and Hina",
+      "Sara and Omar"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The average salary is (50 + 70 + 90 + 30) / 4 = 60, so only 70 and 90 are above it. Ali earns 50, which is below the average.",
+    "explanationUr": "Average salary (50 + 70 + 90 + 30) / 4 = 60 hai, is liye sirf 70 aur 90 us se zyada hain. Ali ki salary 50 hai, jo average se kam hai.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-013",
+    "topic": "SQL joins",
+    "question": "What single value does the final SELECT return?",
+    "code": "CREATE TABLE a (x INT);\nCREATE TABLE b (y INT);\n\nINSERT INTO a VALUES (1), (1), (2);\nINSERT INTO b VALUES (1), (1), (3);\n\nSELECT COUNT(*) FROM a JOIN b ON a.x = b.y;",
+    "codeLanguage": "SQL",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "9"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Each of the two rows with 1 in the first table matches both rows with 1 in the second: 2 × 2 = 4. The values 2 and 3 have no match in the other table. The value 9 would be the result of a CROSS JOIN.",
+    "explanationUr": "Pehli table ki 1 wali do rows, dosri table ki 1 wali dono rows se match hoti hain: 2 × 2 = 4. 2 aur 3 ka dosri table mein koi match nahi. 9 CROSS JOIN ka result hota.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-014",
+    "topic": "ER model",
+    "question": "Students and courses have a many-to-many relationship. How many tables does a good relational design need for them?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "One table is needed for students, one for courses and one to link them, such as enrolments. With only two tables, a list of courses would have to be stored in a student's row, which is poor design.",
+    "explanationUr": "Aik table students ki, aik courses ki, aur aik un ko link karne wali, jaise enrolments. Sirf do tables hon to student ki row mein courses ki list rakhni paregi, jo achi design nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-015",
+    "topic": "SQL grouping",
+    "question": "What value does the final SELECT return?",
+    "code": "CREATE TABLE sales (item VARCHAR(10), qty INT);\n\nINSERT INTO sales VALUES\n  ('pen', 5), ('book', 2), ('pen', 4), ('book', 8), ('bag', 6);\n\nSELECT MAX(total)\nFROM (SELECT SUM(qty) AS total FROM sales GROUP BY item) t;",
+    "codeLanguage": "SQL",
+    "options": [
+      "10",
+      "9",
+      "8",
+      "25"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The totals are pen 9, book 10 and bag 6, and the largest is 10. The value 8 is the largest single row, before the quantities are added for each item.",
+    "explanationUr": "Totals hain pen 9, book 10 aur bag 6, aur sab se bara 10 hai. 8 sab se bari single row hai, jab ke pehle har item ki quantities add karni hoti hain.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-016",
+    "topic": "Functional dependencies",
+    "question": "The relation R(P, Q, R, S, T) has the dependencies P → Q, Q → R and RS → T. What is its candidate key?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "{P, S}",
+      "{P}",
+      "{P, Q}",
+      "{R, S}"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Hard",
+    "explanationEn": "From P we get Q and then R. With S added, RS gives T, so {P, S} determines everything. The set {P} is not enough, because S is not on the right side of any dependency and must be in the key.",
+    "explanationUr": "P se Q aur phir R milta hai. S add karne par RS se T mil jata hai, is liye {P, S} sab kuch determine karta hai. Sirf {P} kaafi nahi, kyun ke S kisi dependency ki right side par nahi aur us ka key mein hona zaroori hai.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-017",
+    "topic": "NULL values",
+    "question": "What value does the final SELECT return?",
+    "code": "CREATE TABLE students (id INT);\nCREATE TABLE fines (student_id INT);\n\nINSERT INTO students VALUES (1), (2), (3);\nINSERT INTO fines VALUES (1), (NULL);\n\nSELECT COUNT(*)\nFROM students\nWHERE id NOT IN (SELECT student_id FROM fines);",
+    "codeLanguage": "SQL",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "The list contains NULL, so for ids 2 and 3 the test NOT IN becomes unknown and not true, and no row is returned. The value 2 is what most people expect. NOT EXISTS avoids this trap.",
+    "explanationUr": "List mein NULL hai, is liye id 2 aur 3 ke liye NOT IN ka result unknown hota hai, true nahi, aur koi row nahi aati. Zyada tar log 2 expect karte hain. NOT EXISTS use karne se yeh masla nahi hota.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-018",
+    "topic": "Concurrency",
+    "question": "Two clerks both read a stock of 10. One sells 3 and writes 7. The other sells 4 and writes 6. The final stock is 6, not 3. What is this problem called?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Dirty read",
+      "Phantom read",
+      "Lost update",
+      "Deadlock"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The second write replaced the first one, so the sale of 3 items disappeared. In a dirty read, a transaction reads data that another has not committed, but here both clerks read a correct, committed value.",
+    "explanationUr": "Dosre write ne pehle ko replace kar diya, is liye 3 items ki sale ghaib ho gayi. Dirty read mein aik transaction dosri ka uncommitted data read karti hai, lekin yahan dono clerks ne sahi committed value read ki thi.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-019",
+    "topic": "Normalization",
+    "question": "In Employee(EmpID, Name, DeptID, DeptName), EmpID is the key and DeptID determines DeptName. Which normal form is broken first?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Second normal form",
+      "Third normal form",
+      "First normal form",
+      "No normal form"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "DeptName depends on the key only through DeptID, which is a transitive dependency, so 3NF is broken. Second normal form cannot be broken here, because the key has only one column and has no parts.",
+    "explanationUr": "DeptName key par sirf DeptID ke zariye depend karta hai, jo transitive dependency hai, is liye 3NF toot jata hai. 2NF yahan nahi toot sakta, kyun ke key mein sirf aik column hai aur us ke hisse nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-020",
+    "topic": "Indexing",
+    "question": "A table has one index on (city, name). A query with only WHERE name = 'Ali' is still slow. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The index can store only city names",
+      "The index is ordered by city first",
+      "The name Ali is too short to search",
+      "The query must sort the table first"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "It works like a phone book ordered by city: all the people named Ali are spread over every city. A query on city, or on city and name together, can use the index well. The names are stored in it too, but not in a useful order for this query.",
+    "explanationUr": "Yeh city ke hisab se bani phone book jaisa hai: Ali naam ke log har city mein bikhre hue hain. City par, ya city aur name dono par query index ko achi tarah use kar sakti hai. Names bhi index mein hain, lekin is query ke liye order kaam ka nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-021",
+    "topic": "SQL joins",
+    "question": "This query should list every student, with the DB course if they take it. Students without DB are missing. Why?",
+    "code": "SELECT s.name, e.course\nFROM students s\nLEFT JOIN enrolments e ON s.id = e.student_id\nWHERE e.course = 'DB';",
+    "codeLanguage": "SQL",
+    "options": [
+      "The WHERE test removes the rows with NULL",
+      "The LEFT JOIN keeps only the matching rows",
+      "The ON clause must compare the two names",
+      "The table students needs an index on its id"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "The LEFT JOIN does keep every student, but e.course is NULL for those with no match, so the WHERE test then removes them. Moving the test into the ON clause solves it.",
+    "explanationUr": "LEFT JOIN har student ko rakhta hai, lekin jin ka match nahi un ka e.course NULL hota hai, is liye WHERE unhein baad mein hata deta hai. Test ko ON clause mein le jane se masla hal ho jata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-022",
+    "topic": "Performance",
+    "question": "A daily report adds up millions of sales and slows down the live shop. The report may be a few hours old. Which change is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Remove all constraints from the sales",
+      "Run the same report once every minute",
+      "Delete the sales older than one week",
+      "Fill a summary table once each night"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A summary table moves the heavy work to a quiet time, and the live tables stay normalized and correct. Deleting old sales would make the report fast, but it would destroy data that the business needs.",
+    "explanationUr": "Summary table bhari kaam ko khali waqt mein le jati hai, aur live tables normalized aur sahi rehti hain. Purani sales delete karne se report tez hogi, lekin business ka zaroori data khatam ho jayega.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-023",
+    "topic": "Data integrity",
+    "question": "A customer asks to be removed, but the law says that old orders must be kept for tax. Which action is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Delete the customer together with all the orders",
+      "Remove the foreign key and delete the customer",
+      "Mark the customer inactive and keep the orders",
+      "Move all the old orders to a different customer"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "An inactive flag hides the customer from daily use while the order history stays complete. Removing the foreign key would leave orders that point to nobody, so the tax records would lose their meaning.",
+    "explanationUr": "Inactive flag customer ko rozana ke kaam se hata deta hai jab ke orders ki history poori rehti hai. Foreign key hatane se orders kisi ko point nahi karenge, aur tax records ka matlab khatam ho jayega.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-024",
+    "topic": "Constraints",
+    "question": "Two passengers must never get the same seat on a flight. Which protection is the most reliable?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A warning message on the booking page",
+      "A nightly job that removes double seats",
+      "A unique constraint on flight and seat",
+      "A check in the browser before booking"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "The database enforces the constraint even when two requests arrive at the same moment. A check in the browser can pass for both passengers before either booking is saved.",
+    "explanationUr": "Database constraint ko us waqt bhi enforce karta hai jab do requests aik hi lamhe mein aayen. Browser ka check dono passengers ke liye pass ho sakta hai, is se pehle ke koi booking save ho.",
+    "reviewed": false
+  },
+  {
+    "id": "database-systems-025",
+    "topic": "Table design",
+    "question": "A student may have any number of phone numbers. Which design is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Columns named phone1, phone2 and phone3",
+      "A phones table linked to the student",
+      "One text column with commas between them",
+      "A repeated student row for each number"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Easy",
+    "explanationEn": "A separate table allows any number of phones and makes searching easy. Three phone columns look simple, but they waste space for most students and fail for a student with four numbers.",
+    "explanationUr": "Alag table mein jitne chahein phone numbers ho sakte hain aur search asaan hoti hai. Teen phone columns simple lagte hain, lekin zyada tar students ke liye khali rehte hain aur chaar numbers wale ke liye fail ho jate hain.",
+    "reviewed": false
   }
 ]
