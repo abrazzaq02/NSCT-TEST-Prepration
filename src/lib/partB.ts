@@ -1,22 +1,8 @@
-import { EXAM, POINTS_PER_CHECK, RUBRIC, type CriterionCode } from "@/config/exam";
+import { bandFor, EXAM, POINTS_PER_CHECK, RUBRIC, type CriterionCode } from "@/config/exam";
+import { PRACTICE_MARKS } from "@/config/practice";
+import { evaluate } from "@/lib/evaluate";
 import { read, write } from "@/lib/storage";
-import type { Draft, Scenario } from "@/lib/types";
-
-let file: Promise<Scenario[]> | null = null;
-
-export function loadScenarios(): Promise<Scenario[]> {
-  if (!file) {
-    file = fetch("/scenarios.json").then((response) => {
-      if (!response.ok) throw new Error(`Could not load the scenarios (${response.status})`);
-      return response.json();
-    });
-    // A failed download may be tried again.
-    file.catch(() => {
-      file = null;
-    });
-  }
-  return file;
-}
+import type { Draft, PartBAttempt, Scenario } from "@/lib/types";
 
 export function countWords(text: string): number {
   return text.split(/\s+/).filter(Boolean).length;
@@ -38,19 +24,57 @@ export function saveText(text: string): void {
   write("draft", { ...draft, text });
 }
 
-export function submitDraft(): void {
+/** Moves the draft into the saved attempts, once, with its practice marks. Returns the attempt's id. */
+export function submitDraft(scenario: Scenario | undefined): string | null {
   const draft = read("draft");
-  if (!draft || draft.submittedAt !== null) return;
-  write("draft", { ...draft, submittedAt: Math.min(Date.now(), draftEnd(draft)) });
+  if (!draft) return null;
+  const attempts = read("partB") ?? [];
+  if (!attempts.some((entry) => entry.id === draft.id)) {
+    const date = draft.submittedAt ?? Math.min(Date.now(), draftEnd(draft));
+    write("partB", [
+      ...attempts,
+      {
+        id: draft.id,
+        date,
+        scenarioId: draft.scenarioId,
+        text: draft.text,
+        wordCount: countWords(draft.text),
+        timedOut: date >= draftEnd(draft),
+        practice: scenario && evaluate(draft.text, scenario),
+        ...selfMarks(draft.ticked),
+      },
+    ]);
+  }
+  write("draft", null);
+  return draft.id;
 }
 
-export function toggleTick(tick: string): void {
-  const draft = read("draft");
-  if (!draft) return;
-  const ticked = draft.ticked.includes(tick)
-    ? draft.ticked.filter((item) => item !== tick)
-    : [...draft.ticked, tick];
-  write("draft", { ...draft, ticked });
+function selfMarks(ticked: string[]): Pick<PartBAttempt, "ticked" | "marks" | "total"> {
+  if (ticked.length === 0) return { ticked: undefined, marks: undefined, total: undefined };
+  const marks = marksFor(ticked);
+  return { ticked, marks, total: totalOf(marks) };
+}
+
+/** Ticks or clears one line of the student's own marking. */
+export function toggleTick(attemptId: string, tick: string): void {
+  const attempts = read("partB") ?? [];
+  write(
+    "partB",
+    attempts.map((entry) => {
+      if (entry.id !== attemptId) return entry;
+      const old = entry.ticked ?? [];
+      return { ...entry, ...selfMarks(old.includes(tick) ? old.filter((item) => item !== tick) : [...old, tick]) };
+    }),
+  );
+}
+
+/** One line for lists of past prompts. */
+export function scoreText({ practice, total }: PartBAttempt): string {
+  const parts = [
+    practice && `Practice score ${practice.total}/${PRACTICE_MARKS}`,
+    total !== undefined && `Self-marked ${total}/${EXAM.partB.marks} (${bandFor(total)})`,
+  ].filter(Boolean);
+  return parts.length > 0 ? parts.join(" · ") : "Not marked";
 }
 
 export function tickId(code: CriterionCode, index: number): string {
@@ -68,28 +92,4 @@ export function marksFor(ticked: string[]): Record<CriterionCode, number> {
 
 export function totalOf(marks: Record<CriterionCode, number>): number {
   return RUBRIC.reduce((sum, { code }) => sum + marks[code], 0);
-}
-
-/** Moves the marked draft into the saved attempts, once. Returns its id. */
-export function finishDraft(): string | null {
-  const draft = read("draft");
-  if (!draft || draft.submittedAt === null) return null;
-  const attempts = read("partB") ?? [];
-  if (!attempts.some((entry) => entry.id === draft.id)) {
-    const marks = marksFor(draft.ticked);
-    write("partB", [
-      ...attempts,
-      {
-        id: draft.id,
-        date: draft.submittedAt,
-        scenarioId: draft.scenarioId,
-        text: draft.text,
-        wordCount: countWords(draft.text),
-        marks,
-        total: totalOf(marks),
-      },
-    ]);
-  }
-  write("draft", null);
-  return draft.id;
 }

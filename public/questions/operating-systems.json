@@ -93,5 +93,385 @@
     "explanationEn": "A short time slice gives each user the CPU regularly, so typed commands get a quick response. It must still be much longer than a context switch. With a very long time slice, round robin behaves almost like First Come, First Served and users wait behind long jobs.",
     "explanationUr": "Short time slice har user ko thori thori der baad CPU deta hai, is liye commands ka response jaldi milta hai. Yeh slice phir bhi context switch ke time se kaafi bara hona chahiye. Bohat lambe time slice ke sath round robin taqreeban First Come, First Served ban jata hai aur users lambi jobs ke peeche wait karte hain.",
     "reviewed": false
+  },
+  {
+    "id": "operating-systems-006",
+    "topic": "Processes",
+    "question": "How does a process differ from a program?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A process is a program that is being run",
+      "A process is a program with no errors in it",
+      "A process is a program saved on the disk",
+      "A process is a program written in C or C++"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A program is a passive file, while a process has memory, registers and a state. One program can be run several times, which gives several processes.",
+    "explanationUr": "Program aik passive file hai, jab ke process ke paas memory, registers aur state hoti hai. Aik program kai dafa chal sakta hai, jis se kai processes bante hain.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-007",
+    "topic": "Virtual memory",
+    "question": "What is a page fault?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A page contains an error in its program code",
+      "Two processes write to one page together",
+      "A page is larger than the space on the disk",
+      "A needed page is not in main memory now"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "The operating system answers a page fault by loading the page from disk, and then the program continues. It is a normal event and not a sign of broken code.",
+    "explanationUr": "Page fault par operating system page ko disk se load karta hai, phir program aage chalta hai. Yeh aam baat hai, code kharab hone ki nishani nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-008",
+    "topic": "System calls",
+    "question": "Why must a normal program use a system call to read a file from disk?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The program cannot store text in its memory",
+      "The disk works only when no program is open",
+      "A system call is always faster than a function",
+      "Only the kernel may control the hardware"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "The CPU protects hardware access by allowing it only in kernel mode, so the program asks the kernel. A system call is usually slower than a normal function call, because the mode must change.",
+    "explanationUr": "CPU hardware access ko sirf kernel mode mein allow karta hai, is liye program kernel se request karta hai. System call aam function call se slow hoti hai, kyun ke mode change karna parta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-009",
+    "topic": "Context switching",
+    "question": "What happens in a context switch between two processes?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "One process is deleted to start another",
+      "Both processes are joined into a single one",
+      "One state is saved and another is loaded",
+      "Both processes run on one core together"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "The registers and program counter of the first process are saved, so it can continue later from the same place. It is not deleted, and one core still runs only one of them at a time.",
+    "explanationUr": "Pehle process ke registers aur program counter save hote hain, taake woh baad mein usi jagah se chal sake. Woh delete nahi hota, aur aik core aik waqt mein aik hi ko chalata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-010",
+    "topic": "Fragmentation",
+    "question": "What is internal fragmentation?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Free space split into many small holes",
+      "Unused space inside an allocated block",
+      "A file whose parts are all over the disk",
+      "Memory that is lost when the power fails"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "With fixed-size pages, the last page of a process is often partly empty, and nobody else can use that part. Many small holes between blocks are external fragmentation.",
+    "explanationUr": "Fixed-size pages mein process ka aakhri page aksar thora khali hota hai, aur us hisse ko koi aur use nahi kar sakta. Blocks ke darmiyan bohat se chote holes external fragmentation hain.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-011",
+    "topic": "Scheduling",
+    "question": "Jobs with burst times of 8, 4 and 2 ms are all ready at time 0. What is the average waiting time under Shortest Job First?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "2.67 ms",
+      "6.67 ms",
+      "4.67 ms",
+      "8.00 ms"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The order is 2, 4, 8, so the waiting times are 0, 2 and 6 ms, and 8 / 3 = 2.67. The value 6.67 comes from running them in the order 8, 4, 2.",
+    "explanationUr": "Order 2, 4, 8 hai, is liye waiting times 0, 2 aur 6 ms hain, aur 8 / 3 = 2.67. 6.67 tab aata hai jab order 8, 4, 2 ho.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-012",
+    "topic": "Scheduling",
+    "question": "P1 (5 ms), P2 (3 ms) and P3 (1 ms) arrive at time 0 in this order. Round robin uses a time slice of 2 ms and ignores switching time. When does P2 finish?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "8 ms",
+      "7 ms",
+      "9 ms",
+      "5 ms"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Hard",
+    "explanationEn": "The order is P1 0-2, P2 2-4, P3 4-5, P1 5-7 and P2 7-8, so P2 finishes at 8 ms. P1 finishes last, at 9 ms.",
+    "explanationUr": "Order yeh hai: P1 0-2, P2 2-4, P3 4-5, P1 5-7 aur P2 7-8, is liye P2 8 ms par finish hota hai. P1 sab se aakhir mein 9 ms par finish hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-013",
+    "topic": "Paging",
+    "question": "The page size is 1 KB (1024 bytes). Page 2 is stored in frame 5. What is the physical address of the logical address 2100?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "2100",
+      "5120",
+      "7220",
+      "5172"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "2100 = 2 × 1024 + 52, so it is page 2 with offset 52. The physical address is 5 × 1024 + 52 = 5172. The value 5120 forgets the offset.",
+    "explanationUr": "2100 = 2 × 1024 + 52, is liye yeh page 2 aur offset 52 hai. Physical address 5 × 1024 + 52 = 5172 hai. 5120 mein offset bhool gaye hain.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-014",
+    "topic": "Page replacement",
+    "question": "A process has 3 empty frames and uses LRU page replacement. How many page faults occur for the reference string 7, 0, 1, 2, 0, 3, 0, 4?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "5",
+      "7",
+      "6",
+      "8"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Faults occur for 7, 0, 1, 2, 3 and 4, and both later uses of 0 are hits. LRU keeps page 0 because it was used recently. FIFO would remove page 0 and have 7 faults.",
+    "explanationUr": "7, 0, 1, 2, 3 aur 4 par faults hote hain, aur 0 ke baad wale dono use hits hain. LRU page 0 ko rakhta hai kyun ke woh haal hi mein use hua. FIFO page 0 ko nikal deta aur 7 faults hote.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-015",
+    "topic": "Processes",
+    "question": "How many times does this C program print the letter X on Linux?",
+    "code": "#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    fork();\n    fork();\n    printf(\"X\");\n    return 0;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The first fork makes 2 processes, and each of them runs the second fork, which makes 4. Every process then prints once. The value 3 forgets that the child also runs the second fork.",
+    "explanationUr": "Pehla fork 2 processes banata hai, aur har aik doosra fork chalata hai, jis se 4 ho jate hain. Phir har process aik dafa print karta hai. 3 mein yeh bhool jate hain ke child bhi doosra fork chalata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-016",
+    "topic": "Semaphores",
+    "question": "A counting semaphore starts at 3. Five threads call wait() and none of them calls signal(). How many threads are blocked?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "3",
+      "2",
+      "5",
+      "0"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The first three calls succeed and bring the value to 0, so the other two threads must wait. A counting semaphore lets as many threads in as its starting value.",
+    "explanationUr": "Pehli teen calls kamyab hoti hain aur value 0 ho jati hai, is liye baqi do threads ko wait karna parta hai. Counting semaphore utne threads ko andar aane deta hai jitni us ki starting value ho.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-017",
+    "topic": "Synchronization",
+    "question": "Two threads each run counter++ 100,000 times on a shared variable without a lock. The final value is often below 200,000. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Some of the updates overwrite each other",
+      "The variable is too small for the number",
+      "One thread always stops before the other",
+      "The loop skips the numbers that are even"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The statement reads, adds and writes in separate steps, so two threads can read the same old value and one addition is lost. A lock or an atomic operation prevents this.",
+    "explanationUr": "Yeh statement read, add aur write alag steps mein karti hai, is liye do threads same purani value read kar sakte hain aur aik addition zaya ho jati hai. Lock ya atomic operation isay rokta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-018",
+    "topic": "Thrashing",
+    "question": "When more programs are opened on a server, CPU use drops from 85% to 15% while the disk is busy all the time. What is happening?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The CPU has become too fast for the disk",
+      "The programs have all finished their work",
+      "The scheduler has given one process all the time",
+      "Processes spend their time swapping pages"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Each process has too few frames, so pages are moved in and out constantly and little real work is done. This is thrashing, and running fewer programs or adding memory helps.",
+    "explanationUr": "Har process ke paas frames bohat kam hain, is liye pages musalsal andar bahar hote hain aur asal kaam kam hota hai. Yeh thrashing hai, aur kam programs chalane ya memory barhane se faida hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-019",
+    "topic": "Starvation",
+    "question": "Under priority scheduling, a low-priority job has waited for two days while new high-priority jobs keep arriving. Which change solves this directly?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Lower the priority of the job even further",
+      "Run every high-priority job two times over",
+      "Raise a job's priority as it waits longer",
+      "Give all of the new jobs an even higher priority"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "This change is called ageing, and it makes sure that every job finally runs. The job is starving, because there is always something more important before it.",
+    "explanationUr": "Is tareeqe ko ageing kehte hain, aur yeh pakka karta hai ke har job aakhir chal jaye. Job starvation ka shikar hai, kyun ke hamesha koi zyada important job us se pehle aa jati hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-020",
+    "topic": "Deadlock",
+    "question": "A system has 12 units of a resource. P1 holds 5 and may need 10 in total, P2 holds 2 and may need 4, and P3 holds 2 and may need 9. Which order is safe?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "P1, P2, P3",
+      "P3, P2, P1",
+      "P2, P1, P3",
+      "P2, P3, P1"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "Only 3 units are free. P2 needs 2 more, finishes and leaves 5 free. P1 then needs 5, finishes and leaves 10, and P3 needs 7. After P2, P3 cannot go next, because it needs 7 and only 5 are free.",
+    "explanationUr": "Sirf 3 units free hain. P2 ko 2 aur chahiye, woh finish ho kar 5 free chhorta hai. Phir P1 ko 5 chahiye, woh finish ho kar 10 chhorta hai, aur P3 ko 7 chahiye. P2 ke baad P3 nahi chal sakta, kyun ke usay 7 chahiye aur free 5 hain.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-021",
+    "topic": "File systems",
+    "question": "A program deletes a log file of 40 GB on Linux, but the free disk space does not change until a service is restarted. Why?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The file was too large to be deleted",
+      "The service still had the file open",
+      "The disk can free space only at night",
+      "The deleted file was moved to memory"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Deleting removes the file's name, but Linux keeps the data until no process has the file open. Restarting the service closes the file, and then the space is freed.",
+    "explanationUr": "Delete karne se file ka naam hatta hai, lekin Linux data ko tab tak rakhta hai jab tak koi process file ko khula rakhe. Service restart hone se file close hoti hai aur phir space free hoti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-022",
+    "topic": "Threads",
+    "question": "A photo app freezes while it applies a filter for ten seconds. Which change is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Run the filter in a background thread",
+      "Show the filter button in a brighter colour",
+      "Run the filter two times to make sure of it",
+      "Ask the user not to touch the screen at all"
+    ],
+    "correctIndex": 0,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A background thread does the long work while the main thread keeps answering the user. A message asking the user to wait does not stop the app from freezing.",
+    "explanationUr": "Background thread lamba kaam karta hai jab ke main thread user ko jawab deta rehta hai. User ko wait karne ka kehne se app ka freeze hona nahi rukta.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-023",
+    "topic": "Scheduling",
+    "question": "A car's brake controller must always react within 5 ms. Which scheduler is the best choice?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A first come, first served batch scheduler",
+      "A fair scheduler that shares time equally",
+      "A random scheduler with a short time slice",
+      "A preemptive real-time priority scheduler"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "The brake task must interrupt anything less important, so its deadline is always met. An equal share of time is fair, but the brake task might have to wait for its turn.",
+    "explanationUr": "Brake task ko har kam important kaam ko rok kar chalna chahiye taake deadline hamesha poori ho. Barabar time dena fair hai, lekin brake task ko apni bari ka wait karna par sakta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-024",
+    "topic": "Virtualization",
+    "question": "A team must run 40 small services from different projects on one Linux server, and each needs its own libraries. Which choice uses the memory best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A full virtual machine for each",
+      "One shared folder for all libraries",
+      "A separate physical server for each",
+      "A container for each service"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Containers separate the libraries but share one kernel, so they are light. Forty virtual machines would also separate the services, but each would load a complete operating system.",
+    "explanationUr": "Containers libraries ko alag rakhte hain lekin aik kernel share karte hain, is liye halke hote hain. 40 virtual machines bhi services alag rakhtin, lekin har aik poora operating system load karti.",
+    "reviewed": false
+  },
+  {
+    "id": "operating-systems-025",
+    "topic": "Storage",
+    "question": "A database server reads small records from random places on its disk, and users complain that it is slow. Which upgrade helps most?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Replace the hard disk with a larger one",
+      "Defragment the hard disk every hour",
+      "Replace the hard disk with an SSD",
+      "Add a second monitor to the server"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "An SSD has no moving head, so random reads are far faster. A larger hard disk stores more, but its head still has to move for every random read.",
+    "explanationUr": "SSD mein koi moving head nahi hota, is liye random reads bohat tez hote hain. Bari hard disk zyada store karti hai, lekin har random read ke liye us ka head phir bhi move karta hai.",
+    "reviewed": false
   }
 ]

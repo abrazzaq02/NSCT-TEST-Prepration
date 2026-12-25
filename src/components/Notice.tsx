@@ -2,9 +2,18 @@ import Link from "next/link";
 
 export function Loading({ text = "Loading…" }: { text?: string }) {
   return (
-    <p role="status" className="card">
-      {text}
-    </p>
+    <div className="card space-y-2">
+      <p role="status">{text}</p>
+      {/* Needs no JavaScript, so it also appears when the page's scripts cannot be loaded. */}
+      <p className="slow-note text-sm">
+        This is taking longer than usual. Check your connection, then{" "}
+        <a href="?" className="font-semibold text-olive-dark underline">
+          reload this page
+        </a>
+        .
+      </p>
+      <noscript>JavaScript is turned off in this browser. Turn it on to use this page.</noscript>
+    </div>
   );
 }
 

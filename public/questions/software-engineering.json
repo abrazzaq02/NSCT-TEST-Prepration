@@ -93,5 +93,385 @@
     "explanationEn": "A good requirement can be tested. This one gives a number, a time limit and the load, so a tester can say pass or fail. The requirement about the busiest days sounds specific, but \"quickly\" has no measurable meaning.",
     "explanationUr": "Achi requirement woh hai jisay test kiya ja sake. Is mein percentage, time limit aur load diya gaya hai, is liye tester pass ya fail bata sakta hai. Busiest days wali requirement specific lagti hai, lekin \"quickly\" ko measure nahi kiya ja sakta.",
     "reviewed": false
+  },
+  {
+    "id": "software-engineering-006",
+    "topic": "Requirements",
+    "question": "Which of these is a non-functional requirement of a library system?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Members can search for a book by title",
+      "Staff can add a new book to the system",
+      "The system sends a reminder before the due date",
+      "Pages must open within two seconds"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A non-functional requirement describes how well the system works, such as speed. Searching, adding books and sending reminders are things that the system does, so they are functional.",
+    "explanationUr": "Non-functional requirement batati hai ke system kitna acha kaam karta hai, jaise speed. Search, book add karna aur reminder bhejna woh kaam hain jo system karta hai, is liye functional hain.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-007",
+    "topic": "Testing",
+    "question": "What is the difference between verification and validation?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Validation asks if the code follows its design",
+      "Validation is done only before the code is written",
+      "Validation asks if it meets the user's real need",
+      "Validation is done by the compiler, not by people"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Validation checks that the right product was built, for example with user acceptance tests. Checking the work against its design or specification is verification.",
+    "explanationUr": "Validation check karti hai ke sahi product bana ya nahi, jaise user acceptance tests se. Kaam ko design ya specification se milana verification hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-008",
+    "topic": "Agile methods",
+    "question": "What is the purpose of a sprint retrospective in Scrum?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "To show the finished work to the customer",
+      "To choose the work for the next sprint",
+      "To improve how the team works together",
+      "To report the progress of each day's work"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "In the retrospective, the team discusses what went well and what to change in its way of working. Showing finished work to the customer happens in the sprint review.",
+    "explanationUr": "Retrospective mein team baat karti hai ke kaam ka tareeqa kaisa raha aur kya badalna chahiye. Customer ko finished work dikhana sprint review mein hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-009",
+    "topic": "Design principles",
+    "question": "What does high cohesion in a module mean?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It depends on as many other modules as possible",
+      "Its parts all work towards one clear purpose",
+      "Its code is copied into several other modules",
+      "It contains every function of the whole system"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "A cohesive module does one job, so it is easier to understand and change. Depending on many other modules is high coupling, which is usually avoided.",
+    "explanationUr": "Cohesive module aik hi kaam karta hai, is liye usay samajhna aur change karna asaan hota hai. Bohat se doosre modules par depend karna high coupling hai, jis se aam tor par bacha jata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-010",
+    "topic": "Software process",
+    "question": "What is the main idea of the spiral model?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Handle the biggest risks early in each cycle",
+      "Finish all of the documents before any coding",
+      "Write all of the tests after the final release",
+      "Let every developer choose a separate process"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "Each turn of the spiral finds and reduces the main risks before more money is spent. Finishing each stage completely before the next one is closer to the waterfall model.",
+    "explanationUr": "Spiral ka har chakkar bare risks ko dhoond kar kam karta hai, is se pehle ke mazeed paisa kharch ho. Har stage ko poora kar ke agli par jana waterfall model ke zyada qareeb hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-011",
+    "topic": "Testing",
+    "question": "What is the smallest number of tests that gives full branch coverage of this Java method?",
+    "code": "static int price(int total, boolean member) {\n    if (total > 1000) total -= 100;\n    if (member) total -= 50;\n    return total;\n}",
+    "codeLanguage": "Java",
+    "options": [
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "One test with a member and a total above 1000 makes both conditions true, and one with neither makes both false. Together they take all four branches. Four tests would be needed for every combination of paths.",
+    "explanationUr": "Aik test jis mein member ho aur total 1000 se zyada ho, dono conditions true karta hai, aur aik test dono ko false. Is tarah chaaron branches cover ho jati hain. Har path combination ke liye 4 tests chahiye hote.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-012",
+    "topic": "Software metrics",
+    "question": "A function contains two separate if statements and one while loop, with no other decisions. What is its cyclomatic complexity?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "3",
+      "2",
+      "6",
+      "4"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Cyclomatic complexity = number of decisions + 1 = 3 + 1 = 4. The value 3 counts the decisions but forgets to add 1 for the basic path.",
+    "explanationUr": "Cyclomatic complexity = decisions + 1 = 3 + 1 = 4. 3 mein decisions to count hue lekin basic path ka 1 add karna bhool gaye.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-013",
+    "topic": "Project planning",
+    "question": "Task A takes 3 days and task B takes 5 days, and both can start now. Task C takes 4 days and needs A and B finished. What is the shortest project time?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "12 days",
+      "7 days",
+      "9 days",
+      "5 days"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "C must wait for the longer task, B, so the time is 5 + 4 = 9 days. The value 12 adds all three tasks, although A and B can be done at the same time.",
+    "explanationUr": "C ko lambe task B ka wait karna parta hai, is liye time 5 + 4 = 9 din hai. 12 mein teeno tasks add kiye gaye hain, halan ke A aur B sath ho sakte hain.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-014",
+    "topic": "Agile estimation",
+    "question": "A team finished 20, 24 and 22 story points in its last three sprints. The backlog has 110 points. About how many sprints will it need?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "4",
+      "5",
+      "6",
+      "22"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "The average velocity is (20 + 24 + 22) / 3 = 22, and 110 / 22 = 5 sprints. This is only a forecast, because velocity changes from sprint to sprint.",
+    "explanationUr": "Average velocity (20 + 24 + 22) / 3 = 22 hai, aur 110 / 22 = 5 sprints. Yeh sirf forecast hai, kyun ke velocity har sprint mein badalti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-015",
+    "topic": "Testing",
+    "question": "A discount code must have 6 to 10 characters. Using equivalence partitioning on the length, how many partitions are there?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "3",
+      "2",
+      "5",
+      "10"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "The partitions are too short, valid (6 to 10) and too long, so there are 3. The value 5 counts the valid lengths one by one, but one test value can represent the whole group.",
+    "explanationUr": "Partitions hain: bohat chota, valid (6 se 10) aur bohat lamba, yani 3. 5 mein valid lengths ko aik aik count kiya gaya hai, lekin aik test value poore group ko represent kar sakti hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-016",
+    "topic": "Design patterns",
+    "question": "Several screens must update by themselves whenever a stock price changes. Which design pattern fits this need?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Observer",
+      "Singleton",
+      "Factory Method",
+      "Adapter"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "In the Observer pattern, the screens subscribe to the price and are told about each change. Singleton only makes sure that a class has one object, and it does not send any updates.",
+    "explanationUr": "Observer pattern mein screens price ko subscribe karti hain aur har change ki khabar milti hai. Singleton sirf yeh pakka karta hai ke class ka aik hi object ho, woh updates nahi bhejta.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-017",
+    "topic": "Project management",
+    "question": "A late project gets five new developers, and it becomes even later. What is the most likely reason?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The new developers wrote too much good code",
+      "The customer asked for fewer features than before",
+      "The old developers had already finished everything",
+      "Training and communication took extra time"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Experienced members must stop to train the new ones, and more people need more communication. This is known as Brooks's law.",
+    "explanationUr": "Purane members ko apna kaam chhor kar naye logon ko train karna parta hai, aur zyada logon mein zyada communication chahiye. Isay Brooks's law kehte hain.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-018",
+    "topic": "Testing",
+    "question": "All unit tests pass, but the app fails when the payment module sends the amount in rupees and the billing module expects paisas. Which testing would find this?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "More unit testing",
+      "Load testing",
+      "Integration testing",
+      "Spelling checks"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Each module is right alone, and the fault is in the way they work together, which integration testing checks. More unit tests would again look at each module separately.",
+    "explanationUr": "Har module akela theek hai, aur fault un ke mil kar kaam karne mein hai, jo integration testing check karti hai. Mazeed unit tests phir se har module ko alag dekhenge.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-019",
+    "topic": "Requirements",
+    "question": "A team built exactly what was written, but the clerks refuse to use the system because it does not match their daily work. Which activity was weakest?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Checking the code against the written document",
+      "Talking with the real users about their needs",
+      "Choosing a programming language for the project",
+      "Naming the variables and functions in the code"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The document itself was wrong, so building it correctly did not help. Interviews, observation or an early prototype with the clerks would have shown the difference.",
+    "explanationUr": "Document khud ghalat tha, is liye usay sahi banana kaam nahi aaya. Clerks ke sath interviews, observation ya shuru mein prototype se yeh farq nazar aa jata.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-020",
+    "topic": "Version control",
+    "question": "Two developers changed the same line in different branches, and Git stops the merge with a conflict. Why does Git not choose a version by itself?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It can merge only files that have no code in them",
+      "It cannot know which change is the right one",
+      "It has lost one of the two versions of the line",
+      "It allows only one developer to use a project"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "Both changes are complete and stored, but only a person knows which meaning is wanted. Changes to different parts of a file are usually merged without a conflict.",
+    "explanationUr": "Dono changes mehfooz hain, lekin sirf insan jaanta hai ke kaun sa matlab chahiye. File ke alag hisson ki changes aam tor par baghair conflict ke merge ho jati hain.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-021",
+    "topic": "Technical debt",
+    "question": "A team skips tests and copies code to meet each deadline. After a year, small changes take weeks. Which term describes this situation best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Technical debt",
+      "Scope creep",
+      "Gold plating",
+      "Pair programming"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The time saved earlier is now paid back with interest as slower work. Scope creep means that new features keep being added to the project, which is a different problem.",
+    "explanationUr": "Pehle bachaya gaya time ab slow kaam ki soorat mein sood ke sath wapas dena par raha hai. Scope creep ka matlab hai ke project mein naye features barhte jayen, jo alag masla hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-022",
+    "topic": "Software process",
+    "question": "A startup is building a new type of app, and its users' needs are unclear and change often. Which process fits best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "A waterfall plan with all requirements fixed",
+      "One large release at the end of two years",
+      "Coding with no plan and no contact with users",
+      "Short iterations with regular user feedback"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Short iterations let the team learn from users and change direction cheaply. A waterfall plan works better when the requirements are clear and stable.",
+    "explanationUr": "Short iterations se team users se seekhti hai aur kam kharch mein direction badal sakti hai. Waterfall plan tab behtar hai jab requirements clear aur stable hon.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-023",
+    "topic": "Release management",
+    "question": "A new version of a banking app may contain unknown errors. Which release plan limits the harm best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Release to all users late on a Friday night",
+      "Release to all users and wait for complaints",
+      "Release to 5% of users, watch, then expand",
+      "Release without telling the support team first"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A small first group shows problems while few people are affected, and the release can be stopped. Releasing to everybody at once exposes every customer to the same error.",
+    "explanationUr": "Chote pehle group mein masle tab nazar aate hain jab kam log mutasir hon, aur release roki ja sakti hai. Aik sath sab ko dene se har customer usi error ka samna karta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-024",
+    "topic": "Code review",
+    "question": "A team has little time for code review. Which changes should get the most careful review?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Spelling corrections in the project's comments",
+      "A new colour for one button on the help page",
+      "Login and payment code used by all customers",
+      "A list of names on the internal contact page"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Easy",
+    "explanationEn": "Review time should follow risk: an error in login or payments can harm every customer. A wrong colour is easy to see and cheap to repair.",
+    "explanationUr": "Review ka time risk ke mutabiq hona chahiye: login ya payment ki ghalti har customer ko nuqsan de sakti hai. Ghalat colour aasani se nazar aata hai aur theek karna sasta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "software-engineering-025",
+    "topic": "Architecture",
+    "question": "Four students must build a small shop app in three months. Which architecture is the most sensible start?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Twenty separate microservices on many servers",
+      "One well-organized application with modules",
+      "One file that contains all of the program's code",
+      "A different programming language for each page"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "A modular single application is simple to build, test and deploy, and parts can be separated later. Twenty services would give a small team far more work with networks and deployment than the app needs.",
+    "explanationUr": "Modular single application banana, test karna aur deploy karna asaan hai, aur parts baad mein alag kiye ja sakte hain. 20 services choti team ko network aur deployment ka itna kaam dengi jitna app ko chahiye hi nahi.",
+    "reviewed": false
   }
 ]

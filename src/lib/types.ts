@@ -101,8 +101,15 @@ export type Draft = {
   startedAt: number;
   /** null while the student is still writing. */
   submittedAt: number | null;
-  /** Ticked checklist lines, such as "C1-0". */
+  /** Ticked checklist lines, such as "C1-0". Only in drafts from before the automatic check. */
   ticked: string[];
+};
+
+/** Result of the automatic practice check. It is never an HEC score. */
+export type PracticeResult = {
+  /** Ids of the checks that the prompt passed. */
+  passed: string[];
+  total: number;
 };
 
 export type PartBAttempt = {
@@ -111,8 +118,26 @@ export type PartBAttempt = {
   scenarioId: string;
   text: string;
   wordCount: number;
-  marks: Record<CriterionCode, number>;
-  total: number;
+  /** True when the time ran out and the prompt was submitted automatically. */
+  timedOut?: boolean;
+  /** Missing in prompts from before the automatic check. */
+  practice?: PracticeResult;
+  /** The student's own marking, which is optional: ticked lines, marks per criterion and their sum. */
+  ticked?: string[];
+  marks?: Record<CriterionCode, number>;
+  total?: number;
+};
+
+/** One line of the daily plan. `size` is the number of questions, or 1 prompt for Part B. */
+export type PlanTask = { mode: Mode | "partB"; course?: string; size: number };
+
+export type Plan = {
+  /** The day in Pakistan, as YYYY-MM-DD. */
+  date: string;
+  programmeId: string;
+  /** Milliseconds since 1970. Only work finished after this counts. */
+  createdAt: number;
+  tasks: PlanTask[];
 };
 
 export type Language = "en" | "ur";
@@ -125,6 +150,8 @@ export type StoredData = {
   stats: Record<string, QuestionStat>;
   partB: PartBAttempt[];
   draft: Draft;
+  /** Today's plan. */
+  plan: Plan;
   language: Language;
   /** Id of the past attempt opened on the result page. The latest one if missing. */
   viewing: string;
