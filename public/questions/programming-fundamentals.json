@@ -93,5 +93,385 @@
     "explanationEn": "The slow part is computing the same Fibonacci values again and again. Storing each result means each value is computed once, so the time drops from exponential to linear. A long return type only allows bigger numbers; it does not reduce the number of calls.",
     "explanationUr": "Function is liye slow hai ke same Fibonacci values baar baar compute hoti hain. Har result store karne se har value sirf aik dafa compute hoti hai, aur time exponential se linear ho jata hai. long return type sirf bari values store karta hai, calls ki tadaad kam nahi karta.",
     "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-006",
+    "topic": "Arrays",
+    "question": "A C program declares int a[5]; and later reads a[5]. What is wrong?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It always reads zero, because the element is empty",
+      "It reads the first element, as the index wraps around",
+      "It reads the last element, because arrays start at 1",
+      "It reads outside the array, so the result is undefined"
+    ],
+    "correctIndex": 3,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "The valid indexes are 0 to 4, so a[5] is outside the array and anything may happen. Many students expect an empty element with zero, but C does not check the index or reserve such an element.",
+    "explanationUr": "Valid indexes 0 se 4 tak hain, is liye a[5] array ke bahar hai aur kuch bhi ho sakta hai. Bohat se students samajhte hain ke wahan zero hoga, lekin C na index check karta hai aur na aisa element rakhta hai.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-007",
+    "topic": "Loops",
+    "question": "How does a do-while loop differ from a while loop?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Its body never runs more than once",
+      "It does not need any condition at all",
+      "Its body always runs at least once",
+      "It can only count from zero upwards"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "A do-while loop checks its condition after the body, so the body runs once even if the condition is false. It still needs a condition to decide whether to repeat.",
+    "explanationUr": "do-while loop condition ko body ke baad check karta hai, is liye condition false ho tab bhi body aik dafa chalti hai. Repeat karne ke faisle ke liye condition phir bhi zaroori hai.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-008",
+    "topic": "Recursion",
+    "question": "What happens when a recursive function has no base case that it can reach?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The function returns zero after one call",
+      "The compiler adds a suitable base case",
+      "The calls continue until the stack is full",
+      "The function changes itself into a loop"
+    ],
+    "correctIndex": 2,
+    "level": "Understand",
+    "difficulty": "Easy",
+    "explanationEn": "Every call uses stack memory, and with no stopping point the program finally fails with a stack overflow. Compilers do not add a base case, because they cannot know what the correct answer should be.",
+    "explanationUr": "Har call stack memory use karti hai, aur rukne ki jagah na ho to program aakhir stack overflow se fail ho jata hai. Compiler base case add nahi karta, kyun ke usay nahi pata ke sahi jawab kya hona chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-009",
+    "topic": "Variables",
+    "question": "In C, what is special about a local variable declared with the word static?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "It can be used by name in every function",
+      "It keeps its value between function calls",
+      "It cannot be changed after its first value",
+      "It is created again each time it is needed"
+    ],
+    "correctIndex": 1,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "A static local variable is created once and lives until the program ends, so it can count calls, for example. Its name is still visible only inside its own function. A value that cannot change is declared with const.",
+    "explanationUr": "static local variable aik dafa banta hai aur program ke khatam hone tak rehta hai, is liye yeh calls count kar sakta hai. Us ka naam phir bhi sirf apne function ke andar use hota hai. Jo value change na ho us ke liye const hota hai.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-010",
+    "topic": "Logical operators",
+    "question": "Why is the condition n != 0 && total / n > 5 safe in C, even when n is 0?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "The division is skipped when n is 0",
+      "The division by 0 returns 0 in C",
+      "The && operator checks the right side first",
+      "The compiler replaces n with the value 1"
+    ],
+    "correctIndex": 0,
+    "level": "Understand",
+    "difficulty": "Medium",
+    "explanationEn": "The && operator stops as soon as the left side is false, so total / n is never calculated. This is short-circuit evaluation. It works from left to right, so changing the order of the two parts would make it unsafe.",
+    "explanationUr": "&& operator left side false hote hi ruk jata hai, is liye total / n calculate hi nahi hota. Isay short-circuit evaluation kehte hain. Yeh left se right chalta hai, is liye dono hisson ka order badalne se condition unsafe ho jayegi.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-011",
+    "topic": "Nested loops",
+    "question": "What is the output of this C program?",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int count = 0;\n    for (int i = 1; i <= 4; i++)\n        for (int j = i; j <= 4; j++)\n            count++;\n    printf(\"%d\", count);\n    return 0;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "16",
+      "6",
+      "12",
+      "10"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The inner loop runs 4, 3, 2 and 1 times, which gives 10. The value 16 would be right if j started from 1 every time.",
+    "explanationUr": "Inner loop 4, 3, 2 aur 1 dafa chalta hai, jis ka total 10 hai. 16 tab aata jab j har dafa 1 se start hota.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-012",
+    "topic": "Strings",
+    "question": "What is the output of this Python program?",
+    "code": "s = \"PAKISTAN\"\nprint(s[1:4] + s[-2:])",
+    "codeLanguage": "Python",
+    "options": [
+      "PAKAN",
+      "AKISAN",
+      "AKITAN",
+      "AKIAN"
+    ],
+    "correctIndex": 3,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "Indexes start at 0 and the end index is not included, so s[1:4] is AKI. The slice s[-2:] takes the last two letters, AN. PAKAN comes from starting the count at 1.",
+    "explanationUr": "Index 0 se start hota hai aur end index shamil nahi hota, is liye s[1:4] AKI hai. s[-2:] aakhri do letters AN leta hai. PAKAN tab aata hai jab counting 1 se start ki jaye.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-013",
+    "topic": "Functions",
+    "question": "What is the output of this C++ program?",
+    "code": "#include <iostream>\n\nvoid change(int &a, int b) {\n    a += b;\n    b += a;\n}\n\nint main() {\n    int x = 2, y = 3;\n    change(x, y);\n    std::cout << x << \" \" << y;\n    return 0;\n}",
+    "codeLanguage": "C++",
+    "options": [
+      "5 8",
+      "2 3",
+      "5 3",
+      "2 8"
+    ],
+    "correctIndex": 2,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The parameter a is a reference to x, so x becomes 2 + 3 = 5. The parameter b is only a copy of y, so y stays 3. The output 5 8 would need b to be a reference as well.",
+    "explanationUr": "Parameter a, x ka reference hai, is liye x ki value 2 + 3 = 5 ho jati hai. Parameter b sirf y ki copy hai, is liye y 3 hi rehta hai. 5 8 tab aata jab b bhi reference hota.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-014",
+    "topic": "Recursion",
+    "question": "What is the output of this C program?",
+    "code": "#include <stdio.h>\n\nint f(int n) {\n    if (n <= 1) return 1;\n    return n * f(n - 2);\n}\n\nint main(void) {\n    printf(\"%d\", f(7));\n    return 0;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "5040",
+      "105",
+      "16",
+      "48"
+    ],
+    "correctIndex": 1,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "Each call reduces n by 2, so the result is 7 × 5 × 3 × 1 = 105. The value 5040 is 7 factorial, which would need f(n - 1).",
+    "explanationUr": "Har call n ko 2 kam karti hai, is liye result 7 × 5 × 3 × 1 = 105 hai. 5040, 7 ka factorial hai, jis ke liye f(n - 1) chahiye hota.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-015",
+    "topic": "Operators",
+    "question": "What does this Java program print?",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.print(17 % 5 + 17 / 5 * 2);\n    }\n}",
+    "codeLanguage": "Java",
+    "options": [
+      "8",
+      "10",
+      "8.8",
+      "4"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Easy",
+    "explanationEn": "The operators %, / and * have equal priority and run from left to right before +. So 17 % 5 is 2, 17 / 5 is 3, and 2 + 3 × 2 = 8. The value 10 comes from adding before multiplying.",
+    "explanationUr": "%, / aur * ki priority barabar hai aur yeh + se pehle left se right chalte hain. Is liye 17 % 5 = 2, 17 / 5 = 3, aur 2 + 3 × 2 = 8. 10 tab aata hai jab multiply se pehle add kar diya jaye.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-016",
+    "topic": "Loops",
+    "question": "What is the output of this C program?",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 13, c = 0;\n    while (n > 0) {\n        c += n % 2;\n        n /= 2;\n    }\n    printf(\"%d\", c);\n    return 0;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "13"
+    ],
+    "correctIndex": 0,
+    "level": "Apply",
+    "difficulty": "Medium",
+    "explanationEn": "The loop adds the last binary digit each time, so it counts the ones in 13, which is 1101 in binary. There are 3 ones. The value 4 is the number of binary digits, not the number of ones.",
+    "explanationUr": "Loop har dafa aakhri binary digit add karta hai, is liye yeh 13 ke binary 1101 mein ones count karta hai. Ones 3 hain. 4 binary digits ki tadaad hai, ones ki nahi.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-017",
+    "topic": "Switch statement",
+    "question": "What is the output of this C program?",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 2;\n    switch (n) {\n        case 1: printf(\"A\");\n        case 2: printf(\"B\");\n        case 3: printf(\"C\"); break;\n        default: printf(\"D\");\n    }\n    return 0;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "B",
+      "BCD",
+      "ABC",
+      "BC"
+    ],
+    "correctIndex": 3,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The switch jumps to case 2 and prints B. As there is no break, it continues into case 3, prints C, and then stops at the break. The output B would need a break after case 2.",
+    "explanationUr": "switch case 2 par jata hai aur B print karta hai. break na hone ki wajah se case 3 mein bhi chala jata hai, C print karta hai, aur phir break par rukta hai. Sirf B ke liye case 2 ke baad break chahiye tha.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-018",
+    "topic": "Lists and references",
+    "question": "What is the output of this Python program?",
+    "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nc = a[:]\nc.append(5)\nprint(len(a), len(b), len(c))",
+    "codeLanguage": "Python",
+    "options": [
+      "3 4 5",
+      "3 4 4",
+      "4 4 5",
+      "5 5 5"
+    ],
+    "correctIndex": 2,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "b = a makes a second name for the same list, so both have 4 items. The slice a[:] makes a new list, so adding 5 changes only c. The output 3 4 5 assumes that b = a makes a copy.",
+    "explanationUr": "b = a usi list ka dosra naam banata hai, is liye dono mein 4 items hain. a[:] nayi list banata hai, is liye 5 add karne se sirf c change hoti hai. 3 4 5 mein yeh samjha gaya hai ke b = a copy banata hai.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-019",
+    "topic": "Strings",
+    "question": "What is the output of this C program?",
+    "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char city[] = \"Lahore\";\n    printf(\"%d %d\", (int)sizeof(city), (int)strlen(city));\n    return 0;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "6 6",
+      "7 6",
+      "6 7",
+      "7 7"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The array holds 6 letters and the hidden end character '\\0', so sizeof gives 7. The strlen function counts only the letters before that character, so it gives 6.",
+    "explanationUr": "Array mein 6 letters aur aik hidden end character '\\0' hota hai, is liye sizeof 7 deta hai. strlen us character se pehle ke sirf letters count karta hai, is liye 6 deta hai. 6 6 mein end character bhool jate hain.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-020",
+    "topic": "Debugging",
+    "question": "For which array does this C function return a wrong maximum?",
+    "code": "int maximum(int a[], int n) {\n    int max = 0;\n    for (int i = 0; i < n; i++)\n        if (a[i] > max) max = a[i];\n    return max;\n}",
+    "codeLanguage": "C",
+    "options": [
+      "{5, 2, 9}",
+      "{-5, -2, -9}",
+      "{0, 0, 0}",
+      "{-5, 2, -9}"
+    ],
+    "correctIndex": 1,
+    "level": "Analyze",
+    "difficulty": "Medium",
+    "explanationEn": "The variable max starts at 0, and no negative number is greater than 0, so the function returns 0 when every value is negative. It should start with a[0]. The array {-5, 2, -9} works, because 2 is greater than 0.",
+    "explanationUr": "max 0 se start hota hai aur koi negative number 0 se bara nahi, is liye jab sab values negative hon to function 0 return karta hai. max ko a[0] se start karna chahiye. {-5, 2, -9} theek chalta hai, kyun ke 2, 0 se bara hai.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-021",
+    "topic": "Debugging",
+    "question": "This C loop should print an array backwards, but it does not stop after a[0]. Why?",
+    "code": "for (unsigned int i = n - 1; i >= 0; i--)\n    printf(\"%d \", a[i]);",
+    "codeLanguage": "C",
+    "options": [
+      "An unsigned value can never go below 0",
+      "The loop should start from the value n",
+      "The -- operator does not work in loops",
+      "The array must be sorted before printing"
+    ],
+    "correctIndex": 0,
+    "level": "Analyze",
+    "difficulty": "Hard",
+    "explanationEn": "When i is 0, i-- gives a very large number and not -1, so i >= 0 is always true. Using a signed int solves it. Starting from n would read outside the array and would not stop the loop either.",
+    "explanationUr": "Jab i 0 ho to i-- se -1 nahi balke bohat bara number aata hai, is liye i >= 0 hamesha true rehta hai. Signed int use karne se masla hal ho jata hai. n se start karne par array ke bahar read hoga aur loop phir bhi nahi rukega.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-022",
+    "topic": "Files",
+    "question": "A program must count the lines of a 20 GB text file on a laptop with 8 GB of memory. Which approach is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Load the whole file into one string",
+      "Store all of the lines in a large array",
+      "Copy the file into a list and sort it",
+      "Read and count one line at a time"
+    ],
+    "correctIndex": 3,
+    "level": "Evaluate",
+    "difficulty": "Easy",
+    "explanationEn": "Reading line by line needs only a little memory, whatever the size of the file. Loading the file into a string or array needs more memory than the laptop has.",
+    "explanationUr": "Line by line read karne mein bohat kam memory lagti hai, chahe file kitni bhi bari ho. Poori file ko string ya array mein load karne ke liye laptop ki memory se zyada memory chahiye.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-023",
+    "topic": "Data types",
+    "question": "Which way of storing money amounts in a shop's billing program is the safest for exact totals?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Rupees and paisas in a float variable",
+      "Rupees and paisas in a double variable",
+      "Whole paisas in an integer variable",
+      "Rupees rounded to the nearest hundred"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Integers are exact, so no paisa is lost when thousands of bills are added. A double is more precise than a float, but it still cannot store values such as 0.10 exactly.",
+    "explanationUr": "Integers exact hote hain, is liye hazaron bills add karne par bhi koi paisa zaya nahi hota. double float se zyada precise hai, lekin 0.10 jaisi values ko phir bhi exactly store nahi kar sakta.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-024",
+    "topic": "Pointers",
+    "question": "A C function creates a local array and returns its address, so the caller sometimes reads rubbish. Which change is best?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Return the address of the second element",
+      "Make the local array much larger than needed",
+      "Let the caller pass in an array to be filled",
+      "Declare the local array with the word const"
+    ],
+    "correctIndex": 2,
+    "level": "Evaluate",
+    "difficulty": "Hard",
+    "explanationEn": "A local array disappears when the function returns, but an array owned by the caller stays valid. A larger or const local array still disappears, so its address would still be useless.",
+    "explanationUr": "Function return hote hi local array khatam ho jata hai, lekin caller ka apna array valid rehta hai. Bara ya const local array bhi khatam ho jata hai, is liye us ka address phir bhi bekar hoga.",
+    "reviewed": false
+  },
+  {
+    "id": "programming-fundamentals-025",
+    "topic": "Code quality",
+    "question": "A login function has six nested if statements, and its last line is far to the right of the screen. Which change improves it most?",
+    "code": null,
+    "codeLanguage": null,
+    "options": [
+      "Write all six conditions on one line",
+      "Return early as soon as a check fails",
+      "Replace each if statement with a goto",
+      "Remove the spaces that indent the code"
+    ],
+    "correctIndex": 1,
+    "level": "Evaluate",
+    "difficulty": "Medium",
+    "explanationEn": "Early returns handle each problem at once, so the main path stays flat and easy to read. Writing all conditions on one line reduces the nesting, but it hides which check failed.",
+    "explanationUr": "Early return har masle ko foran handle karta hai, is liye main path seedha aur parhne mein asaan rehta hai. Sab conditions aik line mein likhne se nesting kam hoti hai, lekin pata nahi chalta ke kaun sa check fail hua.",
+    "reviewed": false
   }
 ]

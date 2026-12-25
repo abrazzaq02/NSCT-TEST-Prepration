@@ -72,6 +72,33 @@ name an option by its content, never by its letter. Run every program and query 
 
 The full mock opens for a programme when each of its 13 courses has at least 5 questions.
 
+## Reports from students
+
+Under every explanation, "Report a mistake" opens a filled-in issue in this repository. It contains the question,
+not the student's name or answers, and nothing is sent until the student submits it on GitHub.
+
+1. Open the **Issues** tab and find the question by its id.
+2. Correct the question file, run `npm run check`, commit and push.
+3. Close the issue.
+
+If you move the site to another repository, change the address in `src/config/site.ts`. The repository must be
+public and have Issues turned on.
+
+## Daily study plan
+
+The Home page shows a plan for the day, made from the days left, weak courses, old mistakes and unseen questions.
+It is made on the first visit of each day in Pakistan and then stays the same. The rules are in `src/lib/plan.ts`:
+
+- A full mock on every seventh day before the test, and 3 days before it.
+- Part B on every fourth day. Only light revision on the last day.
+
+## Part B practice check
+
+After a student submits a prompt, `src/lib/evaluate.ts` checks it in the browser for clarity, context, specificity,
+instruction quality and expected output. The criteria, points, patterns and feedback texts are in
+`src/config/practice.ts`. It finds words and structure only, so it is a practice aid and never an HEC score.
+The student can also mark the prompt with the Part B rubric. The two totals are never mixed.
+
 ## Part B scenarios
 
 They are in `public/scenarios.json`. Each has an `id`, `title`, `situation`, `details`, `constraints`, `task`,
@@ -97,6 +124,6 @@ Every later push to the main branch is published automatically. If a build fails
 | `src/app` | One folder for each page |
 | `src/components` | The parts of each page |
 | `src/lib` | Choosing questions, scoring, progress and saving. Only `storage.ts` touches localStorage |
-| `src/config` | Exam facts |
+| `src/config` | Exam facts and the repository address |
 | `public` | Questions and scenarios |
 | `scripts` | The question checker |
