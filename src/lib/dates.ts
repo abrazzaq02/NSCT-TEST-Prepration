@@ -17,6 +17,25 @@ export function daysUntilTest(now: number | Date = Date.now()): number {
   return Math.round((Date.parse(EXAM.testDate) - Date.parse(karachiDate(now))) / 86_400_000);
 }
 
+/** Days in a row with a finished attempt, up to today. Today may still be missing. */
+export function studyStreak(times: number[], now: number = Date.now()): number {
+  const days = new Set(times.map((time) => karachiDate(time)));
+  const dayMs = 86_400_000;
+  let day = Date.parse(karachiDate(now));
+  const has = (value: number) => days.has(new Date(value).toISOString().slice(0, 10));
+  if (!has(day)) day -= dayMs;
+  let streak = 0;
+  while (has(day)) {
+    streak += 1;
+    day -= dayMs;
+  }
+  return streak;
+}
+
+export function formatDay(time: number): string {
+  return new Intl.DateTimeFormat("en-GB", { timeZone: EXAM.timeZone, day: "numeric", month: "short" }).format(time);
+}
+
 export function formatTestDate(): string {
   return new Intl.DateTimeFormat("en-GB", {
     timeZone: "UTC",

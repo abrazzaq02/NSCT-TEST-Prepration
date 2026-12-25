@@ -83,6 +83,7 @@ const CHECKS: Record<StorageKey, Check> = {
       courses: recordOf(isScore),
       levels: recordOf(isScore),
       timeUsedSeconds: isCount,
+      timedOut: (value) => value === undefined || isBoolean(value),
       questions: (value) => value === undefined || isAttemptQuestions(value),
     }),
   ),
@@ -107,6 +108,7 @@ const CHECKS: Record<StorageKey, Check> = {
     }),
   ),
   language: oneOf(["en", "ur"]),
+  viewing: isString,
 };
 
 const KEYS = Object.keys(CHECKS) as StorageKey[];

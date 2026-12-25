@@ -65,6 +65,8 @@ export type HistoryEntry = {
   courses: Record<string, Score>;
   levels: Partial<Record<Level, Score>>;
   timeUsedSeconds: number;
+  /** True when the time ran out and the test was submitted automatically. */
+  timedOut?: boolean;
   /** Full answers. Kept only for the latest attempts. */
   questions?: AttemptQuestion[];
 };
@@ -97,4 +99,6 @@ export type StoredData = {
   stats: Record<string, QuestionStat>;
   partB: PartBAttempt[];
   language: Language;
+  /** Id of the past attempt opened on the result page. The latest one if missing. */
+  viewing: string;
 };

@@ -4,16 +4,17 @@ import { useState } from "react";
 import { Empty, Loading } from "@/components/Notice";
 import { ResumeCard } from "@/components/ResumeCard";
 import { StartTest } from "@/components/StartTest";
-import { courseName, getStudentCourses } from "@/config/exam";
-import type { TestSetup } from "@/lib/attempt";
+import { courseName, EXAM, getStudentCourses } from "@/config/exam";
+import type { PracticeSetup } from "@/lib/attempt";
 import { questionCount } from "@/lib/manifest";
+import { mockShortages } from "@/lib/mock";
 import { MODE_NAMES } from "@/lib/modes";
 import { MIN_ANSWERS, mistakeIds, weakCourses } from "@/lib/progress";
 import { courseOf } from "@/lib/questions";
 import type { QuestionStat, Student } from "@/lib/types";
 import { useStored } from "@/lib/useStored";
 
-type PracticeMode = TestSetup["mode"];
+type PracticeMode = PracticeSetup["mode"];
 
 const FIXED_SIZE: Partial<Record<PracticeMode, number>> = { quick: 10, standard: 25 };
 const SIZES = [10, 25];
@@ -37,6 +38,7 @@ export function PracticePanel() {
       <h1 className="text-2xl font-bold text-olive-dark sm:text-3xl">Practice</h1>
       <ResumeCard />
       <Chooser student={student} stats={stats ?? {}} />
+      <Mock programmeId={student.programmeId} />
     </div>
   );
 }
@@ -45,7 +47,7 @@ function Chooser({ student, stats }: { student: Student; stats: Record<string, Q
   const [mode, setMode] = useState<PracticeMode>("quick");
   const [chosenCourse, setCourse] = useState("");
   const [chosenSize, setSize] = useState(10);
-  const [feedback, setFeedback] = useState<TestSetup["feedback"]>("each");
+  const [feedback, setFeedback] = useState<PracticeSetup["feedback"]>("each");
 
   const courses = getStudentCourses(student.programmeId);
   const slugs = courses.map((course) => course.slug);
@@ -174,6 +176,46 @@ function Chooser({ student, stats }: { student: Student; stats: Record<string, Q
         disabled={needsCourse || count === 0}
       />
     </div>
+  );
+}
+
+function Mock({ programmeId }: { programmeId: string }) {
+  const shortages = mockShortages(programmeId, questionCount);
+  return (
+    <section className="card space-y-4" aria-labelledby="mock-heading">
+      <h2 id="mock-heading" className="text-xl font-bold text-olive-dark">
+        {MODE_NAMES.mock}
+      </h2>
+      <p>
+        <strong>
+          {EXAM.partA.questions} questions in {EXAM.partA.minutes} minutes
+        </strong>
+        , with the same course and section weights as Part A of the test.
+      </p>
+      <ul className="list-disc space-y-1 pl-5">
+        <li>There is no negative marking, and a calculator is not allowed.</li>
+        <li>Answers are shown only after you submit.</li>
+        <li>The clock keeps running if you close the page. At zero, the test is submitted for you.</li>
+      </ul>
+      {shortages.length > 0 && (
+        <div>
+          <p className="font-medium">The mock is not ready for your programme. These courses need more questions:</p>
+          <ul className="mt-1 list-disc pl-5">
+            {shortages.map(({ slug, name, have, need }) => (
+              <li key={slug}>
+                {name}: has {have}, needs {need}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <StartTest
+        programmeId={programmeId}
+        setup={{ mode: "mock" }}
+        label="Start full mock"
+        disabled={shortages.length > 0}
+      />
+    </section>
   );
 }
 

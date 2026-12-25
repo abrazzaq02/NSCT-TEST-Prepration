@@ -76,8 +76,8 @@ function Greeting({ student }: { student: Student }) {
           Choose a practice test
         </Link>
         {history && history.length > 0 && (
-          <Link href="/result" className="btn btn-secondary">
-            See last result
+          <Link href="/dashboard" className="btn btn-secondary">
+            See your progress
           </Link>
         )}
       </div>

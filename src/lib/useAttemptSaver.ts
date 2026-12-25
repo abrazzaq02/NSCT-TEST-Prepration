@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { isExpired } from "@/lib/attempt";
 import { read, write } from "@/lib/storage";
 import type { CurrentAttempt } from "@/lib/types";
 
@@ -15,8 +16,9 @@ export function useAttemptSaver(attemptId: string) {
     (change: (attempt: CurrentAttempt) => Partial<CurrentAttempt> = () => ({})) => {
       // Always start from what is saved, so a second tab cannot undo answers.
       const latest = read("attempt");
-      if (!latest || latest.id !== attemptId) return;
       const now = Date.now();
+      // Nothing may change after the time has ended.
+      if (!latest || latest.id !== attemptId || isExpired(latest, now)) return;
       const gap = countingFrom.current === null ? 0 : (now - countingFrom.current) / 1000;
       countingFrom.current = now;
       write("attempt", {

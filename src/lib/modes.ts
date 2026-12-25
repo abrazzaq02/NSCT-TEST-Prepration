@@ -1,4 +1,6 @@
-import type { Mode } from "@/lib/types";
+import type { Mode, Score } from "@/lib/types";
+
+export const percent = ({ correct, total }: Score) => (total === 0 ? 0 : Math.round((correct / total) * 100));
 
 export const MODE_NAMES: Record<Mode, string> = {
   quick: "Quick practice",

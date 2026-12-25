@@ -1,4 +1,5 @@
 import { courseOf } from "@/lib/questions";
+import { questionCount } from "@/lib/manifest";
 import type { QuestionStat } from "@/lib/types";
 
 type Stats = Record<string, QuestionStat>;
@@ -26,6 +27,13 @@ export function weakCourses(stats: Stats, slugs: string[]): string[] {
     .sort((a, b) => a.correct / a.answered - b.correct / b.answered)
     .slice(0, 3)
     .map((course) => course.slug);
+}
+
+/** Questions in these courses that the student has answered at least once, and the rest. */
+export function coverage(stats: Stats, slugs: string[]): { attempted: number; remaining: number } {
+  const total = slugs.reduce((sum, slug) => sum + questionCount(slug), 0);
+  const attempted = Object.keys(stats).filter((id) => stats[id].answered > 0 && slugs.includes(courseOf(id))).length;
+  return { attempted, remaining: Math.max(total - attempted, 0) };
 }
 
 export function mistakeIds(stats: Stats, slugs: string[]): string[] {

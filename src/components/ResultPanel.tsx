@@ -6,15 +6,15 @@ import { Empty, LoadFailed, Loading } from "@/components/Notice";
 import { AnsweredOptions, Explanation, QuestionText } from "@/components/QuestionParts";
 import { StartTest } from "@/components/StartTest";
 import { courseName, EXAM, getStudentCourses, type Level } from "@/config/exam";
-import { MODE_NAMES } from "@/lib/modes";
+import { formatDay } from "@/lib/dates";
+import { MODE_NAMES, percent } from "@/lib/modes";
 import type { QuestionMap } from "@/lib/questions";
+import { FULL_ANSWERS_KEPT } from "@/lib/storage";
 import type { AttemptQuestion, HistoryEntry, Score } from "@/lib/types";
 import { useQuestions } from "@/lib/useQuestions";
 import { useStored } from "@/lib/useStored";
 
 const LEVELS = Object.keys(EXAM.partA.levelShare) as Level[];
-
-const percent = ({ correct, total }: Score) => (total === 0 ? 0 : Math.round((correct / total) * 100));
 
 function formatDuration(seconds: number): string {
   const hours = Math.floor(seconds / 3600);
@@ -26,8 +26,9 @@ function formatDuration(seconds: number): string {
 
 export function ResultPanel() {
   const history = useStored("history");
-  if (history === undefined) return <Loading />;
-  const entry = history?.at(-1);
+  const viewing = useStored("viewing");
+  if (history === undefined || viewing === undefined) return <Loading />;
+  const entry = history?.find((item) => item.id === viewing) ?? history?.at(-1);
   if (!entry) {
     return (
       <Empty
@@ -68,7 +69,12 @@ function Result({ entry }: { entry: HistoryEntry }) {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-olive-dark sm:text-3xl">Your result</h1>
-        <p>{MODE_NAMES[entry.mode]}</p>
+        <p>
+          {MODE_NAMES[entry.mode]} · {formatDay(entry.date)}
+        </p>
+        {entry.timedOut && (
+          <p className="mt-2 font-semibold">The time ended, so this test was submitted automatically.</p>
+        )}
       </div>
 
       <section className="card space-y-4" aria-label="Score">
@@ -132,7 +138,11 @@ function Result({ entry }: { entry: HistoryEntry }) {
         <Bars title="By cognitive level" rows={levels} />
       </section>
 
-      {entry.questions && <Review items={entry.questions} />}
+      {entry.questions ? (
+        <Review items={entry.questions} />
+      ) : (
+        <p className="card">Full answers are kept only for your latest {FULL_ANSWERS_KEPT} attempts.</p>
+      )}
     </div>
   );
 }
