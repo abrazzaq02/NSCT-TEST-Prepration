@@ -134,6 +134,7 @@ const CHECKS: Record<StorageKey, Check> = {
       }),
     ),
   }),
+  theory: recordOf(shape({ read: optional(isBoolean), score: optional(isScore) })),
   language: oneOf(["en", "ur"]),
   viewing: isString,
 };

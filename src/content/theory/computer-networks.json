@@ -1,0 +1,1208 @@
+{
+  "slug": "computer-networks",
+  "title": "Computer Networks and Cloud Computing",
+  "courses": [
+    "computer-networks"
+  ],
+  "introEn": "This book covers all 10 topics of the Computer Networks and Cloud Computing area. It follows the layered approach — physical data communication up through the application layer — and then covers wireless, cloud, network security and next-generation networks. Subnetting and protocol facts are heavily tested in MCQs, so practise the numerical examples carefully.",
+  "introUr": "Yeh kitaab Networks aur Cloud ke 10 topics cover karti hai. Hum neeche wali layer (data communication) se shuru kar ke upar application layer tak jate hain, phir wireless, cloud, security aur next-generation networks. Subnetting aur protocols ke numbers MCQs mein bohat aate hain, is liye in ki practice zaroor karein.",
+  "chapters": [
+    {
+      "slug": "data-communication",
+      "title": "Data Communication",
+      "objectives": "Identify the components of data communication; distinguish analog and digital signals, transmission modes and media; compute bandwidth, data rate and delay.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Data communication** is the exchange of data between two devices over a transmission medium. Its five components are **message, sender, receiver, medium and protocol**. Effectiveness depends on delivery, accuracy, timeliness and low **jitter** (variation in packet arrival time). Data flow can be **simplex** (one direction only, e.g., keyboard to computer), **half-duplex** (both directions but one at a time, e.g., walkie-talkie) or **full-duplex** (both directions simultaneously, e.g., telephone)."
+        },
+        {
+          "type": "text",
+          "text": "Signals are **analog** (continuous) or **digital** (discrete). **Bandwidth** is the range of frequencies a channel can carry (Hz) or, informally, its capacity in bits per second. **Nyquist** gives the maximum bit rate of a noiseless channel: 2B log₂L; **Shannon** gives the capacity of a noisy channel: B log₂(1 + SNR). Delay components are transmission delay (L/R), propagation delay (distance/speed), queuing and processing delay. Guided media include twisted pair, coaxial cable and optical fibre (highest bandwidth, immune to electromagnetic interference); unguided media include radio, microwave and infrared. **Multiplexing** (FDM, TDM, WDM) shares one link among many signals."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Nyquist: Bit rate = 2 × B × log₂L",
+            "Shannon: C = B × log₂(1 + SNR)",
+            "Transmission delay = L / R",
+            "Propagation delay = d / s"
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Medium",
+            "Bandwidth",
+            "Key feature"
+          ],
+          "rows": [
+            [
+              "Twisted pair (Cat6)",
+              "Up to 10 Gbps (short runs)",
+              "Cheap, common in LANs"
+            ],
+            [
+              "Coaxial",
+              "Moderate",
+              "Cable TV, shielded"
+            ],
+            [
+              "Optical fibre",
+              "Very high",
+              "Light pulses, no EMI, long distance"
+            ],
+            [
+              "Wireless",
+              "Varies",
+              "Mobility, shared medium"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Data communication ke 5 hissay: message, sender, receiver, medium, protocol. Simplex = sirf ek taraf, half-duplex = dono taraf magar baari baari, full-duplex = dono taraf ek saath. Transmission delay = packet size / bandwidth; propagation delay = faasla / speed. Optical fibre sab se ziada bandwidth deta hai aur bijli ki interference se mehfooz hai.",
+      "keyPoints": [
+        "Five components: message, sender, receiver, medium, protocol.",
+        "Simplex, half-duplex, full-duplex.",
+        "Shannon includes noise (SNR); Nyquist assumes a noiseless channel.",
+        "SNR in dB = 10 log₁₀(SNR); 30 dB → SNR = 1000.",
+        "Multiplexing: FDM (frequency), TDM (time), WDM (light wavelength, in fibre)."
+      ],
+      "mistakes": [
+        "Using SNR in dB directly in Shannon's formula — convert to a ratio first.",
+        "Confusing transmission delay (depends on packet size) with propagation delay (depends on distance)."
+      ],
+      "questions": [
+        {
+          "question": "A channel has bandwidth 3000 Hz and SNR of 30 dB. Its Shannon capacity is approximately:",
+          "options": [
+            "3 kbps",
+            "30 kbps",
+            "90 kbps",
+            "9 kbps"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "30 dB → SNR = 1000. C = 3000 × log₂(1001) ≈ 3000 × 9.97 ≈ 30 kbps.",
+          "explanationUr": "Pehle dB ko ratio mein badlein: 30 dB = 1000."
+        },
+        {
+          "question": "A walkie-talkie, where only one person can talk at a time, uses which mode?",
+          "options": [
+            "Full-duplex",
+            "Simplex",
+            "Multiplex",
+            "Half-duplex"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Both directions are possible, but not at the same time."
+        },
+        {
+          "question": "A 1,000-bit packet is sent on a 1 Mbps link. The transmission delay is:",
+          "options": [
+            "10 ms",
+            "1 ms",
+            "1 s",
+            "1 μs"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "L/R = 1000 / 10⁶ = 0.001 s = 1 ms."
+        }
+      ]
+    },
+    {
+      "slug": "computer-networks",
+      "title": "Computer Networks",
+      "objectives": "Classify networks by size and topology; compare OSI and TCP/IP models; describe switching techniques and network devices.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **computer network** is a set of interconnected devices sharing resources. By scale: **PAN** (personal, Bluetooth), **LAN** (building), **MAN** (city), **WAN** (country/world). **Topologies**: bus (single cable; failure of the backbone breaks all), star (central switch; most common in LANs), ring, mesh (full mesh needs n(n−1)/2 links; highly reliable) and tree/hybrid."
+        },
+        {
+          "type": "text",
+          "text": "The **OSI model** has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application (mnemonic \"Please Do Not Throw Sausage Pizza Away\"). The **TCP/IP model** has 4 (or 5) layers: Network Access (Link), Internet, Transport, Application. Data units: bits (physical), frames (data link), packets (network), segments (transport). **Circuit switching** reserves a dedicated path (telephone); **packet switching** sends independent packets that share links (Internet). Devices: hub (layer 1, broadcasts), switch (layer 2, MAC addresses), router (layer 3, IP addresses), gateway (protocol conversion)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "OSI layer",
+            "PDU",
+            "Devices / protocols"
+          ],
+          "rows": [
+            [
+              "7 Application",
+              "Data",
+              "HTTP, DNS, SMTP"
+            ],
+            [
+              "6 Presentation",
+              "Data",
+              "Encryption, encoding (TLS, JPEG)"
+            ],
+            [
+              "5 Session",
+              "Data",
+              "Session setup (RPC)"
+            ],
+            [
+              "4 Transport",
+              "Segment",
+              "TCP, UDP"
+            ],
+            [
+              "3 Network",
+              "Packet",
+              "IP, ICMP, router"
+            ],
+            [
+              "2 Data Link",
+              "Frame",
+              "Ethernet, switch, MAC"
+            ],
+            [
+              "1 Physical",
+              "Bits",
+              "Cables, hub, repeater"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Full mesh links = n(n − 1) / 2"
+          ]
+        }
+      ],
+      "urdu": "Network size ke hisaab se: PAN, LAN, MAN, WAN. Star topology mein sab devices ek switch se judte hain — LAN mein sab se aam. OSI ke 7 layers yaad karein: Physical, Data Link, Network, Transport, Session, Presentation, Application. Hub layer 1 par sab ko bhejta hai, switch layer 2 par MAC dekh kar, router layer 3 par IP dekh kar.",
+      "keyPoints": [
+        "OSI = 7 layers; TCP/IP = 4 layers.",
+        "Hub = L1, switch = L2, router = L3.",
+        "Circuit switching = dedicated path; packet switching = shared links.",
+        "Encapsulation adds headers going down the stack; decapsulation removes them going up."
+      ],
+      "mistakes": [
+        "Placing routers at layer 2 or switches at layer 3 (basic switches are L2; \"layer-3 switches\" exist but are special).",
+        "Forgetting that full mesh grows quadratically."
+      ],
+      "questions": [
+        {
+          "question": "How many links are needed to fully mesh 6 devices?",
+          "options": [
+            "12",
+            "15",
+            "30",
+            "36"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "n(n−1)/2 = 6 × 5 / 2 = 15.",
+          "explanationUr": "Har device har doosre se juda: 6×5/2 = 15."
+        },
+        {
+          "question": "At which OSI layer does a switch normally operate?",
+          "options": [
+            "Transport",
+            "Network",
+            "Data Link",
+            "Physical"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "A switch forwards frames using MAC addresses, a layer-2 function."
+        },
+        {
+          "question": "The PDU at the transport layer is called a:",
+          "options": [
+            "Segment",
+            "Bit",
+            "Frame",
+            "Packet"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Transport = segment (TCP) or datagram (UDP); network = packet; data link = frame."
+        }
+      ]
+    },
+    {
+      "slug": "data-link-layer",
+      "title": "Data Link Layer",
+      "objectives": "Explain framing, MAC addressing, error detection and correction, flow control and medium access protocols; describe Ethernet and switching.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **data link layer** delivers frames between directly connected nodes. It is divided into **LLC** (logical link control) and **MAC** (media access control) sublayers. A **MAC address** is 48 bits, written as 12 hex digits (e.g., 00:1A:2B:3C:4D:5E). Functions include **framing**, physical addressing, **error control** and **flow control**."
+        },
+        {
+          "type": "text",
+          "text": "**Error detection**: parity bit (detects single-bit errors), checksum, and **CRC** (cyclic redundancy check, used by Ethernet). **Error correction**: Hamming code can correct single-bit errors; Hamming distance d allows detecting d−1 errors and correcting ⌊(d−1)/2⌋. **Flow control / ARQ**: Stop-and-Wait, **Go-Back-N** (resend from the lost frame onward) and **Selective Repeat** (resend only the lost frame). **Medium access**: ALOHA (pure: max efficiency 18.4%; slotted: 36.8%), **CSMA/CD** (wired Ethernet: detect collisions, then back off) and **CSMA/CA** (Wi-Fi: avoid collisions with RTS/CTS and ACK). Switches learn MAC addresses into a table and forward frames only to the correct port; **VLANs** split one switch into logical networks; **STP** prevents loops."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Protocol",
+            "Retransmits",
+            "Receiver buffer"
+          ],
+          "rows": [
+            [
+              "Stop-and-Wait",
+              "The single unacknowledged frame",
+              "1 frame"
+            ],
+            [
+              "Go-Back-N",
+              "Lost frame and all after it",
+              "1 frame (in order only)"
+            ],
+            [
+              "Selective Repeat",
+              "Only lost frames",
+              "Window of frames"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Pure ALOHA max throughput = 1/(2e) ≈ 18.4%",
+            "Slotted ALOHA = 1/e ≈ 36.8%"
+          ]
+        }
+      ],
+      "urdu": "Data link layer seedhe jude hue devices ke darmiyan frames pohnchati hai. MAC address 48-bit hota hai. Ghaltiyan pakarne ke liye parity, checksum aur CRC; theek karne ke liye Hamming code. Go-Back-N mein khoye hue frame ke baad wale sab dobara bhejte hain, Selective Repeat mein sirf khoya hua. Wired Ethernet CSMA/CD use karta hai, Wi-Fi CSMA/CA.",
+      "keyPoints": [
+        "MAC address = 48 bits; IPv4 = 32 bits; IPv6 = 128 bits.",
+        "CRC is used in Ethernet for error detection.",
+        "CSMA/CD = Ethernet (wired); CSMA/CA = Wi-Fi (wireless).",
+        "Go-Back-N window ≤ 2ᵐ − 1; Selective Repeat window ≤ 2ᵐ⁻¹ (m = sequence bits).",
+        "STP prevents switching loops; VLANs segment broadcast domains."
+      ],
+      "mistakes": [
+        "Saying parity detects all errors — it misses an even number of bit flips.",
+        "Mixing up CSMA/CD and CSMA/CA."
+      ],
+      "questions": [
+        {
+          "question": "Which access method does IEEE 802.11 (Wi-Fi) use?",
+          "options": [
+            "CSMA/CA",
+            "Pure ALOHA",
+            "CSMA/CD",
+            "Token passing"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Wireless stations cannot reliably detect collisions while transmitting, so they avoid them (CSMA/CA).",
+          "explanationUr": "Wi-Fi mein collision detect karna mushkil hai, is liye avoid kiya jata hai."
+        },
+        {
+          "question": "With a 3-bit sequence number, the maximum Go-Back-N sender window size is:",
+          "options": [
+            "8",
+            "4",
+            "7",
+            "3"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "2³ − 1 = 7."
+        },
+        {
+          "question": "A code has minimum Hamming distance 5. How many bit errors can it correct?",
+          "options": [
+            "4",
+            "1",
+            "2",
+            "5"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "⌊(5 − 1)/2⌋ = 2 errors corrected (and up to 4 detected)."
+        }
+      ]
+    },
+    {
+      "slug": "network-layer",
+      "title": "Network Layer",
+      "objectives": "Explain IPv4/IPv6 addressing, subnetting and CIDR; describe routing algorithms and protocols; explain NAT, ICMP, ARP and DHCP.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **network layer** moves packets from source host to destination host across multiple networks (logical addressing and **routing**). An **IPv4** address is 32 bits written in dotted decimal (192.168.1.10). Classful ranges: A (1–126, /8), B (128–191, /16), C (192–223, /24), D (224–239, multicast), E (240–255, experimental); 127.x is loopback. **Private ranges**: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. **CIDR** notation /n gives the prefix length; a /n subnet has 2^(32−n) addresses and 2^(32−n) − 2 usable hosts (network and broadcast addresses excluded)."
+        },
+        {
+          "type": "text",
+          "text": "**Routing** chooses paths. **Distance vector** protocols (RIP; metric = hop count, max 15) share tables with neighbours using Bellman-Ford and can suffer count-to-infinity. **Link state** protocols (OSPF) flood link information and run Dijkstra. **BGP** is the path-vector protocol between autonomous systems on the Internet. Support protocols: **ARP** maps IP → MAC; **ICMP** reports errors (ping, traceroute); **DHCP** assigns IP addresses automatically (DORA: Discover, Offer, Request, Acknowledge); **NAT** maps many private addresses to one public address. **IPv6** uses 128-bit addresses in hexadecimal (2001:db8::1), has no broadcast and supports auto-configuration."
+        },
+        {
+          "type": "heading",
+          "text": "Worked Example — Subnetting 192.168.10.0/26"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Item",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Subnet mask",
+              "255.255.255.192"
+            ],
+            [
+              "Block size",
+              "256 − 192 = 64"
+            ],
+            [
+              "Subnets from a /24",
+              "2² = 4 (.0, .64, .128, .192)"
+            ],
+            [
+              "Usable hosts per subnet",
+              "2⁶ − 2 = 62"
+            ],
+            [
+              "First subnet",
+              "Network .0, hosts .1–.62, broadcast .63"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Addresses in /n = 2^(32 − n)",
+            "Usable hosts = 2^(32 − n) − 2",
+            "Block size = 256 − (last non-255 mask octet)"
+          ]
+        }
+      ],
+      "urdu": "Network layer packet ko ek network se doosre network tak rasta (routing) de kar pohnchati hai. IPv4 32-bit, IPv6 128-bit. /n subnet mein 2^(32−n) addresses hote hain, jin mein se 2 (network aur broadcast) host ko nahi milte. RIP hop count use karta hai, OSPF Dijkstra, aur BGP internet ke bare networks ke darmiyan. ARP IP se MAC dhoondta hai, DHCP khud IP deta hai.",
+      "keyPoints": [
+        "Private: 10/8, 172.16/12, 192.168/16; loopback 127.0.0.1.",
+        "RIP = distance vector (hop count ≤ 15); OSPF = link state (Dijkstra); BGP = inter-AS path vector.",
+        "ARP: IP → MAC. DHCP: DORA. ICMP: ping/traceroute. NAT: private ↔ public.",
+        "IPv6: 128 bits, hex, no broadcast (uses multicast/anycast).",
+        "TTL decreases by 1 at each router; at 0 the packet is dropped (ICMP Time Exceeded)."
+      ],
+      "mistakes": [
+        "Forgetting to subtract 2 for the network and broadcast addresses.",
+        "Thinking ARP works across routers — it works only within a local network segment."
+      ],
+      "questions": [
+        {
+          "question": "How many usable host addresses does a /28 subnet provide?",
+          "options": [
+            "30",
+            "16",
+            "28",
+            "14"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "2⁴ = 16 addresses − 2 = 14 usable hosts.",
+          "explanationUr": "/28 mein 4 host bits: 16 − 2 = 14."
+        },
+        {
+          "question": "Which address belongs to a private IPv4 range?",
+          "options": [
+            "172.32.5.1",
+            "8.8.8.8",
+            "193.168.1.1",
+            "172.20.5.1"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "172.16.0.0/12 covers 172.16.0.0 – 172.31.255.255. 172.32.x is outside it."
+        },
+        {
+          "question": "Which routing protocol uses Dijkstra's shortest-path algorithm?",
+          "options": [
+            "OSPF",
+            "RIP",
+            "ARP",
+            "BGP"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "OSPF is link-state and computes shortest paths with Dijkstra. RIP uses Bellman-Ford; ARP is not a routing protocol."
+        }
+      ]
+    },
+    {
+      "slug": "transport-layer",
+      "title": "Transport Layer",
+      "objectives": "Compare TCP and UDP; explain ports, the three-way handshake, flow control, congestion control and reliability mechanisms.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **transport layer** provides process-to-process delivery using **port numbers** (16 bits, 0–65535; well-known ports 0–1023). A **socket** = IP address + port. **TCP** is connection-oriented and reliable: it uses sequence numbers, acknowledgements, retransmission, flow control and congestion control, and delivers a byte stream in order. **UDP** is connectionless and unreliable but has a small 8-byte header and low delay — suitable for DNS queries, VoIP, video streaming and online games."
+        },
+        {
+          "type": "text",
+          "text": "TCP connection setup is the **three-way handshake**: SYN → SYN-ACK → ACK; termination normally uses FIN/ACK exchanges (four steps). **Flow control** uses the receiver's advertised **window** (sliding window) so a fast sender does not overflow a slow receiver. **Congestion control** protects the network: **slow start** (window doubles each RTT until the threshold), **congestion avoidance** (additive increase), and on loss **multiplicative decrease** (AIMD); 3 duplicate ACKs trigger fast retransmit."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Feature",
+            "TCP",
+            "UDP"
+          ],
+          "rows": [
+            [
+              "Connection",
+              "Connection-oriented",
+              "Connectionless"
+            ],
+            [
+              "Reliability",
+              "Guaranteed, ordered",
+              "Best effort"
+            ],
+            [
+              "Header",
+              "20–60 bytes",
+              "8 bytes"
+            ],
+            [
+              "Use cases",
+              "HTTP, SMTP, FTP, SSH",
+              "DNS, VoIP, streaming, DHCP"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Service",
+            "Port",
+            "Protocol"
+          ],
+          "rows": [
+            [
+              "HTTP / HTTPS",
+              "80 / 443",
+              "TCP"
+            ],
+            [
+              "FTP (data/control)",
+              "20 / 21",
+              "TCP"
+            ],
+            [
+              "SSH / Telnet",
+              "22 / 23",
+              "TCP"
+            ],
+            [
+              "SMTP / POP3 / IMAP",
+              "25 / 110 / 143",
+              "TCP"
+            ],
+            [
+              "DNS",
+              "53",
+              "UDP (TCP for large transfers)"
+            ],
+            [
+              "DHCP",
+              "67 / 68",
+              "UDP"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Transport layer ek computer ke process se doosre ke process tak data pohnchati hai — port numbers ke zariye. TCP bharosemand hai: connection banata hai (SYN, SYN-ACK, ACK), tarteeb se data deta hai aur khoya hua dobara bhejta hai. UDP tez hai magar guarantee nahi deta — video call aur games ke liye achha. Flow control receiver ko bachata hai, congestion control network ko.",
+      "keyPoints": [
+        "Socket = IP + port. Ports are 16-bit.",
+        "Handshake: SYN, SYN-ACK, ACK.",
+        "Flow control = receiver window; congestion control = cwnd (slow start, AIMD).",
+        "UDP header 8 bytes; TCP minimum 20 bytes."
+      ],
+      "mistakes": [
+        "Saying UDP is \"bad\" — it is the right choice when low latency matters more than reliability.",
+        "Confusing flow control (receiver) with congestion control (network)."
+      ],
+      "questions": [
+        {
+          "question": "Which is the correct order of the TCP three-way handshake?",
+          "options": [
+            "SYN, FIN, ACK",
+            "SYN, ACK, SYN-ACK",
+            "SYN, SYN-ACK, ACK",
+            "ACK, SYN, FIN"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Client sends SYN, server replies SYN-ACK, client confirms with ACK.",
+          "explanationUr": "Pehle SYN, phir SYN-ACK, phir ACK."
+        },
+        {
+          "question": "DNS queries normally use which transport protocol and port?",
+          "options": [
+            "UDP 161",
+            "TCP 25",
+            "UDP 53",
+            "TCP 80"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "DNS uses UDP port 53 for ordinary queries (TCP 53 for zone transfers or large replies)."
+        },
+        {
+          "question": "In TCP slow start, the congestion window:",
+          "options": [
+            "Roughly doubles every RTT until the threshold",
+            "Halves every RTT",
+            "Increases by 1 MSS per RTT",
+            "Stays constant"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Slow start grows exponentially; after the threshold, congestion avoidance grows it linearly."
+        }
+      ]
+    },
+    {
+      "slug": "application-layer",
+      "title": "Application Layer",
+      "objectives": "Explain HTTP, DNS, email protocols, FTP and other application services; describe client–server and peer-to-peer architectures.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **application layer** provides network services directly to user programs. Architectures: **client–server** (a central server serves many clients; e.g., web) and **peer-to-peer** (peers act as both client and server; e.g., BitTorrent). **HTTP** is a stateless request–response protocol; methods include GET (retrieve), POST (create/submit), PUT (replace), DELETE, PATCH, HEAD. Status code classes: 1xx informational, 2xx success (200 OK, 201 Created), 3xx redirection (301, 304), 4xx client error (400, 401, 403, 404), 5xx server error (500, 503). State is kept with **cookies** or sessions. **HTTPS** = HTTP over TLS."
+        },
+        {
+          "type": "text",
+          "text": "**DNS** translates domain names to IP addresses using a hierarchy: root → top-level domain (.com, .pk) → authoritative servers. Record types: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail server), NS (name server). Queries can be **recursive** or **iterative**. **Email**: SMTP sends/relays mail (port 25/587); **POP3** downloads and usually deletes from the server; **IMAP** keeps mail on the server, synchronised across devices. Other services: **FTP** (separate control and data connections), **SSH** (secure remote shell), **SNMP** (network management), **Telnet** (insecure remote login)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "DNS record",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "A",
+              "Name → IPv4 address"
+            ],
+            [
+              "AAAA",
+              "Name → IPv6 address"
+            ],
+            [
+              "CNAME",
+              "Alias to another name"
+            ],
+            [
+              "MX",
+              "Mail exchanger for the domain"
+            ],
+            [
+              "NS",
+              "Authoritative name server"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Application layer woh services deti hai jo user istemal karta hai — web, email, DNS. HTTP stateless hai: har request alag. Status codes: 2xx kamyab, 3xx redirect, 4xx client ki ghalti (404 nahi mila), 5xx server ki ghalti. DNS naam ko IP mein badalta hai. Email bhejne ke liye SMTP, parhne ke liye POP3 (download) ya IMAP (server par rakhta hai).",
+      "keyPoints": [
+        "HTTP is stateless; cookies/sessions add state.",
+        "404 Not Found, 403 Forbidden, 401 Unauthorized, 500 Internal Server Error.",
+        "SMTP = send; POP3 = download; IMAP = sync on server.",
+        "DNS hierarchy: root → TLD → authoritative."
+      ],
+      "mistakes": [
+        "Thinking SMTP is used to read mail from a mailbox.",
+        "Mixing up 401 (not authenticated) and 403 (authenticated but not allowed)."
+      ],
+      "questions": [
+        {
+          "question": "A user can read the same emails on a phone and laptop with folders kept in sync. Which protocol is being used?",
+          "options": [
+            "SMTP",
+            "POP3",
+            "IMAP",
+            "FTP"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "IMAP keeps messages on the server and synchronises state across devices.",
+          "explanationUr": "IMAP mein email server par rehti hai, har device par same nazar aati hai."
+        },
+        {
+          "question": "Which DNS record type specifies the mail server for a domain?",
+          "options": [
+            "NS",
+            "A",
+            "MX",
+            "CNAME"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "MX = mail exchanger."
+        },
+        {
+          "question": "An HTTP response code 503 means:",
+          "options": [
+            "Created",
+            "Unauthorised",
+            "Service unavailable (server error)",
+            "Resource moved permanently"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "5xx are server-side errors; 503 means the server is temporarily unable to handle the request."
+        }
+      ]
+    },
+    {
+      "slug": "wireless-networks",
+      "title": "Wireless Networks",
+      "objectives": "Describe IEEE 802.11 standards, Wi-Fi architecture, cellular generations, Bluetooth and wireless challenges.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Wireless networks transmit data through radio waves. **IEEE 802.11** (Wi-Fi) has two modes: **infrastructure** (devices connect through an **access point**, forming a BSS identified by an SSID) and **ad hoc** (devices connect directly). Major standards: 802.11b/g (2.4 GHz), 802.11a (5 GHz), 802.11n (Wi-Fi 4, MIMO), 802.11ac (Wi-Fi 5, 5 GHz), 802.11ax (Wi-Fi 6/6E, OFDMA, 2.4/5/6 GHz). Wireless challenges include signal attenuation, interference, multipath fading, the **hidden terminal problem** (solved partly by RTS/CTS) and the exposed terminal problem."
+        },
+        {
+          "type": "text",
+          "text": "Other wireless technologies: **Bluetooth** (IEEE 802.15.1, PAN, short range), **Zigbee** (802.15.4, low-power IoT), **WiMAX** (802.16, metropolitan) and **cellular** networks. Cellular generations: 1G analog voice, 2G digital voice (GSM) and SMS, 3G mobile data (UMTS), 4G LTE (all-IP, high-speed broadband), 5G (very high speed, ultra-low latency, massive IoT). Cellular systems reuse frequencies across hexagonal **cells** and perform **handoff** when a user moves between cells."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Standard",
+            "Band",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "802.11b",
+              "2.4 GHz",
+              "11 Mbps"
+            ],
+            [
+              "802.11g",
+              "2.4 GHz",
+              "54 Mbps"
+            ],
+            [
+              "802.11n (Wi-Fi 4)",
+              "2.4/5 GHz",
+              "MIMO"
+            ],
+            [
+              "802.11ac (Wi-Fi 5)",
+              "5 GHz",
+              "Gigabit-class"
+            ],
+            [
+              "802.11ax (Wi-Fi 6/6E)",
+              "2.4/5/6 GHz",
+              "OFDMA, dense areas"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Wi-Fi do tareeqon se kaam karta hai: access point ke zariye (infrastructure) ya seedha device se device (ad hoc). 2.4 GHz door tak jata hai magar interference ziada; 5 GHz tez magar kam faasla. Hidden terminal problem: do devices ek doosre ko nahi sun sakte magar dono AP ko bhejte hain to collision hota hai — RTS/CTS madad karta hai. Mobile generations: 2G GSM, 3G data, 4G LTE, 5G bohat tez aur kam latency.",
+      "keyPoints": [
+        "802.11 = Wi-Fi; 802.15.1 = Bluetooth; 802.15.4 = Zigbee; 802.16 = WiMAX.",
+        "SSID names a wireless network; BSS = AP + clients.",
+        "Hidden terminal problem → RTS/CTS.",
+        "4G LTE is all-IP; 5G adds very low latency and massive IoT."
+      ],
+      "mistakes": [
+        "Assuming 5 GHz always has better range — it is faster but shorter range than 2.4 GHz.",
+        "Confusing Bluetooth (PAN) with Wi-Fi (WLAN)."
+      ],
+      "questions": [
+        {
+          "question": "Which IEEE standard is Wi-Fi 6?",
+          "options": [
+            "802.11ax",
+            "802.11n",
+            "802.11ac",
+            "802.15.4"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Wi-Fi 6 = 802.11ax."
+        },
+        {
+          "question": "Two laptops are both in range of an access point but out of range of each other, causing collisions. This is called:",
+          "options": [
+            "Hidden terminal problem",
+            "Handoff",
+            "Exposed terminal problem",
+            "Multipath fading"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Each cannot sense the other's transmission, so carrier sensing fails. RTS/CTS reduces this.",
+          "explanationUr": "Dono ek doosre ko \"sun\" nahi sakte, is liye takrao hota hai."
+        },
+        {
+          "question": "The process of transferring an active call from one cell tower to another is called:",
+          "options": [
+            "Handoff",
+            "Multiplexing",
+            "Beaconing",
+            "Roaming"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Handoff (handover) keeps the connection as the user moves between cells."
+        }
+      ]
+    },
+    {
+      "slug": "cloud-computing",
+      "title": "Cloud Computing",
+      "objectives": "Define cloud computing and its characteristics; compare service and deployment models; explain virtualization, containers and related concepts.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The NIST definition describes **cloud computing** as on-demand network access to a shared pool of configurable resources that can be rapidly provisioned. Its five essential characteristics are **on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service** (pay-as-you-go). **Service models**: **IaaS** (virtual machines, storage, networks — e.g., AWS EC2), **PaaS** (a platform to deploy code without managing servers — e.g., Google App Engine, Heroku), **SaaS** (complete applications — e.g., Gmail, Office 365). **Deployment models**: public, private, hybrid and community."
+        },
+        {
+          "type": "text",
+          "text": "**Virtualization** lets several virtual machines run on one physical server through a **hypervisor**: Type 1 (bare-metal, e.g., VMware ESXi, Hyper-V) or Type 2 (hosted on an OS, e.g., VirtualBox). **Containers** (Docker) share the host OS kernel, so they are lighter and start faster than VMs; **Kubernetes** orchestrates containers. **Serverless** (FaaS, e.g., AWS Lambda) runs functions on demand. Other concepts: **scalability** (vertical = bigger machine, horizontal = more machines), **load balancing**, **multi-tenancy**, **SLA** and the **shared responsibility model** for security."
+        },
+        {
+          "type": "table",
+          "head": [
+            "You manage",
+            "IaaS",
+            "PaaS",
+            "SaaS"
+          ],
+          "rows": [
+            [
+              "Application",
+              "Yes",
+              "Yes",
+              "No"
+            ],
+            [
+              "Runtime / OS",
+              "Yes",
+              "No",
+              "No"
+            ],
+            [
+              "Servers, storage, network",
+              "No",
+              "No",
+              "No"
+            ],
+            [
+              "Example",
+              "AWS EC2",
+              "Heroku, App Engine",
+              "Gmail, Salesforce"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Cloud ka matlab hai internet ke zariye computing resources kiraye par lena, jitna istemal utna bill. IaaS mein aap ko virtual machine milti hai (sab kuch aap sambhalte hain OS se upar), PaaS mein platform milta hai (sirf code laao), SaaS mein poori app (jaise Gmail). Hypervisor ek physical server par kai VMs chalata hai; containers (Docker) OS kernel share karte hain is liye halke aur tez hain.",
+      "keyPoints": [
+        "NIST 5 characteristics: self-service, network access, pooling, elasticity, measured service.",
+        "IaaS < PaaS < SaaS in level of provider management.",
+        "Type 1 hypervisor = bare metal; Type 2 = hosted.",
+        "Containers share the host kernel; VMs each have a full guest OS.",
+        "Horizontal scaling = add machines; vertical = upgrade a machine."
+      ],
+      "mistakes": [
+        "Calling Gmail PaaS — it is SaaS.",
+        "Assuming the cloud provider is responsible for all security (shared responsibility)."
+      ],
+      "questions": [
+        {
+          "question": "A startup deploys its web code without managing servers or the OS, only uploading the application. This is:",
+          "options": [
+            "PaaS",
+            "SaaS",
+            "On-premise",
+            "IaaS"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "PaaS provides the runtime and OS; the customer manages only the application and data.",
+          "explanationUr": "Sirf code dena hai, server nahi sambhalna — yeh PaaS hai."
+        },
+        {
+          "question": "Which statement about containers is correct?",
+          "options": [
+            "Containers require a Type 1 hypervisor",
+            "Each container includes a full guest operating system",
+            "Containers share the host OS kernel and are lighter than VMs",
+            "Containers cannot be scaled"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Containers isolate processes on a shared kernel, giving fast startup and low overhead."
+        },
+        {
+          "question": "Automatically adding servers during peak traffic and removing them later describes:",
+          "options": [
+            "Broad network access",
+            "Multiplexing",
+            "Resource pooling",
+            "Rapid elasticity"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Elasticity is scaling resources out and in according to demand."
+        }
+      ]
+    },
+    {
+      "slug": "network-security-networks-perspective",
+      "title": "Network Security (Networks Perspective)",
+      "objectives": "Identify network threats; explain firewalls, IDS/IPS, VPNs, secure protocols and network segmentation.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Network security protects data in transit and network infrastructure. Goals follow the **CIA triad** (confidentiality, integrity, availability). Common network attacks: **eavesdropping/sniffing**, **man-in-the-middle** (MITM), **spoofing** (IP, ARP, DNS), **DoS/DDoS** (overwhelming a service), **SYN flood** (half-open TCP connections), **port scanning** and **replay attacks**."
+        },
+        {
+          "type": "text",
+          "text": "Defences: **firewalls** filter traffic by rules — packet-filtering (headers only), **stateful** (tracks connections), application-level/proxy and next-generation firewalls. **IDS** (intrusion detection) alerts on suspicious traffic; **IPS** (intrusion prevention) actively blocks it; detection is **signature-based** or **anomaly-based**. **VPNs** create encrypted tunnels (IPsec at the network layer, SSL/TLS VPNs). Secure protocols replace insecure ones: HTTPS for HTTP, SSH for Telnet, SFTP/FTPS for FTP. A **DMZ** places public servers in a separate zone between the Internet and the internal network; **segmentation** and VLANs limit an attacker's movement. Wireless security: WPA2/WPA3 (WEP is broken)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Insecure",
+            "Secure replacement"
+          ],
+          "rows": [
+            [
+              "HTTP (80)",
+              "HTTPS (443)"
+            ],
+            [
+              "Telnet (23)",
+              "SSH (22)"
+            ],
+            [
+              "FTP (21)",
+              "SFTP / FTPS"
+            ],
+            [
+              "WEP",
+              "WPA2 / WPA3"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Network security ka maqsad data ko raste mein mehfooz rakhna hai (CIA: raazdari, durusti, dastyabi). Hamle: sniffing, MITM, spoofing, DDoS. Bachao: firewall traffic ko rules se rokta ya jaane deta hai, IDS sirf alert karta hai jabke IPS rok bhi deta hai. VPN encrypted surang banata hai. Telnet ki jagah SSH, HTTP ki jagah HTTPS istemal karein. Public servers DMZ mein rakhein.",
+      "keyPoints": [
+        "Stateful firewalls track connection state; packet filters do not.",
+        "IDS detects and alerts; IPS detects and blocks.",
+        "IPsec works at layer 3; TLS at the transport/session boundary.",
+        "DMZ hosts public-facing servers.",
+        "SYN flood exploits the TCP handshake."
+      ],
+      "mistakes": [
+        "Thinking a firewall alone stops all attacks (e.g., phishing, insider threats).",
+        "Treating IDS and IPS as identical."
+      ],
+      "questions": [
+        {
+          "question": "A device that monitors traffic and automatically blocks a detected attack is a(n):",
+          "options": [
+            "Hub",
+            "IPS",
+            "Proxy cache",
+            "IDS"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "An IPS sits inline and can drop malicious traffic; an IDS only alerts."
+        },
+        {
+          "question": "An attacker sends many TCP SYN packets but never completes the handshake. This is a:",
+          "options": [
+            "ARP poisoning",
+            "Replay attack",
+            "SYN flood (DoS)",
+            "Phishing attack"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Half-open connections exhaust the server's connection table.",
+          "explanationUr": "Server ke connection slots bhar jate hain aur asli users ko jagah nahi milti."
+        },
+        {
+          "question": "Where should a company's public web server ideally be placed?",
+          "options": [
+            "Inside the internal LAN with the HR database",
+            "In a DMZ",
+            "Outside any firewall with no protection",
+            "On an employee laptop"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "A DMZ exposes public services while separating them from the internal network."
+        }
+      ]
+    },
+    {
+      "slug": "next-generation-networks",
+      "title": "Next Generation Networks",
+      "objectives": "Describe SDN, NFV, 5G, IoT, edge/fog computing and IPv6 transition; explain why traditional networks are evolving.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Next Generation Networks (NGN)** are packet-based networks that carry voice, data and video over a common IP infrastructure, separating services from the underlying transport. **Software-Defined Networking (SDN)** separates the **control plane** (decides where traffic goes) from the **data plane** (forwards traffic), centralising control in an **SDN controller** that programs switches through protocols such as **OpenFlow**. **Network Function Virtualization (NFV)** runs network functions (firewalls, load balancers, routers) as software on standard servers instead of dedicated hardware."
+        },
+        {
+          "type": "text",
+          "text": "**5G** offers enhanced mobile broadband (eMBB), ultra-reliable low-latency communication (URLLC) and massive machine-type communication (mMTC), and uses **network slicing** to create virtual networks for different services. The **Internet of Things (IoT)** connects sensors and devices; lightweight protocols such as **MQTT** (publish/subscribe) and **CoAP** are common. **Edge and fog computing** process data near its source to reduce latency and bandwidth. **IPv6 transition** uses dual stack, tunnelling and translation (NAT64)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Concept",
+            "Key idea"
+          ],
+          "rows": [
+            [
+              "SDN",
+              "Control plane separated from data plane; central controller"
+            ],
+            [
+              "NFV",
+              "Network functions as software on commodity servers"
+            ],
+            [
+              "Network slicing",
+              "Multiple virtual networks on one 5G infrastructure"
+            ],
+            [
+              "Edge computing",
+              "Processing close to the data source"
+            ],
+            [
+              "MQTT",
+              "Lightweight publish/subscribe IoT protocol"
+            ]
+          ]
+        }
+      ],
+      "urdu": "NGN mein awaaz, data aur video sab ek hi IP network par chalte hain. SDN mein \"dimagh\" (control plane) ko switches se alag kar ke ek controller mein rakh dete hain, jo OpenFlow se switches ko hukm deta hai. NFV mein firewall jaise devices software ban kar aam server par chalte hain. 5G ke teen hissay: tez broadband, bohat kam latency, aur laakhon IoT devices. Edge computing data ko us ke qareeb hi process karti hai.",
+      "keyPoints": [
+        "SDN = separate control and data planes; OpenFlow is a southbound protocol.",
+        "NFV virtualises network functions; SDN centralises control — they are complementary.",
+        "5G use cases: eMBB, URLLC, mMTC.",
+        "IoT protocols: MQTT, CoAP; edge/fog reduces latency.",
+        "IPv6 transition: dual stack, tunnelling, translation."
+      ],
+      "mistakes": [
+        "Treating SDN and NFV as the same thing.",
+        "Thinking edge computing replaces the cloud — it complements it."
+      ],
+      "questions": [
+        {
+          "question": "In SDN, which component makes forwarding decisions for the whole network?",
+          "options": [
+            "The DNS server",
+            "The centralised SDN controller",
+            "The end hosts",
+            "Each switch independently"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The controller holds the control plane and installs flow rules in switches.",
+          "explanationUr": "SDN mein faislay controller karta hai, switches sirf amal karte hain."
+        },
+        {
+          "question": "Running a firewall as a virtual machine on a standard server instead of a dedicated appliance is an example of:",
+          "options": [
+            "NAT",
+            "CDN",
+            "NFV",
+            "SDN"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Network Function Virtualization replaces dedicated hardware with software."
+        },
+        {
+          "question": "Which 5G service category targets remote surgery and autonomous vehicles?",
+          "options": [
+            "URLLC",
+            "mMTC",
+            "eMBB",
+            "LTE-A"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Ultra-Reliable Low-Latency Communication is designed for critical, delay-sensitive applications."
+        }
+      ]
+    }
+  ],
+  "revision": [
+    "Data comm components: message, sender, receiver, medium, protocol. Simplex / half / full duplex.",
+    "Shannon C = B log₂(1+SNR) (convert dB: SNR = 10^(dB/10)); Nyquist = 2B log₂L.",
+    "Transmission delay L/R; propagation d/s.",
+    "OSI 7 layers (PDU: bits, frame, packet, segment). TCP/IP 4 layers. Hub L1, switch L2, router L3.",
+    "Full mesh links n(n−1)/2.",
+    "MAC 48 bits; CRC; Hamming correct ⌊(d−1)/2⌋. GBN window 2ᵐ−1; SR 2ᵐ⁻¹.",
+    "CSMA/CD Ethernet; CSMA/CA Wi-Fi; Pure ALOHA 18.4%, slotted 36.8%.",
+    "/n → 2^(32−n) addresses, −2 usable. Private 10/8, 172.16/12, 192.168/16.",
+    "RIP (hop, Bellman-Ford, max 15), OSPF (Dijkstra), BGP (between AS). ARP, DHCP (DORA), ICMP, NAT.",
+    "TCP: handshake SYN/SYN-ACK/ACK, reliable, flow + congestion control. UDP: 8-byte header, fast.",
+    "Ports: 20/21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS.",
+    "DNS records A, AAAA, CNAME, MX, NS. SMTP send, POP3 download, IMAP sync.",
+    "Wi-Fi 4/5/6 = 802.11n/ac/ax. Hidden terminal → RTS/CTS.",
+    "Cloud: NIST 5 traits; IaaS/PaaS/SaaS; public/private/hybrid/community; Type 1 vs Type 2 hypervisors; containers share kernel.",
+    "Security: firewall types, IDS vs IPS, VPN (IPsec), DMZ, SYN flood, WPA2/3.",
+    "NGN: SDN (control/data plane split, OpenFlow), NFV, 5G (eMBB, URLLC, mMTC), IoT (MQTT), edge."
+  ],
+  "test": [
+    {
+      "question": "Which layer of the OSI model is responsible for routing?",
+      "options": [
+        "Data link",
+        "Network",
+        "Session",
+        "Transport"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Routing between networks is a network-layer (layer 3) function."
+    },
+    {
+      "question": "The subnet mask for /27 is:",
+      "options": [
+        "255.255.255.240",
+        "255.255.255.192",
+        "255.255.255.224",
+        "255.255.255.248"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "/27 = 27 ones; the last octet is 11100000 = 224."
+    },
+    {
+      "question": "In the network 10.0.0.64/26, what is the broadcast address?",
+      "options": [
+        "10.0.0.127",
+        "10.0.0.128",
+        "10.0.0.95",
+        "10.0.0.255"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Block size 64: the network runs .64–.127, so the broadcast is .127."
+    },
+    {
+      "question": "Which protocol resolves an IP address to a MAC address?",
+      "options": [
+        "DHCP",
+        "ARP",
+        "ICMP",
+        "DNS"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "ARP maps layer-3 addresses to layer-2 addresses on a local segment."
+    },
+    {
+      "question": "Which protocol is the BEST choice for live video calls?",
+      "options": [
+        "FTP",
+        "SMTP",
+        "TCP because it guarantees delivery",
+        "UDP because low delay matters more than retransmission"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Retransmitted late packets are useless in real time; UDP (often with RTP) is used."
+    },
+    {
+      "question": "HTTP status 404 indicates:",
+      "options": [
+        "Success",
+        "Resource not found",
+        "Redirect",
+        "Server error"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "4xx = client error; 404 = Not Found."
+    },
+    {
+      "question": "Which cloud model gives the customer the MOST control over the operating system?",
+      "options": [
+        "SaaS",
+        "PaaS",
+        "IaaS",
+        "FaaS"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "In IaaS the customer manages the OS and everything above it."
+    },
+    {
+      "question": "Which device forwards frames using a MAC address table?",
+      "options": [
+        "Repeater",
+        "Hub",
+        "Switch",
+        "Router"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Switches learn MAC addresses and forward frames to the right port."
+    },
+    {
+      "question": "What is the propagation delay over 2,000 km of fibre with signal speed 2 × 10⁸ m/s?",
+      "options": [
+        "1 ms",
+        "100 ms",
+        "10 ms",
+        "0.1 ms"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "2 × 10⁶ m / 2 × 10⁸ m/s = 0.01 s = 10 ms."
+    },
+    {
+      "question": "Which wireless security protocol should NOT be used because it is broken?",
+      "options": [
+        "WPA3",
+        "WPA2",
+        "WPA2-Enterprise",
+        "WEP"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "WEP's RC4 key scheme can be cracked in minutes."
+    },
+    {
+      "question": "In Selective Repeat ARQ, when one frame is lost:",
+      "options": [
+        "Nothing is resent",
+        "The connection is reset",
+        "Only the lost frame is resent",
+        "All frames after it are resent"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Selective Repeat buffers out-of-order frames and retransmits only the missing one."
+    },
+    {
+      "question": "How many bits are in an IPv6 address?",
+      "options": [
+        "128",
+        "64",
+        "32",
+        "48"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "IPv6 addresses are 128 bits long."
+    },
+    {
+      "question": "A Type 1 hypervisor:",
+      "options": [
+        "Runs on top of a host operating system",
+        "Runs directly on the hardware",
+        "Is the same as a container engine",
+        "Cannot run multiple VMs"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Bare-metal hypervisors (ESXi, Hyper-V) run directly on hardware."
+    },
+    {
+      "question": "In SDN, the data plane is responsible for:",
+      "options": [
+        "Assigning IP addresses",
+        "Billing customers",
+        "Forwarding packets according to installed rules",
+        "Computing routes centrally"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The data plane forwards; the control plane decides."
+    },
+    {
+      "question": "Which port does HTTPS use by default?",
+      "options": [
+        "21",
+        "443",
+        "8080",
+        "80"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "HTTPS default port is 443."
+    }
+  ]
+}

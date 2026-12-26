@@ -1,0 +1,1910 @@
+{
+  "slug": "ai-and-data-analytics",
+  "title": "AI, Machine Learning and Data Analytics",
+  "courses": [
+    "artificial-intelligence",
+    "machine-learning"
+  ],
+  "introEn": "This book covers all 17 topics of the AI, Machine Learning and Data Analytics area. Questions here mix concepts (which algorithm suits this scenario?), mathematics (probability, gradients, entropy) and evaluation (precision, recall, overfitting). Formulas are given with worked numbers, and the Python examples use the standard NumPy, pandas and scikit-learn APIs.",
+  "introUr": "Yeh kitaab AI, Machine Learning aur Data Analytics ke 17 topics cover karti hai. Sawal teen qism ke hote hain: concept (is situation mein kaunsa algorithm?), math (probability, gradient, entropy) aur evaluation (precision, recall, overfitting). Har formula ke saath numbers wali misaal di gayi hai, aur Python code NumPy, pandas aur scikit-learn ke standard tareeqe par hai.",
+  "chapters": [
+    {
+      "slug": "introduction-to-ai-ml-and-data-analytics",
+      "title": "Introduction to AI, ML and Data Analytics",
+      "objectives": "Define AI, ML, deep learning and data analytics; distinguish types of learning and analytics; describe intelligent agents and the ML workflow.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Artificial Intelligence (AI)** is the field of building systems that perform tasks requiring intelligence — reasoning, learning, perception, language understanding. **Machine Learning (ML)** is a subset of AI in which systems learn patterns from data instead of being explicitly programmed (Arthur Samuel); Tom Mitchell's definition: a program learns from experience E with respect to task T and performance measure P if its performance on T, measured by P, improves with E. **Deep Learning (DL)** is a subset of ML using multi-layer neural networks. AI can be **narrow (weak)** — specialised tasks — or **general (strong, AGI)**, which remains hypothetical. The **Turing test** evaluates whether a machine's conversation is indistinguishable from a human's."
+        },
+        {
+          "type": "text",
+          "text": "**Types of ML**: **supervised** (labelled data → classification and regression), **unsupervised** (unlabelled data → clustering, dimensionality reduction, association), **semi-supervised** (a few labels plus many unlabelled examples), **self-supervised** (labels generated from the data itself, as in language-model pretraining) and **reinforcement learning** (an agent learns by trial and error from rewards). An **intelligent agent** perceives its environment through sensors and acts through actuators (the PEAS framework: Performance, Environment, Actuators, Sensors). **Data analytics** types: **descriptive** (what happened?), **diagnostic** (why?), **predictive** (what will happen?) and **prescriptive** (what should we do?). The ML workflow: define the problem → collect data → clean/preprocess → explore (EDA) → feature engineering → train → evaluate → tune → deploy → monitor (CRISP-DM is a standard process model)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Learning type",
+            "Data",
+            "Example task"
+          ],
+          "rows": [
+            [
+              "Supervised",
+              "Labelled",
+              "Spam detection, house-price prediction"
+            ],
+            [
+              "Unsupervised",
+              "Unlabelled",
+              "Customer segmentation"
+            ],
+            [
+              "Semi-supervised",
+              "Few labels",
+              "Medical images with limited annotations"
+            ],
+            [
+              "Reinforcement",
+              "Rewards from environment",
+              "Game playing, robot control"
+            ]
+          ]
+        }
+      ],
+      "urdu": "AI ka matlab hai machine ko aise kaam sikhana jin mein aqal chahiye. ML AI ka hissa hai jis mein machine data se khud seekhti hai; Deep Learning ML ka hissa hai jo neural networks istemal karta hai. Supervised mein labels hote hain (classification, regression), unsupervised mein nahi (clustering), reinforcement mein inaam/saza se seekhna. Analytics: descriptive (kya hua), diagnostic (kyun), predictive (kya hoga), prescriptive (kya karna chahiye).",
+      "keyPoints": [
+        "AI ⊃ ML ⊃ Deep learning.",
+        "Mitchell: experience E, task T, performance P.",
+        "Classification = discrete labels; regression = continuous values.",
+        "Analytics: descriptive, diagnostic, predictive, prescriptive.",
+        "PEAS describes an agent's task environment."
+      ],
+      "mistakes": [
+        "Calling every rule-based program \"machine learning.\"",
+        "Confusing classification (categories) with regression (numbers)."
+      ],
+      "questions": [
+        {
+          "question": "A model predicts tomorrow's temperature in °C. This is a:",
+          "options": [
+            "Regression task",
+            "Clustering task",
+            "Classification task",
+            "Association task"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The output is a continuous numeric value.",
+          "explanationUr": "Output number hai — regression."
+        },
+        {
+          "question": "A recommendation dashboard that suggests the best discount to maximise profit is which type of analytics?",
+          "options": [
+            "Diagnostic",
+            "Descriptive",
+            "Prescriptive",
+            "Predictive"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Prescriptive analytics recommends actions."
+        },
+        {
+          "question": "An agent that learns to play chess by receiving +1 for wins and −1 for losses uses:",
+          "options": [
+            "Association rules",
+            "Reinforcement learning",
+            "Unsupervised learning",
+            "Supervised learning"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Learning from rewards through interaction is reinforcement learning."
+        }
+      ]
+    },
+    {
+      "slug": "mathematical-foundations",
+      "title": "Mathematical Foundations",
+      "objectives": "Apply linear algebra (vectors, matrices, dot products, eigenvalues), calculus (derivatives, gradients, chain rule), probability (Bayes' theorem, distributions) and statistics used in ML.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Linear algebra**: data is stored as vectors and matrices; a dataset with m samples and n features is an m × n matrix. The **dot product** a·b = Σaᵢbᵢ measures alignment; **cosine similarity** = a·b / (‖a‖‖b‖). Matrix multiplication (m×n)(n×p) = (m×p) requires inner dimensions to match. **Eigenvectors** v satisfy Av = λv; they underlie PCA. Norms: L1 = Σ|xᵢ| and L2 = √Σxᵢ². **Calculus**: training minimises a loss function using **gradients** (vectors of partial derivatives); the **chain rule** (d/dx f(g(x)) = f′(g(x))·g′(x)) powers backpropagation. **Gradient descent** updates θ ← θ − α∇J(θ), where α is the learning rate."
+        },
+        {
+          "type": "text",
+          "text": "**Probability**: P(A ∪ B) = P(A) + P(B) − P(A ∩ B); independence: P(A ∩ B) = P(A)P(B); conditional probability P(A|B) = P(A ∩ B)/P(B); **Bayes' theorem** P(A|B) = P(B|A)P(A)/P(B). Distributions: Bernoulli, binomial, Poisson, uniform and **normal (Gaussian)** — about 68% of values lie within 1σ of the mean, 95% within 2σ and 99.7% within 3σ. **Statistics**: mean, median, mode, variance σ² = Σ(x − μ)²/n, standard deviation, covariance, correlation (−1 to +1), hypothesis testing (p-values) and confidence intervals. **Information theory**: entropy H = −Σ pᵢ log₂ pᵢ measures uncertainty."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — Bayes' theorem"
+        },
+        {
+          "type": "text",
+          "text": "A disease affects 1% of people. A test detects it 99% of the time (sensitivity) and gives false positives 5% of the time. If a person tests positive, P(disease | positive) = (0.99 × 0.01) / (0.99 × 0.01 + 0.05 × 0.99) = 0.0099 / (0.0099 + 0.0495) = 0.0099 / 0.0594 ≈ **16.7%**. The low prior (base rate) keeps the posterior low."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Bayes: P(A|B) = P(B|A)·P(A) / P(B)",
+            "Gradient descent: θ ← θ − α·∂J/∂θ",
+            "Entropy: H = −Σ pᵢ log₂ pᵢ",
+            "Cosine similarity = a·b / (‖a‖‖b‖)"
+          ]
+        }
+      ],
+      "urdu": "ML ka asal math teen cheezen hain: linear algebra (vectors, matrices), calculus (gradient, chain rule) aur probability/statistics. Gradient descent mein loss ko kam karne ke liye gradient ki ulti simt mein qadam lete hain. Bayes' theorem naya saboot milne par probability update karta hai. Normal distribution mein 68% data 1σ ke andar, 95% 2σ ke andar.",
+      "keyPoints": [
+        "(m×n)(n×p) → (m×p).",
+        "Gradient points to steepest increase; descent moves opposite.",
+        "Learning rate too large → divergence; too small → slow training.",
+        "Bayes combines prior and likelihood into a posterior.",
+        "Entropy of a fair coin = 1 bit; of a certain outcome = 0."
+      ],
+      "mistakes": [
+        "Ignoring the base rate in Bayes problems (base-rate fallacy).",
+        "Multiplying matrices whose inner dimensions do not match."
+      ],
+      "questions": [
+        {
+          "question": "What is the dot product of a = [1, 2, 3] and b = [4, 0, −1]?",
+          "options": [
+            "−3",
+            "7",
+            "1",
+            "4"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "1×4 + 2×0 + 3×(−1) = 4 + 0 − 3 = 1.",
+          "explanationUr": "4 + 0 − 3 = 1."
+        },
+        {
+          "question": "The entropy of a binary variable with P = 0.5 for each outcome is:",
+          "options": [
+            "0 bits",
+            "2 bits",
+            "1 bit",
+            "0.5 bits"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "H = −(0.5 log₂0.5 + 0.5 log₂0.5) = 1 bit, the maximum for two outcomes."
+        },
+        {
+          "question": "With J(θ) = θ², current θ = 3 and learning rate α = 0.1, one gradient-descent step gives θ =",
+          "options": [
+            "0.6",
+            "2.4",
+            "3.6",
+            "2.7"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "dJ/dθ = 2θ = 6; θ = 3 − 0.1 × 6 = 2.4."
+        }
+      ]
+    },
+    {
+      "slug": "python-for-ai-and-data-analytics",
+      "title": "Python for AI and Data Analytics",
+      "objectives": "Use NumPy arrays and vectorisation, pandas DataFrames, Matplotlib/Seaborn plots, and the scikit-learn API (fit, predict, transform); work in Jupyter notebooks.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Python dominates AI because of its ecosystem. **NumPy** provides fast n-dimensional arrays (`ndarray`) with **vectorised** operations and **broadcasting** (operating on arrays of different but compatible shapes), avoiding slow Python loops. Key functions: `np.array`, `arange`, `reshape`, `mean`, `std`, `dot`/`@`, boolean masking (`a[a > 0]`). **pandas** provides `Series` and `DataFrame` for tabular data: `read_csv`, `head`, `info`, `describe`, `loc` (label-based) and `iloc` (position-based) indexing, `isnull().sum()`, `fillna`, `dropna`, `groupby`, `merge`, `value_counts`, `apply` and `pivot_table`."
+        },
+        {
+          "type": "text",
+          "text": "Visualisation: **Matplotlib** (`plt.plot`, `hist`, `scatter`) and **Seaborn** (statistical plots: `heatmap`, `boxplot`, `pairplot`). **scikit-learn** offers a consistent API: estimators have `fit(X, y)` and `predict(X)`; transformers have `fit`, `transform` and `fit_transform`; plus `train_test_split`, `cross_val_score`, `Pipeline`, `GridSearchCV` and metrics. Deep learning uses **TensorFlow/Keras** and **PyTorch**. **Jupyter notebooks** combine code, output and notes; virtual environments and `requirements.txt` keep work reproducible."
+        },
+        {
+          "type": "code",
+          "language": "Python",
+          "code": "import numpy as np, pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\n\na = np.array([[1, 2], [3, 4]])\nprint(a.shape, a * 10, a.mean())     # (2, 2) [[10 20] [30 40]] 2.5\n\ndf = pd.read_csv(\"students.csv\")\nprint(df.groupby(\"dept\")[\"gpa\"].mean())\ndf[\"age\"] = df[\"age\"].fillna(df[\"age\"].median())\n\nX, y = df[[\"hours\", \"attendance\"]], df[\"passed\"]\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = LogisticRegression().fit(X_tr, y_tr)\nprint(model.score(X_te, y_te))       # accuracy on test set"
+        }
+      ],
+      "urdu": "AI mein Python is liye mashhoor hai ke is ke libraries behtareen hain. NumPy tez arrays aur vectorised math deta hai (loop ki zaroorat nahi). pandas tabular data (DataFrame) ke liye: read_csv, groupby, fillna. loc label se, iloc position se chunta hai. scikit-learn mein har model ka fit() aur predict() hota hai. Matplotlib/Seaborn se graphs.",
+      "keyPoints": [
+        "NumPy: vectorisation and broadcasting replace loops.",
+        "pandas: loc = labels, iloc = integer positions.",
+        "scikit-learn: fit, predict, transform, fit_transform.",
+        "train_test_split with random_state for reproducibility.",
+        "TensorFlow/Keras and PyTorch for deep learning."
+      ],
+      "mistakes": [
+        "Calling fit_transform on the test set (data leakage) — fit on training data, transform the test data.",
+        "Using Python loops over large arrays instead of vectorised NumPy."
+      ],
+      "questions": [
+        {
+          "question": "What is `np.arange(6).reshape(2, 3).shape`?",
+          "options": [
+            "(2, 3)",
+            "(3, 2)",
+            "(6,)",
+            "(1, 6)"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "reshape(2, 3) produces 2 rows and 3 columns."
+        },
+        {
+          "question": "In pandas, `df.iloc[0]` selects:",
+          "options": [
+            "The first row by integer position",
+            "The row with index label 0 only if labels are strings",
+            "The first column",
+            "All rows where value is 0"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "iloc is position-based.",
+          "explanationUr": "iloc = position, loc = label."
+        },
+        {
+          "question": "To avoid data leakage when scaling features, you should:",
+          "options": [
+            "Fit separate scalers on train and test",
+            "Fit the scaler on the training set, then transform both training and test sets",
+            "Fit the scaler on the full dataset",
+            "Never scale data"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The test set must remain unseen during fitting."
+        }
+      ]
+    },
+    {
+      "slug": "data-collection-and-pre-processing",
+      "title": "Data Collection and Pre-processing",
+      "objectives": "Identify data sources and types; handle missing values, outliers, duplicates and inconsistent data; encode categorical variables; scale features; split data; handle class imbalance.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Data comes from databases, APIs, web scraping (respecting terms and robots.txt), sensors, surveys and public datasets (Kaggle, UCI). It may be **structured** (tables), **semi-structured** (JSON, XML) or **unstructured** (text, images, audio). Variables are **numerical** (continuous or discrete) or **categorical** (**nominal** — no order, e.g., city; **ordinal** — ordered, e.g., low/medium/high). \"Garbage in, garbage out\": data quality dimensions are accuracy, completeness, consistency, timeliness and validity."
+        },
+        {
+          "type": "text",
+          "text": "**Cleaning**: handle **missing values** (delete rows/columns, impute with mean/median/mode, forward-fill, or model-based imputation; missingness may be MCAR, MAR or MNAR); remove **duplicates**; fix inconsistent formats; detect **outliers** with the **IQR rule** (below Q1 − 1.5·IQR or above Q3 + 1.5·IQR) or z-scores (|z| > 3). **Encoding**: **one-hot encoding** for nominal variables, **label/ordinal encoding** for ordinal ones. **Scaling**: **standardisation** z = (x − μ)/σ (mean 0, standard deviation 1) and **min–max normalisation** x′ = (x − min)/(max − min) to [0, 1]; scaling matters for distance-based (KNN, K-means, SVM) and gradient-based models but not for tree models. **Splitting** into training, validation and test sets (e.g., 70/15/15), with **stratification** to preserve class ratios. **Class imbalance** is handled by resampling (oversampling, **SMOTE**, undersampling), class weights and appropriate metrics."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Standardisation z = (x − μ) / σ",
+            "Min–max x′ = (x − min) / (max − min)",
+            "Outlier fences: Q1 − 1.5·IQR, Q3 + 1.5·IQR"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — IQR outliers for 4, 7, 8, 9, 10, 11, 12, 40"
+        },
+        {
+          "type": "text",
+          "text": "Q1 = 7.5, Q3 = 11.5, IQR = 4. Fences: 7.5 − 6 = 1.5 and 11.5 + 6 = 17.5. Only **40** lies outside, so it is an outlier."
+        }
+      ],
+      "urdu": "Data cleaning ML ka sab se ahem kaam hai — ghalat data, ghalat model. Missing values ko hatao ya mean/median se bharo. Outliers IQR rule se pakro. Nominal categories (shehar) ke liye one-hot encoding, ordinal (low/medium/high) ke liye label encoding. Standardisation mean 0 aur std 1 banata hai; min–max 0 se 1 tak. KNN, K-means jaise distance wale models ke liye scaling zaroori hai, trees ke liye nahi.",
+      "keyPoints": [
+        "Nominal → one-hot; ordinal → ordinal encoding.",
+        "Median imputation is robust to outliers.",
+        "Scale for KNN, SVM, K-means, neural networks; trees do not need it.",
+        "Stratified split preserves class proportions.",
+        "SMOTE creates synthetic minority samples."
+      ],
+      "mistakes": [
+        "Label-encoding nominal categories (implies a false order like Karachi < Lahore).",
+        "Scaling or imputing using statistics from the whole dataset before splitting (leakage)."
+      ],
+      "questions": [
+        {
+          "question": "A feature has values 10, 20, 30. After min–max normalisation, 20 becomes:",
+          "options": [
+            "0.5",
+            "0.67",
+            "0.33",
+            "20"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "(20 − 10)/(30 − 10) = 0.5.",
+          "explanationUr": "(20−10)/(30−10) = 0.5."
+        },
+        {
+          "question": "Which encoding is MOST appropriate for a \"colour\" feature with values red, green, blue?",
+          "options": [
+            "Min–max scaling",
+            "One-hot encoding",
+            "Log transform",
+            "Label encoding 0, 1, 2"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Nominal categories have no order, so one-hot avoids implying one."
+        },
+        {
+          "question": "A fraud dataset has 99% legitimate and 1% fraudulent transactions. Which technique directly addresses this?",
+          "options": [
+            "One-hot encoding",
+            "SMOTE oversampling or class weighting",
+            "Increasing the learning rate",
+            "Removing the fraud class"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "These rebalance the influence of the minority class."
+        }
+      ]
+    },
+    {
+      "slug": "exploratory-data-analysis",
+      "title": "Exploratory Data Analysis",
+      "objectives": "Summarise data with descriptive statistics; visualise distributions and relationships; interpret skewness, correlation and multicollinearity; form hypotheses for modelling.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Exploratory Data Analysis (EDA)**, promoted by John Tukey, is the process of investigating a dataset to understand its structure, spot anomalies, test assumptions and form hypotheses before modelling. Steps: check shape, types and missing values (`df.info()`); compute summary statistics (`df.describe()`: count, mean, std, min, quartiles, max); examine the **target distribution** (class balance); perform **univariate analysis** (histograms, box plots, bar charts of counts), **bivariate analysis** (scatter plots, grouped box plots, cross-tabulations) and **multivariate analysis** (pair plots, correlation heatmaps)."
+        },
+        {
+          "type": "text",
+          "text": "**Skewness**: in a right (positively) skewed distribution the long tail is on the right and mean > median (e.g., income); in a left-skewed one mean < median. Log transformation can reduce right skew. **Pearson correlation** r measures linear relationship (−1 to +1); **Spearman** measures monotonic rank relationships. Correlation ≠ causation. **Multicollinearity** (highly correlated features) destabilises linear models; detect it with correlation matrices or the **Variance Inflation Factor (VIF > 5–10)**. A **box plot** shows median, quartiles, whiskers and outliers. **Anscombe's quartet** demonstrates why plots are needed: four datasets with identical statistics look completely different."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Plot",
+            "Shows",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Histogram",
+              "Distribution of one numeric variable",
+              "Skewness, modality"
+            ],
+            [
+              "Box plot",
+              "Median, IQR, outliers",
+              "Compare groups, find outliers"
+            ],
+            [
+              "Scatter plot",
+              "Relationship between two numeric variables",
+              "Correlation, clusters"
+            ],
+            [
+              "Heatmap",
+              "Correlation matrix",
+              "Multicollinearity"
+            ],
+            [
+              "Bar chart",
+              "Counts per category",
+              "Class balance"
+            ]
+          ]
+        }
+      ],
+      "urdu": "EDA ka matlab hai model banane se pehle data ko achhi tarah samajhna. info() aur describe() se shuru karein. Histogram aur box plot ek variable ke liye, scatter plot do variables ke liye, heatmap correlation ke liye. Right skewed data mein mean > median (jaise tankhwah). Correlation sabab (causation) nahi. Bohat zyada aapas mein jude features (multicollinearity) linear model ko kamzor karte hain.",
+      "keyPoints": [
+        "EDA before modelling: structure, anomalies, assumptions.",
+        "Right skew: mean > median; left skew: mean < median.",
+        "Pearson = linear; Spearman = rank/monotonic.",
+        "VIF detects multicollinearity.",
+        "Always visualise — summary statistics can hide structure (Anscombe)."
+      ],
+      "mistakes": [
+        "Concluding causation from a strong correlation.",
+        "Skipping the check of target class balance."
+      ],
+      "questions": [
+        {
+          "question": "Household incomes have mean 120,000 and median 70,000. The distribution is most likely:",
+          "options": [
+            "Left (negatively) skewed",
+            "Uniform",
+            "Symmetric",
+            "Right (positively) skewed"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "A few very high incomes pull the mean above the median.",
+          "explanationUr": "Mean > median — right skew."
+        },
+        {
+          "question": "Which plot is BEST for identifying outliers in a numeric feature across groups?",
+          "options": [
+            "Line chart",
+            "Pie chart",
+            "Box plot",
+            "Word cloud"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Box plots mark points beyond the whiskers as outliers."
+        },
+        {
+          "question": "A correlation coefficient of −0.9 between two variables indicates:",
+          "options": [
+            "No relationship",
+            "Causation",
+            "A strong negative linear relationship",
+            "A weak positive relationship"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Values near −1 indicate strong inverse linear association."
+        }
+      ]
+    },
+    {
+      "slug": "supervised-learning",
+      "title": "Supervised Learning",
+      "objectives": "Explain and compare linear and logistic regression, k-nearest neighbours, Naive Bayes, decision trees, support vector machines and neural networks; describe loss functions, regularisation and the bias–variance trade-off.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Linear regression** fits y = w·x + b by minimising **Mean Squared Error (MSE)**; it assumes linearity and is interpretable. **Logistic regression** is a **classification** algorithm despite its name: it applies the **sigmoid** σ(z) = 1/(1 + e^(−z)) to output probabilities and minimises **log loss (cross-entropy)**. **k-Nearest Neighbours (KNN)** is a lazy, instance-based learner that predicts from the k closest training points (needs scaling; small k → overfitting). **Naive Bayes** applies Bayes' theorem assuming features are conditionally independent; fast and strong for text classification. **Decision trees** split data on features that maximise **information gain** (entropy reduction) or minimise **Gini impurity** (1 − Σpᵢ²); they are interpretable but overfit unless pruned or depth-limited."
+        },
+        {
+          "type": "text",
+          "text": "**Support Vector Machines (SVM)** find the hyperplane that maximises the **margin** between classes; the **kernel trick** (linear, polynomial, RBF) handles non-linear boundaries; support vectors are the points nearest the boundary. **Regularisation** penalises complexity: **L1 (Lasso)** can shrink weights to zero (feature selection); **L2 (Ridge)** shrinks weights smoothly; Elastic Net combines both. The **bias–variance trade-off**: high bias → **underfitting** (too simple; poor on training and test data); high variance → **overfitting** (memorises training data; good train, poor test). Remedies for overfitting: more data, regularisation, simpler models, pruning, dropout, early stopping and cross-validation."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Sigmoid σ(z) = 1 / (1 + e^(−z))",
+            "MSE = (1/n)Σ(y − ŷ)²",
+            "Gini = 1 − Σ pᵢ²",
+            "Information gain = H(parent) − Σ (nᵢ/n)·H(childᵢ)"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — Gini impurity"
+        },
+        {
+          "type": "text",
+          "text": "A node has 6 \"Yes\" and 4 \"No\" samples: Gini = 1 − (0.6² + 0.4²) = 1 − (0.36 + 0.16) = **0.48**. A pure node (all Yes) has Gini = 0. Entropy of the same node = −(0.6 log₂0.6 + 0.4 log₂0.4) ≈ **0.971 bits**."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Algorithm",
+            "Type",
+            "Strength",
+            "Weakness"
+          ],
+          "rows": [
+            [
+              "Linear regression",
+              "Regression",
+              "Simple, interpretable",
+              "Only linear relationships"
+            ],
+            [
+              "Logistic regression",
+              "Classification",
+              "Probabilities, interpretable",
+              "Linear decision boundary"
+            ],
+            [
+              "KNN",
+              "Both",
+              "No training phase",
+              "Slow prediction, needs scaling"
+            ],
+            [
+              "Naive Bayes",
+              "Classification",
+              "Fast, good for text",
+              "Independence assumption"
+            ],
+            [
+              "Decision tree",
+              "Both",
+              "Interpretable, no scaling",
+              "Overfits easily"
+            ],
+            [
+              "SVM",
+              "Both",
+              "Effective in high dimensions",
+              "Slow on large data, needs tuning"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Linear regression seedhi line fit karta hai (MSE kam karta hai). Logistic regression naam ke bawajood classification hai — sigmoid se 0 aur 1 ke darmiyan probability. KNN qareebi k padosiyon se faisla karta hai. Naive Bayes features ko azaad farz karta hai — spam filter mein achha. Decision tree Gini ya entropy se split karta hai. SVM do classes ke darmiyan sab se chaura margin dhoondta hai. Underfitting = model bohat saada; overfitting = training data ratt liya.",
+      "keyPoints": [
+        "Logistic regression = classification via sigmoid + log loss.",
+        "Gini = 1 − Σp²; entropy = −Σp log₂p; trees maximise information gain.",
+        "L1 → sparse weights; L2 → small weights.",
+        "Underfit = high bias; overfit = high variance.",
+        "SVM maximises margin; kernels handle non-linearity."
+      ],
+      "mistakes": [
+        "Calling logistic regression a regression algorithm for continuous outputs.",
+        "Using KNN without feature scaling."
+      ],
+      "questions": [
+        {
+          "question": "σ(0) for the sigmoid function equals:",
+          "options": [
+            "1",
+            "0",
+            "0.5",
+            "Undefined"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "1/(1 + e⁰) = 1/2.",
+          "explanationUr": "e⁰ = 1, is liye 1/2."
+        },
+        {
+          "question": "A model scores 99% accuracy on training data and 62% on test data. This indicates:",
+          "options": [
+            "Perfect generalisation",
+            "Overfitting",
+            "Data leakage is impossible",
+            "Underfitting"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "A large train–test gap signals high variance."
+        },
+        {
+          "question": "Which regularisation can set some coefficients exactly to zero, performing feature selection?",
+          "options": [
+            "Dropout",
+            "L1 (Lasso)",
+            "L2 (Ridge)",
+            "Batch normalisation"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The L1 penalty's geometry drives some weights to exactly zero."
+        }
+      ]
+    },
+    {
+      "slug": "ensemble-learning",
+      "title": "Ensemble Learning",
+      "objectives": "Explain why ensembles work; describe bagging, random forests, boosting (AdaBoost, gradient boosting, XGBoost, LightGBM), stacking and voting.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Ensemble learning** combines several models to obtain better accuracy and robustness than any single model — like the \"wisdom of crowds.\" Ensembles reduce **variance** (by averaging unstable models), reduce **bias** (by sequentially correcting errors), or both. Base learners should be accurate and diverse. **Voting** combines predictions by majority vote (hard voting) or averaged probabilities (soft voting)."
+        },
+        {
+          "type": "text",
+          "text": "**Bagging** (Bootstrap Aggregating) trains models in **parallel** on bootstrap samples (random sampling with replacement) and averages/votes — mainly reduces variance. A **Random Forest** is bagging of decision trees plus **random feature selection** at each split, which decorrelates the trees; **out-of-bag (OOB)** samples (about 36.8% of data left out of each bootstrap) give a built-in validation estimate, and it provides feature importances. **Boosting** trains models **sequentially**, each focusing on the errors of its predecessors — mainly reduces bias: **AdaBoost** increases the weights of misclassified samples; **Gradient Boosting** fits each new tree to the residuals (negative gradients) of the loss; **XGBoost**, **LightGBM** and **CatBoost** are optimised, regularised implementations that dominate tabular-data competitions. **Stacking** trains a meta-model on the predictions of diverse base models."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Method",
+            "Training",
+            "Main effect",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Bagging",
+              "Parallel, bootstrap samples",
+              "Reduces variance",
+              "Random Forest"
+            ],
+            [
+              "Boosting",
+              "Sequential, focus on errors",
+              "Reduces bias",
+              "AdaBoost, XGBoost"
+            ],
+            [
+              "Stacking",
+              "Base models + meta-learner",
+              "Combines strengths",
+              "Blending diverse models"
+            ],
+            [
+              "Voting",
+              "Independent models vote",
+              "Stability",
+              "Hard / soft voting"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Ensemble kai models ko mila kar behtar nateeja deta hai. Bagging mein models parallel mein alag alag bootstrap samples par train hote hain (variance kam). Random forest = bahut se decision trees + har split par random features. Boosting mein models ek ke baad ek bante hain aur har naya model pichle ki ghaltiyan theek karta hai (bias kam) — AdaBoost, Gradient Boosting, XGBoost. Stacking mein ek meta-model doosre models ke jawabon se seekhta hai.",
+      "keyPoints": [
+        "Bagging → parallel, variance reduction.",
+        "Boosting → sequential, bias reduction.",
+        "Random forest adds random feature subsets per split.",
+        "OOB error ≈ validation error for bagging.",
+        "XGBoost/LightGBM: regularised gradient boosting."
+      ],
+      "mistakes": [
+        "Saying boosting trains models in parallel.",
+        "Expecting an ensemble of identical models to help (diversity is required)."
+      ],
+      "questions": [
+        {
+          "question": "Which ensemble method trains each new model to correct the errors of the previous ones?",
+          "options": [
+            "Random subspace only",
+            "Boosting",
+            "Bagging",
+            "Hard voting"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Boosting is sequential and error-focused.",
+          "explanationUr": "Har naya model pichle ki ghaltiyan theek karta hai — boosting."
+        },
+        {
+          "question": "What makes a random forest different from plain bagging of decision trees?",
+          "options": [
+            "It uses no bootstrap samples",
+            "Trees are trained sequentially",
+            "It uses only one tree",
+            "Each split considers a random subset of features"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Random feature selection decorrelates the trees."
+        },
+        {
+          "question": "Three classifiers predict A, B, A for a sample. Hard voting outputs:",
+          "options": [
+            "Tie",
+            "Average of A and B",
+            "B",
+            "A"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Majority vote: A wins two to one."
+        }
+      ]
+    },
+    {
+      "slug": "unsupervised-learning",
+      "title": "Unsupervised Learning",
+      "objectives": "Apply K-means, hierarchical clustering and DBSCAN; choose k with the elbow method and silhouette score; perform dimensionality reduction with PCA and t-SNE; mine association rules; detect anomalies.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Clustering** groups similar unlabelled points. **K-means**: choose k, initialise centroids (k-means++ improves initialisation), assign each point to its nearest centroid, recompute centroids as means, and repeat until convergence; it minimises within-cluster sum of squares (inertia), assumes roughly spherical clusters, needs scaling and is sensitive to outliers. Choose k with the **elbow method** (plot inertia vs k) or the **silhouette score** (−1 to 1; higher is better). **Hierarchical clustering** builds a **dendrogram** — agglomerative (bottom-up merging using single, complete, average or Ward linkage) or divisive. **DBSCAN** groups dense regions using eps and minPts, finds arbitrarily shaped clusters and labels sparse points as **noise**, with no need to specify k."
+        },
+        {
+          "type": "text",
+          "text": "**Dimensionality reduction** combats the **curse of dimensionality**. **PCA** (Principal Component Analysis) finds orthogonal directions (principal components = eigenvectors of the covariance matrix) that capture maximum variance; the explained-variance ratio guides how many components to keep; it is linear and requires standardised features. **t-SNE** and **UMAP** are non-linear methods mainly for 2-D/3-D visualisation. **Association rule mining** (Apriori, FP-Growth) finds rules such as {bread, butter} → {milk} using **support** (frequency of the itemset), **confidence** (P(consequent | antecedent)) and **lift** (confidence / support of consequent; lift > 1 means positive association). **Anomaly detection**: Isolation Forest, One-Class SVM, z-scores."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Support(X) = transactions containing X / total",
+            "Confidence(X→Y) = Support(X ∪ Y) / Support(X)",
+            "Lift(X→Y) = Confidence(X→Y) / Support(Y)"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — association rule"
+        },
+        {
+          "type": "text",
+          "text": "Out of 100 transactions, 20 contain bread, 25 contain milk and 10 contain both. Support(bread, milk) = 0.10; Confidence(bread → milk) = 0.10/0.20 = 0.50; Lift = 0.50/0.25 = **2.0**, so buying bread doubles the likelihood of buying milk."
+        }
+      ],
+      "urdu": "Clustering mein bina label ke milte julte points ke groups banate hain. K-means: k centroids, har point qareebi centroid ko, phir centroid ka mean, dobara — jab tak badlao ruk na jaye. k chunne ke liye elbow method ya silhouette score. DBSCAN kisi bhi shakal ke clusters dhoondta hai aur noise alag karta hai. PCA zyada variance wali nayi directions dhoond kar dimensions kam karta hai. Association rules: support, confidence, lift (lift > 1 = musbat talluq).",
+      "keyPoints": [
+        "K-means needs k, scaling, and assumes spherical clusters.",
+        "Elbow method and silhouette score help choose k.",
+        "DBSCAN: density-based, finds noise, arbitrary shapes.",
+        "PCA: maximum-variance orthogonal components; standardise first.",
+        "Lift > 1 positive association; = 1 independent; < 1 negative."
+      ],
+      "mistakes": [
+        "Using K-means on data with non-spherical clusters or many outliers.",
+        "Interpreting t-SNE distances between clusters as meaningful."
+      ],
+      "questions": [
+        {
+          "question": "Which clustering algorithm does NOT require the number of clusters in advance and can mark noise points?",
+          "options": [
+            "DBSCAN",
+            "K-medoids",
+            "Gaussian mixture with fixed k",
+            "K-means"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "DBSCAN uses density parameters, not k.",
+          "explanationUr": "DBSCAN mein k nahi chahiye, noise bhi pakarta hai."
+        },
+        {
+          "question": "PCA chooses components that:",
+          "options": [
+            "Maximise class separation using labels",
+            "Are always the original features",
+            "Capture maximum variance and are mutually orthogonal",
+            "Minimise the number of samples"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "PCA is unsupervised and variance-based (LDA uses labels)."
+        },
+        {
+          "question": "If Confidence(A → B) = 0.6 and Support(B) = 0.3, the lift is:",
+          "options": [
+            "0.18",
+            "0.9",
+            "2.0",
+            "0.5"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Lift = 0.6/0.3 = 2.0."
+        }
+      ]
+    },
+    {
+      "slug": "model-evaluation-and-validation",
+      "title": "Model Evaluation and Validation",
+      "objectives": "Compute and interpret confusion-matrix metrics (accuracy, precision, recall, F1, specificity), ROC-AUC, regression metrics (MAE, MSE, RMSE, R²); apply cross-validation and avoid data leakage.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For classification, the **confusion matrix** counts TP, FP, TN and FN. **Accuracy** = (TP + TN)/total — misleading on imbalanced data. **Precision** = TP/(TP + FP): of predicted positives, how many are correct (important when false positives are costly, e.g., spam filters). **Recall (sensitivity, TPR)** = TP/(TP + FN): of actual positives, how many were found (important when false negatives are costly, e.g., cancer screening, fraud). **F1** = 2PR/(P + R), the harmonic mean. **Specificity** = TN/(TN + FP). The **ROC curve** plots TPR against FPR across thresholds; **AUC** = 1.0 is perfect and 0.5 is random. Precision–recall curves are better for heavy imbalance."
+        },
+        {
+          "type": "text",
+          "text": "For regression: **MAE** = mean |y − ŷ| (robust to outliers), **MSE** (penalises large errors), **RMSE** = √MSE (same units as y) and **R²** = 1 − SS_res/SS_tot (proportion of variance explained; 1 is perfect, it can be negative for very poor models). **Validation**: hold-out split; **k-fold cross-validation** (train on k−1 folds, validate on the remaining one, repeat k times, average); **stratified k-fold** for classification; time-series split for temporal data (no shuffling into the future). **Data leakage** — information from the test set or the future entering training — produces over-optimistic scores. Hyperparameters are tuned with grid search, random search or Bayesian optimisation on validation data; the test set is used once at the end."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Precision = TP/(TP+FP)",
+            "Recall = TP/(TP+FN)",
+            "F1 = 2PR/(P+R)",
+            "Accuracy = (TP+TN)/N",
+            "R² = 1 − SS_res/SS_tot"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — TP = 40, FP = 10, FN = 20, TN = 130 (N = 200)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Metric",
+            "Calculation",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Accuracy",
+              "(40 + 130)/200",
+              "0.85"
+            ],
+            [
+              "Precision",
+              "40/(40 + 10)",
+              "0.80"
+            ],
+            [
+              "Recall",
+              "40/(40 + 20)",
+              "0.667"
+            ],
+            [
+              "F1",
+              "2 × 0.8 × 0.667/(0.8 + 0.667)",
+              "0.727"
+            ],
+            [
+              "Specificity",
+              "130/(130 + 10)",
+              "0.929"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Confusion matrix: TP, FP, TN, FN. Precision = TP/(TP+FP) — jo positive kaha un mein kitne sahi; Recall = TP/(TP+FN) — asal positive mein se kitne pakre. Cancer test mein recall ahem (koi mareez chhoot na jaye), spam filter mein precision ahem (zaroori email spam na bane). Imbalanced data mein accuracy dhoka deti hai. K-fold cross-validation se model ka zyada bharose ka andaza milta hai.",
+      "keyPoints": [
+        "Precision: cost of false positives; recall: cost of false negatives.",
+        "F1 balances precision and recall.",
+        "AUC 0.5 = random; 1.0 = perfect.",
+        "RMSE in target units; R² = variance explained.",
+        "k-fold CV; stratify for classification; never shuffle time series."
+      ],
+      "mistakes": [
+        "Reporting accuracy on a 99:1 imbalanced dataset.",
+        "Tuning hyperparameters on the test set."
+      ],
+      "questions": [
+        {
+          "question": "A dataset has 990 negatives and 10 positives. A model that always predicts \"negative\" has accuracy:",
+          "options": [
+            "1%",
+            "50%",
+            "0%",
+            "99%"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "990/1000 = 99%, yet it finds no positives — accuracy is misleading.",
+          "explanationUr": "99% accuracy magar ek bhi positive nahi pakra."
+        },
+        {
+          "question": "For a cancer-screening test, which metric should be prioritised?",
+          "options": [
+            "Training accuracy",
+            "Specificity only",
+            "Precision",
+            "Recall"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Missing a true case (false negative) is the costlier error."
+        },
+        {
+          "question": "Predictions [3, 5] for true values [2, 7]. What is the MAE?",
+          "options": [
+            "2.5",
+            "3.0",
+            "1.0",
+            "1.5"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "(|3−2| + |5−7|)/2 = (1 + 2)/2 = 1.5."
+        }
+      ]
+    },
+    {
+      "slug": "feature-engineering-and-selection",
+      "title": "Feature Engineering and Selection",
+      "objectives": "Create, transform and select features; apply binning, interaction terms, date/text features and scaling; use filter, wrapper and embedded selection methods; explain the curse of dimensionality.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Feature engineering** uses domain knowledge to create inputs that make patterns easier to learn — often the biggest lever on model performance. Techniques: **transformations** (log for skewed data, square root, Box-Cox); **binning/discretisation** (age → age groups); **interaction and polynomial features** (price × quantity, x²); **ratio features** (debt/income); **date-time features** (day of week, month, hour, holiday flag, time since event); **aggregations** (average purchase per customer); **text features** (bag-of-words, TF-IDF, embeddings); **encoding** categorical variables (one-hot, target encoding with care); and handling high-cardinality categories."
+        },
+        {
+          "type": "text",
+          "text": "**Feature selection** removes irrelevant or redundant features to reduce overfitting, training time and the **curse of dimensionality** (as dimensions grow, data becomes sparse and distances become less meaningful). Methods: **filter** (statistical scores independent of the model — correlation, chi-square, mutual information, variance threshold); **wrapper** (search subsets using model performance — forward selection, backward elimination, **Recursive Feature Elimination (RFE)**; accurate but expensive); **embedded** (selection during training — L1/Lasso, tree-based feature importances). **Feature extraction** (PCA, autoencoders) builds new compressed features instead of selecting originals."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Selection type",
+            "How",
+            "Examples",
+            "Cost"
+          ],
+          "rows": [
+            [
+              "Filter",
+              "Statistical score per feature",
+              "Correlation, chi-square, mutual information",
+              "Low"
+            ],
+            [
+              "Wrapper",
+              "Evaluate subsets with a model",
+              "Forward/backward selection, RFE",
+              "High"
+            ],
+            [
+              "Embedded",
+              "Built into model training",
+              "Lasso, tree importances",
+              "Medium"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Feature engineering ka matlab hai data se aise naye features banana jo model ko pattern samajhne mein madad dein — jaise date se din aur mahina, income aur debt ka ratio, skewed data par log. Feature selection ghair zaroori features hatata hai: filter (statistics se), wrapper (model chala kar subsets aazmana, jaise RFE), embedded (training ke dauran, jaise Lasso). Zyada dimensions mein data bikhar jata hai — curse of dimensionality.",
+      "keyPoints": [
+        "Good features often matter more than the choice of algorithm.",
+        "Log transform reduces right skew.",
+        "Filter (fast), wrapper (accurate, slow), embedded (during training).",
+        "Selection keeps original features; extraction (PCA) creates new ones.",
+        "Curse of dimensionality: sparsity, distance concentration, overfitting."
+      ],
+      "mistakes": [
+        "Using the target variable to create features in a way that leaks future information.",
+        "Selecting features using the full dataset before the train–test split."
+      ],
+      "questions": [
+        {
+          "question": "Recursive Feature Elimination (RFE) is which type of feature selection?",
+          "options": [
+            "Filter",
+            "Embedded",
+            "Extraction",
+            "Wrapper"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "RFE repeatedly trains a model and removes the weakest features.",
+          "explanationUr": "Model chala kar features hatana — wrapper."
+        },
+        {
+          "question": "From a \"transaction_timestamp\" column, which engineered feature is MOST likely to help detect fraud?",
+          "options": [
+            "Random noise",
+            "The column name",
+            "Hour of day and whether it is a weekend",
+            "The timestamp's string length"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Fraud often follows temporal patterns such as late-night activity."
+        },
+        {
+          "question": "Which method performs feature selection as part of model training?",
+          "options": [
+            "Chi-square test",
+            "Forward selection",
+            "Lasso (L1) regression",
+            "Variance threshold"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "The L1 penalty zeroes out uninformative coefficients during fitting."
+        }
+      ]
+    },
+    {
+      "slug": "deep-learning-fundamentals",
+      "title": "Deep Learning Fundamentals",
+      "objectives": "Describe the perceptron and multilayer neural networks; explain activation functions, forward propagation, loss functions, backpropagation, optimisers, and regularisation (dropout, batch normalisation, early stopping).",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **perceptron** computes a weighted sum plus bias and applies an activation: y = f(w·x + b). A single perceptron can learn only linearly separable functions (it cannot learn XOR); **multilayer perceptrons (MLPs)** with hidden layers and non-linear activations can approximate any continuous function (universal approximation theorem). **Activation functions**: **sigmoid** (0 to 1; suffers vanishing gradients), **tanh** (−1 to 1, zero-centred), **ReLU** max(0, x) (fast, default for hidden layers; can produce \"dead\" neurons), Leaky ReLU, and **softmax** (output layer for multi-class probabilities that sum to 1)."
+        },
+        {
+          "type": "text",
+          "text": "Training: **forward propagation** computes predictions; a **loss function** measures error — MSE for regression, binary cross-entropy for binary classification, categorical cross-entropy for multi-class; **backpropagation** applies the chain rule to compute gradients of the loss with respect to every weight; an **optimiser** updates weights: SGD, SGD with momentum, RMSprop, **Adam** (adaptive learning rates; a common default). Terms: **epoch** (one pass through the training data), **batch size**, **iteration** (one batch update; iterations per epoch = samples / batch size), **learning rate**. Problems and fixes: **vanishing/exploding gradients** (ReLU, careful initialisation such as He/Xavier, batch normalisation, gradient clipping, residual connections); **overfitting** (**dropout**, L2 weight decay, data augmentation, **early stopping**)."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Neuron: y = f(Σ wᵢxᵢ + b)",
+            "ReLU(x) = max(0, x)",
+            "Softmax(zᵢ) = e^{zᵢ} / Σⱼ e^{zⱼ}",
+            "Iterations per epoch = N / batch size"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — parameters in a dense network"
+        },
+        {
+          "type": "text",
+          "text": "A network with 784 inputs → 128 hidden → 10 outputs has (784 × 128 + 128) + (128 × 10 + 10) = 100,480 + 1,290 = **101,770** trainable parameters (weights + biases)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Activation",
+            "Range",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "Sigmoid",
+              "(0, 1)",
+              "Binary output layer"
+            ],
+            [
+              "Tanh",
+              "(−1, 1)",
+              "Hidden layers in RNNs"
+            ],
+            [
+              "ReLU",
+              "[0, ∞)",
+              "Default for hidden layers"
+            ],
+            [
+              "Softmax",
+              "(0, 1), sums to 1",
+              "Multi-class output layer"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Perceptron weighted sum le kar activation lagata hai; akela XOR nahi seekh sakta, is liye hidden layers wala MLP chahiye. Hidden layers mein ReLU, multi-class output par softmax. Training: forward pass se prediction, loss se ghalti, backpropagation (chain rule) se gradient, optimizer (Adam) se weights update. Epoch = poore data ka ek chakkar. Overfitting rokne ke liye dropout, early stopping, data augmentation.",
+      "keyPoints": [
+        "Single perceptron cannot solve XOR.",
+        "ReLU for hidden layers; softmax for multi-class output; sigmoid for binary output.",
+        "Backpropagation = chain rule for gradients.",
+        "Adam is a common default optimiser.",
+        "Dropout, weight decay, augmentation, early stopping fight overfitting."
+      ],
+      "mistakes": [
+        "Using softmax with binary cross-entropy for a single-output binary problem (use sigmoid).",
+        "Confusing an epoch with an iteration."
+      ],
+      "questions": [
+        {
+          "question": "A dataset has 10,000 samples and batch size 100. How many iterations make one epoch?",
+          "options": [
+            "10,000",
+            "1,000",
+            "100",
+            "10"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "10,000 / 100 = 100 iterations.",
+          "explanationUr": "10,000 / 100 = 100."
+        },
+        {
+          "question": "Which activation is most commonly used in the output layer for 10-class digit classification?",
+          "options": [
+            "ReLU",
+            "Sigmoid",
+            "Linear",
+            "Softmax"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Softmax produces a probability distribution over the 10 classes."
+        },
+        {
+          "question": "Randomly deactivating neurons during training to reduce overfitting is called:",
+          "options": [
+            "Momentum",
+            "Dropout",
+            "Batch normalisation",
+            "Pooling"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Dropout prevents co-adaptation of neurons."
+        }
+      ]
+    },
+    {
+      "slug": "advanced-deep-learning",
+      "title": "Advanced Deep Learning",
+      "objectives": "Explain convolutional neural networks, recurrent networks (LSTM, GRU), attention and transformers, autoencoders, GANs, transfer learning and diffusion models.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Convolutional Neural Networks (CNNs)** process grid data such as images. **Convolution layers** slide learned filters (kernels) over the input to detect local features (edges → textures → objects) with **weight sharing**; **pooling** layers (max/average) down-sample; fully connected layers classify. Output size of a convolution = ⌊(W − F + 2P)/S⌋ + 1 (W input, F filter, P padding, S stride). Landmark architectures: LeNet, AlexNet, VGG, **ResNet** (skip/residual connections allow very deep networks). **Recurrent Neural Networks (RNNs)** process sequences with a hidden state but suffer vanishing gradients over long sequences; **LSTM** (input, forget and output gates plus a cell state) and **GRU** (update and reset gates) capture long-term dependencies."
+        },
+        {
+          "type": "text",
+          "text": "The **Transformer** (\"Attention Is All You Need\", 2017) replaces recurrence with **self-attention**: Attention(Q, K, V) = softmax(QKᵀ/√d_k)V, letting every token attend to every other token in parallel; multi-head attention and positional encodings complete it. Transformers power **large language models**: encoder models (BERT — masked language modelling), decoder models (GPT — next-token prediction) and encoder–decoder models (T5). **Autoencoders** compress input into a latent code and reconstruct it (denoising, anomaly detection; VAEs are generative). **GANs** train a **generator** against a **discriminator** in a minimax game. **Diffusion models** generate images by learning to reverse a gradual noising process. **Transfer learning** reuses a model pre-trained on large data (ImageNet, large text corpora) and **fine-tunes** it on a smaller task — saving data and compute."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Conv output size = ⌊(W − F + 2P) / S⌋ + 1",
+            "Attention(Q, K, V) = softmax(QKᵀ / √d_k) · V"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — CNN output size"
+        },
+        {
+          "type": "text",
+          "text": "Input 32 × 32, filter 5 × 5, padding 0, stride 1: (32 − 5 + 0)/1 + 1 = **28 × 28**. With 2 × 2 max pooling (stride 2) the result becomes 14 × 14."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Architecture",
+            "Data",
+            "Key idea"
+          ],
+          "rows": [
+            [
+              "CNN",
+              "Images, grids",
+              "Convolution, weight sharing, pooling"
+            ],
+            [
+              "RNN / LSTM / GRU",
+              "Sequences",
+              "Hidden state; gates for long memory"
+            ],
+            [
+              "Transformer",
+              "Text, images, audio",
+              "Self-attention, parallel processing"
+            ],
+            [
+              "Autoencoder",
+              "Any",
+              "Compress and reconstruct"
+            ],
+            [
+              "GAN",
+              "Images",
+              "Generator vs discriminator"
+            ],
+            [
+              "Diffusion",
+              "Images",
+              "Learn to reverse noising"
+            ]
+          ]
+        }
+      ],
+      "urdu": "CNN tasveeron ke liye: convolution filters edges aur shapes pakarte hain, pooling size kam karta hai. ResNet mein skip connections se bohat gehre networks bante hain. RNN sequence ke liye; LSTM/GRU gates ki madad se lambi yaadasht rakhte hain. Transformer self-attention se har lafz ko har doosre lafz se jorta hai — GPT aur BERT isi par bane hain. GAN mein generator aur discriminator ka muqabla. Transfer learning: bara pre-trained model le kar apne chhote kaam par fine-tune karna.",
+      "keyPoints": [
+        "CNN: convolution + pooling; ResNet skip connections.",
+        "LSTM gates: input, forget, output; GRU: update, reset.",
+        "Transformer: self-attention, positional encoding, parallel.",
+        "BERT = encoder (masked LM); GPT = decoder (next token).",
+        "Transfer learning: pre-train then fine-tune."
+      ],
+      "mistakes": [
+        "Thinking transformers process tokens strictly one after another like RNNs.",
+        "Forgetting padding and stride in output-size calculations."
+      ],
+      "questions": [
+        {
+          "question": "A 64 × 64 image is convolved with a 3 × 3 filter, padding 1, stride 1. The output size is:",
+          "options": [
+            "64 × 64",
+            "66 × 66",
+            "32 × 32",
+            "62 × 62"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "(64 − 3 + 2)/1 + 1 = 64 (\"same\" padding).",
+          "explanationUr": "Padding 1 ke saath size wohi rehta hai."
+        },
+        {
+          "question": "Which component allows transformers to weigh the relevance of every word to every other word?",
+          "options": [
+            "Dropout",
+            "Pooling",
+            "Self-attention",
+            "Convolution"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Self-attention computes pairwise relevance scores between tokens."
+        },
+        {
+          "question": "A GAN consists of:",
+          "options": [
+            "A generator and a discriminator trained adversarially",
+            "An encoder and a decoder only",
+            "Two identical classifiers",
+            "A CNN and a decision tree"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The generator tries to fool the discriminator, which tries to detect fakes."
+        }
+      ]
+    },
+    {
+      "slug": "natural-language-processing",
+      "title": "Natural Language Processing",
+      "objectives": "Describe the NLP pipeline — tokenisation, normalisation, stop words, stemming, lemmatisation; represent text with bag-of-words, TF-IDF and embeddings; explain language models and common NLP tasks.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Natural Language Processing (NLP)** enables computers to understand and generate human language. Pre-processing: **tokenisation** (splitting text into words or sub-words — BPE and WordPiece tokenisers are used by modern models), lowercasing, removing punctuation and **stop words** (the, is, and), **stemming** (crude suffix stripping: \"studies\" → \"studi\"; Porter stemmer) and **lemmatisation** (dictionary-based base forms: \"studies\" → \"study\", \"better\" → \"good\"). **Part-of-speech tagging** and **named entity recognition (NER)** label grammatical roles and entities (person, organisation, location)."
+        },
+        {
+          "type": "text",
+          "text": "**Text representation**: **bag-of-words** (word counts, ignoring order); **n-grams** (sequences of n words); **TF-IDF** (term frequency × inverse document frequency, IDF = log(N/df), down-weighting common words); **word embeddings** — dense vectors where similar words are close (**Word2Vec** with CBOW/Skip-gram, **GloVe**, FastText; e.g., king − man + woman ≈ queen); and **contextual embeddings** from transformers (BERT), where a word's vector depends on its sentence. **Language models** predict the next token; **large language models (LLMs)** use transformers trained on huge corpora, then instruction tuning and RLHF. Tasks: sentiment analysis, text classification, machine translation, summarisation, question answering, chatbots, topic modelling (LDA) and **retrieval-augmented generation (RAG)**. Metrics include BLEU (translation), ROUGE (summarisation) and perplexity (language models). Code-mixed and Roman Urdu text pose challenges because of spelling variation."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "TF-IDF(t, d) = TF(t, d) × log(N / df(t))"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — IDF"
+        },
+        {
+          "type": "text",
+          "text": "In 1,000 documents, \"network\" appears in 10 documents and \"the\" in 1,000. IDF(network) = log₁₀(1000/10) = **2**; IDF(the) = log₁₀(1000/1000) = **0**, so \"the\" contributes nothing."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Representation",
+            "Captures order?",
+            "Captures meaning?",
+            "Dimensionality"
+          ],
+          "rows": [
+            [
+              "Bag-of-words",
+              "No",
+              "No",
+              "Vocabulary size (sparse)"
+            ],
+            [
+              "TF-IDF",
+              "No",
+              "Partly (importance)",
+              "Vocabulary size (sparse)"
+            ],
+            [
+              "Word2Vec / GloVe",
+              "No",
+              "Yes (static)",
+              "~100–300 (dense)"
+            ],
+            [
+              "BERT embeddings",
+              "Yes (context)",
+              "Yes (contextual)",
+              "768+ (dense)"
+            ]
+          ]
+        }
+      ],
+      "urdu": "NLP computer ko insani zubaan samjhana hai. Pehle tokenisation (lafzon mein todna), stop words hatana, stemming (sirf aakhir kaatna: studies → studi) ya lemmatisation (sahi bunyadi lafz: studies → study). Text ko numbers mein badalne ke tareeqe: bag-of-words, TF-IDF (aam lafzon ka wazan kam), word embeddings (milte julte lafz qareeb). LLMs transformer par bane hain aur agla token predict karte hain. Roman Urdu mein ek hi lafz ke kai spellings hone ki wajah se mushkil hoti hai.",
+      "keyPoints": [
+        "Stemming is crude; lemmatisation uses vocabulary and grammar.",
+        "TF-IDF down-weights common words.",
+        "Word2Vec: CBOW predicts word from context; Skip-gram predicts context from word.",
+        "Contextual embeddings (BERT) differ by sentence.",
+        "BLEU for translation, ROUGE for summarisation."
+      ],
+      "mistakes": [
+        "Removing stop words for sentiment tasks where \"not\" matters.",
+        "Treating stemming and lemmatisation as identical."
+      ],
+      "questions": [
+        {
+          "question": "Converting \"running\", \"ran\" and \"runs\" to \"run\" using a dictionary is:",
+          "options": [
+            "Padding",
+            "Tokenisation",
+            "Stop-word removal",
+            "Lemmatisation"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Lemmatisation maps inflected forms to their dictionary lemma.",
+          "explanationUr": "Dictionary se bunyadi lafz — lemmatisation."
+        },
+        {
+          "question": "A word appearing in every document of a corpus has an IDF of:",
+          "options": [
+            "Infinity",
+            "N",
+            "0",
+            "1"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "log(N/N) = log 1 = 0."
+        },
+        {
+          "question": "Which task identifies \"Lahore\" as a location and \"HEC\" as an organisation?",
+          "options": [
+            "Named entity recognition",
+            "Machine translation",
+            "Sentiment analysis",
+            "Topic modelling"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "NER labels entity spans with types."
+        }
+      ]
+    },
+    {
+      "slug": "computer-vision",
+      "title": "Computer Vision",
+      "objectives": "Explain digital image representation and pre-processing; describe image classification, object detection, segmentation and their models; use data augmentation and evaluation metrics such as IoU.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **digital image** is a matrix of pixels: grayscale (one channel, 0–255) or colour (three channels, RGB). An RGB image of 224 × 224 has 224 × 224 × 3 = 150,528 values. Classical pre-processing and features: resizing, normalisation, histogram equalisation, filtering (Gaussian blur), **edge detection** (Sobel, Canny), thresholding, morphological operations, and hand-crafted features (SIFT, HOG). **OpenCV** is the standard library."
+        },
+        {
+          "type": "text",
+          "text": "Core tasks: **image classification** (one label per image — CNNs such as ResNet, EfficientNet, Vision Transformers); **object detection** (bounding boxes + labels — two-stage **Faster R-CNN**, one-stage **YOLO** and SSD for real time); **semantic segmentation** (a class per pixel — U-Net, FCN); **instance segmentation** (separate objects of the same class — Mask R-CNN); plus face recognition, pose estimation, OCR and video tracking. **Data augmentation** (flips, rotations, crops, colour jitter) increases data diversity. Evaluation: accuracy/top-5 for classification; **Intersection over Union (IoU)** = area of overlap / area of union for boxes (≥ 0.5 is a common threshold); **mAP** (mean average precision) for detection; Dice coefficient for segmentation. Transfer learning from ImageNet-pretrained models is standard."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "IoU = Area of overlap / Area of union",
+            "Image values = height × width × channels"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — IoU"
+        },
+        {
+          "type": "text",
+          "text": "Predicted box area = 100, ground-truth box area = 100, overlap area = 50. Union = 100 + 100 − 50 = 150. IoU = 50/150 ≈ **0.33**, below the usual 0.5 threshold, so it counts as a miss."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Task",
+            "Output",
+            "Example model"
+          ],
+          "rows": [
+            [
+              "Classification",
+              "One label per image",
+              "ResNet, ViT"
+            ],
+            [
+              "Object detection",
+              "Boxes + labels",
+              "YOLO, Faster R-CNN"
+            ],
+            [
+              "Semantic segmentation",
+              "Class per pixel",
+              "U-Net"
+            ],
+            [
+              "Instance segmentation",
+              "Mask per object",
+              "Mask R-CNN"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Digital image pixels ka matrix hai: grayscale mein ek channel, rangeen mein teen (RGB). Classification poori tasveer ka ek label; object detection mein box aur label (YOLO tez, real-time); segmentation mein har pixel ka label. Data augmentation (ulat palat, ghuma kar) se data barhate hain. IoU = overlap ka area / union ka area; 0.5 se zyada aam tor par sahi detection.",
+      "keyPoints": [
+        "RGB image = H × W × 3 values.",
+        "Classification vs detection vs segmentation.",
+        "YOLO = one-stage, real-time detector.",
+        "IoU = overlap/union; mAP for detection.",
+        "Augmentation and transfer learning reduce data needs."
+      ],
+      "mistakes": [
+        "Forgetting to subtract the overlap when computing the union in IoU.",
+        "Applying augmentations that change the label (e.g., flipping digits 6/9)."
+      ],
+      "questions": [
+        {
+          "question": "How many values does a 100 × 100 RGB image contain?",
+          "options": [
+            "30,000",
+            "10,000",
+            "1,000,000",
+            "300"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "100 × 100 × 3 = 30,000.",
+          "explanationUr": "100 × 100 × 3 = 30,000."
+        },
+        {
+          "question": "A self-driving car must find and box every pedestrian in a video frame in real time. Which model family fits best?",
+          "options": [
+            "Image classification with ResNet only",
+            "K-means",
+            "Word2Vec",
+            "One-stage object detectors such as YOLO"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "YOLO predicts boxes and classes in a single fast pass."
+        },
+        {
+          "question": "Labelling every pixel of a road scene as road, car, sky or pedestrian is:",
+          "options": [
+            "Object detection",
+            "OCR",
+            "Semantic segmentation",
+            "Image classification"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Per-pixel class labels define semantic segmentation."
+        }
+      ]
+    },
+    {
+      "slug": "big-data-analytics-introductory",
+      "title": "Big Data Analytics (Introductory)",
+      "objectives": "Define big data and its characteristics; describe the Hadoop ecosystem (HDFS, MapReduce, YARN), Apache Spark, NoSQL, data lakes, stream processing and cloud big data services.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Big data** refers to datasets too large or complex for traditional systems. It is characterised by the **V's**: **Volume** (scale), **Velocity** (speed of generation and processing), **Variety** (structured, semi-structured, unstructured), plus **Veracity** (trustworthiness) and **Value**. Processing relies on **distributed storage and computing** across clusters of commodity machines with horizontal scaling and fault tolerance."
+        },
+        {
+          "type": "text",
+          "text": "**Apache Hadoop**: **HDFS** (distributed file system; files split into large blocks — 128 MB by default — replicated 3 times across DataNodes, with metadata on the NameNode); **MapReduce** (the **map** phase emits key–value pairs, **shuffle and sort** groups them by key, and **reduce** aggregates — e.g., word count); **YARN** (resource management). Ecosystem: Hive (SQL on Hadoop), Pig, HBase (NoSQL), Sqoop, Flume, Kafka. **Apache Spark** performs **in-memory** processing (often much faster than disk-based MapReduce), uses RDDs and DataFrames with lazy evaluation, and includes Spark SQL, MLlib, Structured Streaming and GraphX. **Batch** processing handles stored data; **stream processing** (Kafka, Spark Streaming, Flink) handles data in motion. **Data warehouses** store structured, cleaned data (schema-on-write); **data lakes** store raw data in any format (schema-on-read); **lakehouses** combine both. Cloud services: AWS EMR, Google BigQuery, Azure Synapse, Databricks."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — MapReduce word count for \"data is big data\""
+        },
+        {
+          "type": "table",
+          "head": [
+            "Phase",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Map",
+              "(data,1) (is,1) (big,1) (data,1)"
+            ],
+            [
+              "Shuffle & sort",
+              "big:[1] data:[1,1] is:[1]"
+            ],
+            [
+              "Reduce",
+              "(big,1) (data,2) (is,1)"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "HDFS raw storage = file size × replication factor (default 3)"
+          ]
+        }
+      ],
+      "urdu": "Big data itna bara ya tez data hai ke aam system sambhal na sake. 5 V's: Volume, Velocity, Variety, Veracity, Value. Hadoop: HDFS data ko blocks mein tod kar 3 jagah copy karta hai; MapReduce mein map (key-value banana), shuffle, reduce (jama karna). Spark memory mein kaam karta hai is liye bohat tez. Data lake mein kachcha data kisi bhi format mein, warehouse mein saaf structured data.",
+      "keyPoints": [
+        "5 V's: volume, velocity, variety, veracity, value.",
+        "HDFS: blocks (128 MB), replication 3, NameNode + DataNodes.",
+        "MapReduce: map → shuffle/sort → reduce.",
+        "Spark: in-memory, faster for iterative ML.",
+        "Data lake = schema-on-read; warehouse = schema-on-write."
+      ],
+      "mistakes": [
+        "Thinking big data is only about volume.",
+        "Assuming Spark replaces HDFS — Spark often runs on top of HDFS or cloud storage."
+      ],
+      "questions": [
+        {
+          "question": "A 1 GB file stored in HDFS with the default replication factor uses about how much raw disk space?",
+          "options": [
+            "3 GB",
+            "1 GB",
+            "128 MB",
+            "2 GB"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Each block is replicated 3 times.",
+          "explanationUr": "3 copies, is liye 3 GB."
+        },
+        {
+          "question": "Why is Spark usually faster than Hadoop MapReduce for iterative machine-learning jobs?",
+          "options": [
+            "It does not use clusters",
+            "It uses a different file format only",
+            "It keeps intermediate data in memory instead of writing to disk between steps",
+            "It avoids parallelism"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "In-memory computation avoids repeated disk I/O."
+        },
+        {
+          "question": "Real-time processing of sensor readings as they arrive is called:",
+          "options": [
+            "Batch processing",
+            "Data warehousing",
+            "ETL archiving",
+            "Stream processing"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Stream processing handles data in motion."
+        }
+      ]
+    },
+    {
+      "slug": "model-deployment-and-mlops-basics",
+      "title": "Model Deployment and MLOps Basics",
+      "objectives": "Deploy models as APIs or batch jobs; serialise models; use containers; describe MLOps practices — versioning, experiment tracking, CI/CD for ML, monitoring, data and concept drift, and retraining.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A model creates value only when deployed. **Serialisation** saves trained models (pickle/joblib for scikit-learn, SavedModel/HDF5 for Keras, TorchScript, **ONNX** for interoperability). Deployment patterns: **online/real-time inference** via a REST API (Flask, **FastAPI**), **batch inference** on schedules, **streaming inference**, and **edge deployment** on devices (TensorFlow Lite). Models are packaged in **Docker** containers and scaled with Kubernetes or served with managed platforms (AWS SageMaker, Google Vertex AI, Azure ML) and serving tools (TensorFlow Serving, TorchServe)."
+        },
+        {
+          "type": "text",
+          "text": "**MLOps** applies DevOps practices to ML: **version control** for code, data (DVC) and models (a model registry); **experiment tracking** (MLflow, Weights & Biases) of parameters and metrics; **reproducible pipelines**; **CI/CD/CT** (continuous training); A/B testing and **canary/shadow deployments**; and **monitoring** of latency, errors and prediction quality. **Data drift** (the distribution of inputs changes) and **concept drift** (the relationship between inputs and the target changes — e.g., fraud patterns evolve) degrade models, triggering **retraining**. Training–serving skew arises when production features are computed differently from training features; feature stores help prevent it."
+        },
+        {
+          "type": "code",
+          "language": "Python — serving a model with FastAPI",
+          "code": "import joblib\nfrom fastapi import FastAPI\napp = FastAPI()\nmodel = joblib.load(\"model.joblib\")       # trained earlier\n\n@app.post(\"/predict\")\ndef predict(features: list[float]):\n    pred = model.predict([features])[0]\n    return {\"prediction\": int(pred)}"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Problem",
+            "Meaning",
+            "Response"
+          ],
+          "rows": [
+            [
+              "Data drift",
+              "Input distribution changes",
+              "Monitor features, retrain"
+            ],
+            [
+              "Concept drift",
+              "Input–output relationship changes",
+              "Retrain with recent labels"
+            ],
+            [
+              "Training–serving skew",
+              "Features computed differently in production",
+              "Shared feature pipelines/stores"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Model ka faida tab hai jab woh istemal mein aaye. Model ko save (pickle, joblib, ONNX) kar ke FastAPI/Flask API se chalate hain, Docker mein band kar ke. MLOps = ML ke liye DevOps: data aur model ka version, experiments ka record (MLflow), monitoring. Data drift: input data badal gaya; concept drift: input aur jawab ka rishta badal gaya. Dono mein model dobara train karna parta hai.",
+      "keyPoints": [
+        "Serialise with joblib/pickle/ONNX; serve via REST API.",
+        "Docker for reproducible deployment.",
+        "MLOps: versioning (code, data, model), tracking, CI/CD/CT, monitoring.",
+        "Data drift vs concept drift.",
+        "Shadow/canary deployments reduce release risk."
+      ],
+      "mistakes": [
+        "Deploying without monitoring, so silent accuracy decay goes unnoticed.",
+        "Loading pickle files from untrusted sources (it can execute arbitrary code)."
+      ],
+      "questions": [
+        {
+          "question": "A loan model trained before an economic crisis performs poorly afterwards because repayment behaviour changed. This is:",
+          "options": [
+            "Label encoding error",
+            "Concept drift",
+            "Underfitting during training",
+            "Data leakage"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The relationship between features and outcome has changed.",
+          "explanationUr": "Input aur jawab ka rishta badal gaya — concept drift."
+        },
+        {
+          "question": "Which tool is commonly used to track ML experiments, parameters and metrics?",
+          "options": [
+            "Bootstrap",
+            "MLflow",
+            "Nginx",
+            "Excel macros"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "MLflow tracks runs and manages a model registry."
+        },
+        {
+          "question": "Running a new model in parallel with the current one on live traffic, without its predictions affecting users, is a:",
+          "options": [
+            "Big-bang release",
+            "Rollback",
+            "Shadow deployment",
+            "Batch job"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Shadow mode compares behaviour safely before switching."
+        }
+      ]
+    },
+    {
+      "slug": "ai-ethics-security-and-privacy",
+      "title": "AI Ethics, Security and Privacy",
+      "objectives": "Identify ethical issues in AI — bias, fairness, transparency, accountability; explain explainability tools; describe adversarial attacks, data poisoning and privacy techniques; summarise governance frameworks.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "AI systems can cause harm through **bias** — historical bias in data, sampling/representation bias, measurement bias and algorithmic bias — leading to unfair outcomes (e.g., hiring or lending models disadvantaging groups). **Fairness** criteria include demographic parity and equal opportunity, which can conflict with one another. **Transparency and explainability (XAI)** help people understand decisions: interpretable models, feature importance, **LIME** (local surrogate explanations) and **SHAP** (Shapley-value attributions), plus model cards and datasheets for datasets. **Accountability** requires human oversight, auditability and redress. Other concerns: misinformation and deepfakes, hallucinations in generative models, intellectual property, environmental cost and job impacts."
+        },
+        {
+          "type": "text",
+          "text": "**AI security threats**: **adversarial examples** (tiny input perturbations that fool a model), **data poisoning** (corrupting training data), **model inversion** and **membership inference** (extracting information about training data), **model stealing**, and for LLMs **prompt injection** and jailbreaking. **Privacy-preserving techniques**: anonymisation and pseudonymisation (with re-identification risk), **differential privacy** (adding calibrated noise), **federated learning** (training on devices without centralising raw data), and homomorphic encryption. **Governance**: the **EU AI Act** (risk-based categories), **GDPR** (data protection, including rights related to automated decisions), the NIST AI Risk Management Framework, and principles such as fairness, accountability, transparency, privacy and safety; Pakistan's Personal Data Protection Bill and national AI policy work are relevant locally."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Threat / technique",
+            "Description"
+          ],
+          "rows": [
+            [
+              "Adversarial example",
+              "Imperceptible input change causes misclassification"
+            ],
+            [
+              "Data poisoning",
+              "Malicious samples inserted into training data"
+            ],
+            [
+              "Membership inference",
+              "Determining whether a record was in the training set"
+            ],
+            [
+              "Prompt injection",
+              "Hidden instructions manipulate an LLM's behaviour"
+            ],
+            [
+              "Differential privacy",
+              "Calibrated noise limits what can be learned about individuals"
+            ],
+            [
+              "Federated learning",
+              "Model trained across devices; raw data stays local"
+            ]
+          ]
+        }
+      ],
+      "urdu": "AI ka bias data se aata hai — agar purana data kisi group ke khilaaf tha to model bhi wohi seekhega. Explainability (LIME, SHAP) batati hai model ne faisla kyun kiya. Security khatre: adversarial examples (tasveer mein mamooli tabdeeli se ghalat jawab), data poisoning, prompt injection. Privacy ke liye differential privacy (shor milana) aur federated learning (data device par hi rehta hai). EU AI Act khatre ke darjon par mabni qanoon hai.",
+      "keyPoints": [
+        "Bias sources: historical, sampling, measurement, algorithmic.",
+        "XAI tools: LIME, SHAP, feature importance, model cards.",
+        "Adversarial examples, poisoning, inversion, prompt injection.",
+        "Differential privacy and federated learning protect privacy.",
+        "EU AI Act is risk-based; GDPR governs personal data."
+      ],
+      "mistakes": [
+        "Assuming removing a sensitive attribute (e.g., gender) removes bias — proxies remain.",
+        "Treating anonymised data as impossible to re-identify."
+      ],
+      "questions": [
+        {
+          "question": "A face-recognition model performs much worse on darker-skinned faces because the training set contained few such images. This is mainly:",
+          "options": [
+            "Sampling/representation bias",
+            "Overfitting to the test set",
+            "Differential privacy",
+            "Concept drift"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Under-representation in training data causes unequal performance.",
+          "explanationUr": "Training data mein kam numaindagi — representation bias."
+        },
+        {
+          "question": "Training a keyboard prediction model on users' phones without uploading their typed text is:",
+          "options": [
+            "Transfer learning",
+            "Bagging",
+            "Data poisoning",
+            "Federated learning"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Model updates are aggregated centrally while raw data stays on devices."
+        },
+        {
+          "question": "Which technique explains an individual prediction by attributing contributions to each feature using game theory?",
+          "options": [
+            "SMOTE",
+            "Dropout",
+            "SHAP",
+            "PCA"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "SHAP uses Shapley values from cooperative game theory."
+        }
+      ]
+    }
+  ],
+  "revision": [
+    "AI ⊃ ML ⊃ DL. Supervised (classification/regression), unsupervised, semi-, self-supervised, reinforcement. Analytics: descriptive, diagnostic, predictive, prescriptive.",
+    "Math: dot product, (m×n)(n×p), eigenvectors (PCA), gradient descent θ ← θ − α∇J, chain rule, Bayes, normal 68-95-99.7, entropy.",
+    "Python: NumPy vectorisation, pandas (loc/iloc, groupby, fillna), scikit-learn fit/predict/transform, train_test_split.",
+    "Pre-processing: impute (median robust), IQR outliers, one-hot (nominal) vs ordinal, z-score vs min–max, stratify, SMOTE, no leakage.",
+    "EDA: describe(), histograms, box plots, scatter, heatmap; right skew mean > median; correlation ≠ causation; VIF.",
+    "Supervised: linear (MSE), logistic (sigmoid, log loss), KNN (scale), Naive Bayes (independence), trees (Gini 1−Σp², entropy), SVM (margin, kernels). L1 sparse, L2 shrink. Bias–variance.",
+    "Ensembles: bagging/random forest (variance), boosting/AdaBoost/XGBoost (bias), stacking, voting.",
+    "Unsupervised: K-means (k, elbow, silhouette), hierarchical (dendrogram), DBSCAN (noise), PCA, t-SNE, Apriori (support, confidence, lift).",
+    "Metrics: precision TP/(TP+FP), recall TP/(TP+FN), F1, ROC-AUC; MAE, MSE, RMSE, R²; k-fold CV.",
+    "Feature engineering: log, binning, interactions, date parts, TF-IDF. Selection: filter, wrapper (RFE), embedded (Lasso).",
+    "DL: perceptron (no XOR), ReLU/softmax/sigmoid, backprop, Adam, epoch vs iteration, dropout, early stopping.",
+    "CNN output ⌊(W−F+2P)/S⌋+1; ResNet; LSTM/GRU; transformer self-attention; BERT vs GPT; GAN; diffusion; transfer learning.",
+    "NLP: tokenise, stem vs lemmatise, BoW, TF-IDF (log N/df), Word2Vec, BERT, NER, BLEU/ROUGE, RAG.",
+    "CV: RGB H×W×3; classification, detection (YOLO), segmentation (U-Net, Mask R-CNN); IoU; augmentation.",
+    "Big data 5 V's; HDFS (128 MB, ×3), MapReduce (map/shuffle/reduce), Spark in-memory, lake vs warehouse, streaming.",
+    "MLOps: serialise, FastAPI, Docker, MLflow, data vs concept drift, monitoring, retraining.",
+    "Ethics: bias sources, fairness, LIME/SHAP, adversarial/poisoning/prompt injection, differential privacy, federated learning, EU AI Act, GDPR."
+  ],
+  "test": [
+    {
+      "question": "Which of the following is an unsupervised learning task?",
+      "options": [
+        "Sentiment classification with labels",
+        "Customer segmentation without labels",
+        "Spam classification",
+        "House-price regression"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "No labels → clustering."
+    },
+    {
+      "question": "TP = 30, FP = 20. Precision is:",
+      "options": [
+        "0.4",
+        "1.5",
+        "0.67",
+        "0.6"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "30/(30 + 20) = 0.6."
+    },
+    {
+      "question": "TP = 30, FN = 10. Recall is:",
+      "options": [
+        "0.75",
+        "0.67",
+        "0.25",
+        "0.33"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "30/(30 + 10) = 0.75."
+    },
+    {
+      "question": "Gini impurity of a node with 50% class A and 50% class B is:",
+      "options": [
+        "0.5",
+        "0",
+        "1",
+        "0.25"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "1 − (0.25 + 0.25) = 0.5."
+    },
+    {
+      "question": "Which algorithm is most affected by not scaling features?",
+      "options": [
+        "Naive Bayes (categorical)",
+        "Random forest",
+        "KNN",
+        "Decision tree"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "KNN relies on distances."
+    },
+    {
+      "question": "Which activation function outputs max(0, x)?",
+      "options": [
+        "Tanh",
+        "ReLU",
+        "Softmax",
+        "Sigmoid"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Rectified Linear Unit."
+    },
+    {
+      "question": "In K-means, the elbow method helps choose:",
+      "options": [
+        "The number of trees",
+        "The learning rate",
+        "The number of clusters k",
+        "The kernel"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Inertia vs k reveals diminishing returns."
+    },
+    {
+      "question": "Bagging primarily reduces:",
+      "options": [
+        "Variance",
+        "Number of features",
+        "Bias",
+        "Training data size"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Averaging unstable models lowers variance."
+    },
+    {
+      "question": "The standardised value z of x = 70 with mean 60 and standard deviation 5 is:",
+      "options": [
+        "1",
+        "0.5",
+        "2",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "(70 − 60)/5 = 2."
+    },
+    {
+      "question": "Which model architecture underlies GPT?",
+      "options": [
+        "Random forest",
+        "CNN",
+        "Transformer decoder",
+        "SVM"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "GPT is a decoder-only transformer."
+    },
+    {
+      "question": "Which metric is appropriate for evaluating bounding-box overlap?",
+      "options": [
+        "Perplexity",
+        "BLEU",
+        "IoU",
+        "R²"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Intersection over Union."
+    },
+    {
+      "question": "In 5-fold cross-validation, each fold serves as the validation set:",
+      "options": [
+        "Only if stratified",
+        "Exactly once",
+        "Five times",
+        "Never"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Each of the five folds is held out once."
+    },
+    {
+      "question": "An L2-regularised linear regression is called:",
+      "options": [
+        "Elastic Net",
+        "Logistic",
+        "Lasso",
+        "Ridge"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Ridge uses the squared L2 penalty."
+    },
+    {
+      "question": "Word2Vec produces:",
+      "options": [
+        "Decision rules",
+        "Dense word embeddings",
+        "Image features",
+        "Sparse one-hot vectors"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Dense vectors capture semantic similarity."
+    },
+    {
+      "question": "HDFS splits files into:",
+      "options": [
+        "Rows",
+        "Pages of 4 KB only",
+        "Tables",
+        "Blocks"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Large blocks (128 MB default)."
+    },
+    {
+      "question": "A 28 × 28 input with a 3 × 3 filter, no padding, stride 1, produces:",
+      "options": [
+        "30 × 30",
+        "28 × 28",
+        "25 × 25",
+        "26 × 26"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "(28 − 3)/1 + 1 = 26."
+    },
+    {
+      "question": "Which technique adds calibrated noise to protect individuals' data?",
+      "options": [
+        "Differential privacy",
+        "Dropout",
+        "Label smoothing",
+        "Data augmentation"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Differential privacy bounds information leakage about individuals."
+    },
+    {
+      "question": "R² of 0.85 means the model:",
+      "options": [
+        "Explains 85% of the variance in the target",
+        "Is overfitted",
+        "Has 85% accuracy",
+        "Has 15% precision"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "R² is the proportion of variance explained."
+    },
+    {
+      "question": "Which ensemble method fits each new tree to residual errors?",
+      "options": [
+        "Gradient boosting",
+        "Bagging",
+        "Hard voting",
+        "Random forest"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Gradient boosting fits trees to negative gradients (residuals)."
+    },
+    {
+      "question": "P(A) = 0.3, P(B) = 0.5, A and B independent. P(A and B) =",
+      "options": [
+        "0.15",
+        "0.2",
+        "0.65",
+        "0.8"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "0.3 × 0.5 = 0.15."
+    }
+  ]
+}

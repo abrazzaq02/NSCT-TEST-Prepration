@@ -17,3 +17,15 @@ export function reportUrl(question: Question): string {
   const params = new URLSearchParams({ title: `Mistake in ${question.id}`, body });
   return `${REPOSITORY}/issues/new?${params}`;
 }
+
+/** The same for a page of the study notes. */
+export function theoryReportUrl(page: string): string {
+  const body = [
+    `**Page:** ${page}`,
+    "**What is wrong?** (copy the sentence, or name the question)",
+    "",
+    "**What should it be, and how do you know?**",
+    "",
+  ].join("\n\n");
+  return `${REPOSITORY}/issues/new?${new URLSearchParams({ title: `Mistake in theory: ${page}`, body })}`;
+}

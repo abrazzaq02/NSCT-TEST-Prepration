@@ -153,6 +153,68 @@ if (!process.argv[2]) {
   scenarioCount = scenarios.length;
 }
 
+// The study notes are checked too.
+let chapterCount = 0;
+let theoryQuestions = 0;
+if (!process.argv[2]) {
+  const theoryFolder = join(folder, "..", "..", "src", "content", "theory");
+  const isTextList = (value) => Array.isArray(value) && value.length > 0 && value.every(isText);
+  const blockChecks = {
+    text: (block) => isText(block.text),
+    heading: (block) => isText(block.text),
+    formula: (block) => isTextList(block.lines),
+    code: (block) => isText(block.language) && isText(block.code),
+    table: (block) =>
+      Array.isArray(block.head) &&
+      Array.isArray(block.rows) &&
+      block.rows.length > 0 &&
+      block.rows.every((row) => Array.isArray(row) && row.length === block.head.length),
+  };
+  for (const file of readdirSync(theoryFolder).filter((name) => name.endsWith(".json"))) {
+    const report = (where, message) => errors.push(`theory/${file} > ${where}: ${message}`);
+    let book;
+    try {
+      book = JSON.parse(readFileSync(join(theoryFolder, file), "utf8"));
+    } catch (error) {
+      report("file", error.message);
+      continue;
+    }
+    if (`${book.slug}.json` !== file) report("book", '"slug" must match the file name');
+    for (const field of ["title", "introEn", "introUr"]) if (!isText(book[field])) report("book", `"${field}" is missing`);
+    if (!isTextList(book.revision)) report("book", '"revision" must be a list of texts');
+    for (const slug of book.courses ?? []) {
+      if (!ALL_COURSES.some((course) => course.slug === slug)) report("book", `unknown course "${slug}"`);
+    }
+    const checkQuestions = (where, questions) => {
+      if (!Array.isArray(questions) || questions.length === 0) return report(where, "has no questions");
+      questions.forEach((q, index) => {
+        const label = `${where}, question ${index + 1}`;
+        if (!isText(q.question) || !isText(q.explanationEn)) report(label, "the question or explanation is missing");
+        if (!isTextList(q.options) || q.options.length !== 4 || new Set(q.options).size !== 4) {
+          report(label, "must have 4 different options");
+        }
+        if (![0, 1, 2, 3].includes(q.correctIndex)) report(label, '"correctIndex" must be 0, 1, 2 or 3');
+      });
+      theoryQuestions += questions.length;
+    };
+    checkQuestions("test", book.test);
+    const slugs = new Set(["revision", "test"]);
+    for (const chapter of book.chapters ?? []) {
+      const where = chapter.title ?? "chapter";
+      if (!isText(chapter.slug) || slugs.has(chapter.slug)) report(where, '"slug" is missing or already used');
+      slugs.add(chapter.slug);
+      for (const field of ["title", "objectives", "urdu"]) if (!isText(chapter[field])) report(where, `"${field}" is missing`);
+      for (const field of ["keyPoints", "mistakes"]) {
+        if (!isTextList(chapter[field])) report(where, `"${field}" must be a list of texts`);
+      }
+      if (!Array.isArray(chapter.blocks) || chapter.blocks.length === 0) report(where, "has no explanation");
+      else if (!chapter.blocks.every((block) => blockChecks[block.type]?.(block))) report(where, "has a damaged block");
+      checkQuestions(where, chapter.questions);
+      chapterCount += 1;
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`\nQuestion check failed with ${errors.length} problem(s):\n`);
   for (const error of errors) console.error(`  - ${error}`);
@@ -166,4 +228,5 @@ writeFileSync(
   `${JSON.stringify({ total, reviewed, courses: counts }, null, 2)}\n`,
 );
 console.log(`Question check passed: ${total} questions in ${files.length} courses, ${reviewed} reviewed.`);
+if (chapterCount > 0) console.log(`Theory check passed: ${chapterCount} chapters, ${theoryQuestions} questions.`);
 if (scenarioCount > 0) console.log(`Scenario check passed: ${scenarioCount} Part B scenarios.`);

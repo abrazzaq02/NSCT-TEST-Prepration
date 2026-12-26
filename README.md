@@ -72,6 +72,16 @@ name an option by its content, never by its letter. Run every program and query 
 
 The full mock opens for a programme when each of its 13 courses has at least 5 questions.
 
+## Theory
+
+The Theory section holds ten books of study notes as text, in `src/content/theory/`. Each file is one book with its
+chapters, quiz questions, revision sheet and book test. Every chapter is its own page, built ahead of time.
+
+- To correct something, edit the text in the file, run `npm run check`, commit and push.
+- In the text, `**word**` makes a term bold and a pair of backticks marks code.
+- Do not change a `slug`, because the page address and the saved reading progress depend on it.
+- The quiz questions are separate from the question bank, so they do not change the dashboard.
+
 ## Reports from students
 
 Under every explanation, "Report a mistake" opens a filled-in issue in this repository. It contains the question,
