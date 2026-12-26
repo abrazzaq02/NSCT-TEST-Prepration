@@ -140,6 +140,49 @@ export type Plan = {
   tasks: PlanTask[];
 };
 
+/** A question from the study notes. It is separate from the question bank and its statistics. */
+export type TheoryQuestion = {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanationEn: string;
+  /** Written only for some questions. */
+  explanationUr?: string;
+};
+
+export type TheoryBlock =
+  | { type: "text"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "formula"; lines: string[] }
+  | { type: "table"; head: string[]; rows: string[][] }
+  | { type: "code"; language: string; code: string };
+
+export type TheoryChapter = {
+  slug: string;
+  title: string;
+  objectives: string;
+  blocks: TheoryBlock[];
+  urdu: string;
+  keyPoints: string[];
+  mistakes: string[];
+  questions: TheoryQuestion[];
+};
+
+export type TheoryBook = {
+  slug: string;
+  title: string;
+  /** Slugs of the courses in the question bank that this book prepares for. */
+  courses: string[];
+  introEn: string;
+  introUr: string;
+  chapters: TheoryChapter[];
+  revision: string[];
+  test: TheoryQuestion[];
+};
+
+/** What the student has done on one page of the notes. The score is from the latest quiz. */
+export type TheoryRecord = { read?: boolean; score?: Score };
+
 export type Language = "en" | "ur";
 
 /** Everything the site saves, by storage key. */
@@ -152,6 +195,8 @@ export type StoredData = {
   draft: Draft;
   /** Today's plan. */
   plan: Plan;
+  /** Reading progress, by "book/chapter". */
+  theory: Record<string, TheoryRecord>;
   language: Language;
   /** Id of the past attempt opened on the result page. The latest one if missing. */
   viewing: string;

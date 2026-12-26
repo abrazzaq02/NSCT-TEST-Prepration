@@ -1,0 +1,1701 @@
+{
+  "slug": "data-structures-and-algorithms",
+  "title": "Data Structures and Algorithms",
+  "courses": [
+    "data-structures",
+    "analysis-of-algorithms"
+  ],
+  "introEn": "This book covers all 12 topics of the Data Structures and Algorithms area. DSA questions in competitive tests are mostly about tracing (what is the state after these operations?), complexity (what is the Big-O?), and choosing the right structure for a scenario. Every chapter therefore includes a complexity table and at least one trace. Code is given in Python for brevity, and the logic carries over directly to C++ and Java.",
+  "introUr": "Yeh kitaab DSA ke 12 topics cover karti hai. Exam mein aksar teen qism ke sawal aate hain: operations ke baad structure ki halat kya hogi, Big-O kya hai, aur kis situation mein kaunsa structure behtar hai. Is liye har chapter mein complexity table aur trace diya gaya hai. Code Python mein hai magar logic C++/Java mein bhi wohi hai.",
+  "chapters": [
+    {
+      "slug": "foundations-of-data-structures-and-algorithms",
+      "title": "Foundations of Data Structures and Algorithms",
+      "objectives": "Define data structures, ADTs and algorithms; analyse time and space complexity with asymptotic notation; analyse best, average and worst cases.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **data structure** organises data in memory to support efficient operations; an **abstract data type (ADT)** specifies the operations and their behaviour without fixing the implementation (e.g., the List ADT can be implemented with an array or a linked list). Data structures are **linear** (array, linked list, stack, queue) or **non-linear** (tree, graph), and **static** (fixed size) or **dynamic**."
+        },
+        {
+          "type": "text",
+          "text": "**Asymptotic notation** describes growth for large n: **Big-O** (upper bound, ≤), **Big-Omega Ω** (lower bound, ≥) and **Big-Theta Θ** (tight bound). f(n) = O(g(n)) if there exist constants c > 0 and n₀ such that f(n) ≤ c·g(n) for all n ≥ n₀. Analyses consider **best**, **average** and **worst** cases — e.g., linear search is best O(1), worst O(n). **Amortised analysis** averages cost over a sequence of operations (dynamic array append is amortised O(1) even though an occasional resize costs O(n)). **Recurrences** describe recursive algorithms; the **Master Theorem** solves T(n) = aT(n/b) + f(n)."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Master Theorem for T(n) = aT(n/b) + Θ(nᵈ): d > log_b a → Θ(nᵈ); d = log_b a → Θ(nᵈ log n); d < log_b a → Θ(n^(log_b a))"
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Recurrence",
+            "Solution",
+            "Example"
+          ],
+          "rows": [
+            [
+              "T(n) = T(n/2) + O(1)",
+              "O(log n)",
+              "Binary search"
+            ],
+            [
+              "T(n) = 2T(n/2) + O(n)",
+              "O(n log n)",
+              "Merge sort"
+            ],
+            [
+              "T(n) = T(n−1) + O(1)",
+              "O(n)",
+              "Linear recursion"
+            ],
+            [
+              "T(n) = T(n−1) + O(n)",
+              "O(n²)",
+              "Selection sort (recursive)"
+            ],
+            [
+              "T(n) = 2T(n−1) + O(1)",
+              "O(2ⁿ)",
+              "Tower of Hanoi"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Data structure data ko aise tarteeb deta hai ke kaam tezi se ho. ADT sirf batata hai kaunse operations hain, andar kaise bana hai yeh nahi. Big-O upper limit (zyada se zyada), Omega lower limit, Theta exact growth. Linear search best case mein O(1) (pehla hi element), worst mein O(n).",
+      "keyPoints": [
+        "O = upper bound, Ω = lower bound, Θ = tight bound.",
+        "Constants and lower-order terms are dropped.",
+        "Amortised O(1): dynamic array append.",
+        "Master theorem: compare nᵈ with n^(log_b a)."
+      ],
+      "mistakes": [
+        "Treating Big-O as \"the average case\" — it is an upper bound and can describe any case.",
+        "Saying an O(n) algorithm is always faster than an O(n²) one for small n (constants matter)."
+      ],
+      "questions": [
+        {
+          "question": "Using the Master Theorem, T(n) = 4T(n/2) + n solves to:",
+          "options": [
+            "Θ(n²)",
+            "Θ(n log n)",
+            "Θ(n² log n)",
+            "Θ(n)"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "a = 4, b = 2 → log₂4 = 2 > d = 1, so T(n) = Θ(n²).",
+          "explanationUr": "log_b a = 2 bara hai d = 1 se, is liye n²."
+        },
+        {
+          "question": "Which notation gives a tight bound (both upper and lower)?",
+          "options": [
+            "Big-Theta",
+            "Big-O",
+            "Big-Omega",
+            "Little-o"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Θ bounds a function above and below by constant multiples of g(n)."
+        },
+        {
+          "question": "Appending to a Python list (dynamic array) has which amortised complexity?",
+          "options": [
+            "O(n²)",
+            "O(n)",
+            "O(1)",
+            "O(log n)"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Occasional O(n) resizes are spread over many cheap appends, giving amortised O(1)."
+        }
+      ]
+    },
+    {
+      "slug": "linear-data-structures",
+      "title": "Linear Data Structures",
+      "objectives": "Implement and analyse arrays, linked lists (singly, doubly, circular), stacks and queues (including circular queues and deques); apply them to classic problems.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Arrays** offer O(1) random access but O(n) insertion/deletion in the middle. **Linked lists** store nodes with data and pointers: **singly** (next), **doubly** (next and prev), **circular** (last points to first). They allow O(1) insertion/deletion when the node position is known, but access by index is O(n) and extra memory is needed for pointers."
+        },
+        {
+          "type": "text",
+          "text": "A **stack** is LIFO (Last In, First Out): push, pop, peek, all O(1). Uses: function calls, undo, expression evaluation, parenthesis matching, DFS, converting infix to postfix. A **queue** is FIFO (First In, First Out): enqueue at rear, dequeue at front. A **circular queue** reuses array space; with capacity n and one slot left empty, it is full when (rear + 1) % n == front. A **deque** allows insertion/removal at both ends; a **priority queue** removes the highest-priority element (usually implemented with a heap). Postfix evaluation: scan left to right, push operands, and on an operator pop two operands, apply it and push the result."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Operation",
+            "Array",
+            "Singly linked list",
+            "Doubly linked list"
+          ],
+          "rows": [
+            [
+              "Access by index",
+              "O(1)",
+              "O(n)",
+              "O(n)"
+            ],
+            [
+              "Insert at head",
+              "O(n)",
+              "O(1)",
+              "O(1)"
+            ],
+            [
+              "Insert at tail",
+              "O(1) amortised*",
+              "O(1) with tail pointer",
+              "O(1)"
+            ],
+            [
+              "Delete given node",
+              "O(n)",
+              "O(n) (need previous)",
+              "O(1)"
+            ],
+            [
+              "Search",
+              "O(n)",
+              "O(n)",
+              "O(n)"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Trace — evaluate postfix 6 2 3 + − 3 8 2 / + *"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Token",
+            "Action",
+            "Stack after"
+          ],
+          "rows": [
+            [
+              "6, 2, 3",
+              "push",
+              "6 2 3"
+            ],
+            [
+              "+",
+              "2 + 3 = 5",
+              "6 5"
+            ],
+            [
+              "−",
+              "6 − 5 = 1",
+              "1"
+            ],
+            [
+              "3, 8, 2",
+              "push",
+              "1 3 8 2"
+            ],
+            [
+              "/",
+              "8 / 2 = 4",
+              "1 3 4"
+            ],
+            [
+              "+",
+              "3 + 4 = 7",
+              "1 7"
+            ],
+            [
+              "*",
+              "1 × 7 = 7",
+              "7 → result"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Array mein index se foran element milta hai, magar beech mein daalna mehenga hai. Linked list mein beech mein daalna/nikaalna asaan, magar index se dhoondna O(n). Stack LIFO hai (plate ka dher — aakhri daali, pehle nikli), queue FIFO hai (line — pehle aaya, pehle gaya). Postfix expression stack se hal hoti hai.",
+      "keyPoints": [
+        "Stack = LIFO; queue = FIFO; deque = both ends.",
+        "Circular queue full: (rear + 1) % n == front.",
+        "Infix A + B * C → postfix A B C * +.",
+        "Linked list: no random access; extra pointer memory.",
+        "Recursion uses the call stack implicitly."
+      ],
+      "mistakes": [
+        "Popping operands in the wrong order for − and / in postfix (second popped is the left operand).",
+        "Forgetting to update the head pointer when deleting the first node."
+      ],
+      "questions": [
+        {
+          "question": "After push(1), push(2), pop(), push(3), push(4), pop(), what is on top of the stack?",
+          "options": [
+            "1",
+            "4",
+            "2",
+            "3"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Stack: [1] → [1,2] → [1] → [1,3] → [1,3,4] → [1,3]. Top = 3.",
+          "explanationUr": "Aakhir mein stack [1, 3], top 3."
+        },
+        {
+          "question": "The postfix form of (A + B) * (C − D) is:",
+          "options": [
+            "A B + C D − *",
+            "A B C D + − *",
+            "A + B C D − *",
+            "+ A B * − C D"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Each parenthesised group becomes A B + and C D −, then the * applies to both."
+        },
+        {
+          "question": "Which data structure is used to check balanced parentheses in an expression?",
+          "options": [
+            "Stack",
+            "Hash table",
+            "Queue",
+            "Heap"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Push each opening bracket; on a closing bracket, pop and check that it matches."
+        }
+      ]
+    },
+    {
+      "slug": "non-linear-data-structures",
+      "title": "Non-Linear Data Structures",
+      "objectives": "Define tree and graph terminology; describe binary trees, BSTs, heaps and graph representations; compute tree properties.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **tree** is a hierarchical, connected, acyclic structure with a root. Terms: parent, child, leaf (no children), sibling, **depth** (edges from the root to a node), **height** (edges on the longest root-to-leaf path), degree and subtree. A tree with n nodes has n − 1 edges. In a **binary tree** each node has at most 2 children; a **full** binary tree has 0 or 2 children per node; a **complete** binary tree fills every level except possibly the last, from left to right; a **perfect** tree has all leaves at the same level with 2^(h+1) − 1 nodes. A **binary search tree (BST)** keeps left subtree keys < node < right subtree keys. A **heap** is a complete binary tree where each parent ≥ children (max-heap) or ≤ children (min-heap); stored in an array, node i has children 2i+1 and 2i+2 (0-indexed)."
+        },
+        {
+          "type": "text",
+          "text": "A **graph** G = (V, E) consists of vertices and edges, which may be **directed** or **undirected**, **weighted** or unweighted, **cyclic** or **acyclic** (DAG). **Degree**: in an undirected graph the sum of degrees = 2|E|. A complete undirected graph has n(n−1)/2 edges. Representations: the **adjacency matrix** (O(V²) space, O(1) edge check — good for dense graphs) and the **adjacency list** (O(V + E) space — good for sparse graphs)."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Max nodes in binary tree of height h = 2^(h+1) − 1",
+            "Min height for n nodes = ⌈log₂(n+1)⌉ − 1",
+            "Σ degrees = 2|E|"
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Representation",
+            "Space",
+            "Check edge (u,v)",
+            "List neighbours"
+          ],
+          "rows": [
+            [
+              "Adjacency matrix",
+              "O(V²)",
+              "O(1)",
+              "O(V)"
+            ],
+            [
+              "Adjacency list",
+              "O(V + E)",
+              "O(degree)",
+              "O(degree)"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Tree mein ek root hota hai aur har node ke bache; n nodes wale tree mein n−1 edges. BST mein bayein taraf chhoti values, dayein taraf bari. Heap mein parent hamesha bachon se bara (max-heap) ya chhota (min-heap) hota hai, aur array mein index i ke bache 2i+1 aur 2i+2 par hote hain. Graph ke do representations: adjacency matrix (V² jagah) aur adjacency list (V+E jagah, kam edges ke liye behtar).",
+      "keyPoints": [
+        "Tree with n nodes has n − 1 edges.",
+        "Complete binary tree → efficient array storage (heaps).",
+        "BST: left < root < right; inorder traversal gives sorted order.",
+        "Heap array (0-indexed): children 2i+1, 2i+2; parent ⌊(i−1)/2⌋.",
+        "Sparse graph → adjacency list; dense → matrix."
+      ],
+      "mistakes": [
+        "Confusing complete and full binary trees.",
+        "Assuming a heap is sorted — only the parent–child order is guaranteed."
+      ],
+      "questions": [
+        {
+          "question": "What is the maximum number of nodes in a binary tree of height 4 (root at height 0)?",
+          "options": [
+            "15",
+            "32",
+            "31",
+            "16"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "2^(4+1) − 1 = 31.",
+          "explanationUr": "Height 4 ke liye 2⁵ − 1 = 31 nodes."
+        },
+        {
+          "question": "An undirected graph has 6 vertices with degrees 3, 3, 2, 2, 1, 1. How many edges does it have?",
+          "options": [
+            "8",
+            "24",
+            "12",
+            "6"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Sum of degrees = 12 = 2|E|, so |E| = 6."
+        },
+        {
+          "question": "In a 0-indexed array max-heap, the children of the node at index 3 are at indices:",
+          "options": [
+            "8 and 9",
+            "6 and 7",
+            "7 and 8",
+            "4 and 5"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "2i+1 = 7 and 2i+2 = 8."
+        }
+      ]
+    },
+    {
+      "slug": "searching-algorithms",
+      "title": "Searching Algorithms",
+      "objectives": "Implement linear, binary, interpolation, jump and exponential search; analyse their complexity and preconditions.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Linear search** checks elements one by one: O(n) worst case, works on unsorted data. **Binary search** requires **sorted** data: compare with the middle element and discard half each step → O(log n). For n = 1,000,000 binary search needs at most about 20 comparisons (⌈log₂(n+1)⌉). Implementation details matter: compute `mid = low + (high − low) / 2` to avoid integer overflow, and loop while `low <= high`."
+        },
+        {
+          "type": "text",
+          "text": "**Interpolation search** estimates the position from the key's value (good for uniformly distributed data: average O(log log n), worst O(n)). **Jump search** jumps √n steps then searches linearly: O(√n). **Exponential search** finds a range by doubling and then uses binary search: O(log n), useful for unbounded lists. Hash-table lookup gives O(1) average but needs extra memory and does not support range queries."
+        },
+        {
+          "type": "code",
+          "language": "Python — binary search",
+          "code": "def binary_search(a, key):\n    low, high = 0, len(a) - 1\n    while low <= high:\n        mid = low + (high - low) // 2\n        if a[mid] == key:\n            return mid\n        elif a[mid] < key:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1"
+        },
+        {
+          "type": "heading",
+          "text": "Trace — search 23 in [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]"
+        },
+        {
+          "type": "table",
+          "head": [
+            "low",
+            "high",
+            "mid",
+            "a[mid]",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "0",
+              "9",
+              "4",
+              "16",
+              "23 > 16 → low = 5"
+            ],
+            [
+              "5",
+              "9",
+              "7",
+              "56",
+              "23 < 56 → high = 6"
+            ],
+            [
+              "5",
+              "6",
+              "5",
+              "23",
+              "Found at index 5"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Algorithm",
+            "Best",
+            "Average",
+            "Worst",
+            "Requirement"
+          ],
+          "rows": [
+            [
+              "Linear",
+              "O(1)",
+              "O(n)",
+              "O(n)",
+              "None"
+            ],
+            [
+              "Binary",
+              "O(1)",
+              "O(log n)",
+              "O(log n)",
+              "Sorted, random access"
+            ],
+            [
+              "Interpolation",
+              "O(1)",
+              "O(log log n)",
+              "O(n)",
+              "Sorted, uniform"
+            ],
+            [
+              "Jump",
+              "O(1)",
+              "O(√n)",
+              "O(√n)",
+              "Sorted"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Linear search har element ko baari baari dekhta hai — O(n). Binary search sirf sorted data par chalta hai aur har qadam par aadha hissa hata deta hai — O(log n); 10 lakh elements mein sirf ~20 comparisons. mid = low + (high − low)/2 likhein taake overflow na ho.",
+      "keyPoints": [
+        "Binary search needs sorted data and random access.",
+        "Max comparisons ≈ ⌊log₂ n⌋ + 1.",
+        "Binary search on a linked list loses its advantage (no O(1) middle access).",
+        "Use mid = low + (high − low)/2."
+      ],
+      "mistakes": [
+        "Running binary search on unsorted data.",
+        "Using `while low < high` with `high = mid − 1`, which can miss the last element."
+      ],
+      "questions": [
+        {
+          "question": "What is the maximum number of comparisons binary search needs for 1,000 sorted elements?",
+          "options": [
+            "500",
+            "10",
+            "1000",
+            "100"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "⌊log₂ 1000⌋ + 1 = 9 + 1 = 10.",
+          "explanationUr": "2¹⁰ = 1024 ≥ 1000, is liye 10 comparisons."
+        },
+        {
+          "question": "Why is `mid = low + (high − low)/2` preferred over `(low + high)/2` in C++/Java?",
+          "options": [
+            "It works on unsorted arrays",
+            "It gives a different mid",
+            "It is faster",
+            "It avoids integer overflow when low + high exceeds the int range"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "For very large indices, low + high can overflow a 32-bit int; the subtraction form cannot."
+        },
+        {
+          "question": "Which search works on an unsorted array?",
+          "options": [
+            "Interpolation search",
+            "Binary search",
+            "Jump search",
+            "Linear search"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The other three rely on sorted order."
+        }
+      ]
+    },
+    {
+      "slug": "sorting-algorithms",
+      "title": "Sorting Algorithms",
+      "objectives": "Implement and trace bubble, selection, insertion, merge, quick, heap, counting and radix sort; compare complexity, stability and in-place behaviour.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Bubble sort** repeatedly swaps adjacent out-of-order elements (O(n²); O(n) best with an early-exit flag). **Selection sort** repeatedly selects the minimum and swaps it into place (always O(n²) comparisons, at most n−1 swaps, not stable). **Insertion sort** inserts each element into the sorted prefix (O(n²) worst, O(n) on nearly sorted data, stable; good for small inputs). These three are in-place."
+        },
+        {
+          "type": "text",
+          "text": "**Merge sort** divides in halves, sorts recursively and merges: O(n log n) in all cases, stable, needs O(n) extra space. **Quick sort** chooses a pivot and partitions: O(n log n) average, O(n²) worst (e.g., already sorted data with a first/last-element pivot), in-place, not stable; randomised or median-of-three pivots avoid the worst case. **Heap sort**: build a max-heap and extract repeatedly: O(n log n), in-place, not stable. **Comparison sorts cannot beat Ω(n log n)**. Non-comparison sorts: **counting sort** O(n + k) for small integer ranges k; **radix sort** O(d(n + k)) by digits; **bucket sort**. A **stable** sort preserves the relative order of equal keys."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Algorithm",
+            "Best",
+            "Average",
+            "Worst",
+            "Space",
+            "Stable"
+          ],
+          "rows": [
+            [
+              "Bubble",
+              "O(n)",
+              "O(n²)",
+              "O(n²)",
+              "O(1)",
+              "Yes"
+            ],
+            [
+              "Selection",
+              "O(n²)",
+              "O(n²)",
+              "O(n²)",
+              "O(1)",
+              "No"
+            ],
+            [
+              "Insertion",
+              "O(n)",
+              "O(n²)",
+              "O(n²)",
+              "O(1)",
+              "Yes"
+            ],
+            [
+              "Merge",
+              "O(n log n)",
+              "O(n log n)",
+              "O(n log n)",
+              "O(n)",
+              "Yes"
+            ],
+            [
+              "Quick",
+              "O(n log n)",
+              "O(n log n)",
+              "O(n²)",
+              "O(log n)",
+              "No"
+            ],
+            [
+              "Heap",
+              "O(n log n)",
+              "O(n log n)",
+              "O(n log n)",
+              "O(1)",
+              "No"
+            ],
+            [
+              "Counting",
+              "O(n+k)",
+              "O(n+k)",
+              "O(n+k)",
+              "O(k)",
+              "Yes"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Trace — insertion sort on [5, 2, 4, 6, 1]"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pass",
+            "Array after pass"
+          ],
+          "rows": [
+            [
+              "Insert 2",
+              "2 5 4 6 1"
+            ],
+            [
+              "Insert 4",
+              "2 4 5 6 1"
+            ],
+            [
+              "Insert 6",
+              "2 4 5 6 1"
+            ],
+            [
+              "Insert 1",
+              "1 2 4 5 6"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Bubble, selection aur insertion O(n²) hain; insertion sort taqreeban sorted data par bohat tez (O(n)). Merge sort hamesha O(n log n) aur stable hai magar extra memory leta hai. Quick sort average mein sab se tez magar ghalat pivot par O(n²). Comparison se sort karne wala koi algorithm n log n se tez nahi ho sakta; counting/radix sort ye hadd isliye torr sakte hain kyun ke woh comparison nahi karte.",
+      "keyPoints": [
+        "Lower bound for comparison sorting: Ω(n log n).",
+        "Merge sort: guaranteed n log n, stable, O(n) extra space.",
+        "Quick sort worst case O(n²) on sorted input with a poor pivot.",
+        "Insertion sort is best for nearly sorted / small arrays.",
+        "Stable: bubble, insertion, merge, counting. Unstable: selection, quick, heap."
+      ],
+      "mistakes": [
+        "Calling quick sort O(n log n) in the worst case.",
+        "Saying heap sort is stable."
+      ],
+      "questions": [
+        {
+          "question": "Which sort is BEST for an array that is already almost sorted?",
+          "options": [
+            "Insertion sort",
+            "Selection sort",
+            "Heap sort",
+            "Quick sort with first-element pivot"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Insertion sort runs in near O(n) when few elements are out of place; quick sort with that pivot degrades toward O(n²).",
+          "explanationUr": "Taqreeban sorted data par insertion sort sab se tez."
+        },
+        {
+          "question": "After the FIRST pass of bubble sort (ascending) on [4, 3, 5, 1, 2], the array is:",
+          "options": [
+            "[1, 3, 4, 5, 2]",
+            "[3, 4, 5, 1, 2]",
+            "[3, 4, 1, 2, 5]",
+            "[3, 1, 4, 2, 5]"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Compare-swap pairs: (4,3)→3 4; (4,5) ok; (5,1)→1 5; (5,2)→2 5. Result [3, 4, 1, 2, 5]; the largest element bubbles to the end."
+        },
+        {
+          "question": "Which sorting algorithm guarantees O(n log n) time but needs O(n) extra memory?",
+          "options": [
+            "Merge sort",
+            "Heap sort",
+            "Quick sort",
+            "Insertion sort"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Merge sort needs an auxiliary array for merging; heap sort is O(n log n) in place."
+        }
+      ]
+    },
+    {
+      "slug": "hashing",
+      "title": "Hashing",
+      "objectives": "Explain hash functions, hash tables and load factor; resolve collisions using chaining and open addressing; compute probe sequences.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Hashing** maps keys to array indices using a **hash function** h(key), giving O(1) average-time insert, search and delete. A good hash function is fast, deterministic and distributes keys uniformly. Common methods: **division** h(k) = k mod m (choose m prime), **multiplication**, **folding** and **mid-square**. A **collision** occurs when two keys map to the same index."
+        },
+        {
+          "type": "text",
+          "text": "Collision resolution: **separate chaining** stores colliding keys in a linked list at each slot. **Open addressing** finds another slot in the table: **linear probing** h(k, i) = (h(k) + i) mod m — simple but suffers **primary clustering**; **quadratic probing** (h(k) + i²) mod m — reduces primary clustering but has secondary clustering; **double hashing** (h₁(k) + i·h₂(k)) mod m — best spread. The **load factor** α = n/m (keys / slots); performance degrades as α grows, so tables **rehash** into a larger table (often when α exceeds 0.75). With open addressing α must stay below 1. Applications: dictionaries, caches, symbol tables, password storage (cryptographic hashes), deduplication."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — insert 12, 22, 32, 15 into a table of size 10 with h(k) = k mod 10 and linear probing"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Key",
+            "h(k)",
+            "Probe sequence",
+            "Final slot"
+          ],
+          "rows": [
+            [
+              "12",
+              "2",
+              "2",
+              "2"
+            ],
+            [
+              "22",
+              "2",
+              "2 taken → 3",
+              "3"
+            ],
+            [
+              "32",
+              "2",
+              "2, 3 taken → 4",
+              "4"
+            ],
+            [
+              "15",
+              "5",
+              "5",
+              "5"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Load factor α = n / m",
+            "Linear probing: (h(k) + i) mod m",
+            "Double hashing: (h₁(k) + i·h₂(k)) mod m"
+          ]
+        }
+      ],
+      "urdu": "Hashing mein key ko formula (hash function) se array ka index bana dete hain — dhoondna O(1). Jab do keys ek hi index par aayein to collision. Chaining mein ek hi jagah par list bana lete hain; open addressing mein khaali jagah dhoondte hain (linear probing: agli, agli...). Load factor = keys / slots; ziada ho jaye to table bari kar ke rehash karte hain.",
+      "keyPoints": [
+        "Average O(1); worst O(n) when many keys collide.",
+        "Chaining tolerates α > 1; open addressing needs α < 1.",
+        "Linear probing → primary clustering; quadratic → secondary; double hashing → least clustering.",
+        "Use a prime table size with the division method.",
+        "Deleting in open addressing needs \"tombstone\" markers."
+      ],
+      "mistakes": [
+        "Forgetting to wrap around (mod m) when probing past the end.",
+        "Simply emptying a deleted slot in open addressing, which breaks later searches."
+      ],
+      "questions": [
+        {
+          "question": "Using h(k) = k mod 7 with linear probing, keys 10, 17, 24 are inserted in order into an empty table. Where does 24 go?",
+          "options": [
+            "Slot 6",
+            "Slot 5",
+            "Slot 3",
+            "Slot 4"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "10 mod 7 = 3 → slot 3; 17 → 3 taken → 4; 24 → 3, 4 taken → 5.",
+          "explanationUr": "Teeno ka hash 3 hai, is liye 3, 4, 5."
+        },
+        {
+          "question": "A hash table has 20 slots and holds 15 keys. Its load factor is:",
+          "options": [
+            "0.25",
+            "0.75",
+            "1.33",
+            "15"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "α = n/m = 15/20 = 0.75."
+        },
+        {
+          "question": "Which collision technique causes primary clustering?",
+          "options": [
+            "Linear probing",
+            "Separate chaining",
+            "Double hashing",
+            "Perfect hashing"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Consecutive occupied slots form clusters that keep growing."
+        }
+      ]
+    },
+    {
+      "slug": "tree-algorithms",
+      "title": "Tree Algorithms",
+      "objectives": "Perform preorder, inorder, postorder and level-order traversals; insert, search and delete in a BST; explain AVL rotations and heap operations.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Traversals**: **Preorder** (Root, Left, Right) — copying trees, prefix expressions; **Inorder** (Left, Root, Right) — gives a BST in sorted order; **Postorder** (Left, Right, Root) — deleting trees, postfix expressions; **Level-order** (BFS using a queue). Given preorder and inorder (or postorder and inorder), a binary tree can be reconstructed uniquely; preorder plus postorder alone is not enough in general."
+        },
+        {
+          "type": "text",
+          "text": "**BST operations** take O(h): O(log n) when balanced, O(n) when the tree degenerates into a chain (e.g., inserting sorted keys). **Deletion** has three cases: a leaf (remove it), a node with one child (replace it with the child), and a node with two children (replace it with its **inorder successor** — the smallest key in the right subtree — or its predecessor). **AVL trees** keep the balance factor (height(left) − height(right)) in {−1, 0, 1} using rotations: LL → right rotation, RR → left rotation, LR → left then right, RL → right then left. **Red-black trees** are another self-balancing BST. **Heap operations**: insert (add at the end, sift up) O(log n); extract-max (move the last element to the root, sift down) O(log n); build-heap from an array O(n)."
+        },
+        {
+          "type": "heading",
+          "text": "Example tree — insert 50, 30, 70, 20, 40, 60, 80 into an empty BST"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Traversal",
+            "Order"
+          ],
+          "rows": [
+            [
+              "Preorder",
+              "50 30 20 40 70 60 80"
+            ],
+            [
+              "Inorder",
+              "20 30 40 50 60 70 80"
+            ],
+            [
+              "Postorder",
+              "20 40 30 60 80 70 50"
+            ],
+            [
+              "Level-order",
+              "50 30 70 20 40 60 80"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "Python — inorder traversal",
+          "code": "def inorder(node):\n    if node:\n        inorder(node.left)\n        print(node.key, end=\" \")\n        inorder(node.right)"
+        }
+      ],
+      "urdu": "Traversal teen tareeqe: Preorder (Root pehle), Inorder (Root beech mein — BST sorted nikalta hai), Postorder (Root aakhir mein). Level-order queue se hoti hai. BST mein do bachon wala node delete karna ho to us ki jagah inorder successor (right subtree ka sab se chhota) lagate hain. AVL tree balance factor −1, 0, 1 rakhta hai; is se bahar ho to rotation.",
+      "keyPoints": [
+        "Inorder of a BST is sorted.",
+        "BST search/insert/delete O(h): log n balanced, n skewed.",
+        "Delete with two children → inorder successor/predecessor.",
+        "AVL balance factor ∈ {−1, 0, 1}; LL, RR, LR, RL rotations.",
+        "Build-heap O(n); heap insert/extract O(log n)."
+      ],
+      "mistakes": [
+        "Mixing up preorder and postorder positions of the root.",
+        "Assuming any BST gives O(log n) — inserting sorted keys creates a chain."
+      ],
+      "questions": [
+        {
+          "question": "In the example BST above, after deleting 50 using the inorder successor, the new root is:",
+          "options": [
+            "30",
+            "60",
+            "70",
+            "40"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The inorder successor of 50 is the smallest key in its right subtree: 60.",
+          "explanationUr": "Right subtree ka sab se chhota: 60."
+        },
+        {
+          "question": "Preorder of a tree is A B D E C F and inorder is D B E A F C. What is the postorder?",
+          "options": [
+            "D E B F C A",
+            "D E B C F A",
+            "E D B F C A",
+            "D B E F C A"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Root A; left subtree (D B E) has root B with children D, E; right subtree (F C) has root C with left child F. Postorder: D E B F C A."
+        },
+        {
+          "question": "Inserting 10, 20, 30 in that order into an AVL tree triggers which rotation?",
+          "options": [
+            "No rotation",
+            "Left-right rotation",
+            "Left rotation (RR case)",
+            "Right rotation (LL case)"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "30 is inserted in the right subtree of the right child of 10, an RR imbalance, fixed by a single left rotation making 20 the root."
+        }
+      ]
+    },
+    {
+      "slug": "graph-algorithms",
+      "title": "Graph Algorithms",
+      "objectives": "Implement BFS and DFS; compute shortest paths (Dijkstra, Bellman-Ford, Floyd-Warshall), minimum spanning trees (Prim, Kruskal) and topological sort.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**BFS** explores level by level using a **queue**; it finds shortest paths (fewest edges) in unweighted graphs. **DFS** goes as deep as possible using a **stack** or recursion; it is used for cycle detection, connected components and topological sort. Both run in O(V + E) with adjacency lists. **Topological sort** orders a DAG so that every edge u → v has u before v (Kahn's algorithm uses in-degrees with a queue; alternatively, DFS finishing order reversed)."
+        },
+        {
+          "type": "text",
+          "text": "**Shortest paths**: **Dijkstra** (non-negative weights, greedy with a priority queue, O((V + E) log V)); **Bellman-Ford** (handles negative weights, detects negative cycles, O(VE)); **Floyd-Warshall** (all pairs, dynamic programming, O(V³)). **Minimum spanning tree** (MST) connects all vertices with minimum total weight using V − 1 edges: **Kruskal** sorts edges and adds the smallest edge that forms no cycle (union-find), O(E log E); **Prim** grows a tree from a start vertex by adding the cheapest edge leaving it, O(E log V) with a heap."
+        },
+        {
+          "type": "heading",
+          "text": "Dijkstra from A — edges A-B 4, A-C 1, C-B 2, B-D 1, C-D 5"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Step",
+            "Visit",
+            "dist A, B, C, D"
+          ],
+          "rows": [
+            [
+              "Init",
+              "—",
+              "0, ∞, ∞, ∞"
+            ],
+            [
+              "1",
+              "A",
+              "0, 4, 1, ∞"
+            ],
+            [
+              "2",
+              "C",
+              "0, 3, 1, 6"
+            ],
+            [
+              "3",
+              "B",
+              "0, 3, 1, 4"
+            ],
+            [
+              "4",
+              "D",
+              "0, 3, 1, 4 (final)"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Algorithm",
+            "Problem",
+            "Complexity",
+            "Note"
+          ],
+          "rows": [
+            [
+              "BFS",
+              "Traversal / unweighted shortest path",
+              "O(V+E)",
+              "Queue"
+            ],
+            [
+              "DFS",
+              "Traversal / cycles / topo sort",
+              "O(V+E)",
+              "Stack or recursion"
+            ],
+            [
+              "Dijkstra",
+              "Single-source shortest path",
+              "O((V+E) log V)",
+              "No negative weights"
+            ],
+            [
+              "Bellman-Ford",
+              "Single-source shortest path",
+              "O(VE)",
+              "Negative weights OK"
+            ],
+            [
+              "Floyd-Warshall",
+              "All-pairs shortest path",
+              "O(V³)",
+              "Dynamic programming"
+            ],
+            [
+              "Kruskal / Prim",
+              "Minimum spanning tree",
+              "O(E log V)",
+              "Greedy"
+            ]
+          ]
+        }
+      ],
+      "urdu": "BFS queue se level by level chalta hai — unweighted graph mein kam se kam edges wala rasta deta hai. DFS stack ya recursion se gehrai tak jata hai — cycle dhoondne aur topological sort ke liye. Dijkstra negative weights ke saath kaam nahi karta; Bellman-Ford karta hai. MST ke liye Kruskal (chhoti edge pehle, cycle na bane) aur Prim (ek vertex se tree barhao).",
+      "keyPoints": [
+        "BFS → queue; DFS → stack.",
+        "Dijkstra fails with negative edge weights.",
+        "MST has exactly V − 1 edges.",
+        "Topological sort exists only for DAGs.",
+        "Bellman-Ford detects negative cycles."
+      ],
+      "mistakes": [
+        "Using DFS to find the shortest path in an unweighted graph.",
+        "Applying topological sort to a graph that has a cycle."
+      ],
+      "questions": [
+        {
+          "question": "Which algorithm should be used for shortest paths in a graph with some negative edge weights (no negative cycles)?",
+          "options": [
+            "Bellman-Ford",
+            "Dijkstra",
+            "BFS",
+            "Prim"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Bellman-Ford relaxes all edges V − 1 times and handles negative weights."
+        },
+        {
+          "question": "A connected graph has 8 vertices. How many edges are in its minimum spanning tree?",
+          "options": [
+            "16",
+            "28",
+            "7",
+            "8"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "A spanning tree on V vertices always has V − 1 edges.",
+          "explanationUr": "8 vertices ke liye 7 edges."
+        },
+        {
+          "question": "For the DAG with edges A→B, A→C, B→D, C→D, which is a valid topological order?",
+          "options": [
+            "B A C D",
+            "A C B D",
+            "A D B C",
+            "D C B A"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "A comes before B and C, and both B and C come before D."
+        }
+      ]
+    },
+    {
+      "slug": "algorithm-design-techniques",
+      "title": "Algorithm Design Techniques",
+      "objectives": "Apply brute force, divide and conquer, greedy, dynamic programming and backtracking; recognise which technique suits a problem.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Brute force** examines every candidate solution (simple, but often exponential). **Divide and conquer** splits a problem into independent subproblems, solves them recursively and combines the results (merge sort, quick sort, binary search, Strassen multiplication). **Greedy** algorithms make the locally optimal choice at each step; they are correct only when the problem has the **greedy-choice property** and **optimal substructure** (activity selection, Huffman coding, fractional knapsack, Kruskal, Prim, Dijkstra)."
+        },
+        {
+          "type": "text",
+          "text": "**Dynamic programming (DP)** applies when subproblems **overlap** and the problem has optimal substructure: store subproblem answers by **memoisation** (top-down) or **tabulation** (bottom-up). Classic DP problems: Fibonacci, 0/1 knapsack, longest common subsequence (LCS), matrix chain multiplication, edit distance, coin change and Floyd-Warshall. **Backtracking** builds solutions incrementally and abandons a partial solution as soon as it cannot lead to a valid one (N-Queens, Sudoku, subset sum, permutations). **Branch and bound** adds bounds to prune optimisation searches."
+        },
+        {
+          "type": "code",
+          "language": "Python — Fibonacci: naive O(2ⁿ) vs DP O(n)",
+          "code": "from functools import lru_cache\n@lru_cache(None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\ndef fib_tab(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\nprint(fib(30), fib_tab(30))   # 832040 832040"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Problem",
+            "Technique"
+          ],
+          "rows": [
+            [
+              "Fractional knapsack",
+              "Greedy (by value/weight ratio)"
+            ],
+            [
+              "0/1 knapsack",
+              "Dynamic programming"
+            ],
+            [
+              "Longest common subsequence",
+              "Dynamic programming"
+            ],
+            [
+              "Merge sort",
+              "Divide and conquer"
+            ],
+            [
+              "N-Queens",
+              "Backtracking"
+            ],
+            [
+              "Huffman coding",
+              "Greedy"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Divide and conquer mein hisse alag alag (independent) hote hain; DP mein hisse baar baar dohraye jate hain, is liye un ke jawab yaad (store) kar lete hain. Greedy har qadam par behtareen lagne wala faisla karta hai — fractional knapsack mein chalta hai, 0/1 knapsack mein nahi. Backtracking mein ghalat raste par pata chalte hi wapas aa jate hain (N-Queens).",
+      "keyPoints": [
+        "D&C → independent subproblems; DP → overlapping subproblems.",
+        "Memoisation = top-down; tabulation = bottom-up.",
+        "Greedy is optimal for fractional, not 0/1, knapsack.",
+        "Backtracking prunes invalid partial solutions.",
+        "0/1 knapsack DP is O(nW) — pseudo-polynomial."
+      ],
+      "mistakes": [
+        "Using greedy for 0/1 knapsack.",
+        "Calling memoised recursion \"divide and conquer.\""
+      ],
+      "questions": [
+        {
+          "question": "The LCS of \"ABCBDAB\" and \"BDCABA\" has length:",
+          "options": [
+            "4",
+            "3",
+            "5",
+            "6"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "One LCS is \"BCBA\" (also \"BDAB\"); the DP table gives length 4.",
+          "explanationUr": "LCS jaise \"BCBA\" ki lambai 4 hai."
+        },
+        {
+          "question": "Which technique is used by Huffman coding?",
+          "options": [
+            "Greedy",
+            "Backtracking",
+            "Brute force",
+            "Dynamic programming"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Huffman repeatedly merges the two least-frequent nodes — a greedy choice."
+        },
+        {
+          "question": "Solving N-Queens by placing queens row by row and undoing placements that lead to conflicts is:",
+          "options": [
+            "Greedy",
+            "Hashing",
+            "Divide and conquer",
+            "Backtracking"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Backtracking explores choices and retreats from invalid partial solutions."
+        }
+      ]
+    },
+    {
+      "slug": "advanced-data-structures",
+      "title": "Advanced Data Structures",
+      "objectives": "Describe tries, segment trees, Fenwick trees, disjoint sets (union-find), B-trees, skip lists and LRU caches; identify their use cases.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **trie** (prefix tree) stores strings character by character; search and insert take O(L) for a word of length L, independent of the number of words — ideal for autocomplete and dictionaries. A **segment tree** answers range queries (sum, min, max) and supports point updates in O(log n), using about 4n space. A **Fenwick tree** (binary indexed tree) supports prefix sums and updates in O(log n) with less memory. A **disjoint set union (union-find)** tracks sets with `find` and `union`; with **path compression** and **union by rank** the operations run in near-constant amortised time (inverse Ackermann). It is used in Kruskal's MST and for connectivity."
+        },
+        {
+          "type": "text",
+          "text": "**B-trees** and **B+ trees** are balanced multi-way search trees designed for disks: each node holds many keys, keeping the height very small; B+ trees store all data in linked leaves, which makes range scans efficient — they are the standard structure for database indexes. A **skip list** is a probabilistic layered linked list giving expected O(log n) search. An **LRU cache** combines a hash map with a doubly linked list for O(1) get and put. A **bloom filter** tests set membership probabilistically: false positives are possible, false negatives are not."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Structure",
+            "Key operations",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "Trie",
+              "Insert/search O(L)",
+              "Autocomplete, spell check"
+            ],
+            [
+              "Segment tree",
+              "Range query/update O(log n)",
+              "Range sum/min queries"
+            ],
+            [
+              "Fenwick tree",
+              "Prefix sum/update O(log n)",
+              "Cumulative frequencies"
+            ],
+            [
+              "Union-find",
+              "Find/union ≈ O(1) amortised",
+              "Kruskal, connectivity"
+            ],
+            [
+              "B+ tree",
+              "Search O(log n), few disk reads",
+              "Database indexes"
+            ],
+            [
+              "Bloom filter",
+              "O(k) membership test",
+              "Caches, spam lists"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Trie mein words ko harf harf store karte hain — autocomplete ke liye behtareen. Segment tree range ka sum/min jaldi batata hai (O(log n)). Union-find batata hai do cheezen ek hi group mein hain ya nahi (Kruskal mein istemal). B+ tree database index ki bunyaad hai kyun ke us ki height bohat kam hoti hai. Bloom filter kabhi ghalat \"haan\" keh sakta hai, ghalat \"nahi\" kabhi nahi.",
+      "keyPoints": [
+        "Trie complexity depends on word length, not dictionary size.",
+        "Union-find: path compression + union by rank.",
+        "B+ tree: high fan-out, low height, leaves linked for range scans.",
+        "LRU cache = hash map + doubly linked list.",
+        "Bloom filter: false positives possible, no false negatives."
+      ],
+      "mistakes": [
+        "Using a segment tree when only prefix sums are needed (a Fenwick tree is simpler).",
+        "Thinking a bloom filter can delete items safely (standard bloom filters cannot)."
+      ],
+      "questions": [
+        {
+          "question": "Which data structure is MOST suitable for implementing autocomplete of search terms?",
+          "options": [
+            "Stack",
+            "Queue",
+            "Trie",
+            "Heap"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "A trie finds all words with a given prefix by walking down that prefix."
+        },
+        {
+          "question": "Kruskal's algorithm uses which structure to detect cycles efficiently?",
+          "options": [
+            "Segment tree",
+            "Disjoint set (union-find)",
+            "Trie",
+            "Bloom filter"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "An edge forms a cycle if both endpoints already have the same set representative.",
+          "explanationUr": "Dono vertices ek hi set mein hon to edge cycle banati hai."
+        },
+        {
+          "question": "Why do databases use B+ trees for indexes?",
+          "options": [
+            "They store data unsorted",
+            "They never need rebalancing",
+            "Their high fan-out keeps the height small, minimising disk reads, and linked leaves support range scans",
+            "They use the least memory of any structure"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Few levels mean few I/O operations, and leaf links make range queries efficient."
+        }
+      ]
+    },
+    {
+      "slug": "string-algorithms",
+      "title": "String Algorithms",
+      "objectives": "Apply naive, KMP, Rabin-Karp and Boyer-Moore pattern matching; compute the KMP prefix function; solve string problems with DP (edit distance) and hashing.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Pattern matching** finds occurrences of a pattern P (length m) in a text T (length n). The **naive** algorithm tries every shift: O(nm) worst case. **KMP** (Knuth-Morris-Pratt) preprocesses P into a **prefix (failure) function** π, where π[i] is the length of the longest proper prefix of P[0..i] that is also a suffix; on a mismatch it shifts without re-examining text characters, giving O(n + m). **Rabin-Karp** compares rolling hash values: average O(n + m), worst O(nm) with many spurious hits; it is good for multiple-pattern search. **Boyer-Moore** compares from right to left and uses bad-character/good-suffix rules, often sublinear in practice."
+        },
+        {
+          "type": "text",
+          "text": "Other string problems: **edit (Levenshtein) distance** — the minimum number of insertions, deletions and substitutions, solved by DP in O(nm); **longest common subsequence**; **longest palindromic substring**; **anagram checking** by counting characters (O(n)); suffix arrays and suffix trees for fast substring queries; and the **Z-algorithm** for linear-time matching."
+        },
+        {
+          "type": "heading",
+          "text": "KMP prefix function for P = \"ABABCABAB\""
+        },
+        {
+          "type": "table",
+          "head": [
+            "i",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "rows": [
+            [
+              "P[i]",
+              "A",
+              "B",
+              "A",
+              "B",
+              "C",
+              "A",
+              "B",
+              "A",
+              "B"
+            ],
+            [
+              "π[i]",
+              "0",
+              "0",
+              "1",
+              "2",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Algorithm",
+            "Preprocessing",
+            "Matching (worst)",
+            "Idea"
+          ],
+          "rows": [
+            [
+              "Naive",
+              "None",
+              "O(nm)",
+              "Try every shift"
+            ],
+            [
+              "KMP",
+              "O(m)",
+              "O(n)",
+              "Prefix function, no backtracking in text"
+            ],
+            [
+              "Rabin-Karp",
+              "O(m)",
+              "O(nm) (avg O(n+m))",
+              "Rolling hash"
+            ],
+            [
+              "Boyer-Moore",
+              "O(m + σ)",
+              "O(nm) (often sublinear)",
+              "Right-to-left, skip rules"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Pattern matching = text mein pattern dhoondna. Naive tareeqa O(nm). KMP pehle pattern ka prefix function banata hai taake mismatch par text dobara na parhna pare — O(n + m). Rabin-Karp hash se compare karta hai. Edit distance batata hai ek lafz ko doosre mein badalne ke liye kam se kam kitne insert/delete/replace chahiye.",
+      "keyPoints": [
+        "KMP total O(n + m); never moves back in the text.",
+        "π[i] = longest proper prefix that is also a suffix of P[0..i].",
+        "Rabin-Karp: rolling hash, verify on hash match.",
+        "Edit distance DP: O(nm).",
+        "Anagram check: compare character counts."
+      ],
+      "mistakes": [
+        "Including the whole string as its own \"proper\" prefix in π.",
+        "Forgetting to verify the actual characters after a Rabin-Karp hash match."
+      ],
+      "questions": [
+        {
+          "question": "What is the edit distance between \"kitten\" and \"sitting\"?",
+          "options": [
+            "5",
+            "2",
+            "4",
+            "3"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Substitute k→s, substitute e→i, insert g: 3 operations.",
+          "explanationUr": "Do replace aur ek insert = 3."
+        },
+        {
+          "question": "What is the worst-case time complexity of KMP for text length n and pattern length m?",
+          "options": [
+            "O(n log m)",
+            "O(n + m)",
+            "O(nm)",
+            "O(m²)"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Preprocessing is O(m) and the scan is O(n)."
+        },
+        {
+          "question": "For the pattern \"AAAA\", the KMP prefix function is:",
+          "options": [
+            "0 0 0 0",
+            "0 1 2 3",
+            "0 1 1 1",
+            "1 2 3 4"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Each prefix \"A\", \"AA\", \"AAA\", \"AAAA\" has longest proper border 0, 1, 2, 3."
+        }
+      ]
+    },
+    {
+      "slug": "complexity-and-optimization",
+      "title": "Complexity and Optimization",
+      "objectives": "Explain P, NP, NP-complete and NP-hard; apply space–time trade-offs; recognise optimisation techniques such as memoisation, pruning and approximation.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Complexity classes**: **P** — problems solvable in polynomial time (sorting, shortest path); **NP** — problems whose solutions can be **verified** in polynomial time; **NP-complete** — the hardest problems in NP: every NP problem reduces to them in polynomial time (SAT, 3-SAT, vertex cover, Hamiltonian cycle, decision versions of TSP and 0/1 knapsack, subset sum); **NP-hard** — at least as hard as NP-complete problems but not necessarily in NP (e.g., the halting problem, optimisation TSP). Whether **P = NP** is an open problem. **Undecidable** problems, such as the halting problem, cannot be solved by any algorithm."
+        },
+        {
+          "type": "text",
+          "text": "Practical optimisation: choose a better algorithm or data structure first; trade space for time (hash tables, caching, precomputation, memoisation); prune search spaces (branch and bound, backtracking with constraints); use **approximation algorithms** with guaranteed bounds (e.g., a 2-approximation for vertex cover) or **heuristics** (greedy, genetic algorithms) for NP-hard problems; and consider constant factors, cache locality and parallelism only after algorithmic improvements."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Class",
+            "Meaning",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "P",
+              "Solvable in polynomial time",
+              "Sorting, MST, shortest path"
+            ],
+            [
+              "NP",
+              "Verifiable in polynomial time",
+              "All of P, SAT, subset sum"
+            ],
+            [
+              "NP-complete",
+              "In NP and NP-hard",
+              "SAT, 3-SAT, vertex cover, Hamiltonian cycle"
+            ],
+            [
+              "NP-hard",
+              "At least as hard as NP-complete",
+              "Optimisation TSP, halting problem"
+            ]
+          ]
+        }
+      ],
+      "urdu": "P = jo jaldi (polynomial time) hal ho jayein; NP = jin ka jawab jaldi check ho sake. NP-complete NP ke sab se mushkil masail hain (SAT, TSP decision, subset sum). Agar kisi ek NP-complete ka tez hal mil jaye to P = NP sabit ho jayega — yeh abhi tak koi nahi jaanta. NP-hard masail ke liye approximation ya heuristic istemal karte hain.",
+      "keyPoints": [
+        "P ⊆ NP; P = NP is unresolved.",
+        "NP-complete = NP ∩ NP-hard; SAT was the first (Cook–Levin).",
+        "To show X is NP-hard, reduce a known NP-complete problem to X.",
+        "The halting problem is undecidable.",
+        "Optimise algorithm → data structure → constants."
+      ],
+      "mistakes": [
+        "Saying NP means \"not polynomial\" — it means nondeterministic polynomial.",
+        "Reducing in the wrong direction when proving hardness."
+      ],
+      "questions": [
+        {
+          "question": "Which statement is TRUE?",
+          "options": [
+            "If any NP-complete problem is solved in polynomial time, then P = NP",
+            "NP-hard problems are always in NP",
+            "Every NP problem is NP-complete",
+            "Sorting is NP-complete"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "All NP problems reduce to any NP-complete problem, so a polynomial algorithm for one gives one for all.",
+          "explanationUr": "Ek NP-complete ka tez hal sab ka hal hai."
+        },
+        {
+          "question": "Which problem is undecidable?",
+          "options": [
+            "Matrix multiplication",
+            "Shortest path",
+            "Halting problem",
+            "Sorting"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Turing proved that no algorithm can decide, for every program and input, whether it halts."
+        },
+        {
+          "question": "To prove a new problem X is NP-hard, you should:",
+          "options": [
+            "Show X is in P",
+            "Reduce X to a known NP-complete problem",
+            "Find a polynomial algorithm for X",
+            "Reduce a known NP-complete problem to X"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "If a known NP-complete problem can be transformed into X, then X is at least as hard."
+        }
+      ]
+    }
+  ],
+  "revision": [
+    "O upper, Ω lower, Θ tight. Master: compare nᵈ vs n^(log_b a).",
+    "Recurrences: T(n/2)+1 → log n; 2T(n/2)+n → n log n; 2T(n−1)+1 → 2ⁿ.",
+    "Stack LIFO (calls, undo, postfix, brackets); queue FIFO (BFS, scheduling). Circular queue full: (rear+1)%n == front.",
+    "Tree: n nodes → n−1 edges; max nodes height h = 2^(h+1)−1. Heap children 2i+1, 2i+2.",
+    "Σ degrees = 2E; complete graph n(n−1)/2 edges. Matrix O(V²) vs list O(V+E).",
+    "Binary search sorted only, O(log n), ≈ ⌊log₂n⌋+1 comparisons; mid = low + (high−low)/2.",
+    "Sorting: bubble/selection/insertion n²; merge n log n stable O(n) space; quick avg n log n, worst n²; heap n log n in-place unstable; comparison lower bound n log n; counting O(n+k).",
+    "Hashing: α = n/m; chaining vs open addressing (linear → primary clustering, quadratic, double hashing).",
+    "Traversals: pre (root first), in (sorted for BST), post (root last), level (queue). BST delete → inorder successor. AVL rotations LL, RR, LR, RL.",
+    "BFS queue / DFS stack, O(V+E). Dijkstra (no negatives), Bellman-Ford (negatives, O(VE)), Floyd-Warshall (O(V³)). MST: Kruskal (union-find), Prim; V−1 edges. Topo sort on DAG.",
+    "D&C independent; DP overlapping (memo/tabulation); greedy (fractional knapsack, Huffman); backtracking (N-Queens).",
+    "Trie O(L); segment/Fenwick O(log n); union-find ≈ O(1); B+ tree for DB indexes; bloom filter no false negatives.",
+    "KMP O(n+m) with prefix function; Rabin-Karp rolling hash; edit distance DP O(nm).",
+    "P ⊆ NP; NP-complete (SAT, vertex cover); NP-hard; halting problem undecidable."
+  ],
+  "test": [
+    {
+      "question": "Which data structure follows FIFO order?",
+      "options": [
+        "Heap",
+        "Tree",
+        "Queue",
+        "Stack"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "First In, First Out = queue."
+    },
+    {
+      "question": "The inorder traversal of a BST produces:",
+      "options": [
+        "Random order",
+        "Level order",
+        "Sorted ascending order",
+        "Reverse order"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Left, root, right visits keys in ascending order."
+    },
+    {
+      "question": "The worst-case time of quick sort is:",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Unbalanced partitions (e.g., sorted input with a first-element pivot) give O(n²)."
+    },
+    {
+      "question": "Which traversal uses a queue?",
+      "options": [
+        "DFS",
+        "Inorder",
+        "Postorder",
+        "BFS"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "BFS visits vertices level by level with a queue."
+    },
+    {
+      "question": "What is the time complexity of building a heap from n elements bottom-up?",
+      "options": [
+        "O(n log n)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Bottom-up heapify sums to O(n)."
+    },
+    {
+      "question": "Which sort is NOT comparison-based?",
+      "options": [
+        "Merge sort",
+        "Heap sort",
+        "Counting sort",
+        "Quick sort"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Counting sort indexes by key value."
+    },
+    {
+      "question": "Postfix evaluation of `5 1 2 + 4 * + 3 −` gives:",
+      "options": [
+        "17",
+        "15",
+        "12",
+        "14"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "1+2 = 3; 3×4 = 12; 5+12 = 17; 17−3 = 14."
+    },
+    {
+      "question": "Which of these is the worst choice for frequent insertion at the beginning?",
+      "options": [
+        "Array",
+        "Deque",
+        "Doubly linked list",
+        "Singly linked list"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Inserting at the front of an array shifts every element: O(n)."
+    },
+    {
+      "question": "In a hash table using separate chaining, the load factor:",
+      "options": [
+        "Is always 0.5",
+        "Must be below 1",
+        "Can exceed 1",
+        "Is irrelevant"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Each slot holds a list, so more keys than slots are allowed."
+    },
+    {
+      "question": "Which algorithm finds an MST by sorting edges?",
+      "options": [
+        "Prim",
+        "Dijkstra",
+        "Kruskal",
+        "Floyd-Warshall"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Kruskal processes edges in increasing order of weight."
+    },
+    {
+      "question": "T(n) = 2T(n/2) + O(n) solves to:",
+      "options": [
+        "O(log n)",
+        "O(n log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Case 2 of the Master Theorem (merge sort recurrence)."
+    },
+    {
+      "question": "Which technique best solves the 0/1 knapsack problem exactly?",
+      "options": [
+        "Dynamic programming",
+        "BFS",
+        "Binary search",
+        "Greedy by ratio"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "0/1 knapsack has overlapping subproblems; greedy can fail."
+    },
+    {
+      "question": "The height of a balanced BST with n nodes is:",
+      "options": [
+        "O(n²)",
+        "O(n)",
+        "O(log n)",
+        "O(1)"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Balanced trees keep height logarithmic."
+    },
+    {
+      "question": "Which structure gives O(1) get and put for an LRU cache?",
+      "options": [
+        "Hash map + doubly linked list",
+        "Binary heap",
+        "Array only",
+        "Stack"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "The map finds nodes; the list maintains recency order."
+    },
+    {
+      "question": "Dijkstra's algorithm fails when the graph has:",
+      "options": [
+        "Undirected edges",
+        "More than 100 vertices",
+        "Cycles",
+        "Negative edge weights"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Greedy finalisation of distances assumes no negative weights."
+    },
+    {
+      "question": "Binary search on a sorted array of 64 elements needs at most how many comparisons?",
+      "options": [
+        "6",
+        "8",
+        "64",
+        "7"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "⌊log₂ 64⌋ + 1 = 7."
+    },
+    {
+      "question": "Which algorithm solves all-pairs shortest paths in O(V³)?",
+      "options": [
+        "Bellman-Ford",
+        "Prim",
+        "Floyd-Warshall",
+        "BFS"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Floyd-Warshall is a triple-loop DP over intermediate vertices."
+    },
+    {
+      "question": "A stable sorting algorithm:",
+      "options": [
+        "Never uses extra memory",
+        "Preserves the relative order of equal keys",
+        "Always runs in O(n log n)",
+        "Works only on integers"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "That is the definition of stability."
+    },
+    {
+      "question": "Which problem is NP-complete?",
+      "options": [
+        "Minimum spanning tree",
+        "Binary search",
+        "Sorting",
+        "Boolean satisfiability (SAT)"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "SAT was the first problem proved NP-complete."
+    },
+    {
+      "question": "Number of edges in a complete undirected graph with 10 vertices:",
+      "options": [
+        "45",
+        "20",
+        "90",
+        "100"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "n(n−1)/2 = 10 × 9 / 2 = 45."
+    }
+  ]
+}

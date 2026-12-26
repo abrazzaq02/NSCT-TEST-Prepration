@@ -1,0 +1,1413 @@
+{
+  "slug": "operating-systems",
+  "title": "Operating Systems",
+  "courses": [
+    "operating-systems"
+  ],
+  "introEn": "This book covers all 12 topics of the Operating Systems area. OS questions are often numerical: CPU scheduling averages, page faults, effective access time, disk head movement and Banker's algorithm. Each of these has a fully worked example, so practise them until you can do them quickly on rough paper.",
+  "introUr": "Yeh kitaab Operating Systems ke 12 topics cover karti hai. OS mein aksar hisaab wale sawal aate hain: scheduling ka average waiting time, page faults, disk head movement, Banker's algorithm. Har ek ki hal shuda misaal di gayi hai — in ki itni practice karein ke rough paper par jaldi hal ho jayein.",
+  "chapters": [
+    {
+      "slug": "introduction-to-operating-systems",
+      "title": "Introduction to Operating Systems",
+      "objectives": "Define an operating system and its goals; describe OS functions, types and the evolution of operating systems.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An **operating system (OS)** is system software that manages hardware resources and provides services to application programs; it acts as an **intermediary** between users and hardware. Two views: a **resource manager** (allocating CPU, memory, I/O and files fairly and efficiently) and an **extended machine** (hiding hardware complexity behind simple abstractions such as files and processes). Main functions: process management, memory management, file management, I/O device management, security and protection, and the user interface (CLI or GUI)."
+        },
+        {
+          "type": "text",
+          "text": "**Types**: **batch** systems (jobs grouped, no interaction); **multiprogramming** (several jobs in memory so the CPU always has work while others wait for I/O); **time-sharing / multitasking** (rapid switching gives each user the illusion of a dedicated machine); **real-time** systems — **hard** real-time (deadlines must never be missed: pacemakers, airbags) and **soft** real-time (occasional misses tolerated: video streaming); **distributed**, **network**, **embedded** and **mobile** OSs (Android, iOS). The **kernel** is the core that runs in privileged mode; **booting** loads it via firmware (BIOS/UEFI) and a bootloader."
+        },
+        {
+          "type": "table",
+          "head": [
+            "OS type",
+            "Key feature",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Batch",
+              "No user interaction, jobs queued",
+              "Early mainframes"
+            ],
+            [
+              "Multiprogramming",
+              "Several jobs in memory to keep CPU busy",
+              "OS/360"
+            ],
+            [
+              "Time-sharing",
+              "Fast switching, interactive",
+              "UNIX, Linux"
+            ],
+            [
+              "Hard real-time",
+              "Guaranteed deadlines",
+              "VxWorks in avionics"
+            ],
+            [
+              "Mobile / embedded",
+              "Power and resource limits",
+              "Android, iOS, RTOS"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Operating system hardware aur user ke darmiyan wasta hai: CPU, memory, files aur devices ko sambhalta hai aur programs ko asaan services deta hai. Multiprogramming mein kai programs memory mein hote hain taake CPU khaali na baithe. Time-sharing mein CPU tezi se users ke darmiyan ghoomta hai. Hard real-time mein deadline kabhi miss nahi ho sakti (pacemaker), soft mein kabhi kabhaar chal jata hai (video).",
+      "keyPoints": [
+        "OS = resource manager + extended machine.",
+        "Multiprogramming maximises CPU utilisation; time-sharing minimises response time.",
+        "Hard real-time = deadlines guaranteed; soft = best effort.",
+        "Kernel runs in privileged (kernel) mode."
+      ],
+      "mistakes": [
+        "Confusing multiprogramming (multiple jobs in memory) with multiprocessing (multiple CPUs).",
+        "Calling any fast system \"real-time\" — real-time means predictable deadlines."
+      ],
+      "questions": [
+        {
+          "question": "An aircraft's flight-control computer must respond within a strict deadline every time. Which OS type is required?",
+          "options": [
+            "Hard real-time",
+            "Soft real-time",
+            "Batch",
+            "Time-sharing"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Missing a deadline could be catastrophic, so hard real-time guarantees are needed.",
+          "explanationUr": "Deadline kabhi miss nahi honi chahiye — hard real-time."
+        },
+        {
+          "question": "The main goal of multiprogramming is to:",
+          "options": [
+            "Provide a GUI",
+            "Remove the need for memory",
+            "Use multiple CPUs",
+            "Keep the CPU busy by switching to another job when one waits for I/O"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "With several jobs in memory, the CPU always has work."
+        },
+        {
+          "question": "Which program is loaded first when a computer is switched on, before the OS kernel?",
+          "options": [
+            "Compiler",
+            "Device driver of the printer",
+            "Shell",
+            "Bootloader (via BIOS/UEFI firmware)"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Firmware runs the bootloader, which loads the kernel into memory."
+        }
+      ]
+    },
+    {
+      "slug": "operating-system-structures",
+      "title": "Operating System Structures",
+      "objectives": "Explain kernel and user mode, system calls and interrupts; compare monolithic, layered, microkernel, modular and hybrid architectures.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hardware provides **dual-mode operation**: **user mode** (restricted) and **kernel mode** (privileged instructions allowed), switched by a mode bit. User programs request OS services through **system calls** (e.g., `fork`, `exec`, `open`, `read`, `write`, `exit` in UNIX; `CreateProcess` in Windows), which trap into kernel mode. Categories: process control, file management, device management, information maintenance, communication and protection. An **interrupt** is a signal from hardware (e.g., I/O completion, timer) or software (a **trap/exception**) that transfers control to an interrupt handler."
+        },
+        {
+          "type": "text",
+          "text": "**OS architectures**: **Monolithic** — the entire OS in one large kernel (traditional UNIX, Linux): fast, but a bug can crash everything. **Layered** — each layer uses only the layer below: easy to verify, but slower. **Microkernel** — only essential services (IPC, scheduling, basic memory) in the kernel; drivers and file systems run in user space (Mach, QNX, MINIX 3): reliable and secure, but message-passing overhead. **Modular** — a core kernel with loadable modules (Linux kernel modules). **Hybrid** — combinations (Windows NT, macOS XNU). A **virtual machine** abstracts the hardware itself."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Architecture",
+            "Advantage",
+            "Disadvantage",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Monolithic",
+              "Fast (direct calls)",
+              "Hard to maintain, less isolated",
+              "Linux, classic UNIX"
+            ],
+            [
+              "Layered",
+              "Simple to debug/verify",
+              "Overhead, hard to define layers",
+              "THE OS"
+            ],
+            [
+              "Microkernel",
+              "Reliable, secure, extensible",
+              "IPC overhead",
+              "QNX, MINIX 3"
+            ],
+            [
+              "Hybrid",
+              "Balance of both",
+              "Complex",
+              "Windows NT, macOS"
+            ]
+          ]
+        }
+      ],
+      "urdu": "CPU ke do modes: user mode (mehdood) aur kernel mode (sab ikhtiyar). Program ko file kholni ho to woh system call (open, read) karta hai jo kernel mode mein jaati hai. Interrupt hardware ya software ka signal hai jo CPU ko handler par bhej deta hai. Monolithic kernel tez magar ek bug sab gira deta hai; microkernel mein zyada cheezen user space mein, is liye mehfooz magar thora suust.",
+      "keyPoints": [
+        "System call = controlled entry from user mode to kernel mode.",
+        "fork() creates a process; exec() replaces its program; wait() waits for a child.",
+        "Hardware interrupt vs software trap (e.g., divide by zero, system call).",
+        "Microkernel: minimal kernel, services in user space."
+      ],
+      "mistakes": [
+        "Saying a library function like printf is itself a system call (it eventually calls write).",
+        "Assuming microkernels are faster — they are usually slower due to message passing."
+      ],
+      "questions": [
+        {
+          "question": "How many times is \"hi\" printed? `fork(); fork(); printf(\"hi\\n\");`",
+          "options": [
+            "3",
+            "2",
+            "8",
+            "4"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Each fork doubles the number of processes: 2² = 4 processes each print once.",
+          "explanationUr": "Har fork processes ko dugna karta hai: 2 × 2 = 4."
+        },
+        {
+          "question": "Which architecture runs device drivers and file systems as user-space servers?",
+          "options": [
+            "Monolithic",
+            "Microkernel",
+            "Batch",
+            "Layered"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The microkernel keeps only minimal services in kernel space."
+        },
+        {
+          "question": "A program performs division by zero. The resulting event is called a:",
+          "options": [
+            "Trap (software exception)",
+            "Context switch",
+            "System call",
+            "Hardware interrupt"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Errors raised by executing instructions are synchronous traps/exceptions."
+        }
+      ]
+    },
+    {
+      "slug": "process-management",
+      "title": "Process Management",
+      "objectives": "Define a process and its states; describe the PCB, context switching, process creation and termination, and inter-process communication.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **process** is a program in execution. Its memory has **text** (code), **data** (globals), **heap** (dynamic allocation) and **stack** (function calls). States: **New → Ready → Running → Waiting (Blocked) → Ready … → Terminated**. Transitions: admitted (new → ready), dispatch (ready → running), timeout/interrupt (running → ready), I/O or event wait (running → waiting), I/O done (waiting → ready), exit (running → terminated). The OS keeps a **Process Control Block (PCB)** per process: PID, state, program counter, CPU registers, scheduling information, memory-management information, open files and accounting data."
+        },
+        {
+          "type": "text",
+          "text": "A **context switch** saves the state of the running process into its PCB and loads another's; it is pure overhead. **Schedulers**: the long-term (job) scheduler controls the degree of multiprogramming; the short-term (CPU) scheduler picks the next ready process; the medium-term scheduler swaps processes out. **Process creation** in UNIX uses `fork()` (returns 0 to the child and the child's PID to the parent) followed by `exec()`. A **zombie** process has terminated but its parent has not yet called `wait()`; an **orphan** has a parent that terminated (it is adopted by init/systemd). **IPC** mechanisms: **shared memory** (fast, needs synchronisation) and **message passing** (pipes, message queues, sockets, signals)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Transition",
+            "Cause"
+          ],
+          "rows": [
+            [
+              "Ready → Running",
+              "Scheduler dispatch"
+            ],
+            [
+              "Running → Ready",
+              "Time quantum expired / preemption"
+            ],
+            [
+              "Running → Waiting",
+              "I/O request or wait for event"
+            ],
+            [
+              "Waiting → Ready",
+              "I/O or event completed"
+            ],
+            [
+              "Running → Terminated",
+              "exit() or fatal error"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Process yaani chalta hua program. Halatain: New, Ready, Running, Waiting, Terminated. I/O ka intezar ho to Running se Waiting mein jata hai; time khatam ho to wapas Ready. Har process ki maloomat PCB mein hoti hai (PID, program counter, registers). Context switch mein ek process ki halat save kar ke doosre ki load karte hain — yeh waqt zaya hota hai. Zombie process khatam ho chuka magar parent ne wait() nahi kiya.",
+      "keyPoints": [
+        "Process = program in execution (active); program = passive file.",
+        "PCB stores PID, state, PC, registers, memory and file info.",
+        "Waiting → Running directly is NOT a valid transition (it goes through Ready).",
+        "fork() returns 0 in child, child PID in parent, −1 on error.",
+        "IPC: shared memory vs message passing."
+      ],
+      "mistakes": [
+        "Thinking a process moves straight from Waiting to Running.",
+        "Confusing zombie (dead, not reaped) with orphan (alive, parent dead)."
+      ],
+      "questions": [
+        {
+          "question": "A running process issues a disk read request. Its new state is:",
+          "options": [
+            "Terminated",
+            "New",
+            "Ready",
+            "Waiting (Blocked)"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "It cannot continue until the I/O completes.",
+          "explanationUr": "I/O ka intezar — Waiting state."
+        },
+        {
+          "question": "Which information is NOT stored in a PCB?",
+          "options": [
+            "Program counter",
+            "The source code comments of the program",
+            "Process state",
+            "CPU register values"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The PCB stores execution state and bookkeeping, not source code."
+        },
+        {
+          "question": "A child process has exited, but its parent has not called wait(). The child is a(n):",
+          "options": [
+            "Orphan process",
+            "Daemon",
+            "Zombie process",
+            "Thread"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Its exit status remains in the process table until the parent reaps it."
+        }
+      ]
+    },
+    {
+      "slug": "cpu-scheduling",
+      "title": "CPU Scheduling",
+      "objectives": "Define scheduling criteria; apply FCFS, SJF, SRTF, priority, round robin and multilevel queue scheduling; compute waiting and turnaround times.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The CPU scheduler selects a ready process to run. **Preemptive** scheduling can take the CPU away from a running process; **non-preemptive** lets it run until it blocks or finishes. Criteria: maximise **CPU utilisation** and **throughput**; minimise **turnaround time** (completion − arrival), **waiting time** (turnaround − burst) and **response time** (first run − arrival)."
+        },
+        {
+          "type": "text",
+          "text": "Algorithms: **FCFS** (first come, first served; non-preemptive; suffers the **convoy effect**). **SJF** (shortest job first; optimal average waiting time; needs burst estimates; may starve long jobs). **SRTF** (preemptive SJF). **Priority** scheduling (may cause **starvation**, solved by **aging**). **Round Robin** (RR; each process gets a time **quantum** q; good response time; a very large q behaves like FCFS, a very small q causes too many context switches). **Multilevel queue** (separate queues, e.g., system, interactive, batch) and **multilevel feedback queue** (processes move between queues based on behaviour)."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Turnaround time (TAT) = Completion − Arrival",
+            "Waiting time = TAT − Burst",
+            "Response time = First CPU − Arrival"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — processes P1 (arrival 0, burst 6), P2 (1, 3), P3 (2, 1)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Algorithm",
+            "Gantt chart",
+            "Waiting P1, P2, P3",
+            "Average waiting"
+          ],
+          "rows": [
+            [
+              "FCFS",
+              "P1 0–6, P2 6–9, P3 9–10",
+              "0, 5, 7",
+              "4.00"
+            ],
+            [
+              "SJF (non-preemptive)",
+              "P1 0–6, P3 6–7, P2 7–10",
+              "0, 6, 4",
+              "3.33"
+            ],
+            [
+              "SRTF",
+              "P1 0–1, P2 1–2, P3 2–3, P2 3–5, P1 5–10",
+              "4, 1, 0",
+              "1.67"
+            ],
+            [
+              "RR (q = 2)",
+              "P1 0–2, P2 2–4, P3 4–5, P1 5–7, P2 7–8, P1 8–10",
+              "4, 4, 2",
+              "3.33"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Scheduler faisla karta hai ke kaunsa process CPU le. Turnaround = completion − arrival; Waiting = turnaround − burst. FCFS mein lambe job ke peeche chhote phans jate hain (convoy effect). SJF average waiting time sab se kam deta hai. Round Robin mein har process ko barabar time quantum milta hai. Priority mein starvation ka hal aging hai (intezar ke saath priority barhao).",
+      "keyPoints": [
+        "SJF/SRTF give minimum average waiting time.",
+        "FCFS → convoy effect; priority → starvation (fix: aging).",
+        "RR: q too large → FCFS; q too small → overhead.",
+        "Waiting = TAT − burst; TAT = completion − arrival.",
+        "Multilevel feedback queue adapts to process behaviour."
+      ],
+      "mistakes": [
+        "Forgetting arrival times when computing waiting time.",
+        "Calling SJF preemptive — the preemptive version is SRTF."
+      ],
+      "questions": [
+        {
+          "question": "Three jobs arrive at time 0 with bursts 24, 3, 3 in that order. What is the average waiting time under FCFS?",
+          "options": [
+            "10",
+            "3",
+            "17",
+            "27"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Waits are 0, 24, 27 → 51/3 = 17. (SJF would give 0, 3, 6 → 3.)",
+          "explanationUr": "FCFS mein lamba job pehle aane se average 17 ho jata hai."
+        },
+        {
+          "question": "Which algorithm can cause starvation of low-priority processes, and what is the fix?",
+          "options": [
+            "SJF — FCFS",
+            "Round robin — larger quantum",
+            "FCFS — paging",
+            "Priority scheduling — aging"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Aging gradually raises the priority of waiting processes."
+        },
+        {
+          "question": "In round robin, if the time quantum is made extremely large, the algorithm behaves like:",
+          "options": [
+            "FCFS",
+            "Priority",
+            "SJF",
+            "SRTF"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Every process finishes within its first quantum, so the order is arrival order."
+        }
+      ]
+    },
+    {
+      "slug": "thread-management",
+      "title": "Thread Management",
+      "objectives": "Define threads and their benefits; compare user-level and kernel-level threads; describe multithreading models and thread libraries.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **thread** is the basic unit of CPU utilisation within a process: it has its own thread ID, program counter, registers and **stack**, but shares the process's **code, data, heap and open files** with other threads. Benefits: **responsiveness** (a UI stays active while work continues), **resource sharing**, **economy** (creating and switching threads is cheaper than processes) and **scalability** on multicore CPUs."
+        },
+        {
+          "type": "text",
+          "text": "**User-level threads** are managed by a library in user space (fast, invisible to the kernel; if one blocks on a system call, the whole process may block). **Kernel-level threads** are managed by the OS (true parallelism on multiple cores; more overhead). **Multithreading models**: **many-to-one** (many user threads → one kernel thread; no parallelism), **one-to-one** (each user thread → a kernel thread; Linux, Windows), **many-to-many** (multiplexes user threads onto a pool of kernel threads). Thread libraries: POSIX **Pthreads**, Windows threads, Java threads. **Amdahl's law** limits speedup: with serial fraction S and N cores, speedup ≤ 1 / (S + (1 − S)/N)."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Amdahl's law: Speedup ≤ 1 / (S + (1 − S) / N)"
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Shared by threads",
+            "Private to each thread"
+          ],
+          "rows": [
+            [
+              "Code (text)",
+              "Thread ID"
+            ],
+            [
+              "Global data",
+              "Program counter"
+            ],
+            [
+              "Heap",
+              "Registers"
+            ],
+            [
+              "Open files",
+              "Stack"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Thread process ke andar kaam ki chhoti ikaai hai. Har thread ka apna stack aur registers hote hain, magar code, data, heap aur files sab threads share karte hain. Thread banana process se sasta hai. User-level threads kernel ko nazar nahi aate (tez, magar ek block ho to sab ruk sakte hain); kernel-level threads OS chalata hai (asal parallelism). Amdahl's law: jo hissa serial hai woh speedup ko mehdood rakhta hai.",
+      "keyPoints": [
+        "Threads share code, data, heap, files; each has its own stack and registers.",
+        "One-to-one model is used by Linux and Windows.",
+        "Many-to-one: a blocking call blocks all threads; no multicore parallelism.",
+        "Amdahl: serial portion limits speedup."
+      ],
+      "mistakes": [
+        "Saying threads share their stacks.",
+        "Expecting linear speedup with more cores regardless of the serial fraction."
+      ],
+      "questions": [
+        {
+          "question": "Which of the following is NOT shared among threads of the same process?",
+          "options": [
+            "Heap",
+            "Stack",
+            "Open files",
+            "Global variables"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Each thread needs its own stack for its function calls.",
+          "explanationUr": "Har thread ka stack alag hota hai."
+        },
+        {
+          "question": "A program is 25% serial. What is the maximum speedup on 4 cores according to Amdahl's law?",
+          "options": [
+            "1.33",
+            "3.0",
+            "4.0",
+            "2.29"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "1 / (0.25 + 0.75/4) = 1 / 0.4375 ≈ 2.29."
+        },
+        {
+          "question": "In the many-to-one model, what happens when one thread makes a blocking system call?",
+          "options": [
+            "The kernel creates a new process",
+            "The entire process blocks",
+            "Only that thread blocks",
+            "The OS crashes"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "All user threads map to one kernel thread, so blocking it blocks them all."
+        }
+      ]
+    },
+    {
+      "slug": "concurrency-and-synchronization",
+      "title": "Concurrency and Synchronization",
+      "objectives": "Explain race conditions and the critical-section problem; use mutexes, semaphores and monitors; solve producer–consumer, readers–writers and dining-philosophers problems.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When processes or threads share data, the outcome may depend on the order of execution — a **race condition**. The **critical section** is the code that accesses shared data. A solution must satisfy **mutual exclusion** (at most one process inside), **progress** (if none is inside, a waiting process can enter without indefinite postponement) and **bounded waiting** (a limit on how many times others enter first). **Peterson's solution** solves the problem for two processes in software; hardware support includes atomic **test-and-set** and **compare-and-swap**."
+        },
+        {
+          "type": "text",
+          "text": "**Mutex locks** provide acquire/release; busy-waiting locks are **spinlocks**. A **semaphore** S is an integer accessed only by atomic **wait (P)**: S−−, block if negative, and **signal (V)**: S++, wake a waiter. A **binary semaphore** (0/1) acts like a mutex; a **counting semaphore** controls access to N identical resources. **Monitors** (Java `synchronized`) wrap shared data with automatic mutual exclusion and **condition variables**. Classic problems: **bounded-buffer producer–consumer** (semaphores empty = N, full = 0, mutex = 1); **readers–writers** (many readers or one writer); **dining philosophers** (illustrates deadlock and starvation)."
+        },
+        {
+          "type": "code",
+          "language": "Producer–consumer with semaphores (pseudocode)",
+          "code": "semaphore mutex = 1, empty = N, full = 0;\nproducer:                 consumer:\n  wait(empty);              wait(full);\n  wait(mutex);              wait(mutex);\n  add item to buffer;       remove item;\n  signal(mutex);            signal(mutex);\n  signal(full);             signal(empty);"
+        }
+      ],
+      "urdu": "Jab do threads ek hi data badlein aur nateeja un ki tarteeb par munhasir ho to race condition. Critical section ke liye teen shartein: mutual exclusion (ek waqt mein ek), progress, bounded waiting. Semaphore ek integer hai: wait() ghatata hai (manfi ho to ruko), signal() barhata hai. Binary semaphore mutex jaisa; counting semaphore N resources ke liye. Producer–consumer mein empty = N, full = 0, mutex = 1.",
+      "keyPoints": [
+        "Three requirements: mutual exclusion, progress, bounded waiting.",
+        "wait/P decrements (may block); signal/V increments (may wake).",
+        "Binary semaphore ≈ mutex; counting semaphore for N resources.",
+        "Swapping wait(empty) and wait(mutex) in the producer can deadlock.",
+        "Monitors bundle data, locking and condition variables."
+      ],
+      "mistakes": [
+        "Forgetting that semaphore operations must be atomic.",
+        "Placing wait(mutex) before wait(empty) in producer–consumer."
+      ],
+      "questions": [
+        {
+          "question": "A counting semaphore is initialised to 5. After 8 wait() operations and 4 signal() operations, its value is:",
+          "options": [
+            "3",
+            "9",
+            "1",
+            "−1"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "5 − 8 + 4 = 1.",
+          "explanationUr": "5 − 8 + 4 = 1."
+        },
+        {
+          "question": "Which condition of a critical-section solution ensures a process does not wait forever while others keep entering?",
+          "options": [
+            "Bounded waiting",
+            "Progress",
+            "Mutual exclusion",
+            "Preemption"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Bounded waiting limits how many times other processes can enter first."
+        },
+        {
+          "question": "In the bounded-buffer problem with buffer size N, the semaphore `empty` is initialised to:",
+          "options": [
+            "1",
+            "0",
+            "N − 1",
+            "N"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Initially all N slots are empty."
+        }
+      ]
+    },
+    {
+      "slug": "deadlocks",
+      "title": "Deadlocks",
+      "objectives": "State the four necessary conditions for deadlock; use resource-allocation graphs; apply prevention, avoidance (Banker's algorithm), detection and recovery.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **deadlock** is a situation where a set of processes are each waiting for a resource held by another in the set, so none can proceed. **Coffman conditions** — all four must hold at the same time: **mutual exclusion** (a resource is non-shareable), **hold and wait** (holding one resource while waiting for another), **no preemption** (resources cannot be forcibly taken) and **circular wait** (P1 waits for P2, …, Pn waits for P1). In a **resource-allocation graph**, a cycle means deadlock if each resource type has a single instance; with multiple instances, a cycle means deadlock is only possible."
+        },
+        {
+          "type": "text",
+          "text": "Handling strategies: (1) **Prevention** — break one condition (e.g., request all resources at once to remove hold-and-wait; impose a global ordering on resources to remove circular wait). (2) **Avoidance** — grant a request only if the system stays in a **safe state**; the **Banker's algorithm** uses Max, Allocation, Need = Max − Allocation and Available. (3) **Detection and recovery** — periodically detect cycles, then terminate processes or preempt resources. (4) **Ignore** it (the ostrich algorithm, used by most general-purpose OSs). Related problems: **livelock** (processes keep changing state but make no progress) and **starvation**."
+        },
+        {
+          "type": "heading",
+          "text": "Banker's algorithm — Available = (3, 3, 2)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Process",
+            "Allocation (A B C)",
+            "Max (A B C)",
+            "Need (A B C)"
+          ],
+          "rows": [
+            [
+              "P0",
+              "0 1 0",
+              "7 5 3",
+              "7 4 3"
+            ],
+            [
+              "P1",
+              "2 0 0",
+              "3 2 2",
+              "1 2 2"
+            ],
+            [
+              "P2",
+              "3 0 2",
+              "9 0 2",
+              "6 0 0"
+            ],
+            [
+              "P3",
+              "2 1 1",
+              "2 2 2",
+              "0 1 1"
+            ],
+            [
+              "P4",
+              "0 0 2",
+              "4 3 3",
+              "4 3 1"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Safety check: Work = (3,3,2). P1 needs (1,2,2) ≤ Work → run, Work = (5,3,2). P3 (0,1,1) → Work = (7,4,3). P4 (4,3,1) → Work = (7,4,5). P0 (7,4,3) → Work = (7,5,5). P2 (6,0,0) → Work = (10,5,7). Safe sequence: **P1, P3, P4, P0, P2** — the system is in a safe state."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Need = Max − Allocation",
+            "Process can run if Need ≤ Work; then Work = Work + Allocation"
+          ]
+        }
+      ],
+      "urdu": "Deadlock tab hota hai jab har process kisi doosre ke resource ka intezar kare aur koi aage na barh sake. Chaar shartein (sab lazmi): mutual exclusion, hold and wait, no preemption, circular wait. Kisi ek ko tor do to deadlock nahi hoga. Banker's algorithm request tab hi deta hai jab system safe state mein rahe; Need = Max − Allocation.",
+      "keyPoints": [
+        "All four Coffman conditions are necessary for deadlock.",
+        "Resource ordering breaks circular wait.",
+        "Safe state → no deadlock; unsafe state → deadlock possible (not certain).",
+        "Single-instance RAG: cycle ⇔ deadlock.",
+        "Most OSs ignore deadlock (ostrich approach)."
+      ],
+      "mistakes": [
+        "Saying an unsafe state always means deadlock.",
+        "Forgetting to add the finished process's Allocation back to Work."
+      ],
+      "questions": [
+        {
+          "question": "Requiring every process to request all its resources before starting eliminates which condition?",
+          "options": [
+            "Hold and wait",
+            "Circular wait",
+            "Mutual exclusion",
+            "No preemption"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "A process never holds some resources while waiting for others.",
+          "explanationUr": "Pehle hi sab maang lo to \"hold and wait\" khatam."
+        },
+        {
+          "question": "In the Banker's example above, which process can be satisfied FIRST from Available = (3, 3, 2)?",
+          "options": [
+            "P0",
+            "P2",
+            "P4",
+            "P1"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "P1's need (1, 2, 2) ≤ (3, 3, 2); P0 and P2 need more A, and P4 needs 4 units of A."
+        },
+        {
+          "question": "Numbering all resource types and requiring requests in increasing order prevents:",
+          "options": [
+            "Circular wait",
+            "Mutual exclusion",
+            "Hold and wait",
+            "Starvation"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "A cycle of waits would require some process to request a lower-numbered resource."
+        }
+      ]
+    },
+    {
+      "slug": "memory-management",
+      "title": "Memory Management",
+      "objectives": "Explain address binding, logical vs physical addresses, contiguous allocation and fragmentation; compute paging addresses; describe segmentation, virtual memory, page replacement and thrashing.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Programs use **logical (virtual) addresses**; the **MMU** translates them to **physical addresses**. **Contiguous allocation** places each process in one block using **first fit**, **best fit** or **worst fit**, and suffers **external fragmentation** (enough total free space but not contiguous), solved by compaction. **Paging** divides logical memory into fixed-size **pages** and physical memory into **frames** of the same size; it eliminates external fragmentation but causes **internal fragmentation** in the last page. Logical address = (page number p, offset d); with page size 2ⁿ, the low n bits are the offset. The **page table** maps pages to frames; a **TLB** (translation look-aside buffer) caches recent mappings. **Segmentation** divides memory into variable-size logical units (code, stack, data) and causes external fragmentation."
+        },
+        {
+          "type": "text",
+          "text": "**Virtual memory** lets a process run without being completely in memory, using **demand paging**: a page is loaded only when referenced; a missing page causes a **page fault**. **Page replacement algorithms**: **FIFO** (may suffer **Belady's anomaly** — more frames can give more faults), **Optimal (OPT)** (replace the page used farthest in the future; theoretical minimum), **LRU** (least recently used; no Belady's anomaly) and **Clock/second-chance** (an LRU approximation). **Thrashing** happens when processes spend more time paging than executing because they lack enough frames; it is handled with the **working-set model** or page-fault-frequency control."
+        },
+        {
+          "type": "heading",
+          "text": "Page replacement — reference string 7 0 1 2 0 3 0 4 2 3 0 3 2 with 3 frames"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Algorithm",
+            "Page faults",
+            "Note"
+          ],
+          "rows": [
+            [
+              "FIFO",
+              "10",
+              "Replaces the oldest loaded page"
+            ],
+            [
+              "LRU",
+              "9",
+              "Replaces the least recently used page"
+            ],
+            [
+              "Optimal",
+              "7",
+              "Replaces the page used farthest in the future"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "EAT with TLB = h × (t_TLB + t_mem) + (1 − h) × (t_TLB + 2 × t_mem)",
+            "Pages = logical size / page size"
+          ]
+        }
+      ],
+      "urdu": "Program logical address istemal karta hai, MMU usay physical address mein badalta hai. Paging mein memory barabar size ke pages/frames mein batti hoti hai — external fragmentation khatam, magar aakhri page mein internal fragmentation. TLB page table ka cache hai. Page fault tab jab page memory mein na ho. FIFO mein Belady's anomaly ho sakti hai (frames barhao to faults barh jayein). Thrashing: system sirf paging karta rehta hai, kaam nahi hota.",
+      "keyPoints": [
+        "Paging → internal fragmentation; contiguous/segmentation → external fragmentation.",
+        "Offset bits = log₂(page size).",
+        "Belady's anomaly affects FIFO, not LRU or Optimal.",
+        "Optimal gives the fewest faults (not implementable).",
+        "Thrashing → reduce multiprogramming or use the working-set model."
+      ],
+      "mistakes": [
+        "Swapping the meanings of internal and external fragmentation.",
+        "Forgetting to count the initial faults when the frames are empty."
+      ],
+      "questions": [
+        {
+          "question": "A system has 32-bit logical addresses and 4 KB pages. How many bits are used for the page offset?",
+          "options": [
+            "12",
+            "20",
+            "10",
+            "32"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "4 KB = 2¹² bytes, so the offset is 12 bits (the page number uses the other 20).",
+          "explanationUr": "4096 = 2¹², offset 12 bits."
+        },
+        {
+          "question": "TLB hit ratio 80%, TLB access 20 ns, memory access 100 ns. What is the effective access time?",
+          "options": [
+            "220 ns",
+            "140 ns",
+            "100 ns",
+            "120 ns"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "0.8 × (20 + 100) + 0.2 × (20 + 200) = 96 + 44 = 140 ns."
+        },
+        {
+          "question": "Which page replacement algorithm can suffer from Belady's anomaly?",
+          "options": [
+            "LRU",
+            "FIFO",
+            "None of them can",
+            "Optimal"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "FIFO is not a stack algorithm, so adding frames can increase faults."
+        }
+      ]
+    },
+    {
+      "slug": "file-system-management",
+      "title": "File System Management",
+      "objectives": "Describe files, attributes and operations; explain directory structures, allocation methods, free-space management and access methods.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **file** is a named collection of related information stored on secondary storage. **Attributes**: name, identifier, type, location, size, protection and timestamps. **Operations**: create, open, read, write, seek, delete and truncate. **Access methods**: **sequential** (in order, like a tape), **direct/random** (any block by number) and **indexed**. **Directory structures**: single-level, two-level (per user), **tree** (hierarchical, absolute and relative paths) and **acyclic graph** (sharing via links: **hard links** point to the same inode; **soft/symbolic links** store a path)."
+        },
+        {
+          "type": "text",
+          "text": "**Allocation methods**: **Contiguous** — consecutive blocks; fast sequential and direct access, but external fragmentation and difficult growth. **Linked** — each block points to the next; no external fragmentation, but slow random access and pointer overhead (**FAT** keeps the links in a table). **Indexed** — an index block lists all data blocks (UNIX **inodes** use direct, single, double and triple indirect pointers). **Free-space management**: bit vector (bitmap), linked free list, grouping and counting. **Journaling** file systems (ext4, NTFS) log changes to recover consistently after crashes."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Allocation",
+            "Direct access",
+            "External fragmentation",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Contiguous",
+              "Fast",
+              "Yes",
+              "CD-ROM file systems"
+            ],
+            [
+              "Linked",
+              "Slow",
+              "No",
+              "FAT (with table)"
+            ],
+            [
+              "Indexed",
+              "Fast",
+              "No",
+              "UNIX inode, ext4"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — maximum file size with an inode"
+        },
+        {
+          "type": "text",
+          "text": "Block size 1 KB, 4-byte block addresses → 256 addresses per block. With 12 direct pointers, 1 single-indirect and 1 double-indirect pointer, the maximum file size is (12 + 256 + 256²) × 1 KB = (12 + 256 + 65,536) KB = 65,804 KB ≈ 64.3 MB."
+        }
+      ],
+      "urdu": "File ek naam wala data ka majmua hai. Directory tree structure mein hoti hain. Allocation ke teen tareeqe: contiguous (saath saath blocks — tez magar fragmentation), linked (har block agle ka pata rakhta hai — random access suust), indexed (ek index block mein sab blocks ke pate — UNIX inode). Hard link usi inode ko point karta hai; soft link sirf path rakhta hai, asal file mitao to toot jata hai.",
+      "keyPoints": [
+        "Access methods: sequential, direct, indexed.",
+        "Hard link = same inode; symbolic link = path reference.",
+        "Contiguous → external fragmentation; linked → poor random access; indexed → index overhead.",
+        "Bitmap free-space management: 1 bit per block.",
+        "Journaling improves crash recovery."
+      ],
+      "mistakes": [
+        "Thinking deleting the original file breaks a hard link (it does not; it breaks a soft link).",
+        "Forgetting to count direct blocks when computing inode file size."
+      ],
+      "questions": [
+        {
+          "question": "A disk has 1 TB of space with 4 KB blocks. How large is the free-space bitmap?",
+          "options": [
+            "32 KB",
+            "1 GB",
+            "256 MB",
+            "32 MB"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "2⁴⁰ / 2¹² = 2²⁸ blocks → 2²⁸ bits = 2²⁵ bytes = 32 MB.",
+          "explanationUr": "Har block ke liye 1 bit: 2²⁸ bits = 32 MB."
+        },
+        {
+          "question": "Which allocation method gives the fastest random access with no external fragmentation?",
+          "options": [
+            "None",
+            "Linked",
+            "Indexed",
+            "Contiguous"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Indexed allocation finds any block through the index without fragmentation; contiguous is fast but fragments."
+        },
+        {
+          "question": "A symbolic link points to a file that is later deleted. The link becomes:",
+          "options": [
+            "Automatically deleted",
+            "Dangling (broken)",
+            "A copy of the file",
+            "A hard link"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "A soft link stores only a path, which no longer resolves."
+        }
+      ]
+    },
+    {
+      "slug": "secondary-storage-management",
+      "title": "Secondary Storage Management",
+      "objectives": "Describe disk structure and access time; compute seek distances for FCFS, SSTF, SCAN, C-SCAN and LOOK; explain RAID levels and SSD characteristics.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A magnetic **hard disk** has platters, tracks, sectors and cylinders. **Access time** = **seek time** (moving the head to the track) + **rotational latency** (waiting for the sector; average = half a rotation) + **transfer time**. At 7200 RPM, one rotation takes 60/7200 s = 8.33 ms, so the average rotational latency is about 4.17 ms. **Disk scheduling** minimises head movement: **FCFS** (fair, slow), **SSTF** (shortest seek time first; may starve far requests), **SCAN** (elevator — moves to the end, then reverses), **C-SCAN** (moves one way, then jumps back to the start for uniform waits), and **LOOK/C-LOOK** (like SCAN/C-SCAN but turn at the last request instead of the disk end)."
+        },
+        {
+          "type": "text",
+          "text": "**SSDs** use flash memory with no moving parts: very low latency and no seek time, but limited write/erase cycles, handled by **wear leveling** and the **TRIM** command. **RAID** combines disks: **RAID 0** (striping; speed, no redundancy), **RAID 1** (mirroring; 50% capacity), **RAID 5** (block striping with distributed parity; survives 1 disk failure; capacity (n−1)/n), **RAID 6** (double parity; survives 2 failures), **RAID 10** (mirror + stripe)."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — head at 53, queue 98, 183, 37, 122, 14, 124, 65, 67 (cylinders 0–199)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Algorithm",
+            "Order served",
+            "Total head movement"
+          ],
+          "rows": [
+            [
+              "FCFS",
+              "98, 183, 37, 122, 14, 124, 65, 67",
+              "640"
+            ],
+            [
+              "SSTF",
+              "65, 67, 37, 14, 98, 122, 124, 183",
+              "236"
+            ],
+            [
+              "SCAN (toward 0)",
+              "37, 14, [0], 65, 67, 98, 122, 124, 183",
+              "236"
+            ],
+            [
+              "LOOK (toward 0)",
+              "37, 14, 65, 67, 98, 122, 124, 183",
+              "208"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Average rotational latency = ½ × (60 / RPM) s",
+            "RAID 5 usable = (n − 1) disks",
+            "RAID 1 usable = n / 2"
+          ]
+        }
+      ],
+      "urdu": "Hard disk access time = seek time (head ko track tak le jana) + rotational latency (sector ka ghoom kar aana) + transfer. 7200 RPM par average latency ~4.17 ms. Disk scheduling: FCFS, SSTF (qareeb wala pehle), SCAN (elevator ki tarah), C-SCAN (ek taraf jaa kar shuru par wapas), LOOK. RAID 0 sirf tezi, RAID 1 mirror, RAID 5 parity ke saath ek disk kharab hone par bhi data mehfooz.",
+      "keyPoints": [
+        "Access time = seek + rotational latency + transfer.",
+        "SSTF can starve distant requests; SCAN/C-SCAN give fairer waits.",
+        "LOOK turns at the last request; SCAN goes to the disk end.",
+        "RAID 0 no redundancy; RAID 1 mirror; RAID 5 one parity disk's worth; RAID 6 two.",
+        "SSD: no seek time; wear leveling, TRIM."
+      ],
+      "mistakes": [
+        "Forgetting to divide one rotation by 2 for average latency.",
+        "Calling RAID 0 a backup solution."
+      ],
+      "questions": [
+        {
+          "question": "What is the average rotational latency of a 6000 RPM disk?",
+          "options": [
+            "2.5 ms",
+            "10 ms",
+            "6 ms",
+            "5 ms"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "One rotation = 60/6000 = 10 ms; average latency = half = 5 ms.",
+          "explanationUr": "Aadha chakkar: 5 ms."
+        },
+        {
+          "question": "Five 2 TB disks are configured as RAID 5. The usable capacity is:",
+          "options": [
+            "6 TB",
+            "5 TB",
+            "8 TB",
+            "10 TB"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "(n − 1) × 2 TB = 4 × 2 = 8 TB; one disk's worth stores parity."
+        },
+        {
+          "question": "Which disk scheduling algorithm may cause starvation?",
+          "options": [
+            "C-SCAN",
+            "FCFS",
+            "SSTF",
+            "SCAN"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Requests far from the current head position can be postponed indefinitely."
+        }
+      ]
+    },
+    {
+      "slug": "input-output-systems",
+      "title": "Input / Output Systems",
+      "objectives": "Describe I/O hardware, device controllers and drivers; compare polling, interrupt-driven I/O and DMA; explain buffering, caching and spooling.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "I/O devices connect via **ports** and **buses** (PCIe, USB) to **device controllers**, which contain registers (status, control, data-in, data-out). **Device drivers** are OS modules that hide device-specific details behind a uniform interface. Devices are classified as **block** devices (disks, random block access), **character** devices (keyboards, serial streams) and **network** devices. CPUs communicate with devices through **port-mapped I/O** or **memory-mapped I/O**."
+        },
+        {
+          "type": "text",
+          "text": "Three I/O techniques: **programmed I/O / polling** (the CPU repeatedly checks the status register — busy waiting, wasteful for slow devices), **interrupt-driven I/O** (the device interrupts the CPU when ready; the CPU does other work meanwhile) and **DMA** (Direct Memory Access — a DMA controller transfers whole blocks between the device and memory and interrupts the CPU only once at the end; ideal for disks and network cards). Kernel I/O services: **buffering** (smoothing speed mismatches; double buffering), **caching** (keeping copies of frequently used data in fast memory), **spooling** (queueing output for a device such as a printer that cannot interleave jobs), I/O scheduling and error handling."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Technique",
+            "CPU involvement",
+            "Best for"
+          ],
+          "rows": [
+            [
+              "Polling",
+              "Constant checking",
+              "Very fast devices, simple systems"
+            ],
+            [
+              "Interrupt-driven",
+              "Per word/byte interrupt",
+              "Keyboard, mouse"
+            ],
+            [
+              "DMA",
+              "Only at start and end of block",
+              "Disks, network cards"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Device controller hardware ka hissa hai, device driver OS ka software jo us se baat karta hai. Polling mein CPU baar baar poochta hai \"tayyar ho?\" — waqt zaya. Interrupt mein device khud bata deta hai. DMA mein poora block seedha memory mein chala jata hai, CPU ko sirf aakhir mein ek interrupt milta hai. Spooling: printer ke liye jobs ki line (queue) banana.",
+      "keyPoints": [
+        "Driver = software; controller = hardware.",
+        "DMA reduces CPU involvement for large transfers.",
+        "Block vs character devices.",
+        "Spooling = queueing jobs for a non-shareable device (printer).",
+        "Buffering handles speed mismatch; caching keeps copies for reuse."
+      ],
+      "mistakes": [
+        "Confusing buffering (temporary holding during transfer) with caching (reuse of copies).",
+        "Thinking DMA eliminates all interrupts — one interrupt signals completion."
+      ],
+      "questions": [
+        {
+          "question": "Copying a 1 MB file from disk to memory with minimal CPU involvement uses:",
+          "options": [
+            "Spooling",
+            "Polling",
+            "Interrupt per byte",
+            "DMA"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The DMA controller moves the block and interrupts the CPU once.",
+          "explanationUr": "Bara data block DMA se jata hai."
+        },
+        {
+          "question": "Several users send documents to one printer, and the OS stores them in a queue on disk. This is:",
+          "options": [
+            "Thrashing",
+            "Paging",
+            "Caching",
+            "Spooling"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Spooling queues output for a device that can handle only one job at a time."
+        },
+        {
+          "question": "A keyboard is an example of a:",
+          "options": [
+            "Network device",
+            "Character device",
+            "Block device",
+            "Storage device"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "It produces a stream of characters, not addressable blocks."
+        }
+      ]
+    },
+    {
+      "slug": "protection-and-security",
+      "title": "Protection and Security",
+      "objectives": "Distinguish protection from security; describe access matrices, ACLs and capabilities, the principle of least privilege, authentication and common OS threats.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Protection** is the internal mechanism that controls access by processes and users to system resources; **security** defends the system against external and internal attacks. The **principle of least privilege** gives each user or process only the rights it needs. Protection domains are modelled by an **access matrix** (rows = domains/users, columns = objects, entries = rights). It is implemented either column-wise as **access control lists (ACLs)** (per object: who can do what) or row-wise as **capability lists** (per domain: what it can access). UNIX file permissions use owner/group/others with read (4), write (2), execute (1); `chmod 754` gives rwx to the owner, r-x to the group and r-- to others."
+        },
+        {
+          "type": "text",
+          "text": "Access control models: **DAC** (discretionary — owners grant access), **MAC** (mandatory — system-enforced labels, e.g., SELinux), **RBAC** (role-based). **Authentication** verifies identity (passwords stored as salted hashes, tokens, biometrics, multi-factor authentication). OS threats include **malware** (viruses, worms, trojans, ransomware, rootkits), **buffer overflow** attacks, **privilege escalation**, **trapdoors/backdoors** and **denial of service**. Defences: patching, ASLR and non-executable stacks, sandboxing, auditing/logging, encryption and anti-malware."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Digit",
+            "Binary",
+            "Permission"
+          ],
+          "rows": [
+            [
+              "7",
+              "111",
+              "rwx"
+            ],
+            [
+              "6",
+              "110",
+              "rw-"
+            ],
+            [
+              "5",
+              "101",
+              "r-x"
+            ],
+            [
+              "4",
+              "100",
+              "r--"
+            ],
+            [
+              "0",
+              "000",
+              "---"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Protection andar ka nizam hai (kaun kya istemal kar sakta hai); security bahar aur andar ke hamlon se bachao. Least privilege: har kisi ko sirf utni ijazat jitni zaroori. Access matrix ko ACL (har file ke saath list) ya capability list (har user ke saath list) se banate hain. chmod 754: owner rwx (7), group r-x (5), others r-- (4).",
+      "keyPoints": [
+        "Protection = internal access control; security = defence against threats.",
+        "ACL = column of access matrix (per object); capability = row (per domain).",
+        "r = 4, w = 2, x = 1.",
+        "DAC, MAC, RBAC.",
+        "Least privilege limits damage from compromise."
+      ],
+      "mistakes": [
+        "Mixing up ACLs (per object) and capability lists (per user/domain).",
+        "Reading chmod digits in the wrong order (owner, group, others)."
+      ],
+      "questions": [
+        {
+          "question": "What permissions does `chmod 640 file.txt` give?",
+          "options": [
+            "Owner r--, group rw-, others ---",
+            "Owner rwx, group r--, others ---",
+            "Owner rw-, group rw-, others r--",
+            "Owner rw-, group r--, others ---"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "6 = rw-, 4 = r--, 0 = ---.",
+          "explanationUr": "6 = rw-, 4 = r--, 0 = kuch nahi."
+        },
+        {
+          "question": "Storing, with each file, the list of users and their allowed operations is called:",
+          "options": [
+            "Page table",
+            "Capability list",
+            "Bitmap",
+            "Access control list"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "An ACL is attached to the object (a column of the access matrix)."
+        },
+        {
+          "question": "Running a web server as an unprivileged user rather than as root applies the principle of:",
+          "options": [
+            "Open design",
+            "Security by obscurity",
+            "Least privilege",
+            "Defence in depth only"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Minimal rights limit the damage if the server is compromised."
+        }
+      ]
+    }
+  ],
+  "revision": [
+    "OS = resource manager + extended machine. Batch, multiprogramming, time-sharing, hard/soft real-time.",
+    "User vs kernel mode; system calls; fork() → 2ⁿ processes for n forks; monolithic vs microkernel vs hybrid.",
+    "States: New, Ready, Running, Waiting, Terminated (no Waiting → Running). PCB. Zombie vs orphan.",
+    "TAT = completion − arrival; WT = TAT − burst. SJF/SRTF optimal; FCFS convoy; priority starvation → aging; RR quantum.",
+    "Threads share code/data/heap/files; private stack/registers. One-to-one (Linux/Windows). Amdahl 1/(S + (1−S)/N).",
+    "Critical section: mutual exclusion, progress, bounded waiting. Semaphores wait/signal; producer–consumer: empty = N, full = 0, mutex = 1.",
+    "Deadlock: mutual exclusion, hold & wait, no preemption, circular wait. Banker: Need = Max − Alloc; safe sequence.",
+    "Paging: offset = log₂(page size); internal fragmentation. TLB EAT formula. FIFO (Belady), LRU, OPT. Thrashing.",
+    "File allocation: contiguous / linked (FAT) / indexed (inode). Hard vs soft link. Bitmap free space.",
+    "Disk: seek + latency (½ rotation) + transfer. FCFS, SSTF (starvation), SCAN, C-SCAN, LOOK. RAID 0/1/5/6/10.",
+    "I/O: polling vs interrupts vs DMA; buffering, caching, spooling; block vs character devices.",
+    "Protection vs security; access matrix → ACL (object) / capability (domain); chmod r4 w2 x1; DAC/MAC/RBAC; least privilege."
+  ],
+  "test": [
+    {
+      "question": "Which state transition is NOT possible?",
+      "options": [
+        "Ready → Running",
+        "Running → Ready",
+        "Waiting → Running",
+        "Running → Waiting"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "A process leaving Waiting must first go to Ready."
+    },
+    {
+      "question": "Which scheduling algorithm gives the minimum average waiting time for a given set of jobs (all arriving together)?",
+      "options": [
+        "FCFS",
+        "Round robin",
+        "Priority",
+        "SJF"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "SJF is provably optimal for average waiting time."
+    },
+    {
+      "question": "How many child processes are created by `for (i = 0; i < 3; i++) fork();`?",
+      "options": [
+        "7",
+        "3",
+        "8",
+        "6"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "2³ = 8 processes in total, of which 7 are children."
+    },
+    {
+      "question": "The four necessary deadlock conditions do NOT include:",
+      "options": [
+        "Preemption",
+        "Circular wait",
+        "Mutual exclusion",
+        "Hold and wait"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "The condition is NO preemption."
+    },
+    {
+      "question": "Paging eliminates:",
+      "options": [
+        "External fragmentation",
+        "Page faults",
+        "Internal fragmentation",
+        "Thrashing"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Fixed-size frames remove external fragmentation; internal fragmentation remains."
+    },
+    {
+      "question": "With 3 frames and reference string 1 2 3 4 1 2 5 1 2 3 4 5, FIFO produces how many page faults?",
+      "options": [
+        "9",
+        "12",
+        "8",
+        "10"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "This is the classic Belady string: 9 faults with 3 frames (10 with 4 frames)."
+    },
+    {
+      "question": "A semaphore with initial value 1 used for mutual exclusion is a:",
+      "options": [
+        "Monitor",
+        "Binary semaphore",
+        "Counting semaphore with value N",
+        "Spinlock queue"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Values 0/1 act as a lock."
+    },
+    {
+      "question": "Which disk scheduling algorithm services requests only in one direction and then jumps back to the start?",
+      "options": [
+        "FCFS",
+        "C-SCAN",
+        "SCAN",
+        "SSTF"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Circular SCAN gives more uniform waiting times."
+    },
+    {
+      "question": "Thrashing is caused mainly by:",
+      "options": [
+        "Large disks",
+        "A fast CPU",
+        "Processes having too few frames, causing constant paging",
+        "Too few processes"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Excessive page faults keep the CPU idle while the disk works."
+    },
+    {
+      "question": "Which mechanism lets a device transfer data to memory without CPU involvement per byte?",
+      "options": [
+        "Spooling",
+        "DMA",
+        "Paging",
+        "Polling"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Direct Memory Access."
+    },
+    {
+      "question": "Which threads resource is private to each thread?",
+      "options": [
+        "Code segment",
+        "Open files",
+        "Stack",
+        "Heap"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Each thread has its own stack."
+    },
+    {
+      "question": "A process requesting OS service switches from user mode to kernel mode through a:",
+      "options": [
+        "Page fault only",
+        "Bootloader",
+        "Context switch",
+        "System call"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "System calls are the controlled entry point to the kernel."
+    },
+    {
+      "question": "RAID level providing mirroring is:",
+      "options": [
+        "RAID 6",
+        "RAID 0",
+        "RAID 1",
+        "RAID 5"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "RAID 1 duplicates data on two disks."
+    },
+    {
+      "question": "In round robin with q = 4, processes P1 (burst 10) and P2 (burst 4) arrive at time 0 in that order. When does P1 complete?",
+      "options": [
+        "14",
+        "10",
+        "12",
+        "8"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "P1 0–4, P2 4–8 (done), P1 8–12, P1 12–14."
+    },
+    {
+      "question": "Belady's anomaly can occur with:",
+      "options": [
+        "FIFO",
+        "Clock with infinite frames",
+        "LRU",
+        "Optimal"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "FIFO is the classic example."
+    },
+    {
+      "question": "The Banker's algorithm is used for deadlock:",
+      "options": [
+        "Detection only",
+        "Ignoring",
+        "Avoidance",
+        "Prevention"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "It keeps the system in a safe state."
+    },
+    {
+      "question": "chmod 755 gives others which permissions?",
+      "options": [
+        "r--",
+        "r-x",
+        "rw-",
+        "rwx"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The last digit 5 = r-x."
+    },
+    {
+      "question": "Which page replacement algorithm is optimal but impossible to implement exactly?",
+      "options": [
+        "FIFO",
+        "OPT",
+        "Clock",
+        "LRU"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "It requires knowledge of future references."
+    },
+    {
+      "question": "Average rotational latency of a 7200 RPM disk is about:",
+      "options": [
+        "16.7 ms",
+        "8.33 ms",
+        "4.17 ms",
+        "2.08 ms"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Half of 60/7200 s = 4.17 ms."
+    },
+    {
+      "question": "Which kernel type keeps most services in user space?",
+      "options": [
+        "Layered",
+        "Microkernel",
+        "Monolithic",
+        "Exokernel only"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Microkernels minimise kernel code."
+    }
+  ]
+}

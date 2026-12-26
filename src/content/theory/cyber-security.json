@@ -1,0 +1,1763 @@
+{
+  "slug": "cyber-security",
+  "title": "Cyber Security",
+  "courses": [
+    "information-security"
+  ],
+  "introEn": "This book covers all 16 topics of the Cyber Security area. Some topics overlap with Networks (network security) and Web Development (web security); here they are treated from the defender's point of view, with emphasis on principles, attack types, controls, forensics, incident response and Pakistani cyber law. Questions are mostly scenario-based: identify the attack, the violated principle or the correct control.",
+  "introUr": "Yeh kitaab Cyber Security ke 16 topics cover karti hai. Kuch topics Networks aur Web Development se milte hain; yahan inhein difa (defence) ke nazariye se parha gaya hai — usool, hamlon ki qismein, controls, forensics, incident response aur Pakistan ke cyber qawaneen. Sawal zyada tar scenario par hote hain: hamla pehchano, kaunsa usool toota, kaunsa control sahi hai.",
+  "chapters": [
+    {
+      "slug": "introduction-to-cyber-security",
+      "title": "Introduction to Cyber Security",
+      "objectives": "Define cyber security and related terms; describe the threat landscape, threat actors, attack surface and the cyber kill chain.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Cyber security** is the protection of systems, networks, programs and data from digital attacks, damage or unauthorised access. Core vocabulary: an **asset** is something of value; a **vulnerability** is a weakness; a **threat** is a potential cause of harm; an **exploit** is a method of using a vulnerability; **risk** = likelihood × impact of a threat exploiting a vulnerability; a **control** (safeguard/countermeasure) reduces risk. The **attack surface** is the total set of points where an attacker could try to enter or extract data."
+        },
+        {
+          "type": "text",
+          "text": "**Threat actors** include **script kiddies** (low skill, use existing tools), **hacktivists** (political/social motives), **cybercriminals** (financial gain — ransomware, fraud), **insiders** (employees, malicious or negligent), **nation-state / APT** groups (advanced persistent threats — well-funded, stealthy, long-term) and **cyber terrorists**. Hackers are informally classed as **white hat** (ethical, authorised), **black hat** (malicious) and **grey hat**. The **Lockheed Martin Cyber Kill Chain** models an attack: Reconnaissance → Weaponisation → Delivery → Exploitation → Installation → Command and Control (C2) → Actions on Objectives. **MITRE ATT&CK** catalogues adversary tactics and techniques."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Term",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Vulnerability",
+              "Weakness",
+              "Unpatched web server"
+            ],
+            [
+              "Threat",
+              "Potential danger",
+              "Ransomware gang"
+            ],
+            [
+              "Exploit",
+              "Technique using the weakness",
+              "Public exploit code for the CVE"
+            ],
+            [
+              "Risk",
+              "Likelihood × impact",
+              "High: internet-facing + critical data"
+            ],
+            [
+              "Control",
+              "Countermeasure",
+              "Patching, firewall rule"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Cyber security ka matlab hai systems, networks aur data ko digital hamlon se bachana. Vulnerability = kamzori, threat = khatra, exploit = kamzori ka faida uthane ka tareeqa, risk = imkaan × nuqsan. Hamlawar: script kiddies, hacktivists, criminals (paisa), insiders (andar ke log), nation-state APT. Kill chain: recon se le kar asal maqsad tak hamle ke marahil.",
+      "keyPoints": [
+        "Risk = likelihood × impact.",
+        "Attack surface: all entry points; reduce it.",
+        "APTs are stealthy, long-term, often state-sponsored.",
+        "Kill chain: recon, weaponise, deliver, exploit, install, C2, act.",
+        "White hat = authorised testing."
+      ],
+      "mistakes": [
+        "Using \"threat\" and \"vulnerability\" interchangeably.",
+        "Ignoring insider threats."
+      ],
+      "questions": [
+        {
+          "question": "An unpatched server with a known flaw is best described as a:",
+          "options": [
+            "Control",
+            "Threat",
+            "Exploit",
+            "Vulnerability"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The flaw is a weakness; the attacker is the threat.",
+          "explanationUr": "Kamzori = vulnerability."
+        },
+        {
+          "question": "A well-funded group stays hidden inside a government network for months to steal data. This is characteristic of:",
+          "options": [
+            "Script kiddies",
+            "Hacktivists defacing a website",
+            "An accidental insider",
+            "Advanced persistent threat (APT)"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Stealth, persistence and resources define APTs."
+        },
+        {
+          "question": "In the cyber kill chain, sending a malicious email attachment to the target is the:",
+          "options": [
+            "Actions on objectives",
+            "Delivery phase",
+            "Command-and-control phase",
+            "Reconnaissance phase"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Delivery transmits the weapon to the victim."
+        }
+      ]
+    },
+    {
+      "slug": "security-fundamentals-and-principles",
+      "title": "Security Fundamentals and Principles",
+      "objectives": "Explain the CIA triad, AAA, non-repudiation; apply least privilege, defence in depth, separation of duties, zero trust; classify security controls.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **CIA triad**: **Confidentiality** (only authorised access — encryption, access control), **Integrity** (data is accurate and unaltered — hashing, digital signatures, checksums) and **Availability** (systems are accessible when needed — redundancy, backups, DDoS protection). The **Parkerian hexad** adds possession, authenticity and utility. **AAA**: **Authentication** (who are you?), **Authorisation** (what may you do?) and **Accounting/Auditing** (what did you do?). **Non-repudiation** prevents denying an action (digital signatures, audit logs)."
+        },
+        {
+          "type": "text",
+          "text": "Principles: **least privilege**, **need to know**, **defence in depth** (layered controls), **separation of duties** (no single person controls a whole critical process), **fail-secure/fail-safe defaults**, **economy of mechanism** (keep it simple), **complete mediation** (check every access), **open design** (security should not depend on secrecy of the design), and **zero trust** (\"never trust, always verify\" — continuous verification regardless of network location). **Controls** are classified by type — **administrative** (policies, training), **technical/logical** (firewalls, encryption) and **physical** (locks, guards) — and by function — **preventive**, **detective** (IDS, logs, CCTV), **corrective** (patching, restoring backups), **deterrent**, **recovery** and **compensating**."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Scenario",
+            "CIA property violated"
+          ],
+          "rows": [
+            [
+              "Customer database leaked online",
+              "Confidentiality"
+            ],
+            [
+              "Attacker changes exam marks",
+              "Integrity"
+            ],
+            [
+              "DDoS takes website offline",
+              "Availability"
+            ]
+          ]
+        }
+      ],
+      "urdu": "CIA triad: Confidentiality (raaz), Integrity (durusti — data badla na jaye), Availability (zaroorat par mojood). AAA: Authentication (aap kaun?), Authorisation (kya kar sakte ho?), Accounting (kya kiya?). Defence in depth: kai layers ki hifazat. Zero trust: kisi par bhi baghair tasdeeq bharosa nahi. Controls: administrative (policy), technical (firewall), physical (taala); preventive, detective, corrective.",
+      "keyPoints": [
+        "CIA: confidentiality, integrity, availability.",
+        "Hashing protects integrity; encryption protects confidentiality.",
+        "AAA: authentication, authorisation, accounting.",
+        "Zero trust: never trust, always verify.",
+        "Controls: administrative/technical/physical × preventive/detective/corrective."
+      ],
+      "mistakes": [
+        "Saying encryption ensures integrity on its own (use MACs or signatures).",
+        "Confusing authentication with authorisation."
+      ],
+      "questions": [
+        {
+          "question": "A hospital's patient records become unavailable after ransomware encrypts them. Which CIA property is MOST directly affected?",
+          "options": [
+            "Integrity",
+            "Confidentiality",
+            "Non-repudiation",
+            "Availability"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Authorised users can no longer access the data.",
+          "explanationUr": "Data tak rasai khatam — availability."
+        },
+        {
+          "question": "Requiring one employee to create a payment and a different employee to approve it is:",
+          "options": [
+            "Separation of duties",
+            "Open design",
+            "Defence in depth",
+            "Least privilege"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Splitting critical tasks prevents single-person fraud."
+        },
+        {
+          "question": "Security cameras that record intruders are which control type?",
+          "options": [
+            "Preventive administrative",
+            "Corrective technical",
+            "Compensating administrative",
+            "Detective physical"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Cameras detect and record; they are physical controls."
+        }
+      ]
+    },
+    {
+      "slug": "cryptography-basics",
+      "title": "Cryptography Basics",
+      "objectives": "Distinguish symmetric and asymmetric encryption; describe classical ciphers, AES, RSA, Diffie-Hellman, hashing, MACs, digital signatures, certificates and PKI.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Cryptography** protects information through mathematical transformation. Terms: **plaintext**, **ciphertext**, **key**, **encryption**, **decryption**, **cryptanalysis**. Classical ciphers: **Caesar** (shift each letter by k — \"HELLO\" with k = 3 → \"KHOOR\"), substitution, Vigenère and transposition. Kerckhoffs's principle: a cryptosystem should be secure even if everything except the key is public. **Symmetric encryption** uses one shared key — fast, for bulk data: **AES** (128/192/256-bit keys; 128-bit blocks; current standard), DES (56-bit key, broken), 3DES (legacy), ChaCha20. Modes include CBC and authenticated GCM; ECB is insecure because identical blocks give identical ciphertext. Key distribution is the main problem: n users need n(n−1)/2 keys."
+        },
+        {
+          "type": "text",
+          "text": "**Asymmetric (public-key) encryption** uses a key pair: encrypt with the recipient's **public key**, decrypt with their **private key**. **RSA** relies on the difficulty of factoring large numbers; **ECC** gives equal security with shorter keys; **Diffie-Hellman** lets two parties agree on a shared secret over an insecure channel (vulnerable to man-in-the-middle without authentication). **Hash functions** (SHA-256, SHA-3; MD5 and SHA-1 are broken) produce fixed-length digests and are one-way and collision-resistant. **MACs/HMACs** use a key plus a hash to provide integrity and authenticity. **Digital signatures**: sign the hash with the sender's **private key**; anyone verifies with the sender's **public key** — giving integrity, authentication and non-repudiation. **PKI** binds public keys to identities using **X.509 certificates** issued by **Certificate Authorities (CAs)**; revocation uses CRLs/OCSP. **TLS** combines asymmetric key exchange with symmetric session encryption (hybrid cryptography)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Goal",
+            "Mechanism",
+            "Key used"
+          ],
+          "rows": [
+            [
+              "Confidentiality to Bob",
+              "Encrypt",
+              "Bob's public key"
+            ],
+            [
+              "Bob reads message",
+              "Decrypt",
+              "Bob's private key"
+            ],
+            [
+              "Alice signs message",
+              "Sign hash",
+              "Alice's private key"
+            ],
+            [
+              "Verify Alice's signature",
+              "Verify",
+              "Alice's public key"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Symmetric keys for n users = n(n − 1)/2",
+            "Asymmetric keys for n users = 2n"
+          ]
+        }
+      ],
+      "urdu": "Symmetric mein ek hi key se band aur khola jata hai — tez (AES). Asymmetric mein do keys: public key se encrypt, private key se decrypt (RSA). Hash ulta nahi hota — integrity ke liye (SHA-256). Digital signature: sender apni private key se sign karta hai, sab us ki public key se verify karte hain — is se non-repudiation milta hai. Certificate CA jaari karta hai aur batata hai ke yeh public key kis ki hai.",
+      "keyPoints": [
+        "AES = symmetric standard; RSA/ECC = asymmetric; DH = key agreement.",
+        "Hashes: one-way, fixed length; MD5/SHA-1 broken; use SHA-256+.",
+        "Sign with private key; verify with public key.",
+        "Encrypt to someone with their public key.",
+        "TLS = hybrid: asymmetric handshake + symmetric data encryption."
+      ],
+      "mistakes": [
+        "Saying a digital signature is created with the sender's public key.",
+        "Calling hashing \"encryption\" — hashes cannot be decrypted."
+      ],
+      "questions": [
+        {
+          "question": "Alice wants to send Bob a message that only Bob can read. She encrypts it with:",
+          "options": [
+            "Alice's private key",
+            "Bob's public key",
+            "Alice's public key",
+            "Bob's private key"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Only Bob's private key can decrypt it.",
+          "explanationUr": "Bob ki public key se band, sirf Bob ki private key se khulega."
+        },
+        {
+          "question": "How many symmetric keys are needed for 10 users to communicate pairwise securely?",
+          "options": [
+            "100",
+            "45",
+            "20",
+            "10"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "n(n − 1)/2 = 10 × 9 / 2 = 45."
+        },
+        {
+          "question": "Encrypt \"CAT\" with a Caesar cipher, shift 3:",
+          "options": [
+            "DBU",
+            "FCW",
+            "ZXQ",
+            "FDW"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "C→F, A→D, T→W."
+        }
+      ]
+    },
+    {
+      "slug": "network-security",
+      "title": "Network Security",
+      "objectives": "Secure networks with firewalls, IDS/IPS, VPNs, segmentation, NAC and secure protocols; recognise network attacks such as sniffing, spoofing, MITM, DoS/DDoS and ARP poisoning.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Network security** protects data in transit and the network infrastructure. Attacks: **sniffing** (capturing traffic — Wireshark is the defensive tool, but the same technique works for attackers), **spoofing** (IP, MAC, DNS, email), **man-in-the-middle (MITM)** (intercepting and possibly altering traffic — e.g., via **ARP poisoning** on a LAN or rogue Wi-Fi access points), **session hijacking**, **DNS poisoning**, **DoS** (one source overwhelming a target) and **DDoS** (many compromised hosts, a **botnet**; types: volumetric (UDP flood), protocol (SYN flood) and application-layer (HTTP flood)), **port scanning** (Nmap reconnaissance) and **replay attacks**."
+        },
+        {
+          "type": "text",
+          "text": "Defences: **firewalls** — packet-filtering (stateless), **stateful inspection**, proxy/application-level and **next-generation firewalls (NGFW)** with deep packet inspection; **IDS** (detects and alerts) and **IPS** (detects and blocks), signature-based or anomaly-based, network-based (NIDS) or host-based (HIDS); **VPNs** (IPsec site-to-site, TLS remote-access); **network segmentation** and VLANs, **DMZ**, micro-segmentation; **Network Access Control (NAC)** and **802.1X** port authentication; **honeypots** (decoys that attract attackers); secure protocols (SSH, HTTPS, SFTP, DNSSEC, SNMPv3); dynamic ARP inspection; and **SIEM** for correlating logs. Firewall rules are processed top-down with an implicit **deny-all** at the end."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Attack",
+            "Layer / mechanism",
+            "Defence"
+          ],
+          "rows": [
+            [
+              "ARP poisoning",
+              "Layer 2, fake ARP replies",
+              "Dynamic ARP inspection, static ARP"
+            ],
+            [
+              "SYN flood",
+              "TCP handshake abuse",
+              "SYN cookies, rate limiting"
+            ],
+            [
+              "DNS poisoning",
+              "Fake DNS responses",
+              "DNSSEC"
+            ],
+            [
+              "Rogue access point",
+              "Fake Wi-Fi",
+              "WPA3-Enterprise, wireless IDS"
+            ],
+            [
+              "Port scan",
+              "Reconnaissance",
+              "Firewall, IDS alerts"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Network hamle: sniffing (traffic chupke se parhna), spoofing (jaali pehchan), MITM (beech mein baith kar parhna/badalna — ARP poisoning se), DDoS (botnet se server ko dabana). Bachao: firewall (stateful sab se aam), IDS (sirf alert), IPS (rok bhi deta hai), VPN (encrypted surang), segmentation aur DMZ, 802.1X se sirf manzoor devices ko network. Honeypot hamlawar ko phansane ke liye naqli system.",
+      "keyPoints": [
+        "DoS = one source; DDoS = many (botnet).",
+        "Stateful firewalls track connections; NGFW adds application awareness.",
+        "IDS alerts; IPS blocks (inline).",
+        "Firewall rule order matters; implicit deny at the end.",
+        "Honeypots detect and study attackers."
+      ],
+      "mistakes": [
+        "Placing a \"permit any\" rule above specific deny rules.",
+        "Assuming a VPN protects against malware on the endpoint."
+      ],
+      "questions": [
+        {
+          "question": "An attacker on the same LAN sends forged ARP replies so traffic flows through their machine. This is:",
+          "options": [
+            "ARP poisoning (MITM)",
+            "SQL injection",
+            "Phishing",
+            "DNS poisoning"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "ARP spoofing associates the attacker's MAC with the gateway's IP.",
+          "explanationUr": "Jaali ARP reply se traffic apne paas — ARP poisoning."
+        },
+        {
+          "question": "Thousands of infected IoT devices flood a website with traffic. This is a:",
+          "options": [
+            "Zero-day exploit",
+            "DDoS using a botnet",
+            "DoS from one host",
+            "Brute-force attack"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Many distributed sources characterise DDoS."
+        },
+        {
+          "question": "A decoy server deliberately exposed to attract and study attackers is a:",
+          "options": [
+            "Bastion host",
+            "Honeypot",
+            "Proxy",
+            "Jump box"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Honeypots have no legitimate users, so any interaction is suspicious."
+        }
+      ]
+    },
+    {
+      "slug": "operating-system-security",
+      "title": "Operating System Security",
+      "objectives": "Harden operating systems; manage accounts, permissions, patches and services; explain secure boot, ASLR, DEP, sandboxing, logging and endpoint protection.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**OS hardening** reduces the attack surface: remove unnecessary software and services, close unused ports, change default credentials, apply **security baselines** (CIS Benchmarks), enable host firewalls, and install updates promptly (**patch management** — test then deploy, prioritising critical CVEs). **Account security**: least privilege, separate admin and user accounts, disable guest accounts, strong password policies, account lockout, MFA and **privileged access management (PAM)**. **File system permissions**: Linux rwx for owner/group/others, `chmod`, `chown`, special bits (**SUID** runs as the file owner — risky if misused; SGID; sticky bit on /tmp); Windows NTFS permissions and ACLs."
+        },
+        {
+          "type": "text",
+          "text": "Built-in protections: **Secure Boot** and **TPM** (verify boot components and store keys), **full-disk encryption** (BitLocker, LUKS, FileVault), **ASLR** (randomises memory addresses to hinder exploits), **DEP/NX** (marks memory as non-executable), stack canaries, **sandboxing** and application whitelisting, **SELinux/AppArmor** (mandatory access control), **UAC** in Windows and `sudo` in Linux for privilege elevation. **Logging and auditing** (Windows Event Viewer, Linux syslog/journald, auditd) support detection and forensics. **Endpoint protection**: antivirus and **EDR** (endpoint detection and response). Common OS attacks: privilege escalation, rootkits, buffer overflows, credential dumping (e.g., from LSASS), and exploitation of misconfigured services."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Protection",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "ASLR",
+              "Randomises memory layout"
+            ],
+            [
+              "DEP / NX",
+              "Prevents code execution from data pages"
+            ],
+            [
+              "Secure Boot",
+              "Allows only signed boot components"
+            ],
+            [
+              "Full-disk encryption",
+              "Protects data if the device is stolen"
+            ],
+            [
+              "SELinux / AppArmor",
+              "Mandatory access control policies"
+            ],
+            [
+              "EDR",
+              "Detects and responds to endpoint threats"
+            ]
+          ]
+        }
+      ],
+      "urdu": "OS hardening: ghair zaroori services band, default passwords badlo, updates/patches lagao, firewall on. Har user ko kam se kam ikhtiyar; admin aur aam account alag. Linux mein SUID bit wali file owner ke ikhtiyar se chalti hai — ghalat ho to khatarnak. ASLR memory addresses ko be-tarteeb karta hai, DEP data wali memory ko chalne nahi deta. BitLocker/LUKS poori disk encrypt karte hain. EDR endpoint par hamle pakarta aur rokta hai.",
+      "keyPoints": [
+        "Hardening: remove, disable, patch, configure baselines.",
+        "Patch management: prioritise critical vulnerabilities.",
+        "SUID binaries can enable privilege escalation.",
+        "ASLR + DEP make memory exploits harder.",
+        "Full-disk encryption protects stolen devices."
+      ],
+      "mistakes": [
+        "Using an administrator account for daily work.",
+        "Leaving default credentials on servers and devices."
+      ],
+      "questions": [
+        {
+          "question": "A stolen laptop's data remains protected because the entire drive is encrypted. Which control is this?",
+          "options": [
+            "Full-disk encryption (e.g., BitLocker)",
+            "ASLR",
+            "UAC",
+            "Antivirus"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Encryption at rest protects data on lost or stolen devices.",
+          "explanationUr": "Poori disk encrypted — chor data nahi parh sakta."
+        },
+        {
+          "question": "Which technique randomises the memory locations of a process to make exploits less reliable?",
+          "options": [
+            "DEP",
+            "ASLR",
+            "TPM",
+            "RAID"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Address Space Layout Randomisation."
+        },
+        {
+          "question": "The FIRST step in hardening a new server is typically to:",
+          "options": [
+            "Disable logging to save space",
+            "Install every available package",
+            "Give all users admin rights",
+            "Remove or disable unnecessary services and change default credentials"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Reducing the attack surface comes first."
+        }
+      ]
+    },
+    {
+      "slug": "web-application-security",
+      "title": "Web Application Security",
+      "objectives": "Explain the OWASP Top 10; analyse injection, XSS, CSRF, broken access control, SSRF, insecure deserialisation and misconfiguration; apply secure coding and testing practices.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Web applications are the most exposed attack surface. The **OWASP Top 10 (2021)**: A01 **Broken Access Control**, A02 **Cryptographic Failures**, A03 **Injection** (SQL, OS command, LDAP; XSS is included here), A04 **Insecure Design**, A05 **Security Misconfiguration**, A06 **Vulnerable and Outdated Components**, A07 **Identification and Authentication Failures**, A08 **Software and Data Integrity Failures** (e.g., insecure deserialisation, untrusted updates), A09 **Security Logging and Monitoring Failures**, A10 **Server-Side Request Forgery (SSRF)**."
+        },
+        {
+          "type": "text",
+          "text": "Key attacks and defences: **SQL injection** → parameterised queries and least-privilege DB accounts; **XSS** (stored, reflected, DOM) → context-aware output encoding and CSP; **CSRF** → anti-CSRF tokens and SameSite cookies; **IDOR/broken access control** → server-side authorisation on every request; **SSRF** (tricking the server into requesting internal URLs, such as cloud metadata endpoints) → allow-lists and network restrictions; **command injection** → avoid shell calls with user input; **path traversal** (`../../etc/passwd`) → canonicalise and validate paths; **clickjacking** → X-Frame-Options/CSP frame-ancestors; **session attacks** → secure, HttpOnly, regenerated session IDs. A **Web Application Firewall (WAF)** adds a filtering layer. Testing tools: **Burp Suite**, **OWASP ZAP**, sqlmap; practise only on authorised targets."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Payload / symptom",
+            "Attack"
+          ],
+          "rows": [
+            [
+              "' OR 1=1 --",
+              "SQL injection"
+            ],
+            [
+              "<script>…</script> in a comment",
+              "Stored XSS"
+            ],
+            [
+              "../../etc/passwd in a file parameter",
+              "Path traversal"
+            ],
+            [
+              "http://169.254.169.254/ requested by server",
+              "SSRF"
+            ],
+            [
+              "Changing /invoice/1001 to /invoice/1002",
+              "IDOR (broken access control)"
+            ]
+          ]
+        }
+      ],
+      "urdu": "OWASP Top 10 web ke sab se aam khatre hain — pehle number par broken access control. SQL injection se bachao: parameterised query. XSS se: output escape aur CSP. CSRF se: token aur SameSite cookie. SSRF mein hamlawar server se andar ke URLs khulwata hai. Path traversal mein ../../ se mehfooz files tak pohanchna. WAF ek izafi deewar hai. Testing ke liye Burp Suite aur OWASP ZAP — sirf ijazat wale systems par.",
+      "keyPoints": [
+        "OWASP 2021 #1 = Broken Access Control.",
+        "Injection → parameterised queries; XSS → output encoding + CSP.",
+        "SSRF targets internal resources via the server.",
+        "WAF filters malicious HTTP traffic.",
+        "Burp Suite and OWASP ZAP for testing."
+      ],
+      "mistakes": [
+        "Relying on client-side JavaScript validation for security.",
+        "Blacklisting a few dangerous strings instead of using parameterised queries."
+      ],
+      "questions": [
+        {
+          "question": "Which risk is ranked #1 in the OWASP Top 10 (2021)?",
+          "options": [
+            "SSRF",
+            "Broken Access Control",
+            "Injection",
+            "Cryptographic Failures"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Broken Access Control moved to first place in 2021.",
+          "explanationUr": "2021 mein pehla number Broken Access Control."
+        },
+        {
+          "question": "A URL parameter `file=../../../../etc/passwd` returns the system's password file. This is:",
+          "options": [
+            "Clickjacking",
+            "XSS",
+            "Path (directory) traversal",
+            "CSRF"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "\"../\" sequences escape the intended directory."
+        },
+        {
+          "question": "Which defence BEST prevents SQL injection?",
+          "options": [
+            "Longer passwords",
+            "Hiding error messages only",
+            "Prepared statements with parameterised queries",
+            "Using HTTPS"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Parameters keep data separate from SQL code."
+        }
+      ]
+    },
+    {
+      "slug": "malware-and-attack-techniques",
+      "title": "Malware and Attack Techniques",
+      "objectives": "Classify malware — viruses, worms, trojans, ransomware, spyware, rootkits, botnets; explain social engineering, phishing, password attacks, zero-days and supply-chain attacks; describe detection methods.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Malware** is malicious software. A **virus** attaches to a host file and needs user action to spread; a **worm** self-replicates across networks without user action (e.g., WannaCry used EternalBlue); a **trojan** disguises itself as legitimate software; **ransomware** encrypts data (and increasingly exfiltrates it — \"double extortion\") and demands payment; **spyware** and **keyloggers** steal information; **adware**; a **rootkit** hides deep in the OS/kernel to conceal itself and maintain privileged access; a **backdoor** provides covert access; a **logic bomb** triggers on a condition; a **botnet** is a network of infected \"zombie\" machines controlled through C2 servers; **fileless malware** runs in memory using legitimate tools (PowerShell); **cryptojackers** mine cryptocurrency."
+        },
+        {
+          "type": "text",
+          "text": "**Social engineering** manipulates people: **phishing** (fraudulent emails), **spear phishing** (targeted), **whaling** (executives), **smishing** (SMS), **vishing** (voice), **pretexting**, **baiting** (infected USB drives), **tailgating/piggybacking** (following someone through a secure door), **business email compromise**. **Password attacks**: brute force, dictionary, **credential stuffing** (reusing leaked credentials), **password spraying** (one common password against many accounts) and **rainbow tables** (defeated by salting). A **zero-day** exploits a vulnerability unknown to the vendor with no patch. **Supply-chain attacks** compromise a trusted vendor or software update (e.g., SolarWinds). Detection: **signature-based** (known patterns), **heuristic/behavioural** analysis, **sandboxing**, and EDR. **Indicators of compromise (IoCs)** include file hashes, malicious IPs/domains and unusual processes."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Malware",
+            "Key trait"
+          ],
+          "rows": [
+            [
+              "Virus",
+              "Attaches to host file; needs user action"
+            ],
+            [
+              "Worm",
+              "Self-replicates over networks automatically"
+            ],
+            [
+              "Trojan",
+              "Disguised as legitimate software"
+            ],
+            [
+              "Ransomware",
+              "Encrypts data, demands ransom"
+            ],
+            [
+              "Rootkit",
+              "Hides itself with privileged access"
+            ],
+            [
+              "Botnet",
+              "Remotely controlled infected machines"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Virus file se chipakta hai aur user ke chalane se phailta hai; worm khud network par phail jata hai; trojan achhe software ka bhes; ransomware data band kar ke paisa maangta hai; rootkit OS ke andar chhup jata hai. Social engineering insaan ko dhoka deta hai: phishing (email), smishing (SMS), vishing (call), tailgating (darwaze se peeche peeche ghusna). Zero-day: aisi kamzori jis ka patch abhi mojood nahi.",
+      "keyPoints": [
+        "Worms spread without user interaction; viruses need a host and action.",
+        "Rootkits conceal malware at kernel/firmware level.",
+        "Phishing variants: spear, whaling, smishing, vishing.",
+        "Credential stuffing uses leaked passwords; salting defeats rainbow tables.",
+        "Zero-day = no patch available yet."
+      ],
+      "mistakes": [
+        "Calling every malware a \"virus.\"",
+        "Assuming antivirus signatures catch zero-day or fileless attacks."
+      ],
+      "questions": [
+        {
+          "question": "Malware that spreads across a network automatically by exploiting a vulnerability, without user action, is a:",
+          "options": [
+            "Worm",
+            "Adware",
+            "Trojan",
+            "Virus"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Self-propagation without user action defines a worm.",
+          "explanationUr": "Khud ba khud phailna — worm."
+        },
+        {
+          "question": "An attacker follows an employee through a badge-controlled door without swiping. This is:",
+          "options": [
+            "Phishing",
+            "Tailgating",
+            "Pharming",
+            "Vishing"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Physical social engineering exploiting courtesy."
+        },
+        {
+          "question": "Attackers try the password \"Spring2026!\" against thousands of different accounts. This is:",
+          "options": [
+            "Password spraying",
+            "Keylogging",
+            "Rainbow table attack",
+            "Brute force on one account"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "One common password across many accounts avoids lockouts."
+        }
+      ]
+    },
+    {
+      "slug": "authentication-and-access-control",
+      "title": "Authentication and Access Control",
+      "objectives": "Describe authentication factors, MFA, password security, biometrics, SSO, OAuth/OIDC, Kerberos; compare access control models DAC, MAC, RBAC and ABAC.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Authentication factors**: something you **know** (password, PIN), something you **have** (phone, smart card, hardware token), something you **are** (biometrics — fingerprint, face, iris) and sometimes somewhere you are/something you do. **MFA** combines two or more **different** factor types (a password plus a PIN is still single-factor). **One-time passwords**: TOTP (time-based authenticator apps) and HOTP; **FIDO2/WebAuthn passkeys** resist phishing. Passwords should be long, unique, stored as **salted slow hashes** (bcrypt, Argon2), with breached-password checks (NIST SP 800-63B favours length and screening over forced complexity and frequent rotation). Biometric errors: **FAR** (false acceptance rate) and **FRR** (false rejection rate); where they are equal is the **crossover error rate (CER)** — lower is better."
+        },
+        {
+          "type": "text",
+          "text": "**Single Sign-On (SSO)** lets users authenticate once for multiple systems using **SAML**, **OAuth 2.0** (authorisation delegation using access tokens) and **OpenID Connect** (identity layer on OAuth); **Kerberos** (used in Windows Active Directory) uses a Key Distribution Center issuing tickets (TGT). **Access control models**: **DAC** (discretionary — the owner decides, e.g., file permissions); **MAC** (mandatory — the system enforces security labels and clearances such as Top Secret/Secret; used in military, SELinux; Bell-LaPadula \"no read up, no write down\" for confidentiality); **RBAC** (role-based — permissions assigned to roles such as Teacher or Accountant); **ABAC** (attribute-based — policies on user, resource and environment attributes such as time or location). The **AAA** framework uses RADIUS/TACACS+ for network devices. Access should be reviewed regularly and removed promptly when staff leave (de-provisioning)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Model",
+            "Who decides",
+            "Example"
+          ],
+          "rows": [
+            [
+              "DAC",
+              "Resource owner",
+              "Sharing a file with a colleague"
+            ],
+            [
+              "MAC",
+              "System policy / labels",
+              "Classified military documents"
+            ],
+            [
+              "RBAC",
+              "Administrator via roles",
+              "\"Nurse\" role can view patient charts"
+            ],
+            [
+              "ABAC",
+              "Policies on attributes",
+              "Access only from office network 9 am–5 pm"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Authentication ke factors: jo aap jaante hain (password), jo aap ke paas hai (phone), jo aap hain (fingerprint). MFA mein do mukhtalif qism ke factors lazmi — password aur PIN dono \"jaanne\" wale hain, is liye MFA nahi. SSO ek dafa login se kai systems. Access control: DAC (malik faisla kare), MAC (system labels ke mutabiq — fauji), RBAC (role ke hisaab se — sab se aam), ABAC (attributes jaise waqt, jagah).",
+      "keyPoints": [
+        "MFA = different factor categories.",
+        "Hash passwords with bcrypt/Argon2 + salt.",
+        "CER (FAR = FRR) compares biometric systems — lower is better.",
+        "OAuth = authorisation; OIDC = authentication; SAML for enterprise SSO; Kerberos tickets.",
+        "DAC, MAC (Bell-LaPadula), RBAC, ABAC."
+      ],
+      "mistakes": [
+        "Treating password + security question as two-factor.",
+        "Using OAuth alone as proof of identity without OpenID Connect."
+      ],
+      "questions": [
+        {
+          "question": "Which combination is true multi-factor authentication?",
+          "options": [
+            "Password and PIN",
+            "Username and password",
+            "Two different passwords",
+            "Password and fingerprint"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Knowledge plus inherence = two different factor types.",
+          "explanationUr": "Password (jaanna) + fingerprint (hona) = MFA."
+        },
+        {
+          "question": "A hospital grants permissions based on job titles such as Doctor, Nurse and Receptionist. This is:",
+          "options": [
+            "DAC",
+            "ABAC",
+            "MAC",
+            "RBAC"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Permissions attach to roles."
+        },
+        {
+          "question": "In the Bell-LaPadula model, a user with \"Secret\" clearance cannot:",
+          "options": [
+            "Log in",
+            "Read \"Confidential\" documents",
+            "Write to \"Top Secret\" documents",
+            "Read \"Top Secret\" documents"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "\"No read up\" protects confidentiality."
+        }
+      ]
+    },
+    {
+      "slug": "secure-software-development",
+      "title": "Secure Software Development",
+      "objectives": "Integrate security into the SDLC; apply secure coding practices, input validation, error handling and secrets management; use threat modelling, code review, SAST/DAST/SCA and DevSecOps.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Secure software development** embeds security in every phase (the **Secure SDLC**, e.g., Microsoft SDL, OWASP SAMM, NIST SSDF): define security requirements; perform **threat modelling** (STRIDE, attack trees) during design; follow **secure coding standards** (OWASP Secure Coding Practices, SEI CERT); conduct security-focused **code reviews**; test with **SAST** (static analysis of source), **DAST** (dynamic testing of running apps), **IAST**, **fuzzing** and **penetration testing**; scan dependencies with **SCA** (software composition analysis) and maintain an **SBOM** (software bill of materials); and plan secure deployment and incident response."
+        },
+        {
+          "type": "text",
+          "text": "**Secure coding practices**: validate all input on the server (**allow-lists** over deny-lists; check type, length, range, format); encode output for its context; use parameterised queries; implement authentication and session management with proven libraries; apply least privilege; handle errors without leaking details (generic messages to users, detailed logs internally); never hard-code **secrets** — use vaults or environment variables; use vetted cryptographic libraries (do not invent crypto); prevent **buffer overflows** in C/C++ with bounds checks and safe functions; avoid race conditions (**TOCTOU**); and keep dependencies updated. **DevSecOps** automates these checks in CI/CD (\"shift left\"), so vulnerabilities are found when they are cheapest to fix."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Technique",
+            "What it examines",
+            "When"
+          ],
+          "rows": [
+            [
+              "SAST",
+              "Source code without running",
+              "During coding / CI"
+            ],
+            [
+              "DAST",
+              "Running application from outside",
+              "Testing / staging"
+            ],
+            [
+              "SCA",
+              "Third-party libraries for known CVEs",
+              "Build / CI"
+            ],
+            [
+              "Fuzzing",
+              "Program behaviour on random/malformed input",
+              "Testing"
+            ],
+            [
+              "Penetration test",
+              "Real-world exploitation by experts",
+              "Before release / periodically"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Security ko software ke har marhale mein shamil karna — sirf aakhir mein test nahi. Design mein threat modelling, coding mein secure practices, testing mein SAST (code parhna), DAST (chalti app par hamla), SCA (libraries ki kamzoriyan). Input hamesha server par validate karo, allow-list behtar hai. Passwords/keys code mein mat likho. Apni crypto mat banao, aazmooda libraries istemal karo. DevSecOps: ye sab checks CI/CD mein khud chalte hain.",
+      "keyPoints": [
+        "Secure SDLC: requirements → threat model → secure code → test → deploy → respond.",
+        "Allow-list validation beats deny-lists.",
+        "SAST (static), DAST (dynamic), SCA (dependencies), SBOM.",
+        "Never hard-code secrets; never roll your own crypto.",
+        "Shift left: earlier fixes are cheaper."
+      ],
+      "mistakes": [
+        "Displaying full stack traces and SQL errors to users.",
+        "Committing API keys to public Git repositories."
+      ],
+      "questions": [
+        {
+          "question": "A tool scans a project's open-source libraries for known vulnerabilities (CVEs). This is:",
+          "options": [
+            "DAST",
+            "Fuzzing",
+            "SAST",
+            "SCA"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Software composition analysis inventories and checks third-party components.",
+          "explanationUr": "Libraries ki kamzoriyan — SCA."
+        },
+        {
+          "question": "Which input-validation approach is MOST secure?",
+          "options": [
+            "No validation if the database is protected",
+            "Block a list of known bad characters",
+            "Accept only values matching an allow-list of expected formats",
+            "Validate only in JavaScript on the client"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Allow-lists reject anything unexpected, including novel attacks."
+        },
+        {
+          "question": "Feeding a program large volumes of random and malformed inputs to find crashes is:",
+          "options": [
+            "Load balancing",
+            "Code review",
+            "Threat modelling",
+            "Fuzzing"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Fuzzing reveals robustness and memory-safety bugs."
+        }
+      ]
+    },
+    {
+      "slug": "wireless-and-mobile-security",
+      "title": "Wireless and Mobile Security",
+      "objectives": "Compare WEP, WPA, WPA2 and WPA3; identify wireless attacks (evil twin, rogue AP, deauthentication, WPS cracking, Bluetooth attacks); secure mobile devices with MDM and app-security practices.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Wi-Fi security protocols**: **WEP** (RC4 with weak IVs — broken, crackable in minutes); **WPA** (TKIP, interim, deprecated); **WPA2** (AES-CCMP; Personal uses a pre-shared key, Enterprise uses 802.1X/RADIUS; vulnerable to offline dictionary attacks on captured handshakes and the KRACK attack); **WPA3** (SAE \"Dragonfly\" handshake resists offline dictionary attacks and provides forward secrecy; 192-bit mode for Enterprise; Enhanced Open/OWE encrypts open networks). **WPS** PIN mode is vulnerable to brute force and should be disabled. Hiding the SSID and MAC filtering are weak controls (easily bypassed)."
+        },
+        {
+          "type": "text",
+          "text": "**Wireless attacks**: **rogue access points** (unauthorised APs on a corporate network), **evil twin** (a fake AP mimicking a legitimate SSID to perform MITM), **deauthentication attacks** (forcing clients off to capture handshakes), jamming, **war driving**, and Bluetooth attacks — **bluejacking** (unsolicited messages), **bluesnarfing** (stealing data), **BlueBorne**. **Mobile security** threats: malicious apps, excessive permissions, unsecured public Wi-Fi, SIM swapping, smishing, lost or stolen devices, jailbreaking/rooting (removes protections), insecure data storage. Defences: **Mobile Device Management (MDM)/UEM** (enforce passcodes, encryption, remote wipe, app policies), **BYOD policies** with containerisation, official app stores, app permission reviews, OS updates, VPNs on public Wi-Fi, and the **OWASP Mobile Top 10** for developers."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Protocol",
+            "Encryption",
+            "Status"
+          ],
+          "rows": [
+            [
+              "WEP",
+              "RC4",
+              "Broken — never use"
+            ],
+            [
+              "WPA",
+              "TKIP",
+              "Deprecated"
+            ],
+            [
+              "WPA2",
+              "AES-CCMP",
+              "Widely used; use strong passphrase"
+            ],
+            [
+              "WPA3",
+              "AES with SAE",
+              "Recommended"
+            ]
+          ]
+        }
+      ],
+      "urdu": "WEP toot chuka hai, WPA bhi purana; WPA2 (AES) aam hai, WPA3 sab se mehfooz (SAE handshake dictionary attack se bachata hai). WPS PIN band rakhein. Evil twin: hamlawar asli Wi-Fi jaisa naam rakh kar jaali hotspot banata hai. Mobile mein khatre: jaali apps, zyada permissions, SIM swap, root/jailbreak. MDM se company devices par password, encryption aur remote wipe lagu karti hai.",
+      "keyPoints": [
+        "WEP broken; WPA3 SAE resists offline dictionary attacks.",
+        "Disable WPS; hidden SSIDs and MAC filtering are weak.",
+        "Evil twin = fake AP with legitimate SSID.",
+        "Bluesnarfing steals data; bluejacking sends messages.",
+        "MDM: passcode, encryption, remote wipe, app control."
+      ],
+      "mistakes": [
+        "Relying on a hidden SSID as security.",
+        "Rooting a phone used for banking."
+      ],
+      "questions": [
+        {
+          "question": "An attacker sets up a hotspot named \"Airport_Free_WiFi\" identical to the real one to intercept traffic. This is a(n):",
+          "options": [
+            "Rainbow table attack",
+            "Evil twin attack",
+            "Bluejacking attack",
+            "WPS attack"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The fake AP impersonates a legitimate network.",
+          "explanationUr": "Asli jaisa naqli Wi-Fi — evil twin."
+        },
+        {
+          "question": "Which Wi-Fi security protocol uses SAE to resist offline password-guessing attacks?",
+          "options": [
+            "WPA3",
+            "WPA2-PSK",
+            "WEP",
+            "WPA (TKIP)"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Simultaneous Authentication of Equals replaces the PSK 4-way handshake weakness."
+        },
+        {
+          "question": "A company wants to remotely wipe lost employee phones and enforce encryption. It should deploy:",
+          "options": [
+            "Mobile Device Management (MDM)",
+            "A honeypot",
+            "A load balancer",
+            "A WAF"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "MDM centrally enforces device policies."
+        }
+      ]
+    },
+    {
+      "slug": "cloud-and-virtualization-security",
+      "title": "Cloud and Virtualization Security",
+      "objectives": "Apply the shared responsibility model; identify cloud threats (misconfiguration, insecure APIs, account hijacking); secure identities, data, networks and workloads; explain hypervisor, VM escape and container security; describe CASB, CSPM and CWPP.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the **shared responsibility model**, the provider secures the cloud (physical facilities, hardware, hypervisor), and the customer secures what they put in it. Customer responsibility grows from SaaS (data, users, access) through PaaS (plus applications) to IaaS (plus OS, network configuration, firewalls). Top cloud threats: **misconfiguration** (e.g., public storage buckets — the leading cause of cloud breaches), weak **identity and access management** and **account hijacking**, insecure APIs, lack of visibility, data loss, insider threats and denial of service."
+        },
+        {
+          "type": "text",
+          "text": "Cloud security controls: strong **IAM** (least privilege, MFA, no root-account use, role-based access, short-lived credentials); **encryption** at rest and in transit with proper **key management (KMS/HSM)**; network controls (virtual private clouds, security groups, private endpoints); logging and monitoring (AWS CloudTrail, Azure Monitor); backups; and **CSPM** (Cloud Security Posture Management — detects misconfigurations), **CWPP** (workload protection), **CASB** (Cloud Access Security Broker — visibility and policy between users and cloud services, including shadow IT) and **CNAPP** (combining them). **Virtualization security**: protect the **hypervisor** (a Type 1 hypervisor has a smaller attack surface), prevent **VM escape** (code breaking out of a VM to the host), avoid **VM sprawl**, and secure snapshots. **Container security**: use minimal, trusted, scanned images; do not run containers as root; manage secrets properly; apply Kubernetes RBAC and network policies; and use runtime monitoring. Containers share the host kernel, so isolation is weaker than between VMs."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Responsibility",
+            "IaaS",
+            "PaaS",
+            "SaaS"
+          ],
+          "rows": [
+            [
+              "Physical, hardware, hypervisor",
+              "Provider",
+              "Provider",
+              "Provider"
+            ],
+            [
+              "Operating system",
+              "Customer",
+              "Provider",
+              "Provider"
+            ],
+            [
+              "Application",
+              "Customer",
+              "Customer",
+              "Provider"
+            ],
+            [
+              "Data and user access",
+              "Customer",
+              "Customer",
+              "Customer"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Shared responsibility: provider \"cloud ki\" hifazat karta hai (building, hardware, hypervisor), customer \"cloud mein\" rakhi cheezon ki (data, users, configuration). IaaS mein customer ki zimmedari sab se zyada, SaaS mein sab se kam. Cloud breaches ki sab se bari wajah misconfiguration (jaise public storage bucket). VM escape: VM se nikal kar host par qabza. Containers kernel share karte hain is liye VMs se kam alag hain — root ke tor par mat chalayein.",
+      "keyPoints": [
+        "Customer always owns data and access management.",
+        "Misconfiguration is the top cause of cloud breaches.",
+        "CSPM finds misconfigurations; CASB governs cloud app usage.",
+        "VM escape threatens multi-tenant isolation.",
+        "Containers share the kernel; don't run as root; scan images."
+      ],
+      "mistakes": [
+        "Assuming the cloud provider is responsible for customer data security in SaaS.",
+        "Leaving storage buckets publicly readable."
+      ],
+      "questions": [
+        {
+          "question": "In IaaS, who is responsible for patching the guest operating system?",
+          "options": [
+            "No one",
+            "The hardware vendor",
+            "The cloud provider",
+            "The customer"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "In IaaS the customer manages the OS and above.",
+          "explanationUr": "IaaS mein OS customer ki zimmedari."
+        },
+        {
+          "question": "A company's customer files are exposed because a storage bucket was set to public. This is mainly a:",
+          "options": [
+            "Physical breach",
+            "Zero-day exploit",
+            "Cloud misconfiguration",
+            "Hypervisor flaw"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Incorrect access settings by the customer."
+        },
+        {
+          "question": "Malicious code in a virtual machine gains control of the host hypervisor. This is called:",
+          "options": [
+            "VM sprawl",
+            "Live migration",
+            "VM escape",
+            "Container orchestration"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "VM escape breaks the isolation between guests and host."
+        }
+      ]
+    },
+    {
+      "slug": "digital-forensics",
+      "title": "Digital Forensics",
+      "objectives": "Describe the digital forensics process; preserve evidence with chain of custody, write blockers and hashing; apply the order of volatility; identify forensic tools and artefacts; understand legal considerations.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Digital forensics** is the scientific identification, preservation, analysis and presentation of digital evidence in a manner admissible in court. Process (NIST SP 800-86): **collection → examination → analysis → reporting**; other models add identification and preservation. **Evidence integrity**: work on **forensic images** (bit-by-bit copies), never the original; use **write blockers** to prevent changes; compute **hash values** (SHA-256; MD5 historically) of the original and the image to prove they are identical; and maintain a documented **chain of custody** (who handled the evidence, when, where and why)."
+        },
+        {
+          "type": "text",
+          "text": "The **order of volatility** (RFC 3227) dictates collecting the most volatile data first: CPU registers and cache → routing tables, ARP cache, process table, kernel statistics and **RAM** → temporary file systems → disk → remote logs and monitoring data → physical configuration and network topology → archival media (backups). **Live forensics** captures memory before shutdown (encryption keys and running malware may exist only in RAM). Artefacts: file system timestamps (MAC times — modified, accessed, created), deleted files (recoverable until overwritten; **file carving**), slack space, Windows Registry, browser history, event logs, prefetch files, email headers and metadata. Branches: computer, network, mobile, memory, cloud and database forensics. Tools: **FTK Imager**, **EnCase**, **Autopsy/The Sleuth Kit**, **Volatility** (memory), **Wireshark** (network), `dd`. **Anti-forensics** includes data wiping, encryption, timestamp alteration (timestomping) and steganography. In Pakistan, digital evidence admissibility is supported by the **Qanun-e-Shahadat Order 1984** (with amendments) and the **Electronic Transactions Ordinance 2002**, and **PECA 2016** governs cybercrime investigations."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Order of volatility (first → last)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "1. Registers, cache",
+              "CPU state"
+            ],
+            [
+              "2. Memory and network state",
+              "RAM, ARP cache, running processes"
+            ],
+            [
+              "3. Temporary file systems",
+              "Swap, /tmp"
+            ],
+            [
+              "4. Disk",
+              "Hard drive, SSD"
+            ],
+            [
+              "5. Remote logs",
+              "SIEM, syslog server"
+            ],
+            [
+              "6. Archival media",
+              "Backups, tapes"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Digital forensics ka maqsad aisa saboot jama karna hai jo adalat mein qabool ho. Asal disk par kaam nahi karte — bit-by-bit copy (image) banate hain, write blocker lagate hain, aur hash (SHA-256) se sabit karte hain ke copy asal jaisi hai. Chain of custody: saboot kis ke paas kab raha, sab likha jaye. Order of volatility: sab se jaldi mitne wala data pehle (registers, RAM), phir disk, phir backups.",
+      "keyPoints": [
+        "Never analyse the original — use a verified forensic image.",
+        "Hash before and after to prove integrity.",
+        "Chain of custody documents every handover.",
+        "Collect most volatile evidence first (RAM before disk).",
+        "Tools: FTK Imager, EnCase, Autopsy, Volatility."
+      ],
+      "mistakes": [
+        "Switching off a compromised machine before capturing RAM.",
+        "Browsing files on the original disk, altering timestamps."
+      ],
+      "questions": [
+        {
+          "question": "Which evidence should be collected FIRST from a running compromised server?",
+          "options": [
+            "Printed reports",
+            "RAM contents",
+            "Hard disk contents",
+            "Backup tapes"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Memory is more volatile than disk and is lost on power-off.",
+          "explanationUr": "RAM sab se jaldi mit-ta hai, pehle wohi."
+        },
+        {
+          "question": "A forensic examiner computes the SHA-256 of a seized drive and of its image. The purpose is to:",
+          "options": [
+            "Encrypt the evidence",
+            "Delete malware",
+            "Compress the image",
+            "Prove the image is an exact, unaltered copy"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Matching hashes demonstrate integrity."
+        },
+        {
+          "question": "A document recording every person who handled a piece of evidence, with dates and purposes, is the:",
+          "options": [
+            "Risk register",
+            "Chain of custody",
+            "SLA",
+            "Incident report"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "It preserves evidentiary admissibility."
+        }
+      ]
+    },
+    {
+      "slug": "incident-response-and-management",
+      "title": "Incident Response and Management",
+      "objectives": "Describe the incident response lifecycle (NIST and SANS); build a CSIRT; classify and prioritise incidents; perform containment, eradication and recovery; conduct lessons learned; relate IR to business continuity and disaster recovery.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **security event** is any observable occurrence; a **security incident** is an event that actually or potentially violates security policies (e.g., malware infection, data breach, unauthorised access). The **NIST SP 800-61** incident response lifecycle has four phases: (1) **Preparation** (policies, a trained **CSIRT** — computer security incident response team, tools, playbooks, communication plans); (2) **Detection and Analysis** (alerts from IDS/SIEM/EDR/users, triage, scoping, prioritisation by functional and information impact); (3) **Containment, Eradication and Recovery** (short-term containment such as isolating hosts, long-term containment, removing malware and closing the vulnerability, restoring from clean backups, monitoring); (4) **Post-Incident Activity** (lessons-learned meeting, report, improving controls). **SANS PICERL** has six steps: Preparation, Identification, Containment, Eradication, Recovery, Lessons learned."
+        },
+        {
+          "type": "text",
+          "text": "Incident management also requires **communication** (management, legal, PR, customers, regulators — breach notification laws), evidence preservation for possible prosecution, and coordination with external bodies (in Pakistan, **PKCERT**, the National CERT, and the **National Cyber Crime Investigation Agency (NCCIA)**, which took over from the FIA Cyber Crime Wing, for reporting crimes). **Playbooks/runbooks** standardise responses (e.g., ransomware playbook); **SOAR** platforms automate them. **Business Continuity Planning (BCP)** keeps critical functions running; **Disaster Recovery (DR)** restores IT. Key metrics: **RTO** (recovery time objective — maximum tolerable downtime for recovery), **RPO** (recovery point objective — maximum tolerable data loss measured in time), MTTD and MTTR. Backups follow the **3-2-1 rule**: 3 copies, on 2 different media, 1 offsite (plus an offline/immutable copy against ransomware). Tabletop exercises test plans."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Term",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "RTO",
+              "Maximum time to restore service",
+              "Payroll back within 4 hours"
+            ],
+            [
+              "RPO",
+              "Maximum acceptable data loss",
+              "No more than 1 hour of transactions"
+            ],
+            [
+              "MTTD",
+              "Mean time to detect",
+              "Average 2 days to notice intrusions"
+            ],
+            [
+              "3-2-1 backup",
+              "3 copies, 2 media, 1 offsite",
+              "Server + NAS + cloud"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Event koi bhi waqia hai; incident woh event jo security policy todta hai. NIST ke 4 marahil: Preparation, Detection & Analysis, Containment-Eradication-Recovery, Post-Incident (sabaq). Pehle hamla rokna (containment — infected PC ko network se alag), phir malware hatana (eradication), phir saaf backup se bahal karna (recovery). RTO = kitni der mein bahal; RPO = kitna data ka nuqsan qabool. Backup 3-2-1: teen copies, do media, ek bahar.",
+      "keyPoints": [
+        "NIST lifecycle: Preparation; Detection & Analysis; Containment, Eradication & Recovery; Post-Incident.",
+        "SANS: PICERL.",
+        "Contain first to limit damage, then eradicate, then recover.",
+        "RTO = time; RPO = data loss window.",
+        "3-2-1 backups; keep an offline/immutable copy."
+      ],
+      "mistakes": [
+        "Wiping and reinstalling before preserving evidence.",
+        "Skipping the lessons-learned phase."
+      ],
+      "questions": [
+        {
+          "question": "An infected workstation is disconnected from the network to stop malware spreading. This is which phase?",
+          "options": [
+            "Lessons learned",
+            "Eradication",
+            "Preparation",
+            "Containment"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Isolation limits the spread.",
+          "explanationUr": "Phailao rokna — containment."
+        },
+        {
+          "question": "A bank decides it can lose at most 15 minutes of transaction data in a disaster. This value is the:",
+          "options": [
+            "SLA uptime",
+            "RPO",
+            "MTTR",
+            "RTO"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "RPO measures tolerable data loss in time."
+        },
+        {
+          "question": "Which organisation in Pakistan handles reporting and investigation of cybercrimes under PECA?",
+          "options": [
+            "National Cyber Crime Investigation Agency (NCCIA)",
+            "HEC",
+            "PTA only",
+            "SECP"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The NCCIA was notified in 2024 and took over PECA investigations from the FIA's Cyber Crime Wing."
+        }
+      ]
+    },
+    {
+      "slug": "security-monitoring-and-auditing",
+      "title": "Security Monitoring and Auditing",
+      "objectives": "Explain logging, SIEM, SOC operations, threat intelligence, vulnerability scanning and penetration testing; describe security audits, compliance frameworks (ISO 27001, NIST CSF, PCI DSS) and metrics.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Security monitoring** continuously observes systems to detect threats. **Logs** from servers, endpoints, firewalls, applications and cloud services are centralised and time-synchronised (NTP). A **SIEM** (Security Information and Event Management — e.g., Splunk, Microsoft Sentinel, Wazuh/ELK) aggregates, normalises and **correlates** events, generates alerts and supports investigations and compliance reporting; **SOAR** automates responses. A **Security Operations Center (SOC)** staffs monitoring 24/7 with tiered analysts (Tier 1 triage, Tier 2 investigation, Tier 3 threat hunting/advanced response). Alert quality matters: **false positives** (benign events flagged) cause alert fatigue; **false negatives** (missed attacks) are dangerous. **Threat intelligence** feeds (IoCs, TTPs via MITRE ATT&CK, shared through STIX/TAXII) and proactive **threat hunting** improve detection."
+        },
+        {
+          "type": "text",
+          "text": "**Vulnerability management**: asset inventory → **vulnerability scanning** (Nessus, OpenVAS, Qualys; authenticated scans are more accurate) → prioritise using **CVSS** scores (0–10; 9.0–10.0 critical) and business context → remediate/patch → verify. **Penetration testing** actively exploits vulnerabilities with authorisation and an agreed scope (rules of engagement): **black-box** (no prior knowledge), **white-box** (full knowledge), **grey-box** (partial); phases: reconnaissance, scanning, exploitation, post-exploitation, reporting. **Red teams** emulate adversaries, **blue teams** defend, and **purple teaming** combines them. **Security audits** check compliance against standards: **ISO/IEC 27001** (ISMS certification, Annex A controls), **NIST Cybersecurity Framework** (functions: Govern, Identify, Protect, Detect, Respond, Recover in CSF 2.0), **PCI DSS** (payment card data), **SOC 2**, **CIS Controls**, **GDPR**/HIPAA for privacy. Audits may be internal or external."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Activity",
+            "Goal",
+            "Example tool"
+          ],
+          "rows": [
+            [
+              "Vulnerability scan",
+              "Find known weaknesses",
+              "Nessus, OpenVAS"
+            ],
+            [
+              "Penetration test",
+              "Exploit to prove impact",
+              "Metasploit, Burp Suite"
+            ],
+            [
+              "SIEM correlation",
+              "Detect attack patterns across logs",
+              "Splunk, Sentinel, Wazuh"
+            ],
+            [
+              "Audit",
+              "Verify compliance with a standard",
+              "ISO 27001 audit"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Security monitoring ka matlab hai har waqt nazar rakhna. SIEM tamam logs ek jagah jama kar ke unhein aapas mein jorta (correlate) hai aur alert deta hai. SOC 24/7 nigrani karne wali team hai. Vulnerability scanning (Nessus) kamzoriyan dhoondti hai; penetration testing ijazat le kar un ka faida utha kar dikhati hai. CVSS 0–10 score deta hai (9+ critical). ISO 27001 security management ka certificate standard; NIST CSF ke functions: Govern, Identify, Protect, Detect, Respond, Recover.",
+      "keyPoints": [
+        "SIEM = aggregate + correlate + alert; SOAR = automate.",
+        "False positive = benign flagged; false negative = attack missed.",
+        "Vulnerability scan (detect) vs penetration test (exploit, authorised).",
+        "Black-box, white-box, grey-box testing.",
+        "ISO 27001 (ISMS), NIST CSF 2.0 functions, PCI DSS (cards)."
+      ],
+      "mistakes": [
+        "Running a penetration test without written authorisation and scope.",
+        "Treating a clean vulnerability scan as proof of security."
+      ],
+      "questions": [
+        {
+          "question": "A security tool generates an alert for a legitimate backup job as if it were data exfiltration. This is a:",
+          "options": [
+            "False negative",
+            "True negative",
+            "False positive",
+            "True positive"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "A benign activity flagged as malicious.",
+          "explanationUr": "Bekhatar kaam par alert — false positive."
+        },
+        {
+          "question": "A tester is given network diagrams and source code before testing. This is:",
+          "options": [
+            "Red teaming without scope",
+            "Grey-box testing",
+            "White-box testing",
+            "Black-box testing"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Full prior knowledge defines white-box testing."
+        },
+        {
+          "question": "Which standard is used to certify an organisation's Information Security Management System?",
+          "options": [
+            "CVSS",
+            "PCI DSS",
+            "IEEE 802.11",
+            "ISO/IEC 27001"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "ISO 27001 specifies ISMS requirements for certification."
+        }
+      ]
+    },
+    {
+      "slug": "cyber-laws-and-ethics",
+      "title": "Cyber Laws and Ethics",
+      "objectives": "Summarise Pakistan's cyber laws (PECA 2016, Electronic Transactions Ordinance 2002, data-protection developments); outline international laws and conventions; apply professional ethics and responsible disclosure.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Pakistan**: the **Prevention of Electronic Crimes Act (PECA) 2016** defines offences such as unauthorised access to information systems or data, unauthorised copying or transmission of data, interference with information systems or data, offences against **critical infrastructure** (with heavier penalties), electronic forgery and fraud, **identity theft** (unauthorised use of identity information), unauthorised issuance of SIM cards, **cyberstalking**, **spamming**, **spoofing**, offences against the dignity or modesty of a person, child pornography, and malicious code. Investigation is by the designated agency (historically the **FIA Cyber Crime Wing**; a 2024 notification created the National Cyber Crime Investigation Agency), and the **PTA** can order blocking or removal of unlawful online content. PECA was amended in 2025, including provisions on false information. The **Electronic Transactions Ordinance (ETO) 2002** gives legal recognition to electronic documents and **electronic signatures** and established the Electronic Certification Accreditation Council. A **Personal Data Protection Bill** has been under development, and Pakistan adopted a National Cyber Security Policy (2021)."
+        },
+        {
+          "type": "text",
+          "text": "**International**: the **Budapest Convention on Cybercrime** (Council of Europe, 2001 — the first international treaty on cybercrime); the **EU GDPR** (data protection: lawful basis, consent, data subject rights, breach notification within 72 hours, fines up to 4% of global turnover); the US **CFAA**; HIPAA; intellectual property law (copyright, patents, software licences, DMCA). **Ethics**: professional codes (ACM Code of Ethics, (ISC)² Code of Ethics — protect society, act honourably, provide competent service, advance the profession); **ethical hacking** requires written permission and agreed scope; **responsible (coordinated) disclosure** reports vulnerabilities privately to the vendor and allows time to fix before publication; bug bounty programmes reward this. Key issues: privacy vs surveillance, digital rights, intellectual property and plagiarism, and the duty to protect user data."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Law / framework",
+            "Scope"
+          ],
+          "rows": [
+            [
+              "PECA 2016 (Pakistan)",
+              "Cybercrime offences and investigation"
+            ],
+            [
+              "ETO 2002 (Pakistan)",
+              "Electronic documents and signatures"
+            ],
+            [
+              "Budapest Convention",
+              "International cybercrime cooperation"
+            ],
+            [
+              "GDPR (EU)",
+              "Personal data protection"
+            ],
+            [
+              "ISC² / ACM codes",
+              "Professional ethics"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Pakistan mein PECA 2016 cyber jurmon ka qanoon hai: baghair ijazat system mein ghusna, data churana, critical infrastructure par hamla, identity theft, cyberstalking, spamming, spoofing, electronic fraud. Tafteesh FIA Cyber Crime Wing (ab National Cyber Crime Investigation Agency) karti hai, aur PTA online content block kar sakti hai. ETO 2002 electronic signature ko qanooni haisiyat deta hai. Bain-ul-aqwami: Budapest Convention, EU GDPR (72 ghante mein breach ki ittila). Ethical hacking sirf likhit ijazat ke saath; kamzori mile to pehle company ko chupke se batayein (responsible disclosure).",
+      "keyPoints": [
+        "PECA 2016: unauthorised access, data interference, critical infrastructure, identity theft, cyberstalking, spoofing, fraud.",
+        "ETO 2002: legal validity of electronic records and signatures.",
+        "Budapest Convention = first international cybercrime treaty.",
+        "GDPR: 72-hour breach notification; data subject rights.",
+        "Ethical hacking needs written authorisation; use responsible disclosure."
+      ],
+      "mistakes": [
+        "Believing \"testing\" someone's system without permission is legal if no damage is done.",
+        "Publicly releasing a vulnerability before the vendor can fix it."
+      ],
+      "questions": [
+        {
+          "question": "Which Pakistani law gives legal recognition to electronic signatures?",
+          "options": [
+            "Telecom Act 1996",
+            "Electronic Transactions Ordinance 2002",
+            "Companies Act 2017",
+            "PECA 2016"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "ETO 2002 recognises electronic documents and signatures.",
+          "explanationUr": "Electronic signature ko qanooni haisiyat ETO 2002 ne di."
+        },
+        {
+          "question": "A student finds a vulnerability in a company's website. The MOST ethical action is to:",
+          "options": [
+            "Sell it",
+            "Report it privately to the company (responsible disclosure)",
+            "Post it publicly on social media immediately",
+            "Exploit it to prove skill"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Coordinated disclosure lets the vendor fix it before public release."
+        },
+        {
+          "question": "Under the EU GDPR, organisations must usually notify the supervisory authority of a personal data breach within:",
+          "options": [
+            "24 hours",
+            "1 year",
+            "30 days",
+            "72 hours"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Article 33 requires notification within 72 hours where feasible."
+        }
+      ]
+    },
+    {
+      "slug": "emerging-trends-in-cyber-security",
+      "title": "Emerging Trends in Cyber Security",
+      "objectives": "Describe zero trust, AI in attack and defence, quantum threats and post-quantum cryptography, IoT/OT security, supply-chain security, ransomware-as-a-service, XDR/SASE and blockchain security.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Zero Trust Architecture** (NIST SP 800-207) removes implicit trust based on network location: every access request is authenticated, authorised and continuously validated using identity, device posture and context, with micro-segmentation and least privilege. **SASE** (Secure Access Service Edge) converges networking (SD-WAN) and security (secure web gateway, CASB, ZTNA, firewall-as-a-service) in the cloud. **XDR** extends detection and response across endpoints, network, email and cloud. **AI in security**: defenders use machine learning for anomaly detection, phishing detection and automated triage; attackers use AI for convincing phishing, **deepfake** voice/video fraud, automated vulnerability discovery and malware evasion; AI systems themselves face prompt injection, data poisoning and model theft."
+        },
+        {
+          "type": "text",
+          "text": "**Quantum computing** threatens public-key cryptography: **Shor's algorithm** could break RSA and ECC; Grover's algorithm halves symmetric key strength (so AES-256 remains strong). **\"Harvest now, decrypt later\"** attacks motivate migration to **post-quantum cryptography** — NIST standardised **ML-KEM (Kyber)** for key encapsulation and **ML-DSA (Dilithium)** and SLH-DSA (SPHINCS+) for signatures in 2024. **IoT and OT/ICS security**: weak default passwords, unpatched firmware, legacy industrial protocols (Modbus) and attacks on critical infrastructure (e.g., Stuxnet, Mirai botnet). **Supply-chain attacks** (SolarWinds, malicious open-source packages) drive SBOMs and code signing. **Ransomware-as-a-Service (RaaS)** lowers the skill barrier with affiliate models and double extortion. Other trends: passwordless authentication (passkeys), **cyber insurance**, privacy-enhancing technologies, blockchain security (smart-contract bugs, wallet theft), 5G security and the cyber-skills gap."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Trend",
+            "Key point"
+          ],
+          "rows": [
+            [
+              "Zero trust",
+              "Never trust, always verify; micro-segmentation"
+            ],
+            [
+              "Post-quantum crypto",
+              "ML-KEM (Kyber), ML-DSA (Dilithium) standardised 2024"
+            ],
+            [
+              "AI-enabled attacks",
+              "Deepfakes, AI-generated phishing"
+            ],
+            [
+              "IoT/OT security",
+              "Default credentials, legacy protocols, Mirai, Stuxnet"
+            ],
+            [
+              "RaaS",
+              "Ransomware sold/leased to affiliates"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Zero trust: network ke andar hone se koi bharosa nahi — har request ki tasdeeq. AI dono taraf istemal ho raha hai: difa mein anomaly detection, hamle mein deepfake aur behtar phishing. Quantum computer Shor's algorithm se RSA/ECC tor sakta hai, is liye post-quantum cryptography (ML-KEM/Kyber, ML-DSA/Dilithium) ki taraf muntaqil hona zaroori. IoT devices ke default passwords aur purana firmware bara khatra (Mirai botnet). Ransomware-as-a-Service mein mujrim \"kiraye\" par ransomware lete hain.",
+      "keyPoints": [
+        "Zero trust (NIST 800-207): continuous verification, least privilege.",
+        "Shor breaks RSA/ECC; Grover weakens symmetric keys (use AES-256).",
+        "NIST PQC standards: ML-KEM, ML-DSA, SLH-DSA.",
+        "Harvest now, decrypt later.",
+        "SASE, XDR, SBOM, passkeys."
+      ],
+      "mistakes": [
+        "Thinking quantum computers break AES-256 as easily as RSA.",
+        "Treating zero trust as a single product rather than an architecture/strategy."
+      ],
+      "questions": [
+        {
+          "question": "Which algorithm on a large quantum computer would break RSA by factoring large numbers efficiently?",
+          "options": [
+            "Dijkstra's algorithm",
+            "Shor's algorithm",
+            "Grover's algorithm",
+            "AES"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Shor's algorithm factors integers in polynomial time on a quantum computer.",
+          "explanationUr": "RSA ko Shor's algorithm torega."
+        },
+        {
+          "question": "The Mirai botnet compromised hundreds of thousands of devices mainly by exploiting:",
+          "options": [
+            "Quantum attacks",
+            "Zero-day kernel bugs",
+            "Default or weak credentials on IoT devices",
+            "SQL injection"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Mirai logged in with factory-default usernames and passwords."
+        },
+        {
+          "question": "An attacker records encrypted traffic today hoping to decrypt it years later with a quantum computer. This strategy is called:",
+          "options": [
+            "Watering hole",
+            "Harvest now, decrypt later",
+            "Pharming",
+            "Credential stuffing"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "It motivates early adoption of post-quantum cryptography."
+        }
+      ]
+    }
+  ],
+  "revision": [
+    "Vulnerability (weakness), threat (danger), exploit (method), risk = likelihood × impact, control. Kill chain; MITRE ATT&CK; APTs.",
+    "CIA triad; AAA; non-repudiation; least privilege, defence in depth, separation of duties, zero trust. Controls: administrative/technical/physical × preventive/detective/corrective.",
+    "Crypto: AES (symmetric), RSA/ECC (asymmetric), DH (key agreement), SHA-256 (hash), HMAC, signatures (sign private, verify public), PKI/X.509, TLS hybrid. n(n−1)/2 symmetric keys.",
+    "Network: sniffing, spoofing, MITM/ARP poisoning, DoS/DDoS (botnet), SYN flood. Firewalls (stateful, NGFW), IDS vs IPS, VPN, DMZ, 802.1X, honeypot.",
+    "OS: hardening, patching, least privilege, SUID risk, ASLR, DEP, Secure Boot, full-disk encryption, EDR.",
+    "Web: OWASP Top 10 (2021 #1 Broken Access Control); SQLi, XSS, CSRF, SSRF, path traversal, IDOR; WAF; Burp/ZAP.",
+    "Malware: virus, worm, trojan, ransomware, rootkit, botnet, fileless. Social engineering: phishing variants, tailgating, baiting. Password spraying, credential stuffing, zero-day, supply chain.",
+    "Auth factors (know/have/are); MFA = different types; bcrypt/Argon2; FAR/FRR/CER; SSO (SAML, OAuth, OIDC, Kerberos); DAC/MAC/RBAC/ABAC; Bell-LaPadula.",
+    "Secure SDLC; threat modelling; allow-list validation; SAST/DAST/SCA/fuzzing; no hard-coded secrets; DevSecOps.",
+    "Wireless: WEP broken, WPA2 AES, WPA3 SAE; disable WPS; evil twin, rogue AP, deauth; bluesnarfing; MDM.",
+    "Cloud: shared responsibility; misconfiguration; IAM; CSPM, CASB, CWPP; VM escape; container hardening.",
+    "Forensics: image + write blocker + hash; chain of custody; order of volatility (registers → RAM → disk → backups); FTK, EnCase, Autopsy, Volatility.",
+    "IR: NIST 4 phases; SANS PICERL; containment first; RTO vs RPO; 3-2-1 backups; PKCERT, NCCIA.",
+    "Monitoring: SIEM, SOC, SOAR, false positives/negatives, CVSS, scan vs pen test, black/white/grey box, ISO 27001, NIST CSF 2.0, PCI DSS.",
+    "Laws: PECA 2016, ETO 2002, Budapest Convention, GDPR (72 h); ethics: authorisation, responsible disclosure.",
+    "Trends: zero trust, SASE, XDR, AI attacks/defence, Shor vs RSA, PQC (ML-KEM, ML-DSA), IoT (Mirai), RaaS."
+  ],
+  "test": [
+    {
+      "question": "Which CIA property is protected by hashing a file and comparing digests?",
+      "options": [
+        "Integrity",
+        "Anonymity",
+        "Confidentiality",
+        "Availability"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Hashes reveal modifications."
+    },
+    {
+      "question": "A digital signature is verified using the signer's:",
+      "options": [
+        "Symmetric session key",
+        "Private key",
+        "Password hash",
+        "Public key"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Anyone can verify with the public key."
+    },
+    {
+      "question": "Which is a symmetric algorithm?",
+      "options": [
+        "ECC",
+        "AES",
+        "Diffie-Hellman",
+        "RSA"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "AES uses one shared key."
+    },
+    {
+      "question": "A fake email appearing to come from a bank asks users to \"verify\" their password. This is:",
+      "options": [
+        "Tailgating",
+        "DDoS",
+        "Phishing",
+        "Vishing"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Fraudulent email to steal credentials."
+    },
+    {
+      "question": "Which device blocks malicious traffic inline in real time?",
+      "options": [
+        "SIEM only",
+        "IPS",
+        "Hub",
+        "IDS"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "IPS is placed inline and can drop packets."
+    },
+    {
+      "question": "Which access control model is based on security labels and clearances?",
+      "options": [
+        "ABAC",
+        "DAC",
+        "RBAC",
+        "MAC"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Mandatory access control enforces labels."
+    },
+    {
+      "question": "In digital forensics, which item is MOST volatile?",
+      "options": [
+        "CPU cache and registers",
+        "Hard disk",
+        "Printed log",
+        "Backup tape"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Registers and cache change constantly."
+    },
+    {
+      "question": "Which Wi-Fi security protocol should never be used?",
+      "options": [
+        "WPA3-Enterprise",
+        "WPA2-Enterprise",
+        "WPA3",
+        "WEP"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "WEP is broken."
+    },
+    {
+      "question": "Ransomware that also steals data and threatens to publish it uses:",
+      "options": [
+        "Single extortion",
+        "Bluejacking",
+        "Double extortion",
+        "Spear phishing only"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Encryption plus data-leak threats."
+    },
+    {
+      "question": "Which NIST incident response phase includes the lessons-learned meeting?",
+      "options": [
+        "Post-Incident Activity",
+        "Containment, Eradication and Recovery",
+        "Preparation",
+        "Detection and Analysis"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Review and improvement happen after the incident."
+    },
+    {
+      "question": "Which Pakistani law primarily defines cybercrime offences?",
+      "options": [
+        "ETO 2002",
+        "PECA 2016",
+        "PPC 1860 only",
+        "Right to Information Act"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Prevention of Electronic Crimes Act 2016."
+    },
+    {
+      "question": "CVSS score 9.8 is rated:",
+      "options": [
+        "Low",
+        "High",
+        "Medium",
+        "Critical"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "9.0–10.0 is critical."
+    },
+    {
+      "question": "Who secures the hypervisor in a public IaaS cloud?",
+      "options": [
+        "The customer",
+        "No one",
+        "The cloud provider",
+        "The end user"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Physical and virtualisation layers belong to the provider."
+    },
+    {
+      "question": "A user's password and a one-time code from an authenticator app together constitute:",
+      "options": [
+        "Biometric authentication only",
+        "Single-factor authentication",
+        "SSO",
+        "Multi-factor authentication"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Knowledge + possession factors."
+    },
+    {
+      "question": "Which tool is used to capture and analyse network packets?",
+      "options": [
+        "Nessus",
+        "Volatility",
+        "Wireshark",
+        "FTK Imager"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Wireshark is a packet analyser."
+    },
+    {
+      "question": "Collecting forensic evidence first from RAM rather than from disk follows the principle of:",
+      "options": [
+        "Defence in depth",
+        "Separation of duties",
+        "Least privilege",
+        "Order of volatility"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Most volatile data first."
+    },
+    {
+      "question": "Which approach assumes no implicit trust inside the corporate network?",
+      "options": [
+        "Open Wi-Fi",
+        "Security through obscurity",
+        "Perimeter-only security",
+        "Zero trust"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Zero trust verifies every request."
+    },
+    {
+      "question": "The Budapest Convention concerns:",
+      "options": [
+        "Wi-Fi standards",
+        "International cooperation on cybercrime",
+        "Software licensing only",
+        "Data centre cooling"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "It is the first international cybercrime treaty."
+    },
+    {
+      "question": "Adding a random value to each password before hashing defends mainly against:",
+      "options": [
+        "Shoulder surfing",
+        "Phishing",
+        "Rainbow table attacks",
+        "DDoS"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Salts make precomputed tables useless."
+    },
+    {
+      "question": "In the shared responsibility model for SaaS, the customer is still responsible for:",
+      "options": [
+        "The hypervisor",
+        "The application code",
+        "Their data and user access management",
+        "Data centre security"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Customers always own data and access decisions."
+    }
+  ]
+}

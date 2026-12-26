@@ -1,0 +1,1687 @@
+{
+  "slug": "problem-solving",
+  "title": "Problem Solving and Analytical Skills",
+  "courses": [],
+  "introEn": "This book covers all 16 topics of the Problem Solving and Analytical Skills area. Each chapter gives the concept in English, the same idea in Roman Urdu, key points, worked examples, common exam traps and practice MCQs with explanations. Work through one chapter at a time, and attempt the questions before reading the answers.",
+  "introUr": "Yeh kitaab Problem Solving wale hissay ke tamam 16 topics cover karti hai. Har chapter mein pehle English explanation, phir Roman Urdu mein asaan wazahat, key points, examples aur MCQs hain. Pehle MCQ khud hal karein, phir jawab dekhein.",
+  "chapters": [
+    {
+      "slug": "introduction-to-problem-solving",
+      "title": "Introduction to Problem Solving",
+      "objectives": "Define a problem in computing terms; describe the standard problem-solving cycle; distinguish well-defined from ill-defined problems.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **problem** is a gap between a current state and a desired goal state. In computing, solving a problem means designing a precise, repeatable procedure (an algorithm) that transforms given inputs into the required outputs under stated constraints. Problem solving is therefore not just coding: it is the disciplined process of understanding, planning, executing and checking."
+        },
+        {
+          "type": "text",
+          "text": "The classic model is George Pólya's four steps: (1) **understand** the problem, (2) **devise a plan**, (3) **carry out** the plan, (4) **look back** (verify and reflect). Software engineering adds explicit stages: analysis, design, implementation, testing and maintenance. A **well-defined** problem has clear inputs, outputs and a test for success (e.g., \"sort these 1,000 numbers\"). An **ill-defined** problem has vague goals (e.g., \"make the app better\") and must first be converted into measurable requirements."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pólya step",
+            "Key question",
+            "Computing activity"
+          ],
+          "rows": [
+            [
+              "Understand",
+              "What are the unknowns, data and conditions?",
+              "Identify inputs, outputs, constraints"
+            ],
+            [
+              "Devise a plan",
+              "Have I seen a similar problem?",
+              "Choose algorithm / data structure"
+            ],
+            [
+              "Carry out",
+              "Is each step correct?",
+              "Write code, pseudocode"
+            ],
+            [
+              "Look back",
+              "Can I check the result? Use it elsewhere?",
+              "Test, analyse complexity, refactor"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Problem ka matlab hai jo halat abhi hai aur jo halat chahiye, un ke darmiyan ka farq. Computing mein hum aisa step-by-step tareeqa (algorithm) banate hain jo input ko sahi output mein badal de. Pólya ke 4 steps yaad rakhein: samjho, plan banao, plan par amal karo, aur wapas dekh kar check karo. Agar problem wazeh nahi (\"app ko behtar banao\"), to pehle usay measurable requirement mein badlein.",
+      "keyPoints": [
+        "Problem = gap between initial state and goal state.",
+        "Pólya: Understand → Plan → Execute → Look back.",
+        "Well-defined problems have testable success criteria; ill-defined ones must be clarified first.",
+        "Skipping the \"understand\" step is the most common cause of wrong solutions."
+      ],
+      "mistakes": [
+        "Starting to code before the inputs, outputs and constraints are clear.",
+        "Treating \"look back\" as optional — verification is part of solving, not an extra."
+      ],
+      "questions": [
+        {
+          "question": "In Pólya's model, which step involves checking the result and asking whether the method can be reused?",
+          "options": [
+            "Devising a plan",
+            "Looking back",
+            "Carrying out the plan",
+            "Understanding the problem"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "\"Looking back\" is the reflection and verification step: check the answer, test edge cases, and see if the method generalises.",
+          "explanationUr": "Aakhri step mein hal ko check karte hain."
+        },
+        {
+          "question": "A manager says \"Our website should feel faster.\" What is the BEST first action of a problem solver?",
+          "options": [
+            "Buy more servers",
+            "Convert the goal into measurable requirements such as page-load time under 2 seconds",
+            "Rewrite the backend in a faster language",
+            "Add a caching library immediately"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The statement is ill-defined. It must first be turned into a measurable target; only then can a plan be devised and success tested. The other options jump to solutions before understanding."
+        },
+        {
+          "question": "Which of the following is a well-defined problem?",
+          "options": [
+            "Improve code quality",
+            "Make the system more secure",
+            "Make users happier",
+            "Return the largest of n integers in a list"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "It has clear input (a list of n integers), clear output (the maximum) and an obvious correctness test. The others lack measurable success criteria."
+        }
+      ]
+    },
+    {
+      "slug": "problem-understanding-and-analysis",
+      "title": "Problem Understanding and Analysis",
+      "objectives": "Extract inputs, outputs, constraints and assumptions; decompose a problem; identify edge cases.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Analysis means breaking a problem statement into its components: **inputs** (given data and its type/range), **outputs** (what must be produced and in what format), **constraints** (time limits, memory, legal or business rules), and **assumptions** (what we take as true when the statement is silent). A useful tool is the **IPO chart** (Input–Process–Output)."
+        },
+        {
+          "type": "text",
+          "text": "**Decomposition** splits a large problem into smaller sub-problems that can be solved independently (top-down design). **Edge cases** are boundary inputs where solutions often fail: empty input, a single element, maximum size, negative numbers, zero, duplicates and invalid data. Good analysts also restate the problem in their own words and work a small example by hand before designing anything."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Component",
+            "Question to ask",
+            "Example: \"Compute average marks of a class\""
+          ],
+          "rows": [
+            [
+              "Input",
+              "What data, type, range?",
+              "List of integers 0–100, size 0 to 500"
+            ],
+            [
+              "Output",
+              "What form and precision?",
+              "Average to 2 decimal places"
+            ],
+            [
+              "Constraints",
+              "Time, memory, rules?",
+              "Must run in under 1 second"
+            ],
+            [
+              "Edge cases",
+              "What could break it?",
+              "Empty class → division by zero"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Analysis ka matlab hai sawal ko hisson mein todna: input kya hai, output kya chahiye, kya pabandiyan (constraints) hain, aur hum kya farz kar rahe hain. Bara masla chhote masail mein todna \"decomposition\" kehlata hai. Edge cases — jaise khali list, sirf ek element, zero ya negative number — par code aksar fail hota hai, is liye pehle hi in ko soch lein.",
+      "keyPoints": [
+        "Always identify Input, Process, Output (IPO) and constraints.",
+        "Decomposition = top-down breakdown into independent sub-problems.",
+        "Edge cases: empty, single, maximum, zero, negative, duplicate, invalid.",
+        "Work a small example by hand before writing the algorithm."
+      ],
+      "mistakes": [
+        "Forgetting the empty-input case (e.g., average of zero students).",
+        "Assuming input is always valid when the statement does not say so."
+      ],
+      "questions": [
+        {
+          "question": "A program computes the average of a list. Which input is the MOST important edge case to test?",
+          "options": [
+            "A list of 10 positive numbers",
+            "A list of sorted numbers",
+            "An empty list",
+            "A list of even numbers"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "An empty list causes division by zero (sum/0). The other inputs are ordinary cases.",
+          "explanationUr": "Khali list par 0 se taqseem ka error aata hai."
+        },
+        {
+          "question": "Breaking \"build an online store\" into catalog, cart, payment and shipping modules is an example of:",
+          "options": [
+            "Abstraction",
+            "Generalization",
+            "Decomposition",
+            "Pattern recognition"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Decomposition divides a large problem into smaller, manageable sub-problems. Abstraction would mean hiding unnecessary detail."
+        },
+        {
+          "question": "In an IPO chart for \"convert Celsius to Fahrenheit,\" which item belongs in the Process column?",
+          "options": [
+            "The thermometer",
+            "F = C × 9/5 + 32",
+            "Temperature in Celsius",
+            "Temperature in Fahrenheit"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The formula is the processing step that transforms input (Celsius) into output (Fahrenheit)."
+        }
+      ]
+    },
+    {
+      "slug": "logical-reasoning-fundamentals",
+      "title": "Logical Reasoning Fundamentals",
+      "objectives": "Use propositions, logical connectives and truth tables; apply deduction, induction and common inference rules; recognise fallacies.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **proposition** is a statement that is either true or false. Connectives combine propositions: NOT (¬), AND (∧), OR (∨), implication (→) and biconditional (↔). The implication p → q is false **only** when p is true and q is false. Its **contrapositive** ¬q → ¬p is logically equivalent; its **converse** q → p and **inverse** ¬p → ¬q are not."
+        },
+        {
+          "type": "text",
+          "text": "**Deductive reasoning** moves from general rules to a certain conclusion (all humans are mortal; Ali is human; so Ali is mortal). **Inductive reasoning** generalises from observations and gives probable, not certain, conclusions. Valid inference rules include **modus ponens** (p → q, p ⊢ q) and **modus tollens** (p → q, ¬q ⊢ ¬p). Common fallacies are **affirming the consequent** (p → q, q ⊢ p) and **denying the antecedent** (p → q, ¬p ⊢ ¬q). De Morgan's laws: ¬(p ∧ q) ≡ ¬p ∨ ¬q and ¬(p ∨ q) ≡ ¬p ∧ ¬q."
+        },
+        {
+          "type": "table",
+          "head": [
+            "p",
+            "q",
+            "p ∧ q",
+            "p ∨ q",
+            "p → q",
+            "p ↔ q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F",
+              "T",
+              "T",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "F",
+              "T",
+              "T"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q",
+            "¬(p ∨ q) ≡ ¬p ∧ ¬q",
+            "Contrapositive: (p → q) ≡ (¬q → ¬p)"
+          ]
+        }
+      ],
+      "urdu": "Proposition aisa jumla hai jo ya sach ho ya jhoot. \"Agar p to q\" sirf us waqt ghalat hai jab p sach ho aur q jhoot. Contrapositive (agar q nahi to p nahi) hamesha original ke barabar hota hai, lekin converse aur inverse nahi. Deduction se pakka natija milta hai, induction se sirf andaza. \"Barish hui to zameen geeli — zameen geeli hai, is liye barish hui\" ghalat dalil (fallacy) hai, kyun ke zameen kisi aur wajah se bhi geeli ho sakti hai.",
+      "keyPoints": [
+        "p → q is false only for T → F.",
+        "Contrapositive is equivalent; converse and inverse are not.",
+        "Modus ponens and modus tollens are valid; affirming the consequent and denying the antecedent are fallacies.",
+        "A tautology is always true (p ∨ ¬p); a contradiction is always false (p ∧ ¬p)."
+      ],
+      "mistakes": [
+        "Assuming \"if p then q\" also means \"if q then p.\"",
+        "Applying De Morgan's law without flipping AND/OR."
+      ],
+      "questions": [
+        {
+          "question": "Which statement is logically equivalent to \"If it is a bird, then it can fly\"?",
+          "options": [
+            "If it cannot fly, then it is not a bird",
+            "It is a bird and it can fly",
+            "If it can fly, then it is a bird",
+            "If it is not a bird, then it cannot fly"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The contrapositive (¬q → ¬p) is always equivalent to p → q. \"If it can fly, then it is a bird\" is the converse and \"If it is not a bird…\" is the inverse; neither is equivalent.",
+          "explanationUr": "Contrapositive hamesha barabar hota hai."
+        },
+        {
+          "question": "The expression NOT (A OR B) is equivalent to:",
+          "options": [
+            "NOT A OR NOT B",
+            "NOT A AND B",
+            "A AND B",
+            "NOT A AND NOT B"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "De Morgan's law: negating an OR gives the AND of the negations."
+        },
+        {
+          "question": "\"If the server is down, users get an error. Users are getting an error. Therefore, the server is down.\" This argument is:",
+          "options": [
+            "A fallacy — denying the antecedent",
+            "Valid by modus ponens",
+            "A fallacy — affirming the consequent",
+            "Valid by modus tollens"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "From p → q and q we cannot conclude p; the error could have another cause. That is the fallacy of affirming the consequent."
+        }
+      ]
+    },
+    {
+      "slug": "algorithms-and-flow-control",
+      "title": "Algorithms and Flow Control",
+      "objectives": "State the properties of an algorithm; write pseudocode and flowcharts; use sequence, selection and iteration; trace loops.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An **algorithm** is a finite sequence of unambiguous steps that solves a problem. Knuth's five properties are: **finiteness** (it terminates), **definiteness** (each step is precise), **input** (zero or more), **output** (one or more), and **effectiveness** (each step is basic enough to be carried out). Algorithms are expressed as **pseudocode** (structured English) or **flowcharts** (diagrams)."
+        },
+        {
+          "type": "text",
+          "text": "All algorithms can be built from three control structures (the structured programming theorem of Böhm and Jacopini): **sequence**, **selection** (if/else, switch) and **iteration** (while, for, do-while). Flowchart symbols: oval = start/end, parallelogram = input/output, rectangle = process, diamond = decision, arrow = flow. A pre-test loop (while) may run zero times; a post-test loop (do-while) always runs at least once."
+        },
+        {
+          "type": "code",
+          "language": "Pseudocode — find maximum",
+          "code": "max ← A[1]\nFOR i ← 2 TO n\n    IF A[i] > max THEN\n        max ← A[i]\n    END IF\nEND FOR\nOUTPUT max"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Symbol",
+            "Shape",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Terminal",
+              "Oval",
+              "Start / End"
+            ],
+            [
+              "Input/Output",
+              "Parallelogram",
+              "Read or display data"
+            ],
+            [
+              "Process",
+              "Rectangle",
+              "Calculation or assignment"
+            ],
+            [
+              "Decision",
+              "Diamond",
+              "Yes/No branch"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Algorithm mehdood (finite) aur wazeh steps ka majmua hai jo masla hal karta hai. Har algorithm sirf teen cheezon se ban sakta hai: sequence (ek ke baad ek), selection (if/else) aur iteration (loop). Flowchart mein diamond = faisla, rectangle = process, parallelogram = input/output, oval = start/end. While loop zero dafa bhi chal sakta hai, do-while kam az kam ek dafa zaroor chalta hai.",
+      "keyPoints": [
+        "Five properties: finiteness, definiteness, input, output, effectiveness.",
+        "Three control structures suffice: sequence, selection, iteration.",
+        "while = pre-test (0 or more runs); do-while = post-test (1 or more runs).",
+        "Trace loops with a table of variable values per iteration."
+      ],
+      "mistakes": [
+        "Off-by-one errors in loop bounds (< vs ≤).",
+        "Forgetting to update the loop variable, causing an infinite loop (violates finiteness)."
+      ],
+      "questions": [
+        {
+          "question": "Which flowchart symbol represents a decision?",
+          "options": [
+            "Rectangle",
+            "Diamond",
+            "Parallelogram",
+            "Oval"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "A diamond has two exits (Yes/No) and represents a condition."
+        },
+        {
+          "question": "How many times is \"Hello\" printed? `i = 1; while (i < 10) { print(\"Hello\"); i = i + 3; }`",
+          "options": [
+            "3",
+            "9",
+            "4",
+            "10"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "i takes values 1, 4, 7 (all < 10) → 3 prints; next i = 10 fails the test.",
+          "explanationUr": "i = 1, 4, 7 par print hota hai; 10 par loop ruk jata hai."
+        },
+        {
+          "question": "A procedure that keeps running forever on some valid input violates which algorithm property?",
+          "options": [
+            "Effectiveness",
+            "Definiteness",
+            "Finiteness",
+            "Output"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Finiteness requires the algorithm to terminate after a finite number of steps for every valid input."
+        }
+      ]
+    },
+    {
+      "slug": "data-representation-and-abstraction",
+      "title": "Data Representation and Abstraction",
+      "objectives": "Convert between number systems; represent signed numbers and characters; explain abstraction and its levels.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Computers store all data in **binary**. Key conversions: binary → decimal by positional weights (1011₂ = 8+0+2+1 = 11); decimal → binary by repeated division by 2; each **hexadecimal** digit equals 4 bits and each **octal** digit 3 bits. Signed integers usually use **two's complement**: invert all bits and add 1. With n bits the range is −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1 (8 bits: −128 to 127). Characters are encoded with ASCII (7-bit, 'A' = 65, 'a' = 97, '0' = 48) or Unicode (UTF-8 is variable length, 1–4 bytes). Real numbers use IEEE 754 floating point, so values like 0.1 cannot be stored exactly."
+        },
+        {
+          "type": "text",
+          "text": "**Abstraction** means hiding unnecessary detail and exposing only what matters for the task. A map is an abstraction of terrain; a function hides its implementation behind a name and parameters; an **abstract data type** (ADT), such as a stack, defines operations (push, pop) without specifying storage. Abstraction layers in computing run from transistors → logic gates → machine code → high-level languages → applications."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Decimal",
+            "Binary",
+            "Octal",
+            "Hex"
+          ],
+          "rows": [
+            [
+              "10",
+              "1010",
+              "12",
+              "A"
+            ],
+            [
+              "15",
+              "1111",
+              "17",
+              "F"
+            ],
+            [
+              "64",
+              "100 0000",
+              "100",
+              "40"
+            ],
+            [
+              "255",
+              "1111 1111",
+              "377",
+              "FF"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "n-bit two's complement range: −2^(n−1) to 2^(n−1) − 1",
+            "Unsigned n-bit range: 0 to 2^n − 1"
+          ]
+        }
+      ],
+      "urdu": "Computer har cheez binary (0 aur 1) mein rakhta hai. Ek hex digit = 4 bits, ek octal digit = 3 bits. Negative numbers ke liye two's complement: saare bits ulat do aur 1 jama karo. 8 bits mein range −128 se 127 hoti hai. Abstraction ka matlab hai ghair zaroori tafseel chhupa kar sirf kaam ki cheez dikhana — jaise stack mein hum sirf push/pop jaante hain, andar ka storage nahi.",
+      "keyPoints": [
+        "Hex digit = 4 bits; octal digit = 3 bits; byte = 8 bits.",
+        "Two's complement of x: invert bits, add 1.",
+        "ASCII: 'A'=65, 'a'=97, '0'=48; difference between cases is 32.",
+        "0.1 + 0.2 ≠ 0.3 exactly in floating point.",
+        "Abstraction hides detail; an ADT specifies behaviour, not implementation."
+      ],
+      "mistakes": [
+        "Confusing the unsigned 8-bit range (0–255) with the signed range (−128 to 127).",
+        "Comparing floating-point numbers with == instead of a tolerance."
+      ],
+      "questions": [
+        {
+          "question": "What is the 8-bit two's complement representation of −5?",
+          "options": [
+            "1111 1010",
+            "0000 0101",
+            "1111 1011",
+            "1000 0101"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "+5 = 0000 0101 → invert = 1111 1010 → add 1 = 1111 1011. 1000 0101 is the sign-magnitude form and 1111 1010 is the one's complement.",
+          "explanationUr": "Bits ulto (1111 1010), phir 1 jama karo = 1111 1011."
+        },
+        {
+          "question": "The hexadecimal number 2F equals which decimal value?",
+          "options": [
+            "32",
+            "215",
+            "47",
+            "45"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "2 × 16 + 15 = 47."
+        },
+        {
+          "question": "A Stack ADT is defined only by push, pop and peek, without saying whether it uses an array or a linked list. This illustrates:",
+          "options": [
+            "Decomposition",
+            "Iteration",
+            "Encryption",
+            "Abstraction"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "An abstract data type exposes behaviour and hides the implementation — the essence of abstraction."
+        }
+      ]
+    },
+    {
+      "slug": "pattern-recognition-and-generalization",
+      "title": "Pattern Recognition and Generalization",
+      "objectives": "Identify arithmetic, geometric and other sequences; find the general term; generalise a solution to a family of problems.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Pattern recognition** is spotting regularities — repeated structure, trends or similarities — in data or problems. In sequences, check differences first: a constant first difference means an **arithmetic** sequence (aₙ = a₁ + (n−1)d); a constant ratio means a **geometric** sequence (aₙ = a₁·rⁿ⁻¹); constant second differences mean a **quadratic** rule (e.g., n²). Other common patterns are Fibonacci (each term is the sum of the previous two), squares, cubes, primes and alternating sequences."
+        },
+        {
+          "type": "text",
+          "text": "**Generalization** turns a solution for one case into a rule for all similar cases. For example, after summing 1+2+3+4 = 10, we generalise to 1+2+…+n = n(n+1)/2. In programming, generalization produces functions with parameters instead of repeated code, and reusable algorithms (e.g., one sorting routine for any comparable type)."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Arithmetic: aₙ = a₁ + (n−1)d, Sₙ = n(a₁ + aₙ)/2",
+            "Geometric: aₙ = a₁·rⁿ⁻¹, Sₙ = a₁(rⁿ − 1)/(r − 1)"
+          ]
+        }
+      ],
+      "urdu": "Pattern recognition yani data mein dohrai jane wala nizam pehchanna. Sequence mein pehle farq (difference) check karein: farq barabar ho to arithmetic, nisbat (ratio) barabar ho to geometric, aur doosra farq barabar ho to n² wala pattern. Generalization ka matlab hai ek misaal ka hal le kar aam formula ya function bana dena, jaise 1+2+…+n = n(n+1)/2.",
+      "keyPoints": [
+        "Check first differences, then ratios, then second differences.",
+        "Sum of first n natural numbers = n(n+1)/2.",
+        "Fibonacci: 0, 1, 1, 2, 3, 5, 8, 13, 21…",
+        "In code, generalisation = parameterised functions and loops instead of copy-paste."
+      ],
+      "mistakes": [
+        "Assuming a pattern from only two terms — always check at least three.",
+        "Confusing arithmetic (add) with geometric (multiply) sequences."
+      ],
+      "questions": [
+        {
+          "question": "What is the next term: 2, 6, 12, 20, 30, ?",
+          "options": [
+            "36",
+            "40",
+            "44",
+            "42"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Differences are 4, 6, 8, 10 → next difference 12 → 42. The rule is n(n+1).",
+          "explanationUr": "Farq 2-2 barh raha hai: 4, 6, 8, 10, 12."
+        },
+        {
+          "question": "The 10th term of the sequence 3, 7, 11, 15, … is:",
+          "options": [
+            "39",
+            "35",
+            "43",
+            "40"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Arithmetic with a₁ = 3, d = 4: a₁₀ = 3 + 9 × 4 = 39."
+        },
+        {
+          "question": "What is 1 + 2 + 3 + … + 100?",
+          "options": [
+            "4950",
+            "5050",
+            "10100",
+            "5000"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "n(n+1)/2 = 100 × 101 / 2 = 5050."
+        }
+      ]
+    },
+    {
+      "slug": "mathematical-and-quantitative-reasoning",
+      "title": "Mathematical and Quantitative Reasoning",
+      "objectives": "Solve percentage, ratio, average, rate and counting problems; apply basic probability; use logarithms and powers of 2.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quantitative reasoning tests arithmetic fluency and problem modelling. Core tools: **percentages** (x% of y = xy/100; percentage change = (new − old)/old × 100), **ratios and proportion**, **averages** (mean = sum/count), **rates** (distance = speed × time; work-rate problems add rates: together = 1/(1/a + 1/b) of the time). Successive percentage changes multiply: +20% then −20% gives 1.2 × 0.8 = 0.96, a 4% net loss."
+        },
+        {
+          "type": "text",
+          "text": "**Counting**: permutations (order matters) nPr = n!/(n−r)!, combinations (order does not matter) nCr = n!/(r!(n−r)!). **Probability** = favourable outcomes / total outcomes; for independent events P(A and B) = P(A)·P(B). Computing-specific quantities: 2¹⁰ = 1024 (≈ 1 thousand), 2²⁰ ≈ 1 million, log₂(1024) = 10, and n bits represent 2ⁿ distinct values."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "nPr = n!/(n−r)!",
+            "nCr = n!/(r!(n−r)!)",
+            "Combined work time = ab/(a + b)"
+          ]
+        }
+      ],
+      "urdu": "Is hissay mein percentage, ratio, average, speed-distance aur counting ke sawal aate hain. 20% barhao phir 20% ghatao to asal se 4% kam rehta hai (1.2 × 0.8 = 0.96). Order zaroori ho to permutation, order zaroori na ho to combination. Probability = pasandeeda nataij / kul nataij. Yaad rakhein: 2¹⁰ = 1024 aur n bits se 2ⁿ mukhtalif values ban sakti hain.",
+      "keyPoints": [
+        "Percentage change = (new − old)/old × 100.",
+        "Successive changes multiply; they do not add.",
+        "Permutation = arrangement; combination = selection.",
+        "n bits → 2ⁿ values; to represent N values you need ⌈log₂ N⌉ bits."
+      ],
+      "mistakes": [
+        "Adding successive percentages (+20% −20% ≠ 0%).",
+        "Using permutations when order does not matter."
+      ],
+      "questions": [
+        {
+          "question": "A laptop's price rises by 25% and then falls by 20%. The final price compared with the original is:",
+          "options": [
+            "5% higher",
+            "5% lower",
+            "2% higher",
+            "Unchanged"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "1.25 × 0.80 = 1.00, so the price is unchanged.",
+          "explanationUr": "1.25 × 0.8 = 1, is liye qeemat wohi rehti hai."
+        },
+        {
+          "question": "Worker A finishes a job in 6 hours and worker B in 3 hours. Working together, they finish in:",
+          "options": [
+            "2 hours",
+            "9 hours",
+            "4.5 hours",
+            "1.5 hours"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Rates add: 1/6 + 1/3 = 1/2 job per hour → 2 hours. Equivalently ab/(a+b) = 18/9 = 2."
+        },
+        {
+          "question": "How many bits are needed to give a unique ID to 1,000 devices?",
+          "options": [
+            "9",
+            "11",
+            "8",
+            "10"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "2⁹ = 512 < 1000 ≤ 1024 = 2¹⁰, so 10 bits are needed."
+        }
+      ]
+    },
+    {
+      "slug": "algorithmic-thinking",
+      "title": "Algorithmic Thinking",
+      "objectives": "Express solutions as precise steps; use recursion, divide and conquer, greedy and brute-force strategies; compare approaches.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Algorithmic thinking** is the ability to define a solution as a precise sequence of steps that a machine could follow. It combines decomposition, pattern recognition, abstraction and algorithm design. A key skill is choosing a **strategy**: **brute force** tries all possibilities (simple, often slow); **divide and conquer** splits the problem, solves parts recursively and combines (binary search, merge sort); **greedy** makes the locally best choice at each step (works for coin change with standard coins, Dijkstra's shortest path); **dynamic programming** stores answers to overlapping sub-problems (Fibonacci with memoisation)."
+        },
+        {
+          "type": "text",
+          "text": "**Recursion** solves a problem by calling the same procedure on a smaller instance. Every recursive solution needs a **base case** (stops the recursion) and a **recursive case** that moves toward the base case. Without a correct base case, recursion never ends and causes a stack overflow."
+        },
+        {
+          "type": "code",
+          "language": "Python — recursion with base case",
+          "code": "def factorial(n):\n    if n <= 1:          # base case\n        return 1\n    return n * factorial(n - 1)   # recursive case\n\nprint(factorial(5))   # 120"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Strategy",
+            "Idea",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Brute force",
+              "Try every possibility",
+              "Linear search, checking all passwords"
+            ],
+            [
+              "Divide and conquer",
+              "Split, solve, combine",
+              "Binary search, merge sort"
+            ],
+            [
+              "Greedy",
+              "Best local choice each step",
+              "Coin change, Huffman coding"
+            ],
+            [
+              "Dynamic programming",
+              "Reuse overlapping sub-results",
+              "Fibonacci memo, knapsack"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Algorithmic thinking yani hal ko aise wazeh steps mein likhna ke machine bhi un par amal kar sake. Strategies: brute force (sab try karo), divide and conquer (todo, hal karo, jodo), greedy (har qadam par behtareen lagne wala faisla), aur dynamic programming (chhote hal yaad rakh kar dobara istemal karo). Recursion mein base case lazmi hai warna function khud ko hamesha bulata rahega.",
+      "keyPoints": [
+        "Recursion = base case + recursive case moving toward it.",
+        "Divide and conquer sub-problems are independent; DP sub-problems overlap.",
+        "Greedy is fast but not always optimal.",
+        "Always compare strategies by correctness first, then efficiency."
+      ],
+      "mistakes": [
+        "Missing or unreachable base case → infinite recursion / stack overflow.",
+        "Assuming greedy always gives the optimal answer (fails for coins {1, 3, 4} making 6)."
+      ],
+      "questions": [
+        {
+          "question": "What does `f(4)` return? `def f(n): return 0 if n == 0 else n + f(n-1)`",
+          "options": [
+            "10",
+            "4",
+            "24",
+            "6"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "f(4) = 4 + 3 + 2 + 1 + 0 = 10. It is the sum, not the product.",
+          "explanationUr": "Yeh jama karta hai, zarb nahi: 4+3+2+1 = 10."
+        },
+        {
+          "question": "Using coins {1, 3, 4}, a greedy algorithm (always take the largest coin) makes 6 as 4+1+1. The optimal answer uses how many coins?",
+          "options": [
+            "2",
+            "1",
+            "4",
+            "3"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "3 + 3 = 6 uses 2 coins, while greedy uses 3. This shows greedy is not always optimal; dynamic programming finds the true minimum."
+        },
+        {
+          "question": "Binary search is an example of which strategy?",
+          "options": [
+            "Divide and conquer",
+            "Greedy",
+            "Brute force",
+            "Backtracking"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "It halves the search space each step and solves only the relevant half — a divide-and-conquer (decrease-and-conquer) approach."
+        }
+      ]
+    },
+    {
+      "slug": "critical-thinking-and-decision-making",
+      "title": "Critical Thinking and Decision Making",
+      "objectives": "Evaluate claims and evidence; identify assumptions and biases; apply structured decision tools.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Critical thinking** is the disciplined evaluation of information before accepting it. It means asking: What is the claim? What evidence supports it? Is the evidence reliable and sufficient? What assumptions are hidden? Are there alternative explanations? Common reasoning errors include **correlation vs. causation** (two things rising together does not prove one causes the other), **confirmation bias** (seeking only supporting evidence), **hasty generalisation** (concluding from too few cases) and **sunk-cost fallacy** (continuing because of past investment)."
+        },
+        {
+          "type": "text",
+          "text": "**Decision making** chooses among alternatives using criteria. Structured tools include the **decision matrix** (score options against weighted criteria), **cost–benefit analysis**, **pros/cons lists**, **decision trees** (with probabilities and expected value) and **SWOT** analysis. In IT, typical decisions are choosing a technology, prioritising bugs or selecting a vendor; good decisions are documented with their criteria so they can be reviewed later."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Criterion (weight)",
+            "Option A: Cloud",
+            "Option B: On-premise"
+          ],
+          "rows": [
+            [
+              "Cost (0.4)",
+              "8 → 3.2",
+              "5 → 2.0"
+            ],
+            [
+              "Scalability (0.35)",
+              "9 → 3.15",
+              "4 → 1.4"
+            ],
+            [
+              "Control (0.25)",
+              "5 → 1.25",
+              "9 → 2.25"
+            ],
+            [
+              "Total",
+              "7.6",
+              "5.65"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Expected value = Σ (probability × payoff)"
+          ]
+        }
+      ],
+      "urdu": "Critical thinking ka matlab hai kisi baat ko bina saboot ke qabool na karna. Poochein: daawa kya hai, saboot kya hai, kya chupi hui assumptions hain? Do cheezen saath barhein to zaroori nahi ke ek doosri ki wajah ho (correlation ≠ causation). Faisla karne ke liye decision matrix banayein: har option ko criteria par number dein, weight se zarb karein aur jama karein.",
+      "keyPoints": [
+        "Separate claim, evidence and assumptions.",
+        "Correlation does not imply causation.",
+        "Weighted decision matrix: score × weight, then sum.",
+        "Watch for confirmation bias, hasty generalisation and sunk cost."
+      ],
+      "mistakes": [
+        "Choosing the option with the most \"pros\" without weighting their importance.",
+        "Continuing a failing project only because money was already spent (sunk cost)."
+      ],
+      "questions": [
+        {
+          "question": "A study shows that students who own more books get higher grades. Which conclusion is MOST justified?",
+          "options": [
+            "There is an association, but other factors may explain it",
+            "Books have no effect on grades",
+            "Higher grades cause students to buy books",
+            "Buying books will raise any student's grades"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The data show correlation only. Family income or study habits may drive both. The options about buying books raising grades, or grades causing book purchases, claim causation without evidence.",
+          "explanationUr": "Sirf talluq (correlation) sabit hai, wajah (causation) nahi."
+        },
+        {
+          "question": "A project is 80% over budget and failing tests, but the manager insists on continuing \"because we've already spent so much.\" This is:",
+          "options": [
+            "Sunk-cost fallacy",
+            "Confirmation bias",
+            "Sound risk management",
+            "Hasty generalisation"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Past, unrecoverable costs should not drive future decisions; the decision should depend on future costs and benefits."
+        },
+        {
+          "question": "Option X has a 60% chance of earning 100 and a 40% chance of losing 50. Its expected value is:",
+          "options": [
+            "60",
+            "80",
+            "40",
+            "50"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "EV = 0.6 × 100 + 0.4 × (−50) = 60 − 20 = 40."
+        }
+      ]
+    },
+    {
+      "slug": "debugging-and-error-analysis",
+      "title": "Debugging and Error Analysis",
+      "objectives": "Classify errors; apply systematic debugging techniques; trace code to locate faults.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Errors fall into three main classes. **Syntax errors** break the language grammar and are caught by the compiler/interpreter (missing semicolon, unmatched bracket). **Runtime errors** occur during execution (division by zero, null reference, index out of range). **Logic errors** produce wrong output without crashing (using + instead of −, wrong loop bound) and are the hardest to find because nothing signals them."
+        },
+        {
+          "type": "text",
+          "text": "Systematic debugging: (1) **reproduce** the bug reliably, (2) **isolate** it (binary search through code or input, comment out parts), (3) **identify** the cause using print statements, a debugger with breakpoints and watches, or **rubber-duck debugging** (explaining code line by line), (4) **fix** the root cause, not the symptom, and (5) **verify** with a test and check for regressions. Terminology: an **error** (human mistake) creates a **fault/defect/bug** in code, which may cause a **failure** (observable wrong behaviour)."
+        },
+        {
+          "type": "code",
+          "language": "Python — find the logic error",
+          "code": "def average(nums):\n    total = 0\n    for i in range(1, len(nums)):   # BUG: should start at 0\n        total += nums[i]\n    return total / len(nums)\n\nprint(average([10, 20, 30]))   # prints 16.67, expected 20.0"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Error type",
+            "Detected when",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Syntax",
+              "Compile / parse time",
+              "print(\"hi\" — missing )"
+            ],
+            [
+              "Runtime",
+              "During execution",
+              "x = 10 / 0"
+            ],
+            [
+              "Logic",
+              "Only by checking output",
+              "area = 2 * r * r instead of 3.14159 * r * r"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Teen qism ke errors: syntax (grammar ki ghalti, compiler pakar leta hai), runtime (chalte waqt crash, jaise 0 se taqseem), aur logic (program chalta hai magar jawab ghalat — sab se mushkil). Debugging ka tareeqa: pehle bug dobara paida karo, phir jagah dhoondo, wajah samjho, asal wajah theek karo, aur test se tasdeeq karo.",
+      "keyPoints": [
+        "Syntax → compile time; runtime → crash during run; logic → wrong output.",
+        "Debugging cycle: reproduce, isolate, identify, fix, verify.",
+        "Error (human) → fault/bug (in code) → failure (visible).",
+        "Fix the root cause, then add a regression test."
+      ],
+      "mistakes": [
+        "Changing code randomly until the symptom disappears.",
+        "Assuming no crash means no bug (logic errors)."
+      ],
+      "questions": [
+        {
+          "question": "The code above returns 16.67 instead of 20.0. What kind of error is this?",
+          "options": [
+            "Syntax error",
+            "Compilation error",
+            "Runtime error",
+            "Logic error"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The program runs without crashing but produces wrong output because the loop skips index 0 — a logic error.",
+          "explanationUr": "Program chal raha hai lekin jawab ghalat — yeh logic error hai."
+        },
+        {
+          "question": "Accessing `arr[10]` in an array of size 10 typically causes:",
+          "options": [
+            "A logic error only",
+            "A syntax error",
+            "No error",
+            "A runtime error (index out of bounds)"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Valid indices are 0–9. In Java/Python this raises a runtime exception; in C++ it is undefined behaviour — either way it is not caught at compile time."
+        },
+        {
+          "question": "What is the FIRST step in systematic debugging?",
+          "options": [
+            "Rewrite the function",
+            "Add more features",
+            "Reproduce the bug reliably",
+            "Delete recent changes"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "You cannot confirm a cause or a fix for a bug you cannot reproduce."
+        }
+      ]
+    },
+    {
+      "slug": "complexity-and-efficiency-awareness",
+      "title": "Complexity and Efficiency Awareness",
+      "objectives": "Explain time and space complexity; use Big-O notation; rank common growth rates; estimate feasible input sizes.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Time complexity** measures how the number of basic operations grows with input size n; **space complexity** measures extra memory. **Big-O** gives an upper bound on growth, ignoring constants and lower-order terms: 3n² + 5n + 2 is O(n²). Rules: sequential blocks add (take the larger), nested loops multiply, and a loop that halves n each step is O(log n)."
+        },
+        {
+          "type": "text",
+          "text": "Common growth rates from best to worst: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!). As a practical guide, a computer performs roughly 10⁸ simple operations per second, so an O(n²) algorithm is fine for n = 10⁴ but too slow for n = 10⁶, where O(n log n) is needed. Efficiency also involves trade-offs: using extra memory (e.g., a hash table) can reduce time."
+        },
+        {
+          "type": "code",
+          "language": "Python — counting complexity",
+          "code": "for i in range(n):          # O(n)\n    for j in range(n):      # × O(n)  → O(n²)\n        print(i, j)\n\ni = n\nwhile i > 1:                # halves each time → O(log n)\n    i = i // 2"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Big-O",
+            "Name",
+            "Example"
+          ],
+          "rows": [
+            [
+              "O(1)",
+              "Constant",
+              "Array access by index"
+            ],
+            [
+              "O(log n)",
+              "Logarithmic",
+              "Binary search"
+            ],
+            [
+              "O(n)",
+              "Linear",
+              "Linear search"
+            ],
+            [
+              "O(n log n)",
+              "Linearithmic",
+              "Merge sort"
+            ],
+            [
+              "O(n²)",
+              "Quadratic",
+              "Bubble sort"
+            ],
+            [
+              "O(2ⁿ)",
+              "Exponential",
+              "All subsets"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Time complexity batati hai ke input barhne par operations kitni tezi se barhte hain. Big-O mein constants aur chhote terms chhod dete hain: 3n² + 5n = O(n²). Nested loops zarb hote hain, aur har qadam par aadha karne wala loop O(log n) hota hai. Tartib yaad rakhein: 1 < log n < n < n log n < n² < 2ⁿ < n!.",
+      "keyPoints": [
+        "Drop constants and lower-order terms.",
+        "Nested loops multiply; consecutive loops add.",
+        "Halving the problem each step → log n.",
+        "~10⁸ simple operations per second is a useful estimate.",
+        "Time–space trade-off: memory can buy speed."
+      ],
+      "mistakes": [
+        "Calling O(2n) different from O(n).",
+        "Thinking O(n log n) is slower than O(n²) for large n."
+      ],
+      "questions": [
+        {
+          "question": "What is the time complexity of the code below? `for i in range(n): for j in range(i, n): x += 1`",
+          "options": [
+            "O(n)",
+            "O(n³)",
+            "O(n log n)",
+            "O(n²)"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The inner loop runs n, n−1, …, 1 times → n(n+1)/2 = O(n²).",
+          "explanationUr": "Andar ka loop kul n(n+1)/2 dafa chalta hai — yeh n² hai."
+        },
+        {
+          "question": "Which growth rate is the slowest-growing (most efficient) for large n?",
+          "options": [
+            "O(log n)",
+            "O(√n)",
+            "O(n log n)",
+            "O(n)"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "log n grows more slowly than √n, n and n log n."
+        },
+        {
+          "question": "An input has n = 1,000,000. Which algorithm is practical within about one second?",
+          "options": [
+            "O(n log n)",
+            "O(n³)",
+            "O(2ⁿ)",
+            "O(n²)"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "n log n ≈ 2 × 10⁷ operations — fast. n² = 10¹² is far too slow; the others are worse."
+        }
+      ]
+    },
+    {
+      "slug": "problem-solving-using-programming",
+      "title": "Problem Solving Using Programming",
+      "objectives": "Translate an algorithm into code; choose appropriate data structures; apply standard programming patterns.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Programming turns an algorithm into executable instructions. The workflow is: understand → design (pseudocode or flowchart) → choose data structures → code incrementally → test. Common **patterns** recur across problems: **accumulator** (running total), **counter**, **search/flag** (stop when found), **min/max tracking**, **frequency counting** (dictionary/hash map), **two pointers** (scan from both ends) and **sliding window**."
+        },
+        {
+          "type": "text",
+          "text": "The choice of data structure often decides efficiency. Checking membership in a list is O(n), while in a set/hash table it is O(1) on average. Counting word frequencies is naturally done with a dictionary. Writing small, single-purpose functions, meaningful variable names and tests for edge cases makes programs easier to verify."
+        },
+        {
+          "type": "code",
+          "language": "Python — frequency counting and two pointers",
+          "code": "from collections import Counter\nprint(Counter(\"banana\").most_common(1))   # [('a', 3)]\n\ndef is_palindrome(s):\n    i, j = 0, len(s) - 1\n    while i < j:\n        if s[i] != s[j]:\n            return False\n        i, j = i + 1, j - 1\n    return True\nprint(is_palindrome(\"level\"))   # True"
+        }
+      ],
+      "urdu": "Programming mein algorithm ko code mein badalte hain. Aksar istemal hone wale patterns: accumulator (jama), counter (ginti), flag (mil gaya to ruko), min/max, frequency count (dictionary), two pointers. Sahi data structure bohat farq dalta hai — list mein dhoondna O(n) hai jabke set mein O(1).",
+      "keyPoints": [
+        "Design before you code; code incrementally and test often.",
+        "Standard patterns: accumulator, counter, flag, min/max, frequency map, two pointers, sliding window.",
+        "Use sets/dictionaries for fast lookup.",
+        "Small functions with clear names are easier to test."
+      ],
+      "mistakes": [
+        "Initialising a maximum to 0 when all values may be negative (use the first element instead).",
+        "Using a list for repeated membership checks on large data."
+      ],
+      "questions": [
+        {
+          "question": "What is the output? `nums=[3,-1,4,-1,5]; s=0` then `for x in nums: if x > 0: s += x` then `print(s)`",
+          "options": [
+            "10",
+            "7",
+            "12",
+            "9"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Only positive values are added: 3 + 4 + 5 = 12.",
+          "explanationUr": "Sirf positive numbers jama hote hain: 3+4+5 = 12."
+        },
+        {
+          "question": "To check whether any two numbers in an unsorted list sum to a target in O(n) average time, the best data structure is:",
+          "options": [
+            "A hash set",
+            "A stack",
+            "A queue",
+            "A second list"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "For each x, check whether target − x is already in a hash set (O(1) average), then add x. The total is O(n)."
+        },
+        {
+          "question": "Which initialisation is correct for finding the maximum of a list that may contain only negative numbers?",
+          "options": [
+            "max = 0",
+            "max = list[0]",
+            "max = 1",
+            "max = -1"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Starting from the first element works for any values; 0 or −1 would give a wrong answer for [−5, −3, −9]."
+        }
+      ]
+    },
+    {
+      "slug": "data-driven-problem-solving",
+      "title": "Data-Driven Problem Solving",
+      "objectives": "Use data to define problems and evaluate solutions; read basic statistics and charts; avoid common data pitfalls.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Data-driven problem solving** uses evidence instead of intuition. The cycle is: define a question → collect relevant data → clean it (handle missing values, duplicates, outliers) → analyse → interpret → act and measure. Basic descriptive statistics summarise data: **mean** (average; sensitive to outliers), **median** (middle value; robust to outliers), **mode** (most frequent), **range** and **standard deviation** (spread)."
+        },
+        {
+          "type": "text",
+          "text": "Choosing the right chart matters: line charts for trends over time, bar charts for comparing categories, histograms for distributions, scatter plots for relationships between two variables and pie charts only for parts of a whole. Pitfalls include **sampling bias** (data not representative), **survivorship bias**, misleading axes and drawing causal conclusions from correlation. Decisions should be tested with metrics, for example with A/B testing."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Measure",
+            "Data: 2, 3, 3, 5, 87"
+          ],
+          "rows": [
+            [
+              "Mean",
+              "(2+3+3+5+87)/5 = 20"
+            ],
+            [
+              "Median",
+              "3"
+            ],
+            [
+              "Mode",
+              "3"
+            ],
+            [
+              "Range",
+              "87 − 2 = 85"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Data-driven ka matlab hai faislay andaze se nahi, data se karna. Pehle sawal, phir data jama karo, saaf karo, tajziya karo, nateeja nikaalo. Mean outliers se mutasir hota hai, median nahi — is liye tankhwahon jaisa data median se behtar samajh aata hai. Waqt ke saath trend ke liye line chart, categories ke muqablay ke liye bar chart.",
+      "keyPoints": [
+        "Median is robust to outliers; mean is not.",
+        "Line = trend over time; bar = categories; histogram = distribution; scatter = relationship.",
+        "Clean data before analysis: missing values, duplicates, outliers.",
+        "A/B testing compares two versions with real users to measure impact."
+      ],
+      "mistakes": [
+        "Reporting the mean salary when a few huge salaries distort it.",
+        "Using a pie chart for data that are not parts of one whole."
+      ],
+      "questions": [
+        {
+          "question": "Monthly salaries in a small company are 30k, 32k, 35k, 36k and 900k. Which measure best represents a typical salary?",
+          "options": [
+            "Range",
+            "Median",
+            "Maximum",
+            "Mean"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The single 900k outlier pulls the mean up to about 207k; the median (35k) represents the typical employee.",
+          "explanationUr": "Ek bohat bari tankhwah mean ko bigaar deti hai; median behtar hai."
+        },
+        {
+          "question": "Which chart is BEST for showing website visitors per day over six months?",
+          "options": [
+            "Histogram",
+            "Scatter plot",
+            "Line chart",
+            "Pie chart"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Line charts display trends over time."
+        },
+        {
+          "question": "An online survey about internet usage is posted only on a tech forum. The main risk is:",
+          "options": [
+            "Sampling bias",
+            "Overfitting",
+            "Encryption failure",
+            "Rounding error"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Respondents are not representative of the general population, so results are biased."
+        }
+      ]
+    },
+    {
+      "slug": "creative-and-innovative-thinking",
+      "title": "Creative and Innovative Thinking",
+      "objectives": "Distinguish divergent and convergent thinking; apply brainstorming, SCAMPER and design thinking; reframe problems.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Creative thinking** generates new and useful ideas. It alternates between **divergent thinking** (producing many possible ideas without judging them) and **convergent thinking** (evaluating and selecting the best). **Brainstorming** rules: defer judgement, aim for quantity, build on others' ideas and welcome unusual ideas. **Lateral thinking** (Edward de Bono) approaches a problem from unexpected angles; **reframing** restates the problem (\"how might we…?\") to open new solutions."
+        },
+        {
+          "type": "text",
+          "text": "**SCAMPER** is a checklist for modifying an existing idea: Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse. **Design thinking** is a human-centred, iterative process: **Empathise → Define → Ideate → Prototype → Test**. Innovation in IT often comes from combining existing technologies (e.g., GPS + smartphones + payments → ride-hailing apps)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Design thinking stage",
+            "Activity"
+          ],
+          "rows": [
+            [
+              "Empathise",
+              "Interview and observe users"
+            ],
+            [
+              "Define",
+              "Write a clear problem statement"
+            ],
+            [
+              "Ideate",
+              "Brainstorm many solutions"
+            ],
+            [
+              "Prototype",
+              "Build a quick, cheap version"
+            ],
+            [
+              "Test",
+              "Get user feedback and iterate"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Creative thinking naye aur faidamand khayalat paida karna hai. Divergent thinking mein bohat se ideas nikalte hain bina judge kiye; convergent thinking mein behtareen chunte hain. Brainstorming mein pehle tanqeed mat karo, ziada ideas lao. Design thinking ke 5 steps: Empathise (user ko samjho), Define, Ideate, Prototype, Test.",
+      "keyPoints": [
+        "Divergent = generate; convergent = select.",
+        "Brainstorming: no criticism, quantity first, build on ideas.",
+        "SCAMPER: Substitute, Combine, Adapt, Modify, Put to other use, Eliminate, Reverse.",
+        "Design thinking: Empathise, Define, Ideate, Prototype, Test."
+      ],
+      "mistakes": [
+        "Criticising ideas during the generation phase.",
+        "Treating design thinking as a one-pass linear process instead of iterating."
+      ],
+      "questions": [
+        {
+          "question": "In design thinking, which stage comes immediately after \"Define\"?",
+          "options": [
+            "Ideate",
+            "Test",
+            "Empathise",
+            "Prototype"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The order is Empathise → Define → Ideate → Prototype → Test."
+        },
+        {
+          "question": "During a brainstorming session, which rule should be followed?",
+          "options": [
+            "Accept only technically proven ideas",
+            "Allow only the team leader to speak",
+            "Defer judgement and aim for many ideas",
+            "Evaluate each idea immediately"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Brainstorming is divergent: judgement is deferred so that quantity and variety of ideas increase.",
+          "explanationUr": "Brainstorming mein pehle tanqeed nahi, sirf ideas."
+        },
+        {
+          "question": "Converting an old smartphone into a home security camera is an example of which SCAMPER action?",
+          "options": [
+            "Reverse",
+            "Put to another use",
+            "Eliminate",
+            "Combine"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The device is repurposed for a new use."
+        }
+      ]
+    },
+    {
+      "slug": "real-world-problem-solving",
+      "title": "Real-World Problem Solving",
+      "objectives": "Apply problem-solving steps to realistic IT scenarios; prioritise under constraints; perform root-cause analysis.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Real-world problems are messy: requirements are incomplete, resources are limited and stakeholders disagree. Useful approaches: clarify requirements with stakeholders, break the problem down, **prioritise** (e.g., MoSCoW: Must, Should, Could, Won't; or an urgent/important matrix), build a minimal solution first and iterate. Trade-offs between cost, time and quality must be made explicitly."
+        },
+        {
+          "type": "text",
+          "text": "**Root-cause analysis (RCA)** looks past symptoms to underlying causes. The **5 Whys** technique asks \"why?\" repeatedly until a fixable cause appears. The **fishbone (Ishikawa) diagram** groups possible causes into categories (people, process, technology, environment). **PDCA** (Plan–Do–Check–Act) is a cycle for continuous improvement. In IT incidents, the immediate fix (restore service) is followed by RCA and preventive action."
+        },
+        {
+          "type": "table",
+          "head": [
+            "5 Whys example",
+            "Answer"
+          ],
+          "rows": [
+            [
+              "Why did the website go down?",
+              "The server ran out of disk space"
+            ],
+            [
+              "Why?",
+              "Log files grew without limit"
+            ],
+            [
+              "Why?",
+              "Log rotation was not configured"
+            ],
+            [
+              "Why?",
+              "The deployment checklist did not include it"
+            ],
+            [
+              "Root cause → fix",
+              "Add log rotation to the deployment checklist"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Asal zindagi ke masail mein maloomat adhoori aur wasail kam hote hain. Pehle stakeholders se requirement wazeh karein, phir MoSCoW se tarjeeh dein (Must, Should, Could, Won't). Root cause dhoondne ke liye \"5 Whys\" — baar baar \"kyun?\" poochein jab tak asal wajah na mil jaye. PDCA: Plan, Do, Check, Act.",
+      "keyPoints": [
+        "Clarify requirements and constraints before designing.",
+        "MoSCoW: Must, Should, Could, Won't (this time).",
+        "5 Whys and fishbone diagrams find root causes.",
+        "PDCA: Plan, Do, Check, Act.",
+        "Restore service first, then do RCA and prevention."
+      ],
+      "mistakes": [
+        "Fixing the symptom (deleting logs) without fixing the root cause (no rotation).",
+        "Trying to deliver every feature at once instead of prioritising."
+      ],
+      "questions": [
+        {
+          "question": "A hospital app must be launched in 4 weeks with limited staff. Using MoSCoW, \"patient appointment booking\" would most likely be classified as:",
+          "options": [
+            "Could have",
+            "Should not be built",
+            "Won't have",
+            "Must have"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Booking is the core function the app exists for, so without it the release has no value."
+        },
+        {
+          "question": "In the 5 Whys technique, the main purpose of repeatedly asking \"why\" is to:",
+          "options": [
+            "Delay the fix",
+            "Find the root cause rather than the symptom",
+            "Assign blame",
+            "Generate new features"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The technique drills down from the visible symptom to the underlying, fixable cause.",
+          "explanationUr": "Maqsad asal wajah dhoondna hai, ilzam lagana nahi."
+        },
+        {
+          "question": "Which cycle is used for continuous improvement?",
+          "options": [
+            "PDCA",
+            "ACID",
+            "CRUD",
+            "OSI"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Plan–Do–Check–Act is the continuous improvement (Deming) cycle. The others are data operations, a network model and transaction properties."
+        }
+      ]
+    },
+    {
+      "slug": "communication-and-documentation-of-solutions",
+      "title": "Communication and Documentation of Solutions",
+      "objectives": "Document solutions clearly for different audiences; write useful comments, READMEs and reports; present technical results.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A solution that cannot be understood, used or maintained by others is incomplete. Good technical communication is **clear, concise, correct and audience-aware**: a manager needs the outcome, cost and risk; a developer needs design details and code. Standard documents include the **requirements specification (SRS)**, **design document**, **user manual**, **README** (purpose, installation, usage, examples), **API documentation** and **test reports**."
+        },
+        {
+          "type": "text",
+          "text": "Code documentation: **comments** should explain *why*, not restate *what* the code obviously does; use **docstrings** for functions; choose meaningful names; keep a **changelog** and descriptive commit messages. Diagrams (flowcharts, UML) communicate structure faster than text. When reporting a problem, a good bug report includes steps to reproduce, expected result, actual result and environment."
+        },
+        {
+          "type": "code",
+          "language": "Python — a useful docstring and comment",
+          "code": "def net_price(price, discount_rate):\n    \"\"\"Return price after discount.\n    price: float, original price (>= 0)\n    discount_rate: float between 0 and 1\n    \"\"\"\n    # Cap discount at 50% per company policy (finance rule FR-12)\n    rate = min(discount_rate, 0.5)\n    return price * (1 - rate)"
+        }
+      ],
+      "urdu": "Agar doosre aap ka hal samajh na sakein to hal adhoora hai. Likhte waqt audience ko dekhein: manager ko nateeja aur kharcha chahiye, developer ko tafseel. Comments mein \"kyun\" likhein, \"kya\" nahi — code khud batata hai kya ho raha hai. Achhi bug report mein steps, expected result, actual result aur environment hona chahiye.",
+      "keyPoints": [
+        "Write for your audience: managers, users and developers need different detail.",
+        "Comments explain why; code shows what.",
+        "README: purpose, setup, usage, examples, licence.",
+        "Bug report: steps, expected, actual, environment."
+      ],
+      "mistakes": [
+        "Comments like `i = i + 1 # add 1 to i` that add no information.",
+        "Writing documentation only at the end of the project."
+      ],
+      "questions": [
+        {
+          "question": "Which comment is MOST useful?",
+          "options": [
+            "`# loop`",
+            "`# Retry once because the payment API times out on first call (vendor issue #42)`",
+            "`x = x + 1 # increment x`",
+            "`# This is code`"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "It explains why the code exists — information that cannot be read from the code itself."
+        },
+        {
+          "question": "Which element is ESSENTIAL in a bug report?",
+          "options": [
+            "A suggested new feature",
+            "Steps to reproduce, expected result and actual result",
+            "The project budget",
+            "The developer's opinion of the user"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Without reproduction steps and the expected-versus-actual difference, developers cannot confirm or fix the bug."
+        },
+        {
+          "question": "When explaining a system outage to senior management, you should focus MOST on:",
+          "options": [
+            "Business impact, cause in plain terms, fix and prevention",
+            "Compiler flags used",
+            "Line-by-line code changes",
+            "The full server logs"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Executives need impact, cause, resolution and prevention in non-technical language.",
+          "explanationUr": "Management ko asar, wajah aur hal asaan zubaan mein batayein."
+        }
+      ]
+    }
+  ],
+  "revision": [
+    "Pólya: Understand → Plan → Execute → Look back.",
+    "IPO + constraints + edge cases (empty, one, max, zero, negative, duplicate).",
+    "p → q false only when p = T, q = F; contrapositive equivalent; converse/inverse not.",
+    "De Morgan: ¬(p∧q) = ¬p∨¬q; ¬(p∨q) = ¬p∧¬q.",
+    "Algorithm properties: finite, definite, input, output, effective. Control: sequence, selection, iteration.",
+    "Two's complement: invert + 1; 8-bit signed −128 to 127. Hex digit = 4 bits.",
+    "Arithmetic aₙ = a₁ + (n−1)d; geometric aₙ = a₁rⁿ⁻¹; Σ1..n = n(n+1)/2.",
+    "nPr = n!/(n−r)!; nCr = n!/(r!(n−r)!); combined work = ab/(a+b); successive % multiply.",
+    "Strategies: brute force, divide and conquer, greedy (not always optimal), DP (overlapping subproblems).",
+    "Errors: syntax (compile), runtime (crash), logic (wrong output). Debug: reproduce, isolate, identify, fix, verify.",
+    "Growth: 1 < log n < n < n log n < n² < n³ < 2ⁿ < n!. ~10⁸ ops/sec.",
+    "Median robust to outliers; line = time trend; scatter = relationship.",
+    "Design thinking: Empathise, Define, Ideate, Prototype, Test. SCAMPER.",
+    "RCA: 5 Whys, fishbone; PDCA; MoSCoW prioritisation.",
+    "Comments explain why; bug report = steps, expected, actual, environment."
+  ],
+  "test": [
+    {
+      "question": "Which property of an algorithm requires each step to be precisely and unambiguously defined?",
+      "options": [
+        "Effectiveness",
+        "Finiteness",
+        "Definiteness",
+        "Generality"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Definiteness means every step has exactly one interpretation."
+    },
+    {
+      "question": "What is the next term: 1, 4, 9, 16, 25, ?",
+      "options": [
+        "30",
+        "36",
+        "35",
+        "49"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "These are perfect squares; the 6th is 6² = 36."
+    },
+    {
+      "question": "Which is the contrapositive of \"If x is even, then x² is even\"?",
+      "options": [
+        "If x is odd, then x² is odd",
+        "If x² is odd, then x is odd",
+        "If x² is even, then x is even",
+        "If x is even, then x² is odd"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Contrapositive: negate both parts and swap them: ¬q → ¬p."
+    },
+    {
+      "question": "The binary number 1101 0110 in hexadecimal is:",
+      "options": [
+        "E6",
+        "6D",
+        "D6",
+        "C6"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "1101 = D and 0110 = 6, so D6."
+    },
+    {
+      "question": "What is the time complexity of: `i = 1; while i < n: i = i * 2`?",
+      "options": [
+        "O(n²)",
+        "O(log n)",
+        "O(n)",
+        "O(1)"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "i doubles each iteration, so about log₂ n iterations run."
+    },
+    {
+      "question": "How many ways can 3 students be chosen from 6 for a committee (order not important)?",
+      "options": [
+        "20",
+        "120",
+        "216",
+        "18"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "6C3 = 6!/(3!·3!) = 20."
+    },
+    {
+      "question": "A program crashes with \"NullPointerException\" during execution. This is a:",
+      "options": [
+        "Runtime error",
+        "Logic error",
+        "Linker error",
+        "Syntax error"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "It occurs while the program is running."
+    },
+    {
+      "question": "Which measure of central tendency is least affected by extreme outliers?",
+      "options": [
+        "Range",
+        "Median",
+        "Mean",
+        "Sum"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The median depends only on the middle position."
+    },
+    {
+      "question": "\"Every swan I have seen is white, so all swans are white.\" This is an example of:",
+      "options": [
+        "Deductive reasoning",
+        "Inductive reasoning",
+        "A tautology",
+        "Modus tollens"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "It generalises from observations, giving a probable (and in fact false) conclusion."
+    },
+    {
+      "question": "A greedy algorithm is guaranteed to be optimal:",
+      "options": [
+        "Only for sorting",
+        "Never",
+        "Only when the problem has the greedy-choice property and optimal substructure",
+        "For every optimisation problem"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Greedy works when locally optimal choices lead to a global optimum."
+    },
+    {
+      "question": "Two pipes fill a tank in 4 hours and 12 hours respectively. Together they fill it in:",
+      "options": [
+        "6 hours",
+        "16 hours",
+        "3 hours",
+        "8 hours"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "4 × 12 / (4 + 12) = 48/16 = 3 hours."
+    },
+    {
+      "question": "In a weighted decision matrix, option P scores 8 (weight 0.5) and 6 (weight 0.5); option Q scores 9 (weight 0.5) and 4 (weight 0.5). Which is preferred?",
+      "options": [
+        "P with 7.0",
+        "Q with 6.5",
+        "They are equal",
+        "Q with 7.0"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "P = 4 + 3 = 7.0; Q = 4.5 + 2 = 6.5."
+    },
+    {
+      "question": "The 8-bit two's complement number 1000 0000 represents:",
+      "options": [
+        "−0",
+        "128",
+        "−128",
+        "0"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "It is the most negative 8-bit value, −2⁷ = −128."
+    },
+    {
+      "question": "Which technique repeatedly asks \"why\" to find the underlying cause of a problem?",
+      "options": [
+        "SCAMPER",
+        "MoSCoW",
+        "5 Whys",
+        "SWOT"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The 5 Whys is a root-cause analysis technique."
+    },
+    {
+      "question": "Which loop always executes its body at least once?",
+      "options": [
+        "for loop",
+        "do-while loop",
+        "while loop",
+        "None of them always execute"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "do-while tests its condition after the body (post-test loop)."
+    },
+    {
+      "question": "A function calls itself but has no base case. The most likely result is:",
+      "options": [
+        "Correct output",
+        "A syntax error",
+        "Stack overflow",
+        "Faster execution"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Recursion never stops, so the call stack fills up."
+    },
+    {
+      "question": "Which chart is BEST for showing the relationship between study hours and exam marks of 200 students?",
+      "options": [
+        "Single bar",
+        "Scatter plot",
+        "Line chart of totals",
+        "Pie chart"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "A scatter plot shows the relationship between two numeric variables."
+    },
+    {
+      "question": "Which comment style is considered best practice?",
+      "options": [
+        "Explain what every line does literally",
+        "Explain why non-obvious decisions were made",
+        "Comment only the closing braces",
+        "Avoid all comments"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Comments should add information the code cannot express by itself."
+    },
+    {
+      "question": "Converting \"users complain the app is slow\" into \"95% of screens must load within 1.5 s\" is part of:",
+      "options": [
+        "Deployment",
+        "Problem understanding and analysis",
+        "Maintenance",
+        "Testing"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Turning a vague goal into measurable requirements is analysis."
+    },
+    {
+      "question": "What is printed? `x = 0` then `for i in range(1, 6): if i % 2 == 0: x += i` then `print(x)`",
+      "options": [
+        "9",
+        "4",
+        "6",
+        "15"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Even i in 1..5 are 2 and 4: 2 + 4 = 6."
+    }
+  ]
+}

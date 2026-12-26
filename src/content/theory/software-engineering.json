@@ -1,0 +1,1778 @@
+{
+  "slug": "software-engineering",
+  "title": "Software Engineering",
+  "courses": [
+    "software-engineering"
+  ],
+  "introEn": "This book covers all 16 topics of the Software Engineering area. Most Software Engineering questions are scenario-based (\"Which model should the team use?\", \"What type of testing is this?\"), so each chapter pairs concepts with realistic situations. Numerical topics — cyclomatic complexity, COCOMO, function points, earned value and risk exposure — are worked out step by step.",
+  "introUr": "Yeh kitaab Software Engineering ke 16 topics cover karti hai. Is mazmoon mein aksar scenario wale sawal aate hain (\"team ko kaunsa model istemal karna chahiye?\", \"yeh kaunsi testing hai?\"), is liye har chapter mein concept ke saath asli situations di gayi hain. Hisaab wale topics (cyclomatic complexity, COCOMO, function points, risk exposure) qadam ba qadam hal kiye gaye hain.",
+  "chapters": [
+    {
+      "slug": "introduction-to-software-engineering",
+      "title": "Introduction to Software Engineering",
+      "objectives": "Define software engineering; describe the nature of software, the software crisis, SDLC phases and professional ethics.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Software engineering** is the systematic, disciplined and quantifiable approach to the development, operation and maintenance of software (IEEE definition). It arose from the **software crisis** of the 1960s–70s: projects running over budget and schedule, unreliable products and unmaintainable code. Software differs from hardware: it is **developed, not manufactured**; it **does not wear out** but **deteriorates** through changes (the \"idealised vs actual failure curve\"); and most of it is custom-built or assembled from components."
+        },
+        {
+          "type": "text",
+          "text": "The **Software Development Life Cycle (SDLC)** has phases: **requirements/feasibility**, **analysis**, **design**, **implementation (coding)**, **testing**, **deployment** and **maintenance**. Feasibility studies cover technical, economic (cost–benefit), operational, legal and schedule feasibility. Software can be generic (off-the-shelf products) or bespoke (custom). Key attributes of good software: **maintainability, dependability (reliability, security, safety), efficiency and usability**. The **ACM/IEEE Software Engineering Code of Ethics** sets eight principles, including acting in the public interest and maintaining product quality."
+        },
+        {
+          "type": "table",
+          "head": [
+            "SDLC phase",
+            "Main output"
+          ],
+          "rows": [
+            [
+              "Feasibility / requirements",
+              "Feasibility report, SRS"
+            ],
+            [
+              "Design",
+              "Architecture and detailed design documents"
+            ],
+            [
+              "Implementation",
+              "Source code, unit tests"
+            ],
+            [
+              "Testing",
+              "Test plans, defect reports"
+            ],
+            [
+              "Deployment",
+              "Installed system, user manuals"
+            ],
+            [
+              "Maintenance",
+              "Updates, patches, new releases"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Software engineering software banane ka munazzam, engineering wala tareeqa hai. 1960s ki \"software crisis\" — projects late, mehenge aur ghalat — is ki wajah bani. Software ghista (wear out) nahi, magar baar baar tabdeeli se bigarta (deteriorate) hai. SDLC ke marahil: requirements, analysis, design, coding, testing, deployment, maintenance.",
+      "keyPoints": [
+        "Software is engineered, not manufactured; it deteriorates rather than wears out.",
+        "SDLC: requirements → design → implementation → testing → deployment → maintenance.",
+        "Good software: maintainable, dependable, efficient, usable.",
+        "Feasibility types: technical, economic, operational, legal, schedule."
+      ],
+      "mistakes": [
+        "Treating software engineering as only \"programming.\"",
+        "Saying software wears out like hardware."
+      ],
+      "questions": [
+        {
+          "question": "Which phase of the SDLC typically consumes the largest share of total lifetime cost?",
+          "options": [
+            "Requirements",
+            "Coding",
+            "Design",
+            "Maintenance"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Maintenance commonly accounts for 60% or more of lifetime cost because systems evolve for years.",
+          "explanationUr": "Software ki zindagi ka sab se ziada kharcha maintenance par hota hai."
+        },
+        {
+          "question": "A study checking whether a project's benefits justify its costs is called:",
+          "options": [
+            "Schedule feasibility",
+            "Technical feasibility",
+            "Operational feasibility",
+            "Economic feasibility"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Economic feasibility is a cost–benefit analysis."
+        },
+        {
+          "question": "Software \"deteriorates\" over time mainly because:",
+          "options": [
+            "Compilers change the code",
+            "Hardware wears out",
+            "Changes introduce side-effect defects and erode the design",
+            "Bits physically decay"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Each modification can add errors and complexity, raising the failure rate."
+        }
+      ]
+    },
+    {
+      "slug": "software-process-models",
+      "title": "Software Process Models",
+      "objectives": "Describe and compare waterfall, V-model, incremental, iterative, prototyping, spiral, RAD and the Rational Unified Process; choose a model for a scenario.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **software process model** is an abstract representation of how development activities are organised. **Waterfall** is linear and sequential — each phase finishes before the next begins. It suits stable, well-understood requirements (e.g., regulated or contract projects) but handles change poorly and delivers working software late. The **V-model** pairs each development phase with a testing phase (requirements ↔ acceptance testing, design ↔ system/integration testing, coding ↔ unit testing), emphasising verification and validation."
+        },
+        {
+          "type": "text",
+          "text": "**Incremental** delivers the system in functional increments; **iterative** refines the whole system through repeated cycles. **Prototyping** builds a quick model to clarify unclear requirements (throwaway or evolutionary prototypes). The **Spiral model** (Boehm) is **risk-driven**: each loop includes objective setting, **risk analysis**, development and planning; it suits large, high-risk projects. **RAD** (Rapid Application Development) uses reusable components and short timeboxes. The **Rational Unified Process (RUP)** has four phases: **Inception, Elaboration, Construction, Transition**."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Model",
+            "Best when",
+            "Weakness"
+          ],
+          "rows": [
+            [
+              "Waterfall",
+              "Requirements fixed and clear",
+              "Late feedback, costly change"
+            ],
+            [
+              "V-model",
+              "Safety-critical, strong testing needed",
+              "Rigid"
+            ],
+            [
+              "Incremental",
+              "Early partial delivery wanted",
+              "Needs good architecture upfront"
+            ],
+            [
+              "Prototyping",
+              "Requirements unclear",
+              "Prototype may be mistaken for product"
+            ],
+            [
+              "Spiral",
+              "Large, high-risk projects",
+              "Complex, needs risk expertise"
+            ],
+            [
+              "Agile",
+              "Requirements change often",
+              "Less documentation, needs customer involvement"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Waterfall seedhi line mein chalta hai — ek phase khatam phir agla; jab requirements pakki hon to achha. V-model har development phase ke saath testing phase jorta hai. Prototyping tab jab customer ko khud pata na ho kya chahiye. Spiral model risk par mabni hai — bare aur khatarnak projects ke liye. RUP ke 4 phases: Inception, Elaboration, Construction, Transition.",
+      "keyPoints": [
+        "Waterfall = sequential; V-model = testing paired with each phase.",
+        "Spiral = risk-driven loops (Boehm).",
+        "Prototyping clarifies unclear requirements.",
+        "RUP phases: Inception, Elaboration, Construction, Transition."
+      ],
+      "mistakes": [
+        "Choosing waterfall when requirements are expected to change frequently.",
+        "Delivering a throwaway prototype as the final product."
+      ],
+      "questions": [
+        {
+          "question": "A team is building flight-control software for a large, novel aircraft, and risk management is the top priority. Which model is MOST suitable?",
+          "options": [
+            "Spiral",
+            "Waterfall",
+            "RAD",
+            "Code-and-fix"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The spiral model performs explicit risk analysis in every iteration.",
+          "explanationUr": "Ziada risk ho to Spiral model."
+        },
+        {
+          "question": "In the V-model, unit testing corresponds to which development phase?",
+          "options": [
+            "Requirements analysis",
+            "Coding / module design",
+            "Architectural design",
+            "Deployment"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Unit tests verify individual modules from the detailed design and coding stage."
+        },
+        {
+          "question": "A client cannot clearly describe the screens they want. The best first step is to:",
+          "options": [
+            "Use waterfall and freeze requirements",
+            "Start system testing",
+            "Build a prototype to gather feedback",
+            "Skip requirements"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Prototyping makes vague requirements concrete through user feedback."
+        }
+      ]
+    },
+    {
+      "slug": "agile-software-development",
+      "title": "Agile Software Development",
+      "objectives": "State the Agile Manifesto values and principles; describe Scrum roles, events and artifacts; explain XP practices, Kanban and velocity.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **Agile Manifesto** (2001) values: **individuals and interactions** over processes and tools; **working software** over comprehensive documentation; **customer collaboration** over contract negotiation; **responding to change** over following a plan. Its 12 principles include early and continuous delivery, welcoming changing requirements, delivering frequently, daily collaboration between business and developers, and sustainable pace."
+        },
+        {
+          "type": "text",
+          "text": "**Scrum** has three roles: **Product Owner** (owns and prioritises the product backlog, maximises value), **Scrum Master** (servant-leader who coaches and removes impediments) and **Developers** (a self-organising, cross-functional team). Events: the **Sprint** (a time-box of 1–4 weeks), **Sprint Planning**, **Daily Scrum** (15 minutes), **Sprint Review** (demonstrate the increment to stakeholders) and **Sprint Retrospective** (improve the process). Artifacts: **Product Backlog**, **Sprint Backlog** and the **Increment** (meeting the Definition of Done). **User stories** take the form \"As a [role], I want [goal] so that [benefit]\", estimated in **story points**; **velocity** = points completed per sprint. **XP (Extreme Programming)** practices: pair programming, TDD, continuous integration, refactoring, small releases and collective code ownership. **Kanban** visualises work on a board and limits **work in progress (WIP)**."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Scrum event",
+            "Purpose",
+            "Who"
+          ],
+          "rows": [
+            [
+              "Sprint Planning",
+              "Choose backlog items and plan the sprint",
+              "Whole Scrum team"
+            ],
+            [
+              "Daily Scrum",
+              "Inspect progress toward the sprint goal (15 min)",
+              "Developers"
+            ],
+            [
+              "Sprint Review",
+              "Demonstrate the increment, gather feedback",
+              "Team + stakeholders"
+            ],
+            [
+              "Sprint Retrospective",
+              "Improve process and teamwork",
+              "Scrum team"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Agile tabdeeli ko qabool karta hai aur chhote chhote hisson mein kaam karta software deta hai. Scrum ke 3 kirdar: Product Owner (kya banana hai, tarjeeh), Scrum Master (rukawatein door karta hai, boss nahi), Developers. Sprint 1–4 hafte ka hota hai; rozana 15 minute ki Daily Scrum. Review mein product dikhate hain, Retrospective mein apna tareeqa behtar karte hain. Velocity = ek sprint mein mukammal story points.",
+      "keyPoints": [
+        "Four Agile values (individuals, working software, collaboration, responding to change).",
+        "Scrum roles: Product Owner, Scrum Master, Developers.",
+        "Review = product; Retrospective = process.",
+        "Velocity = completed story points per sprint (used for forecasting).",
+        "XP: pair programming, TDD, CI, refactoring. Kanban: WIP limits."
+      ],
+      "mistakes": [
+        "Saying Agile means \"no documentation\" — it values working software more, not documentation zero.",
+        "Thinking the Scrum Master is the team's manager who assigns tasks."
+      ],
+      "questions": [
+        {
+          "question": "Who is responsible for prioritising the Product Backlog in Scrum?",
+          "options": [
+            "Scrum Master",
+            "Developers",
+            "Project sponsor",
+            "Product Owner"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The Product Owner orders the backlog to maximise value.",
+          "explanationUr": "Backlog ki tarjeeh Product Owner tay karta hai."
+        },
+        {
+          "question": "A team completed 30, 34 and 32 story points in its last three sprints. The backlog has 160 points left. About how many more sprints are needed?",
+          "options": [
+            "3",
+            "5",
+            "7",
+            "10"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Average velocity = 96/3 = 32; 160 / 32 = 5 sprints."
+        },
+        {
+          "question": "Which Scrum event focuses on improving the team's way of working?",
+          "options": [
+            "Daily Scrum",
+            "Sprint Planning",
+            "Sprint Review",
+            "Sprint Retrospective"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The retrospective inspects people, processes and tools."
+        }
+      ]
+    },
+    {
+      "slug": "software-requirements-engineering",
+      "title": "Software Requirements Engineering",
+      "objectives": "Distinguish functional and non-functional requirements; describe elicitation, analysis, specification (SRS), validation and management; write good requirements.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Requirements engineering** discovers, documents and maintains what a system must do. **Functional requirements** describe services and behaviour (\"The system shall allow users to reset their password by email\"). **Non-functional requirements (NFRs)** describe qualities and constraints: performance, security, reliability, usability, portability, scalability (\"Search results shall appear within 2 seconds for 95% of queries\"). **Domain requirements** come from the application domain (e.g., banking regulations). User requirements are high-level statements for customers; system requirements are detailed specifications for developers."
+        },
+        {
+          "type": "text",
+          "text": "The process: **elicitation** (interviews, questionnaires, workshops/JAD, observation/ethnography, prototyping, document analysis, use cases), **analysis and negotiation** (resolve conflicts, prioritise — MoSCoW), **specification** (an **SRS** following IEEE 830 / ISO/IEC/IEEE 29148), **validation** (reviews, prototyping, test-case generation) and **management** (change control and **traceability** matrices linking requirements to design and tests). A good requirement is **correct, unambiguous, complete, consistent, verifiable (testable), feasible and traceable**. \"The system should be fast\" is not verifiable."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Requirement",
+            "Type"
+          ],
+          "rows": [
+            [
+              "Users can upload a profile picture",
+              "Functional"
+            ],
+            [
+              "Pages load within 2 seconds",
+              "Non-functional (performance)"
+            ],
+            [
+              "Passwords stored using bcrypt",
+              "Non-functional (security)"
+            ],
+            [
+              "Interest calculated per State Bank rules",
+              "Domain"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Functional requirement batati hai system kya karega (password reset). Non-functional batati hai kitna achha karega (2 second mein jawab, mehfooz, asaan). Requirements jama karne ke tareeqe: interviews, questionnaires, workshops, observation, prototyping. SRS document mein sab likhte hain. Achhi requirement test ho sakne wali (verifiable) honi chahiye — \"fast hona chahiye\" test nahi ho sakti.",
+      "keyPoints": [
+        "Functional = what; non-functional = how well / constraints.",
+        "Elicitation techniques: interviews, JAD workshops, observation, prototypes, questionnaires.",
+        "SRS standard: IEEE 830 (now ISO/IEC/IEEE 29148).",
+        "Requirements must be verifiable and traceable.",
+        "Traceability matrix links requirements ↔ design ↔ tests."
+      ],
+      "mistakes": [
+        "Writing vague NFRs such as \"user-friendly\" without measurable criteria.",
+        "Treating requirements as fixed after sign-off without change management."
+      ],
+      "questions": [
+        {
+          "question": "Which is a non-functional requirement?",
+          "options": [
+            "The system shall support 10,000 concurrent users",
+            "The system shall generate monthly sales reports",
+            "The admin shall be able to delete accounts",
+            "The user shall be able to add items to a cart"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "It specifies a quality (scalability/performance), not a function.",
+          "explanationUr": "Kitne users — yeh quality hai, function nahi."
+        },
+        {
+          "question": "An analyst watches nurses at work for a week to understand their real workflow. This elicitation technique is:",
+          "options": [
+            "Questionnaire",
+            "Code review",
+            "Prototyping",
+            "Ethnography / observation"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Observation reveals tacit practices that interviews may miss."
+        },
+        {
+          "question": "Which requirement statement is the MOST verifiable?",
+          "options": [
+            "The app should be fast",
+            "A new user shall complete registration in under 3 minutes without help",
+            "The app must be modern",
+            "The app must be easy to use"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "It has a measurable, testable criterion."
+        }
+      ]
+    },
+    {
+      "slug": "software-project-management",
+      "title": "Software Project Management",
+      "objectives": "Plan and estimate projects using WBS, LOC, function points and COCOMO; schedule with Gantt charts, PERT and CPM; track with earned value.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Project management** balances the **triple constraint**: scope, time and cost (with quality in the middle). Planning starts with a **Work Breakdown Structure (WBS)**. **Estimation** techniques: expert judgement, analogy, **LOC**-based estimation, **function point (FP)** analysis and **COCOMO** (Constructive Cost Model, Boehm). Basic COCOMO: Effort = a × (KLOC)^b person-months; Time = c × (Effort)^d months. Coefficients: **organic** (small, experienced team) a = 2.4, b = 1.05, c = 2.5, d = 0.38; **semi-detached** a = 3.0, b = 1.12, c = 2.5, d = 0.35; **embedded** a = 3.6, b = 1.20, c = 2.5, d = 0.32."
+        },
+        {
+          "type": "text",
+          "text": "**Function points** measure functionality from the user's view: count external inputs, outputs, inquiries, internal logical files and external interface files; weight them to get the unadjusted FP (UFP); then FP = UFP × VAF, where VAF = 0.65 + 0.01 × ΣFi (14 general system characteristics rated 0–5). **Scheduling**: **Gantt charts** (bars over time), **PERT** (estimates using te = (O + 4M + P)/6) and **CPM** — the **critical path** is the longest path through the network, so any delay on it delays the project; activities off it have **slack (float)**. **Brooks' law**: adding people to a late project makes it later. **Earned value**: SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC (less than 1 means behind schedule or over budget)."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — Basic COCOMO, organic, 32 KLOC"
+        },
+        {
+          "type": "text",
+          "text": "Effort = 2.4 × 32^1.05 ≈ 2.4 × 38.0 ≈ 91 person-months. Time = 2.5 × 91^0.38 ≈ 2.5 × 5.56 ≈ 13.9 months. Average staff ≈ 91 / 13.9 ≈ 6.6 people."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "PERT: te = (O + 4M + P) / 6",
+            "σ = (P − O) / 6",
+            "CPI = EV / AC",
+            "SPI = EV / PV",
+            "FP = UFP × (0.65 + 0.01 × ΣFi)"
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Activity",
+            "Duration (days)",
+            "Depends on"
+          ],
+          "rows": [
+            [
+              "A",
+              "3",
+              "—"
+            ],
+            [
+              "B",
+              "5",
+              "A"
+            ],
+            [
+              "C",
+              "2",
+              "A"
+            ],
+            [
+              "D",
+              "4",
+              "B, C"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Paths: A–B–D = 3 + 5 + 4 = 12 days; A–C–D = 3 + 2 + 4 = 9 days. The **critical path is A–B–D (12 days)**; activity C has 3 days of slack."
+        }
+      ],
+      "urdu": "Project management teen cheezon ka tawazun hai: scope, waqt aur kharcha. WBS mein kaam ko chhote hisson mein todte hain. COCOMO se effort ka andaza: Effort = a × KLOC^b. PERT ka formula (O + 4M + P)/6. Critical path sab se lamba rasta hai — us par der poore project ko der karti hai. Brooks' law: late project mein log barhao to aur late hoga.",
+      "keyPoints": [
+        "Triple constraint: scope, time, cost.",
+        "COCOMO modes: organic, semi-detached, embedded.",
+        "Critical path = longest path; zero slack.",
+        "PERT expected time (O + 4M + P)/6.",
+        "CPI < 1 → over budget; SPI < 1 → behind schedule."
+      ],
+      "mistakes": [
+        "Calling the shortest path the critical path.",
+        "Assuming adding staff always speeds up a late project."
+      ],
+      "questions": [
+        {
+          "question": "For an activity with optimistic 4, most likely 6 and pessimistic 14 days, the PERT estimate is:",
+          "options": [
+            "7",
+            "24",
+            "6",
+            "8"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "(4 + 4 × 6 + 14) / 6 = 42/6 = 7 days.",
+          "explanationUr": "(4 + 24 + 14)/6 = 7."
+        },
+        {
+          "question": "A project has EV = 40,000, PV = 50,000 and AC = 45,000. Which statement is correct?",
+          "options": [
+            "Behind schedule and over budget",
+            "On schedule and on budget",
+            "Behind schedule but under budget",
+            "Ahead of schedule and under budget"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "SPI = 40/50 = 0.8 (behind) and CPI = 40/45 ≈ 0.89 (over budget)."
+        },
+        {
+          "question": "In the activity table above, which activity has slack?",
+          "options": [
+            "A",
+            "D",
+            "B",
+            "C"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "C lies on the non-critical path A–C–D (9 days vs 12), giving 3 days of slack."
+        }
+      ]
+    },
+    {
+      "slug": "software-design",
+      "title": "Software Design",
+      "objectives": "Explain design principles — abstraction, modularity, information hiding, cohesion and coupling; apply SOLID; describe common design patterns and UML diagrams.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Software design** converts requirements into a blueprint for construction. Principles: **abstraction**, **modularity** (divide into modules), **information hiding** (Parnas — hide design decisions likely to change), **separation of concerns**, and **stepwise refinement**. Good modules have **high cohesion** (elements of a module belong together) and **low coupling** (modules depend on each other minimally). Cohesion types from best to worst: **functional**, sequential, communicational, procedural, temporal, logical, **coincidental**. Coupling from best to worst: **data**, stamp, control, external, common, **content**."
+        },
+        {
+          "type": "text",
+          "text": "Object-oriented design uses **SOLID** principles and **design patterns** (Gang of Four): **creational** (Singleton, Factory Method, Abstract Factory, Builder, Prototype), **structural** (Adapter, Decorator, Facade, Proxy, Composite, Bridge) and **behavioural** (Observer, Strategy, Command, Iterator, State, Template Method). **UML** diagrams: structural — **class**, object, component, deployment, package; behavioural — **use case**, **sequence**, activity, state machine, communication. Relationships in class diagrams: association, aggregation (hollow diamond — \"has-a\", independent lifetime), composition (filled diamond — part dies with the whole), generalisation (inheritance, hollow triangle) and dependency (dashed arrow)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pattern",
+            "Category",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Singleton",
+              "Creational",
+              "Exactly one instance (e.g., configuration)"
+            ],
+            [
+              "Factory Method",
+              "Creational",
+              "Subclasses decide which object to create"
+            ],
+            [
+              "Adapter",
+              "Structural",
+              "Convert one interface to another"
+            ],
+            [
+              "Decorator",
+              "Structural",
+              "Add behaviour dynamically"
+            ],
+            [
+              "Observer",
+              "Behavioural",
+              "Notify subscribers of state change"
+            ],
+            [
+              "Strategy",
+              "Behavioural",
+              "Swap algorithms at run time"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Achhe design mein high cohesion (module ke andar ki cheezen aapas mein juri hon) aur low coupling (modules ek doosre par kam munhasir hon). Sab se achha cohesion functional, sab se bura coincidental; sab se achha coupling data, sab se bura content. Design patterns: Singleton (sirf ek object), Observer (tabdeeli par sab ko khabar), Adapter (do mukhtalif interfaces ko jorna). UML mein composition ka bhara hua diamond, aggregation ka khaali.",
+      "keyPoints": [
+        "Aim for high cohesion, low coupling.",
+        "Best cohesion = functional; worst = coincidental. Best coupling = data; worst = content.",
+        "Composition (filled diamond) vs aggregation (hollow diamond).",
+        "GoF categories: creational, structural, behavioural.",
+        "Sequence diagrams show message order over time."
+      ],
+      "mistakes": [
+        "Mixing up which end the diamond sits on (at the whole, not the part).",
+        "Confusing Adapter (interface conversion) with Decorator (adding responsibilities)."
+      ],
+      "questions": [
+        {
+          "question": "A news app must notify all subscribed users whenever a new article is published. Which design pattern fits best?",
+          "options": [
+            "Singleton",
+            "Adapter",
+            "Builder",
+            "Observer"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Observer defines a one-to-many dependency so that subscribers are notified of changes.",
+          "explanationUr": "Ek tabdeeli par bohat se logon ko khabar — Observer."
+        },
+        {
+          "question": "A House is made of Rooms, and rooms cannot exist without the house. In UML this is:",
+          "options": [
+            "Generalisation",
+            "Aggregation",
+            "Composition",
+            "Dependency"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Composition means the part's lifetime is bound to the whole."
+        },
+        {
+          "question": "A module whose functions are grouped only because they run at system start-up has which cohesion?",
+          "options": [
+            "Communicational",
+            "Temporal",
+            "Sequential",
+            "Functional"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Temporal cohesion groups elements by time of execution."
+        }
+      ]
+    },
+    {
+      "slug": "software-architecture",
+      "title": "Software Architecture",
+      "objectives": "Define software architecture; describe layered, client–server, MVC, microservices, event-driven, pipe-and-filter and SOA styles; evaluate quality attributes.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Software architecture** is the high-level structure of a system: its components, their relationships and the principles governing its design and evolution. Architectural decisions drive **quality attributes** such as performance, scalability, availability, security, modifiability and testability. **Architectural styles/patterns**: **Layered** (presentation, business, data; each layer uses the one below); **Client–server**; **MVC** (Model holds data/logic, View displays, Controller handles input); **Pipe-and-filter** (data streams through processing stages — compilers, Unix pipes); **Repository** (shared central data store); **Event-driven / publish–subscribe**; **Peer-to-peer**."
+        },
+        {
+          "type": "text",
+          "text": "**Monolithic** architecture deploys one unit — simple to start, harder to scale and change. **Microservices** split a system into small, independently deployable services, each owning its data and communicating via APIs (REST, messaging): they allow independent scaling and deployment but add network complexity and distributed-data challenges. **SOA** (service-oriented architecture) uses coarser-grained services, often with an enterprise service bus. Architecture is documented with views — Kruchten's **4+1 model** (logical, development, process, physical + scenarios) — and evaluated with methods such as **ATAM**."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Style",
+            "Strength",
+            "Weakness",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Layered",
+              "Separation of concerns",
+              "Performance overhead",
+              "Enterprise apps"
+            ],
+            [
+              "MVC",
+              "Separate UI from logic",
+              "Can be complex for small apps",
+              "Web frameworks"
+            ],
+            [
+              "Pipe-and-filter",
+              "Reusable stages",
+              "Poor for interactive systems",
+              "Compilers, Unix shell"
+            ],
+            [
+              "Microservices",
+              "Independent deploy/scale",
+              "Distributed complexity",
+              "Netflix, Amazon"
+            ],
+            [
+              "Event-driven",
+              "Loose coupling",
+              "Hard to trace flow",
+              "IoT, notifications"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Architecture system ka bara naqsha hai: kaunse hisse, aapas mein kaise jurte hain. Layered: presentation, business, data. MVC: Model (data), View (dikhawa), Controller (input). Microservices mein system chhoti alag services mein bata hota hai jo alag alag deploy aur scale hoti hain — magar network ki pechidgi barh jati hai. Monolith shuru mein asaan, baad mein barhana mushkil.",
+      "keyPoints": [
+        "Architecture decisions determine quality attributes.",
+        "MVC: Model, View, Controller.",
+        "Microservices: independently deployable, own their data, communicate via APIs.",
+        "4+1 views: logical, development, process, physical, scenarios.",
+        "Pipe-and-filter suits sequential data transformations."
+      ],
+      "mistakes": [
+        "Choosing microservices for a tiny team and simple app (unnecessary complexity).",
+        "Putting business logic in the View in MVC."
+      ],
+      "questions": [
+        {
+          "question": "In MVC, which component handles user input and updates the model?",
+          "options": [
+            "Model",
+            "View",
+            "Router only",
+            "Controller"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The Controller interprets input and invokes model changes.",
+          "explanationUr": "Input Controller sambhalta hai."
+        },
+        {
+          "question": "A compiler processing source code through lexing, parsing, optimisation and code generation stages best illustrates:",
+          "options": [
+            "Client–server",
+            "Repository",
+            "Pipe-and-filter",
+            "Peer-to-peer"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Data flows through a sequence of independent transformation stages."
+        },
+        {
+          "question": "A main advantage of microservices over a monolith is:",
+          "options": [
+            "Independent deployment and scaling of services",
+            "A single shared database is required",
+            "No need for APIs",
+            "Simpler debugging"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Each service can be released and scaled on its own."
+        }
+      ]
+    },
+    {
+      "slug": "user-interface-design",
+      "title": "User Interface Design",
+      "objectives": "Apply UI design principles and Nielsen's heuristics; describe user-centred design, usability testing, accessibility and UX metrics.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**User interface (UI) design** shapes how users interact with software; **user experience (UX)** covers the whole experience. Shneiderman's **golden rules**: strive for consistency, enable shortcuts for frequent users, offer informative feedback, design dialogues to yield closure, prevent errors, permit easy reversal of actions (undo), keep users in control and reduce short-term memory load. **Nielsen's 10 usability heuristics** include visibility of system status, match between system and real world, user control and freedom, consistency and standards, error prevention, recognition rather than recall, flexibility, aesthetic and minimalist design, helping users recover from errors, and help/documentation."
+        },
+        {
+          "type": "text",
+          "text": "**User-centred design** involves users throughout: personas, task analysis, wireframes, mock-ups, prototypes and **usability testing** (observing real users perform tasks; think-aloud protocol). Usability components (ISO 9241-11): **effectiveness, efficiency, satisfaction**; Nielsen adds learnability, memorability and errors. **Accessibility** follows **WCAG** principles — **POUR**: Perceivable, Operable, Understandable, Robust (e.g., text alternatives for images, keyboard navigation, sufficient colour contrast). **Fitts's law**: time to reach a target depends on distance and size — make frequent targets large and close. **Hick's law**: decision time grows with the number of choices."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Heuristic",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Visibility of system status",
+              "Progress bar during upload"
+            ],
+            [
+              "User control and freedom",
+              "Undo / cancel buttons"
+            ],
+            [
+              "Error prevention",
+              "Disable \"Submit\" until required fields are filled"
+            ],
+            [
+              "Recognition rather than recall",
+              "Dropdown of recent files"
+            ]
+          ]
+        }
+      ],
+      "urdu": "UI design ka maqsad hai ke user asaani se aur bina ghalti ke kaam kar sake. Nielsen ke usool: system ki halat dikhao, undo do, consistency rakho, ghalti se bachao, yaad rakhne ke bajaye pehchanne do. Accessibility (WCAG — POUR): tasveeron ke saath text, keyboard se chalana, achha color contrast. Fitts's law: bara aur qareeb button jaldi click hota hai.",
+      "keyPoints": [
+        "Shneiderman's golden rules; Nielsen's 10 heuristics.",
+        "Usability: effectiveness, efficiency, satisfaction.",
+        "WCAG POUR: Perceivable, Operable, Understandable, Robust.",
+        "Fitts's law (size/distance); Hick's law (number of choices).",
+        "Usability testing observes real users doing real tasks."
+      ],
+      "mistakes": [
+        "Relying on colour alone to convey meaning (fails colour-blind users).",
+        "Asking users what they like instead of observing what they actually do."
+      ],
+      "questions": [
+        {
+          "question": "Showing a progress bar while a file uploads satisfies which heuristic?",
+          "options": [
+            "Error prevention",
+            "Help and documentation",
+            "Visibility of system status",
+            "Aesthetic and minimalist design"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Users should always know what the system is doing.",
+          "explanationUr": "User ko pata rehna chahiye kya ho raha hai."
+        },
+        {
+          "question": "Adding alt text to images primarily supports which WCAG principle?",
+          "options": [
+            "Robust",
+            "Understandable",
+            "Perceivable",
+            "Operable"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Screen-reader users can perceive the image's content through text."
+        },
+        {
+          "question": "According to Fitts's law, a frequently used \"Save\" button should be:",
+          "options": [
+            "The same colour as the background",
+            "Hidden in a submenu",
+            "Small and far from the cursor's usual position",
+            "Large and easy to reach"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Larger, closer targets take less time to acquire."
+        }
+      ]
+    },
+    {
+      "slug": "software-implementation-and-coding",
+      "title": "Software Implementation and Coding",
+      "objectives": "Apply coding standards and good practices; explain code reuse, code reviews, refactoring, pair programming and build tools.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Implementation** transforms the design into source code. Good practices: follow a **coding standard** (naming, formatting, commenting); write **readable** code with meaningful names and small functions; handle errors explicitly; avoid magic numbers; and apply **defensive programming** (validate inputs, use assertions). **Code reuse** — libraries, frameworks, components and open-source packages — reduces cost but requires checking licences and security."
+        },
+        {
+          "type": "text",
+          "text": "Quality is maintained by **code reviews** (formal **inspections** with defined roles — moderator, author, reader, recorder — are the most rigorous; **walkthroughs** are author-led; **pull-request reviews** are common today), **pair programming** (a driver and a navigator), **static analysis** tools (linters, SonarQube) and **refactoring** — improving internal structure without changing external behaviour (extract method, rename, remove duplication), always supported by tests. **Code smells** that signal refactoring: long method, large class, duplicated code, long parameter list, feature envy and dead code. **Build automation** tools (Make, Maven, Gradle, npm) compile, test and package code reproducibly."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Code smell",
+            "Refactoring"
+          ],
+          "rows": [
+            [
+              "Long method",
+              "Extract method"
+            ],
+            [
+              "Duplicated code",
+              "Extract shared function"
+            ],
+            [
+              "Magic number 0.17",
+              "Named constant GST_RATE"
+            ],
+            [
+              "Long parameter list",
+              "Introduce parameter object"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Implementation mein design ko code mein badalte hain. Achhi aadatein: coding standard, wazeh naam, chhote functions, magic numbers se parhez. Code review mein doosre aap ka code dekhte hain — inspection sab se formal tareeqa hai. Refactoring ka matlab hai code ki andar ki banawat behtar karna bina us ka bahar ka rawaiya badle. Code smells: lamba method, dohraya hua code, lambi parameter list.",
+      "keyPoints": [
+        "Refactoring changes structure, not behaviour; requires tests.",
+        "Inspection = most formal review (roles, checklists, metrics).",
+        "Pair programming: driver + navigator.",
+        "Avoid magic numbers; use named constants.",
+        "Static analysis finds defects without running code."
+      ],
+      "mistakes": [
+        "Refactoring and adding new features at the same time.",
+        "Treating code review as personal criticism instead of a quality activity."
+      ],
+      "questions": [
+        {
+          "question": "Renaming variables and splitting a long function without changing what the program does is called:",
+          "options": [
+            "Refactoring",
+            "Regression",
+            "Debugging",
+            "Re-engineering the requirements"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Refactoring improves internal structure while preserving behaviour.",
+          "explanationUr": "Bahar ka rawaiya wohi, andar ka code saaf — refactoring."
+        },
+        {
+          "question": "Which review technique is the MOST formal, with defined roles and recorded defect metrics?",
+          "options": [
+            "Pair programming",
+            "Walkthrough",
+            "Inspection",
+            "Ad-hoc review"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Fagan inspections are structured with roles, preparation and metrics."
+        },
+        {
+          "question": "Replacing `if (age > 18)` scattered across the code with `if (age > ADULT_AGE)` removes which code smell?",
+          "options": [
+            "Large class",
+            "Magic number",
+            "Long method",
+            "Feature envy"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "A named constant documents meaning and centralises change."
+        }
+      ]
+    },
+    {
+      "slug": "software-testing",
+      "title": "Software Testing",
+      "objectives": "Distinguish verification and validation; describe testing levels, black-box and white-box techniques; compute cyclomatic complexity; design test cases using equivalence partitioning and boundary value analysis.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Verification** asks \"Are we building the product right?\" (conformance to specification — reviews, inspections, static analysis); **validation** asks \"Are we building the right product?\" (meeting user needs — testing with users, acceptance). Testing shows the **presence** of defects, not their absence (Dijkstra). **Levels**: **unit** (individual components, by developers), **integration** (interfaces between modules: top-down with **stubs**, bottom-up with **drivers**, big-bang, sandwich), **system** (the whole system against requirements, including performance, load, stress and security testing) and **acceptance** (by users: alpha at the developer's site, beta at customer sites, UAT). **Regression testing** re-runs tests after changes; **smoke testing** checks that a build's basic functions work."
+        },
+        {
+          "type": "text",
+          "text": "**Black-box** techniques test behaviour without seeing code: **equivalence partitioning** (one value from each valid/invalid class), **boundary value analysis** (test at, just inside and just outside boundaries), decision tables and state-transition testing. **White-box** techniques use code structure: statement, branch (decision) and path coverage. **Cyclomatic complexity** (McCabe) V(G) = E − N + 2P (edges, nodes, connected components) = number of decision points + 1 = number of regions in the flow graph; it gives the number of **independent paths** and so the minimum number of test cases for basis-path coverage."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "V(G) = E − N + 2P",
+            "V(G) = (number of decision points) + 1"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — boundary value analysis for an age field accepting 18 to 60"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Partition / boundary",
+            "Test values",
+            "Expected"
+          ],
+          "rows": [
+            [
+              "Invalid low",
+              "17",
+              "Reject"
+            ],
+            [
+              "Lower boundary",
+              "18, 19",
+              "Accept"
+            ],
+            [
+              "Nominal",
+              "35",
+              "Accept"
+            ],
+            [
+              "Upper boundary",
+              "59, 60",
+              "Accept"
+            ],
+            [
+              "Invalid high",
+              "61",
+              "Reject"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Verification: kya hum product theek tareeqe se bana rahe hain? Validation: kya hum sahi product bana rahe hain? Testing levels: unit, integration, system, acceptance. Black-box mein code dekhe baghair input/output test karte hain (equivalence partitioning, boundary values); white-box mein code ke raste test karte hain. Cyclomatic complexity = decisions + 1 = kam se kam itne test cases.",
+      "keyPoints": [
+        "Verification = built right; validation = right thing built.",
+        "Stubs replace called modules (top-down); drivers call the module under test (bottom-up).",
+        "BVA tests min−1, min, min+1, max−1, max, max+1.",
+        "V(G) = E − N + 2P = decisions + 1.",
+        "Alpha = in-house by users; beta = real environment."
+      ],
+      "mistakes": [
+        "Confusing stubs with drivers.",
+        "Thinking 100% statement coverage means 100% branch coverage."
+      ],
+      "questions": [
+        {
+          "question": "A control-flow graph has 9 edges and 7 nodes (one connected component). Its cyclomatic complexity is:",
+          "options": [
+            "4",
+            "3",
+            "16",
+            "2"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "V(G) = 9 − 7 + 2 = 4.",
+          "explanationUr": "9 − 7 + 2 = 4."
+        },
+        {
+          "question": "A function contains two `if` statements and one `while` loop (no compound conditions). Its cyclomatic complexity is:",
+          "options": [
+            "3",
+            "2",
+            "4",
+            "5"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Three decision points + 1 = 4 independent paths."
+        },
+        {
+          "question": "In top-down integration testing, missing lower-level modules are replaced by:",
+          "options": [
+            "Compilers",
+            "Drivers",
+            "Stubs",
+            "Mocks of the GUI only"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Stubs simulate called modules that are not yet available; drivers are used bottom-up."
+        }
+      ]
+    },
+    {
+      "slug": "software-maintenance-and-evolution",
+      "title": "Software Maintenance and Evolution",
+      "objectives": "Classify maintenance types; explain Lehman's laws, legacy systems, re-engineering, reverse engineering and configuration of releases.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Software maintenance** modifies software after delivery. Four types (ISO/IEC 14764): **Corrective** (fixing discovered faults), **Adaptive** (adapting to a changed environment — new OS, regulations, hardware), **Perfective** (adding features or improving performance and maintainability in response to user requests) and **Preventive** (restructuring to prevent future problems, e.g., refactoring, updating documentation). Perfective and adaptive maintenance usually consume the most effort."
+        },
+        {
+          "type": "text",
+          "text": "**Lehman's laws of software evolution** include **continuing change** (a system in use must change or become progressively less useful) and **increasing complexity** (complexity grows unless work is done to reduce it). **Legacy systems** are old but business-critical; options are to keep maintaining, **re-engineer** (restructure without changing functionality), migrate or replace. **Reverse engineering** analyses an existing system to recover its design or specifications (e.g., generating diagrams from code); **forward engineering** moves from design to implementation; **re-engineering** = reverse engineering + changes + forward engineering. Maintainability is improved by modular design, documentation, tests and coding standards."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Scenario",
+            "Maintenance type"
+          ],
+          "rows": [
+            [
+              "Fix a crash when the input file is empty",
+              "Corrective"
+            ],
+            [
+              "Update the app for a new Android version",
+              "Adaptive"
+            ],
+            [
+              "Add an export-to-PDF feature users requested",
+              "Perfective"
+            ],
+            [
+              "Refactor a module to reduce future defects",
+              "Preventive"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Delivery ke baad software mein tabdeeli maintenance hai. Chaar qismein: Corrective (bug theek karna), Adaptive (naye OS ya qanoon ke mutabiq dhaalna), Perfective (naye features ya behtari), Preventive (aage ke masail se bachne ke liye saaf karna). Lehman ka qanoon: jo software istemal mein hai woh badalta rahega warna bekaar ho jayega. Reverse engineering mein maujooda code se design nikaalte hain.",
+      "keyPoints": [
+        "Corrective, adaptive, perfective, preventive.",
+        "Lehman: continuing change, increasing complexity.",
+        "Reverse engineering recovers design from code.",
+        "Re-engineering restructures legacy code without changing function.",
+        "Maintenance is usually the costliest lifecycle phase."
+      ],
+      "mistakes": [
+        "Calling a new-tax-law update \"perfective\" — it is adaptive (environment change).",
+        "Equating reverse engineering with piracy — it is a legitimate analysis technique."
+      ],
+      "questions": [
+        {
+          "question": "A payroll system is modified because the government changed tax slabs. This is:",
+          "options": [
+            "Adaptive maintenance",
+            "Preventive maintenance",
+            "Perfective maintenance",
+            "Corrective maintenance"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The external environment (regulations) changed.",
+          "explanationUr": "Qanoon badla — adaptive."
+        },
+        {
+          "question": "Generating UML class diagrams from existing undocumented source code is an example of:",
+          "options": [
+            "Regression testing",
+            "Reverse engineering",
+            "Prototyping",
+            "Forward engineering"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Recovering design abstractions from code is reverse engineering."
+        },
+        {
+          "question": "Lehman's law of continuing change states that:",
+          "options": [
+            "Teams always grow",
+            "Complexity always decreases",
+            "A system used in the real world must be continually adapted or it becomes less useful",
+            "Software never needs to change"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Real-world systems face changing environments and requirements."
+        }
+      ]
+    },
+    {
+      "slug": "software-quality-assurance",
+      "title": "Software Quality Assurance",
+      "objectives": "Define software quality and SQA; describe quality models (ISO/IEC 25010, McCall), standards (ISO 9001, CMMI), reviews, audits and the cost of quality.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Software quality** is conformance to explicitly stated requirements and implicit expectations of users. **Software Quality Assurance (SQA)** is a planned set of process-oriented activities that ensure quality is built in (standards, reviews, audits, process improvement), whereas **Quality Control (QC)** is product-oriented (testing and inspecting the product to find defects). **Quality models**: **ISO/IEC 25010** defines eight product quality characteristics — functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability and portability. **McCall's model** groups factors into product operation, product revision and product transition."
+        },
+        {
+          "type": "text",
+          "text": "Process standards: **ISO 9001** (quality management systems) and **CMMI** (Capability Maturity Model Integration) with five maturity levels: **1 Initial** (ad hoc), **2 Managed** (project management practices), **3 Defined** (organisation-wide standard processes), **4 Quantitatively Managed** (measured and controlled), **5 Optimizing** (continuous improvement). **Cost of quality** = prevention costs + appraisal costs + failure costs (internal and external); defects are far cheaper to fix early than after release. **Six Sigma** targets 3.4 defects per million opportunities. SQA activities include an SQA plan, technical reviews, audits, defect tracking and metrics."
+        },
+        {
+          "type": "table",
+          "head": [
+            "CMMI level",
+            "Characteristic"
+          ],
+          "rows": [
+            [
+              "1 Initial",
+              "Unpredictable, ad hoc processes"
+            ],
+            [
+              "2 Managed",
+              "Project-level planning and tracking"
+            ],
+            [
+              "3 Defined",
+              "Organisation-wide standard processes"
+            ],
+            [
+              "4 Quantitatively Managed",
+              "Statistical process control"
+            ],
+            [
+              "5 Optimizing",
+              "Continuous process improvement"
+            ]
+          ]
+        }
+      ],
+      "urdu": "SQA process par tawajjuh deta hai taake quality shuru se bani rahe; QC product ko test kar ke ghaltiyan dhoondta hai. ISO 25010 ke 8 quality attributes: functional suitability, performance, compatibility, usability, reliability, security, maintainability, portability. CMMI ke 5 levels: Initial, Managed, Defined, Quantitatively Managed, Optimizing. Ghalti jitni der se pakri jaye utni mehngi.",
+      "keyPoints": [
+        "QA = process-focused prevention; QC = product-focused detection.",
+        "ISO/IEC 25010: 8 quality characteristics.",
+        "CMMI levels: Initial, Managed, Defined, Quantitatively Managed, Optimizing.",
+        "Cost of quality = prevention + appraisal + failure.",
+        "Early defect removal is much cheaper."
+      ],
+      "mistakes": [
+        "Treating testing (QC) as the whole of quality assurance.",
+        "Mixing up CMMI levels 3 (Defined) and 4 (Quantitatively Managed)."
+      ],
+      "questions": [
+        {
+          "question": "An organisation uses statistical techniques to control process performance. Which CMMI level is this?",
+          "options": [
+            "Level 3",
+            "Level 2",
+            "Level 5",
+            "Level 4"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Quantitatively Managed uses quantitative objectives and statistical control.",
+          "explanationUr": "Shumariyati (statistical) control — Level 4."
+        },
+        {
+          "question": "Which is a quality ASSURANCE (not control) activity?",
+          "options": [
+            "Running a load test",
+            "Auditing whether the team follows the coding standard",
+            "Logging a failed test",
+            "Executing system tests"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Audits check process compliance; the others inspect the product."
+        },
+        {
+          "question": "In ISO/IEC 25010, \"ease with which the software can be modified\" is called:",
+          "options": [
+            "Portability",
+            "Maintainability",
+            "Reliability",
+            "Usability"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Maintainability covers modularity, analysability, modifiability and testability."
+        }
+      ]
+    },
+    {
+      "slug": "software-metrics-and-measurement",
+      "title": "Software Metrics and Measurement",
+      "objectives": "Classify product, process and project metrics; compute LOC-based, function point, defect density, Halstead, and object-oriented (CK) metrics; interpret them.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Metrics** quantify attributes of software to support estimation, control and improvement. **Product metrics** measure the software itself (size, complexity, quality); **process metrics** measure development processes (defect removal efficiency, effort per phase); **project metrics** track progress (schedule, cost, staffing). Size metrics: **LOC/KLOC** (simple but language-dependent) and **function points** (language-independent). Quality metrics: **defect density** = defects / KLOC; **Defect Removal Efficiency (DRE)** = E / (E + D), where E = errors found before delivery and D = defects found after; **MTTF**, **MTTR**, **MTBF** = MTTF + MTTR; availability = MTTF / (MTTF + MTTR)."
+        },
+        {
+          "type": "text",
+          "text": "Complexity metrics: **cyclomatic complexity** (control-flow paths) and **Halstead's metrics** (based on distinct operators n₁, distinct operands n₂, total operators N₁, total operands N₂: vocabulary n = n₁ + n₂, length N = N₁ + N₂, volume V = N log₂ n). **Object-oriented (CK) metrics**: WMC (weighted methods per class), DIT (depth of inheritance tree), NOC (number of children), CBO (coupling between objects), RFC (response for a class) and LCOM (lack of cohesion in methods). The **GQM** (Goal–Question–Metric) approach ensures metrics serve real goals."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Defect density = defects / KLOC",
+            "DRE = E / (E + D)",
+            "Availability = MTTF / (MTTF + MTTR)",
+            "Halstead volume V = N × log₂(n)"
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Metric",
+            "Value example",
+            "Interpretation"
+          ],
+          "rows": [
+            [
+              "Defect density",
+              "6 defects / 2 KLOC = 3 per KLOC",
+              "Compare to project baseline"
+            ],
+            [
+              "DRE",
+              "90 found before, 10 after → 0.90",
+              "90% removed before release"
+            ],
+            [
+              "Availability",
+              "MTTF 99 h, MTTR 1 h → 99%",
+              "System up 99% of time"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Metrics software ko numbers mein naapte hain. Product metrics (size, complexity), process metrics (DRE), project metrics (waqt, kharcha). Defect density = defects / KLOC. DRE = delivery se pehle pakri gayi ghaltiyan / kul ghaltiyan. Availability = MTTF / (MTTF + MTTR). CK metrics: DIT (inheritance ki gehrai), CBO (coupling), LCOM (cohesion ki kami).",
+      "keyPoints": [
+        "Product, process and project metrics.",
+        "Defect density = defects/KLOC; DRE = E/(E + D).",
+        "MTBF = MTTF + MTTR; availability = MTTF/MTBF.",
+        "CK metrics: WMC, DIT, NOC, CBO, RFC, LCOM.",
+        "GQM: Goal → Question → Metric."
+      ],
+      "mistakes": [
+        "Comparing LOC across different programming languages as if equal.",
+        "Using metrics to punish individuals, which distorts the data."
+      ],
+      "questions": [
+        {
+          "question": "A team found 180 defects during development, and users found 20 after release. What is the DRE?",
+          "options": [
+            "0.95",
+            "0.10",
+            "0.90",
+            "0.80"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "180 / (180 + 20) = 0.90.",
+          "explanationUr": "180/200 = 0.9."
+        },
+        {
+          "question": "A system has MTTF = 450 hours and MTTR = 50 hours. Its availability is:",
+          "options": [
+            "50%",
+            "90%",
+            "80%",
+            "95%"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "450 / (450 + 50) = 0.90."
+        },
+        {
+          "question": "Which CK metric measures how many levels a class is below the root of its inheritance hierarchy?",
+          "options": [
+            "DIT",
+            "LCOM",
+            "NOC",
+            "CBO"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Depth of Inheritance Tree."
+        }
+      ]
+    },
+    {
+      "slug": "software-configuration-management",
+      "title": "Software Configuration Management",
+      "objectives": "Explain SCM concepts — configuration items, baselines, version control, change control, release management; use Git branching strategies and CI/CD.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Software Configuration Management (SCM)** identifies, organises and controls changes to software throughout its life. **Configuration items (CIs)** include source code, documents, test cases, build scripts and data. A **baseline** is a formally reviewed and agreed version of a CI that serves as a basis for further development and can be changed only through formal **change control**. SCM activities: **configuration identification**, **version control**, **change control** (a change request evaluated by a **Change Control Board, CCB**), **configuration status accounting** (recording and reporting) and **configuration audits** (functional and physical)."
+        },
+        {
+          "type": "text",
+          "text": "**Version control systems**: centralised (SVN, CVS) and **distributed** (**Git**, Mercurial — every clone holds full history). Branching strategies: **feature branches**, **Gitflow** (main, develop, feature, release, hotfix branches) and **trunk-based development** (short-lived branches merged frequently). **Semantic versioning** MAJOR.MINOR.PATCH: increment MAJOR for incompatible API changes, MINOR for backward-compatible features and PATCH for bug fixes. **Continuous Integration (CI)** automatically builds and tests every commit; **Continuous Delivery** keeps software always releasable; **Continuous Deployment** releases every passing change to production automatically. Infrastructure as code (Terraform, Ansible) brings environments under configuration control."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Change",
+            "Version 2.4.1 becomes"
+          ],
+          "rows": [
+            [
+              "Bug fix, no API change",
+              "2.4.2"
+            ],
+            [
+              "New backward-compatible feature",
+              "2.5.0"
+            ],
+            [
+              "Breaking API change",
+              "3.0.0"
+            ]
+          ]
+        }
+      ],
+      "urdu": "SCM ka kaam hai software mein tabdeeliyon ko qaboo mein rakhna. Baseline ek manzoor shuda version hai jise sirf formal change control (CCB) se badla ja sakta hai. Git distributed hai — har clone mein poori history. Semantic versioning: MAJOR.MINOR.PATCH — bug fix par PATCH, naya feature par MINOR, purani cheez toote to MAJOR. CI har commit par build aur test chalata hai.",
+      "keyPoints": [
+        "Baseline = approved version changed only via change control.",
+        "CCB evaluates and approves change requests.",
+        "SCM activities: identification, version control, change control, status accounting, audits.",
+        "SemVer MAJOR.MINOR.PATCH.",
+        "CI → continuous delivery → continuous deployment."
+      ],
+      "mistakes": [
+        "Confusing continuous delivery (releasable, manual release) with continuous deployment (automatic release).",
+        "Making changes to a baseline without going through change control."
+      ],
+      "questions": [
+        {
+          "question": "A library at version 3.7.2 adds a new optional function without breaking existing code. The new version should be:",
+          "options": [
+            "4.0.0",
+            "3.8.0",
+            "3.7.3",
+            "3.7.2.1"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Backward-compatible features increment MINOR and reset PATCH.",
+          "explanationUr": "Naya feature, kuch toota nahi — 3.8.0."
+        },
+        {
+          "question": "The body that reviews and approves changes to baselined items is the:",
+          "options": [
+            "Change Control Board",
+            "Test team only",
+            "End users",
+            "Scrum team"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The CCB evaluates impact, cost and priority of change requests."
+        },
+        {
+          "question": "Which practice automatically builds and tests the code each time a developer pushes a commit?",
+          "options": [
+            "Continuous Integration",
+            "Code freeze",
+            "Manual release",
+            "Waterfall"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "CI integrates and verifies every change automatically."
+        }
+      ]
+    },
+    {
+      "slug": "software-risk-management",
+      "title": "Software Risk Management",
+      "objectives": "Identify project, product and business risks; analyse probability and impact; compute risk exposure; plan avoidance, mitigation, transfer and acceptance strategies; monitor risks.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **risk** is an uncertain event that, if it occurs, affects project objectives. Categories: **project risks** (schedule and resources — staff turnover, unrealistic deadlines), **product risks** (quality and performance — a component fails to perform), **business risks** (market and organisation — a competitor launches first, management changes) and **technical risks**. Risk management is **proactive**: identify, analyse, plan, monitor and control."
+        },
+        {
+          "type": "text",
+          "text": "**Risk analysis** estimates **probability** and **impact**; **Risk Exposure (RE) = Probability × Impact (cost)**. Risks are ranked in a **risk register** and probability–impact matrix. **Response strategies**: **avoid** (change the plan to eliminate the risk), **mitigate/reduce** (lower probability or impact), **transfer** (shift it to a third party — insurance, outsourcing, fixed-price contracts) and **accept** (with a contingency plan). The **RMMM plan** (Risk Mitigation, Monitoring and Management) documents this. **Risk Reduction Leverage** = (RE before − RE after) / cost of reduction; a value above 1 means the action is worthwhile."
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Risk Exposure = P × C",
+            "Risk Reduction Leverage = (RE_before − RE_after) / Cost of reduction"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Worked example"
+        },
+        {
+          "type": "text",
+          "text": "There is a 30% chance that a key developer leaves, which would cost PKR 2,000,000 in delays. RE = 0.3 × 2,000,000 = PKR 600,000. Cross-training costs PKR 100,000 and reduces the probability to 10%: RE after = PKR 200,000. RRL = (600,000 − 200,000) / 100,000 = 4 > 1, so cross-training is worthwhile."
+        }
+      ],
+      "urdu": "Risk aisa ghair yaqeeni waqia hai jo ho jaye to project ko nuqsan pohnchaye. Risk exposure = imkaan (probability) × nuqsan. Chaar hikmat-e-amli: avoid (plan badal kar risk khatam), mitigate (imkaan ya asar kam), transfer (kisi aur par daal do — insurance, outsourcing), accept (qabool, magar backup plan). Har risk ko risk register mein likh kar nigrani karein.",
+      "keyPoints": [
+        "Project, product, business and technical risks.",
+        "RE = probability × impact.",
+        "Strategies: avoid, mitigate, transfer, accept.",
+        "RMMM plan; risk register; continuous monitoring.",
+        "RRL > 1 → the mitigation action is cost-effective."
+      ],
+      "mistakes": [
+        "Treating risk management as a one-time activity at project start.",
+        "Confusing transfer (shift to a third party) with avoidance (eliminate)."
+      ],
+      "questions": [
+        {
+          "question": "A risk has a 40% probability and would cost $50,000. Its risk exposure is:",
+          "options": [
+            "$12,500",
+            "$20,000",
+            "$50,000",
+            "$90,000"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "0.4 × 50,000 = 20,000.",
+          "explanationUr": "0.4 × 50,000 = 20,000."
+        },
+        {
+          "question": "Buying insurance against hardware damage is which risk response?",
+          "options": [
+            "Transfer",
+            "Mitigate",
+            "Accept",
+            "Avoid"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The financial impact is shifted to the insurer."
+        },
+        {
+          "question": "\"A competitor releases a similar product before us\" is primarily a:",
+          "options": [
+            "Project risk",
+            "Product risk",
+            "Technical risk",
+            "Business risk"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "It affects the organisation's market position."
+        }
+      ]
+    },
+    {
+      "slug": "software-security-engineering",
+      "title": "Software Security Engineering",
+      "objectives": "Integrate security into the SDLC; apply secure design principles, threat modelling (STRIDE), secure coding against OWASP risks, security testing and DevSecOps.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Security engineering** builds software that continues to function correctly under malicious attack. Security must be integrated across the **Secure SDLC** (e.g., Microsoft SDL): security requirements, **threat modelling** in design, secure coding, security testing, secure deployment and incident response. **Threat modelling** with **STRIDE** identifies threats: **S**poofing (authentication), **T**ampering (integrity), **R**epudiation (non-repudiation/logging), **I**nformation disclosure (confidentiality), **D**enial of service (availability) and **E**levation of privilege (authorisation). Attack trees and misuse/abuse cases complement this."
+        },
+        {
+          "type": "text",
+          "text": "**Secure design principles** (Saltzer and Schroeder): least privilege, fail-safe defaults, economy of mechanism, complete mediation, open design (no security through obscurity), separation of privilege, least common mechanism and psychological acceptability; plus **defence in depth**. **Secure coding** addresses the **OWASP Top 10** (broken access control, cryptographic failures, injection, insecure design, misconfiguration, vulnerable components, authentication failures, integrity failures, logging failures, SSRF): validate all input, use parameterised queries, encode output, manage secrets safely and keep dependencies patched. **Security testing**: **SAST** (static analysis of source), **DAST** (testing the running application), penetration testing, fuzzing and dependency scanning (SCA). **DevSecOps** automates these checks in CI/CD (\"shift left\")."
+        },
+        {
+          "type": "table",
+          "head": [
+            "STRIDE threat",
+            "Violated property",
+            "Typical control"
+          ],
+          "rows": [
+            [
+              "Spoofing",
+              "Authentication",
+              "MFA, strong credentials"
+            ],
+            [
+              "Tampering",
+              "Integrity",
+              "Hashes, digital signatures"
+            ],
+            [
+              "Repudiation",
+              "Non-repudiation",
+              "Audit logs"
+            ],
+            [
+              "Information disclosure",
+              "Confidentiality",
+              "Encryption, access control"
+            ],
+            [
+              "Denial of service",
+              "Availability",
+              "Rate limiting, redundancy"
+            ],
+            [
+              "Elevation of privilege",
+              "Authorisation",
+              "Least privilege, input validation"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Security baad mein nahi joda jata, shuru se SDLC mein shamil hota hai. STRIDE se khatre pehchante hain: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege. Usool: least privilege, defence in depth, fail-safe defaults, open design. SAST source code ko bina chalaye check karta hai, DAST chalti hui app ko. DevSecOps mein yeh checks CI/CD pipeline mein khud ba khud chalte hain.",
+      "keyPoints": [
+        "Security is built in across the SDLC (shift left).",
+        "STRIDE maps threats to security properties.",
+        "Least privilege, defence in depth, fail-safe defaults, open design.",
+        "SAST = source code; DAST = running app.",
+        "Parameterised queries prevent SQL injection."
+      ],
+      "mistakes": [
+        "Relying on secrecy of design (\"security through obscurity\").",
+        "Performing security testing only just before release."
+      ],
+      "questions": [
+        {
+          "question": "In STRIDE, an attacker modifying data in transit is classified as:",
+          "options": [
+            "Spoofing",
+            "Elevation of privilege",
+            "Repudiation",
+            "Tampering"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Tampering violates integrity.",
+          "explanationUr": "Data mein chhed chhaar — Tampering."
+        },
+        {
+          "question": "Analysing source code for vulnerabilities without executing it is:",
+          "options": [
+            "Load testing",
+            "Penetration testing",
+            "DAST",
+            "SAST"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Static Application Security Testing inspects code at rest."
+        },
+        {
+          "question": "Which principle states that access should be denied by default unless explicitly granted?",
+          "options": [
+            "Psychological acceptability",
+            "Economy of mechanism",
+            "Open design",
+            "Fail-safe defaults"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Fail-safe defaults base access on permission rather than exclusion."
+        }
+      ]
+    }
+  ],
+  "revision": [
+    "SE = systematic, disciplined, quantifiable. Software deteriorates; maintenance is costliest.",
+    "Models: waterfall (stable reqs), V (testing per phase), incremental, prototyping (unclear reqs), spiral (risk), RUP (Inception, Elaboration, Construction, Transition).",
+    "Agile values (4); Scrum roles PO/SM/Developers; events Planning, Daily (15 min), Review (product), Retro (process); velocity.",
+    "Functional vs non-functional; elicitation techniques; SRS (IEEE 830 / 29148); verifiable, traceable requirements.",
+    "COCOMO Effort = a·KLOC^b (organic 2.4/1.05); PERT (O+4M+P)/6; critical path = longest; CPI = EV/AC, SPI = EV/PV; Brooks' law.",
+    "High cohesion (functional best), low coupling (data best). GoF: creational/structural/behavioural. Composition = filled diamond.",
+    "Architecture: layered, MVC, pipe-and-filter, microservices, event-driven; 4+1 views.",
+    "UI: Nielsen heuristics, Shneiderman rules, WCAG POUR, Fitts's and Hick's laws.",
+    "Refactoring preserves behaviour; inspections most formal; avoid magic numbers.",
+    "Verification vs validation; unit → integration (stubs top-down, drivers bottom-up) → system → acceptance; BVA, EP; V(G) = E − N + 2P = decisions + 1.",
+    "Maintenance: corrective, adaptive (environment), perfective (features), preventive. Lehman's laws; reverse engineering.",
+    "QA (process) vs QC (product); ISO 25010 (8 attributes); CMMI 1–5; cost of quality.",
+    "Defect density, DRE = E/(E+D), availability = MTTF/(MTTF+MTTR), CK metrics, Halstead.",
+    "SCM: CIs, baselines, CCB, Git, SemVer MAJOR.MINOR.PATCH, CI/CD.",
+    "Risk exposure = P × C; avoid, mitigate, transfer, accept; RRL > 1 worthwhile.",
+    "Secure SDLC, STRIDE, least privilege, defence in depth, OWASP Top 10, SAST vs DAST, DevSecOps."
+  ],
+  "test": [
+    {
+      "question": "Which process model is MOST suitable when requirements are well understood and unlikely to change?",
+      "options": [
+        "Scrum",
+        "Waterfall",
+        "Spiral",
+        "Prototyping"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Waterfall works best with stable, clear requirements."
+    },
+    {
+      "question": "In Scrum, the maximum recommended duration of the Daily Scrum is:",
+      "options": [
+        "5 minutes",
+        "30 minutes",
+        "15 minutes",
+        "1 hour"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The Daily Scrum is time-boxed to 15 minutes."
+    },
+    {
+      "question": "\"The system shall encrypt all stored passwords\" is a:",
+      "options": [
+        "Design pattern",
+        "Non-functional (security) requirement",
+        "Domain requirement only",
+        "Functional requirement"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "It constrains how the system protects data."
+    },
+    {
+      "question": "Basic COCOMO estimates effort mainly from:",
+      "options": [
+        "Number of screens",
+        "Number of meetings",
+        "Estimated size in KLOC",
+        "Number of testers"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Effort = a × KLOC^b."
+    },
+    {
+      "question": "Which coupling type is the most desirable?",
+      "options": [
+        "Control",
+        "Common",
+        "Content",
+        "Data"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Data coupling passes only necessary data through parameters."
+    },
+    {
+      "question": "The Singleton pattern ensures:",
+      "options": [
+        "Objects are cloned",
+        "Interfaces are adapted",
+        "Exactly one instance with a global access point",
+        "Many instances per thread"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "That is the definition of Singleton."
+    },
+    {
+      "question": "Testing an input range 1–100 with values 0, 1, 2, 99, 100, 101 is:",
+      "options": [
+        "Mutation testing",
+        "Equivalence partitioning",
+        "Path testing",
+        "Boundary value analysis"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Values at and around the boundaries."
+    },
+    {
+      "question": "Fixing a defect reported by a customer is:",
+      "options": [
+        "Adaptive maintenance",
+        "Preventive maintenance",
+        "Corrective maintenance",
+        "Perfective maintenance"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "It corrects a fault."
+    },
+    {
+      "question": "CMMI Level 3 is called:",
+      "options": [
+        "Defined",
+        "Initial",
+        "Managed",
+        "Optimizing"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Level 3 = Defined."
+    },
+    {
+      "question": "A flow graph has 4 decision nodes. Its cyclomatic complexity is:",
+      "options": [
+        "8",
+        "4",
+        "3",
+        "5"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Decisions + 1 = 5."
+    },
+    {
+      "question": "Adding more programmers to a late project usually makes it later. This is:",
+      "options": [
+        "Conway's law",
+        "Lehman's law",
+        "Moore's law",
+        "Brooks' law"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Brooks' law, from The Mythical Man-Month."
+    },
+    {
+      "question": "Which UML diagram shows interactions between objects ordered over time?",
+      "options": [
+        "Use case diagram",
+        "Class diagram",
+        "Sequence diagram",
+        "Deployment diagram"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Sequence diagrams have lifelines and time-ordered messages."
+    },
+    {
+      "question": "Risk exposure for a risk with probability 0.25 and impact 80,000 is:",
+      "options": [
+        "80,000",
+        "8,000",
+        "32,000",
+        "20,000"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "0.25 × 80,000 = 20,000."
+    },
+    {
+      "question": "Bottom-up integration testing uses:",
+      "options": [
+        "Stubs",
+        "Drivers",
+        "Wireframes",
+        "Prototypes"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Drivers call the lower-level modules being tested."
+    },
+    {
+      "question": "Which Agile value is correctly stated?",
+      "options": [
+        "Contract negotiation over customer collaboration",
+        "Processes and tools over individuals",
+        "Working software over comprehensive documentation",
+        "Following a plan over responding to change"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The other three reverse the manifesto."
+    },
+    {
+      "question": "Which architecture style lets each service be deployed independently?",
+      "options": [
+        "Microservices",
+        "Monolithic",
+        "Layered monolith",
+        "Batch"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Microservices are independently deployable."
+    },
+    {
+      "question": "In SemVer, a breaking change to 1.9.4 produces:",
+      "options": [
+        "1.10.0",
+        "1.9.5",
+        "2.0.0",
+        "1.9.4-b"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Incompatible changes increment MAJOR."
+    },
+    {
+      "question": "Which WCAG principle requires that all functions work from a keyboard?",
+      "options": [
+        "Perceivable",
+        "Understandable",
+        "Robust",
+        "Operable"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Operability includes keyboard accessibility."
+    },
+    {
+      "question": "In STRIDE, a user denying they performed a transaction, with no logs to prove otherwise, is:",
+      "options": [
+        "Denial of service",
+        "Tampering",
+        "Repudiation",
+        "Spoofing"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Non-repudiation requires audit trails."
+    },
+    {
+      "question": "A system has DRE of 0.95 with 190 defects found before release. How many defects were found after release?",
+      "options": [
+        "19",
+        "10",
+        "5",
+        "20"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "190 / (190 + D) = 0.95 → D = 10."
+    }
+  ]
+}

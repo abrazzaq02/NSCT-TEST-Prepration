@@ -35,6 +35,13 @@ function Welcome() {
           The question bank has <strong>{totalQuestions}</strong> practice questions so far. They are
           not real HEC questions.
         </p>
+        <p>
+          New to a subject?{" "}
+          <Link href="/theory" className="font-semibold text-olive-dark underline">
+            Study the theory first
+          </Link>
+          . It needs no details.
+        </p>
       </div>
       <section className="card space-y-5" aria-labelledby="start-heading">
         <h2 id="start-heading" className="text-xl font-bold text-olive-dark">
@@ -77,6 +84,9 @@ function Greeting({ student }: { student: Student }) {
       <div className="flex flex-wrap gap-2">
         <Link href="/practice" className="btn btn-primary">
           Choose a practice test
+        </Link>
+        <Link href="/theory" className="btn btn-secondary">
+          Study the theory
         </Link>
         <Link href="/prompt-writing" className="btn btn-secondary">
           {draft ? "Resume prompt writing (Part B)" : "Prompt writing (Part B)"}

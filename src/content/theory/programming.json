@@ -1,0 +1,1612 @@
+{
+  "slug": "programming",
+  "title": "Programming (C++ / Java / Python)",
+  "courses": [
+    "programming-fundamentals",
+    "object-oriented-programming"
+  ],
+  "introEn": "This book covers all 16 topics of the Programming area. Concepts are explained once and then shown in C++, Java and Python where the languages differ, because exam questions often test exactly these differences (integer division, pass-by-value versus reference, strings, memory management). Code-output questions are the most common type, so trace every example yourself before reading the answer.",
+  "introUr": "Yeh kitaab Programming ke 16 topics cover karti hai. Har concept ek dafa samjha kar C++, Java aur Python mein farq dikhaya gaya hai, kyun ke exam aksar inhi farqon par sawal karta hai (jaise integer division, strings, memory). Code ka output batane wale sawal sab se ziada aate hain, is liye har example khud trace karein.",
+  "chapters": [
+    {
+      "slug": "programming-fundamentals",
+      "title": "Programming Fundamentals",
+      "objectives": "Explain how programs are translated and executed; distinguish compiled and interpreted languages; describe programming paradigms.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **program** is a set of instructions that a computer executes. High-level source code must be translated into machine code. A **compiler** translates the whole program before execution (C++ → native executable), an **interpreter** executes statement by statement (classic Python), and **hybrid** systems compile to an intermediate form: Java compiles to **bytecode** (.class) that runs on the **JVM**, which uses a JIT compiler; CPython compiles to bytecode (.pyc) run by its virtual machine. Compiled C++ programs are fast; Java is \"write once, run anywhere.\""
+        },
+        {
+          "type": "text",
+          "text": "The C++ build pipeline is **preprocessor → compiler → assembler → linker → loader**. **Paradigms**: procedural (C), object-oriented (C++, Java), functional (Haskell; Python supports lambdas, map, filter), and scripting. Typing: C++ and Java are **statically typed** (types checked at compile time), Python is **dynamically typed** (types checked at run time). All three are **strongly typed** to different degrees. Every program needs an entry point: `main()` in C++, `public static void main(String[] args)` in Java, and top-level code (often guarded by `if __name__ == \"__main__\":`) in Python."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Aspect",
+            "C++",
+            "Java",
+            "Python"
+          ],
+          "rows": [
+            [
+              "Translation",
+              "Compiled to native code",
+              "Bytecode + JVM (JIT)",
+              "Bytecode + interpreter"
+            ],
+            [
+              "Typing",
+              "Static",
+              "Static",
+              "Dynamic"
+            ],
+            [
+              "Memory",
+              "Manual + RAII",
+              "Garbage collected",
+              "Garbage collected (ref counting)"
+            ],
+            [
+              "Entry point",
+              "int main()",
+              "public static void main(String[] args)",
+              "Top-level / __main__"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Compiler poora program pehle machine code mein badalta hai (C++), interpreter line by line chalata hai (Python). Java beech ka rasta hai: bytecode banta hai jo JVM par chalta hai — is liye har platform par chal jata hai. C++ aur Java mein type compile time par check hoti hai (static), Python mein run time par (dynamic).",
+      "keyPoints": [
+        "Compiler = whole program first; interpreter = statement by statement.",
+        "Java source → bytecode → JVM; platform independent.",
+        "C++ build: preprocess, compile, assemble, link.",
+        "Static typing (C++, Java) vs dynamic typing (Python)."
+      ],
+      "mistakes": [
+        "Saying Java is purely interpreted — the JVM JIT-compiles hot code.",
+        "Saying Python has no compilation step — CPython compiles to bytecode first."
+      ],
+      "questions": [
+        {
+          "question": "Which component executes Java bytecode?",
+          "options": [
+            "The Java compiler (javac)",
+            "The Java Virtual Machine (JVM)",
+            "The linker",
+            "The preprocessor"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "javac produces bytecode; the JVM loads and executes it (interpreting and JIT-compiling).",
+          "explanationUr": "Bytecode ko JVM chalata hai."
+        },
+        {
+          "question": "In which language is the type of a variable checked at run time rather than compile time?",
+          "options": [
+            "Python",
+            "Java",
+            "C++",
+            "C"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Python is dynamically typed: a name can refer to objects of any type, and type errors appear at run time."
+        },
+        {
+          "question": "In C++, which stage resolves calls to functions defined in other object files or libraries?",
+          "options": [
+            "Linker",
+            "Preprocessor",
+            "Compiler",
+            "Loader"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The linker combines object files and libraries and resolves external symbols."
+        }
+      ]
+    },
+    {
+      "slug": "data-types-and-variables",
+      "title": "Data Types and Variables",
+      "objectives": "Name primitive types and their sizes; explain declaration, initialisation, scope, lifetime and constants; perform type conversions.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **variable** is a named storage location; its **data type** determines the values it can hold and the operations allowed. Java primitive sizes are fixed: byte 1, short 2, int 4, long 8, float 4, double 8, char 2 (UTF-16), boolean. C++ sizes are implementation-dependent but typically char 1, int 4, long long 8, float 4, double 8, bool 1. Python has arbitrary-precision `int`, 64-bit `float`, `bool`, `str`, and `NoneType`; everything in Python is an object."
+        },
+        {
+          "type": "text",
+          "text": "**Scope** is where a name is visible (block, function, class, global); **lifetime** is how long the storage exists. Constants: `const` (C++), `final` (Java), naming convention UPPER_CASE (Python). **Type conversion**: implicit (widening, e.g., int → double) and explicit **casting** (narrowing, e.g., `(int)3.9` → 3, truncation). Integer **overflow**: a 32-bit int holds −2,147,483,648 to 2,147,483,647; exceeding it wraps around in Java (and is undefined behaviour for signed ints in C++), while Python ints simply grow."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type (Java)",
+            "Size",
+            "Range / note"
+          ],
+          "rows": [
+            [
+              "byte",
+              "1 byte",
+              "−128 to 127"
+            ],
+            [
+              "int",
+              "4 bytes",
+              "about ±2.1 × 10⁹"
+            ],
+            [
+              "long",
+              "8 bytes",
+              "about ±9.2 × 10¹⁸"
+            ],
+            [
+              "double",
+              "8 bytes",
+              "~15–16 significant digits"
+            ],
+            [
+              "char",
+              "2 bytes",
+              "UTF-16 code unit"
+            ],
+            [
+              "boolean",
+              "JVM-dependent",
+              "true / false only"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "Java",
+          "code": "int big = Integer.MAX_VALUE;   // 2147483647\nbig = big + 1;\nSystem.out.println(big);       // -2147483648 (overflow wraps)\nSystem.out.println((int) 7.99); // 7 (truncation)"
+        }
+      ],
+      "urdu": "Variable ek naam wali jagah hai jahan value rakhte hain; data type batata hai kaunsi value aa sakti hai. Java mein sizes fixed hain (int 4 bytes, long 8, double 8, char 2). Python ka int kitna bhi bara ho sakta hai. Scope = naam kahan nazar aata hai; lifetime = kab tak zinda hai. `(int)3.9` ka jawab 3 hai — decimal kat jata hai, round nahi hota.",
+      "keyPoints": [
+        "Java sizes are fixed by the language; C++ sizes are platform-dependent (sizeof).",
+        "Widening is implicit; narrowing requires a cast and may lose data.",
+        "Casting a double to int truncates toward zero.",
+        "Python ints have unlimited precision.",
+        "Local variables in Java must be initialised before use."
+      ],
+      "mistakes": [
+        "Expecting (int) 7.99 to give 8.",
+        "Assuming Java boolean can be used as 0/1 (it cannot, unlike C++ bool)."
+      ],
+      "questions": [
+        {
+          "question": "What is printed by `System.out.println((int) -3.7);` in Java?",
+          "options": [
+            "-3",
+            "3",
+            "-4",
+            "Compile error"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Casting truncates toward zero, so −3.7 becomes −3.",
+          "explanationUr": "Cast mein decimal hissa kaat diya jata hai: −3."
+        },
+        {
+          "question": "Which Java primitive type uses 8 bytes?",
+          "options": [
+            "float",
+            "char",
+            "long",
+            "int"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "long and double are 8 bytes; int and float are 4; char is 2."
+        },
+        {
+          "question": "In Python, what is `type(10 / 2)`?",
+          "options": [
+            "float",
+            "decimal",
+            "str",
+            "int"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The `/` operator always performs true division in Python 3 and returns a float (5.0)."
+        }
+      ]
+    },
+    {
+      "slug": "operators-and-expressions",
+      "title": "Operators and Expressions",
+      "objectives": "Use arithmetic, relational, logical, bitwise and assignment operators; apply precedence and associativity; predict results of integer division, modulus and short-circuiting.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Operators combine operands into **expressions**. Arithmetic: + − * / %. **Integer division** differs by language: in C++ and Java `7 / 2` is 3 (both operands int) and `-7 / 2` is −3 (truncates toward zero); in Python `7 / 2` is 3.5, and floor division `7 // 2` is 3 while `-7 // 2` is −4 (floors toward −∞). The modulus sign also differs: `-7 % 3` is −1 in C++/Java but 2 in Python. Python has `**` for powers."
+        },
+        {
+          "type": "text",
+          "text": "Relational operators (== != < > <= >=) return booleans. Logical operators (&& || ! in C++/Java; and, or, not in Python) **short-circuit**: in `A && B`, B is not evaluated if A is false. Bitwise operators: & | ^ ~ << >> (x << 1 doubles x; x & 1 tests oddness). **Increment**: `++i` increments then returns; `i++` returns then increments. **Precedence** (high to low, simplified): unary → * / % → + − → shifts → relational → equality → && → || → assignment. Assignment is right-associative (a = b = 5)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Expression",
+            "C++ / Java",
+            "Python"
+          ],
+          "rows": [
+            [
+              "7 / 2",
+              "3",
+              "3.5"
+            ],
+            [
+              "-7 / 2",
+              "-3",
+              "-3.5"
+            ],
+            [
+              "-7 // 2",
+              "n/a",
+              "-4"
+            ],
+            [
+              "-7 % 3",
+              "-1",
+              "2"
+            ],
+            [
+              "2 ** 3",
+              "n/a (use pow)",
+              "8"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "C++",
+          "code": "int i = 5;\nint a = i++;   // a = 5, i = 6\nint b = ++i;   // i = 7, b = 7\ncout << a << \" \" << b << \" \" << (i % 4) << endl;  // 5 7 3"
+        }
+      ],
+      "urdu": "C++/Java mein do int ka division int deta hai: 7/2 = 3. Python mein 7/2 = 3.5 aur 7//2 = 3; lekin −7//2 = −4 kyun ke Python neeche ki taraf round karta hai. Short-circuit: `&&` mein pehla hissa false ho to doosra check hi nahi hota. `i++` pehle purani value deta hai phir barhata hai, `++i` pehle barhata hai.",
+      "keyPoints": [
+        "Integer division truncates toward zero in C++/Java; Python // floors.",
+        "Short-circuit: && stops at first false, || stops at first true.",
+        "x << n multiplies by 2ⁿ; x >> n divides by 2ⁿ (for non-negative x).",
+        "x ^ x = 0; x & 1 = 1 means odd."
+      ],
+      "mistakes": [
+        "Writing `if (x = 5)` instead of `if (x == 5)` in C++ (assignment, always true).",
+        "Forgetting that 1/2 is 0 in Java/C++ integer arithmetic."
+      ],
+      "questions": [
+        {
+          "question": "What does this Java code print? `int x = 10; System.out.println(x / 4 * 4.0);`",
+          "options": [
+            "8",
+            "10",
+            "10.0",
+            "8.0"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "x / 4 is integer division = 2; 2 * 4.0 = 8.0 (double).",
+          "explanationUr": "Pehle 10/4 = 2 (int), phir 2 × 4.0 = 8.0."
+        },
+        {
+          "question": "In Python, what is the value of `-17 // 5`?",
+          "options": [
+            "-3",
+            "3",
+            "-3.4",
+            "-4"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Floor division rounds toward −∞: −3.4 floors to −4."
+        },
+        {
+          "question": "In C++, `int a = 0; if (a != 0 && 10 / a > 1) cout << \"Y\"; else cout << \"N\";` prints:",
+          "options": [
+            "Runtime error: division by zero",
+            "Y",
+            "N",
+            "Compile error"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "a != 0 is false, so the right side is never evaluated (short-circuit) and \"N\" is printed."
+        }
+      ]
+    },
+    {
+      "slug": "control-structures",
+      "title": "Control Structures",
+      "objectives": "Use if/else, switch, loops, break and continue; trace nested loops; choose the right loop type.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Selection**: `if`, `if-else`, `else-if` chains, and `switch` (C++/Java; Python 3.10+ has `match`). In C++/Java switch, cases **fall through** to the next case unless a `break` ends them. **Iteration**: `for` (known count), `while` (pre-test), `do-while` (post-test, runs at least once; not in Python), and range-based/for-each loops (`for (int x : arr)`, `for x in list`). Python's `for` loops can have an `else` clause that runs if the loop finishes without `break`."
+        },
+        {
+          "type": "text",
+          "text": "`break` exits the innermost loop; `continue` skips to the next iteration. Python's `range(a, b, step)` includes a but excludes b: `range(1, 10, 3)` gives 1, 4, 7. Tracing nested loops: if the outer loop runs n times and the inner loop m times, the body runs n × m times. Common errors are off-by-one bounds, modifying the loop variable inside the body and infinite loops."
+        },
+        {
+          "type": "code",
+          "language": "Java — switch fall-through",
+          "code": "int day = 2;\nswitch (day) {\n    case 1: System.out.print(\"A\");\n    case 2: System.out.print(\"B\");\n    case 3: System.out.print(\"C\"); break;\n    default: System.out.print(\"D\");\n}\n// Output: BC"
+        },
+        {
+          "type": "code",
+          "language": "Python — for-else",
+          "code": "for n in [3, 5, 7]:\n    if n % 2 == 0:\n        print(\"even found\"); break\nelse:\n    print(\"no even\")      # printed, loop did not break"
+        }
+      ],
+      "urdu": "Selection mein if/else aur switch. Java/C++ switch mein `break` na ho to agla case bhi chal jata hai (fall-through). Loops: for (ginti maloom), while (pehle condition), do-while (kam az kam ek dafa). `break` loop se bahar nikalta hai, `continue` agle round par chala jata hai. Python mein range(1, 10, 3) = 1, 4, 7 — aakhri number shamil nahi.",
+      "keyPoints": [
+        "Missing break in switch causes fall-through.",
+        "break exits; continue skips the rest of the current iteration.",
+        "range(a, b) excludes b.",
+        "Nested loops multiply iteration counts."
+      ],
+      "mistakes": [
+        "Assuming switch stops after the matching case without break.",
+        "Off-by-one with <= vs <."
+      ],
+      "questions": [
+        {
+          "question": "How many times does the body run? `for (int i = 0; i < 5; i++) for (int j = i; j < 5; j++) count++;`",
+          "options": [
+            "10",
+            "5",
+            "25",
+            "15"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Inner runs 5, 4, 3, 2, 1 times → 15.",
+          "explanationUr": "5+4+3+2+1 = 15."
+        },
+        {
+          "question": "What does `print(list(range(10, 0, -3)))` output?",
+          "options": [
+            "[10, 7, 4]",
+            "[9, 6, 3]",
+            "[10, 7, 4, 1]",
+            "[10, 7, 4, 1, -2]"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Start 10, step −3, stop before 0: 10, 7, 4, 1."
+        },
+        {
+          "question": "What is printed? `int s = 0; for (int i = 1; i <= 6; i++) { if (i == 4) continue; if (i == 6) break; s += i; } System.out.print(s);`",
+          "options": [
+            "11",
+            "10",
+            "21",
+            "15"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Adds 1, 2, 3, skips 4, adds 5, breaks at 6: 1+2+3+5 = 11."
+        }
+      ]
+    },
+    {
+      "slug": "functions-methods",
+      "title": "Functions / Methods",
+      "objectives": "Define and call functions; explain parameters, return values, overloading, recursion and parameter-passing mechanisms.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **function** (method in Java) is a named, reusable block that takes **parameters** and may return a value. Benefits: reuse, decomposition, testing. **Parameters** are the names in the definition; **arguments** are the values passed. **Overloading** (C++, Java) defines several functions with the same name but different parameter lists; Python does not overload by signature but supports **default**, **keyword**, `*args` and `**kwargs` parameters."
+        },
+        {
+          "type": "text",
+          "text": "**Parameter passing**: C++ supports pass-by-value (a copy), **pass-by-reference** (`int &x`, the caller's variable changes) and pass-by-pointer. **Java is always pass-by-value**: for objects, the value passed is the reference, so a method can change the object's fields but cannot make the caller's variable point to a new object. **Python** passes object references (\"call by sharing\"): mutating a list inside a function changes the caller's list, but reassigning the parameter does not. Each call creates a **stack frame** holding parameters and locals; recursion uses one frame per active call."
+        },
+        {
+          "type": "code",
+          "language": "C++ — value vs reference",
+          "code": "void byVal(int x) { x = 99; }\nvoid byRef(int &x) { x = 99; }\nint main() {\n    int a = 1, b = 1;\n    byVal(a); byRef(b);\n    cout << a << \" \" << b;   // 1 99\n}"
+        },
+        {
+          "type": "code",
+          "language": "Python — mutation vs reassignment",
+          "code": "def f(lst):\n    lst.append(4)     # mutates caller's list\n    lst = [0]         # rebinds local name only\nnums = [1, 2, 3]\nf(nums)\nprint(nums)           # [1, 2, 3, 4]"
+        }
+      ],
+      "urdu": "Function dobara istemal hone wala code ka tukra hai. C++ mein `int &x` se reference bhejte hain to asal variable badal jata hai. Java hamesha pass-by-value hai — object ka reference copy hota hai, is liye object ke andar ki cheez badal sakti hai lekin naya object assign karne se caller ka variable nahi badalta. Python mein list ko function ke andar badlo to bahar bhi badal jati hai.",
+      "keyPoints": [
+        "Java: always pass-by-value (references are copied).",
+        "C++: value, reference (&) or pointer.",
+        "Python: mutation is visible to caller; rebinding is not.",
+        "Overloading = same name, different parameter lists (return type alone is not enough).",
+        "Python default arguments are evaluated once — avoid mutable defaults like `def f(x=[])`."
+      ],
+      "mistakes": [
+        "Claiming Java passes objects by reference.",
+        "Overloading functions that differ only in return type."
+      ],
+      "questions": [
+        {
+          "question": "What is printed? `def add(x, L=[]): L.append(x); return L` then `add(1); print(add(2))`",
+          "options": [
+            "[1, 2]",
+            "Error",
+            "[1]",
+            "[2]"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The default list is created once and shared between calls, so it accumulates [1, 2].",
+          "explanationUr": "Default list sirf ek dafa banti hai aur har call mein wohi istemal hoti hai."
+        },
+        {
+          "question": "In Java, a method receives an `int[] arr` and executes `arr[0] = 50;`. After the call, the caller's array:",
+          "options": [
+            "Causes a compile error",
+            "Has arr[0] = 50 because the copied reference points to the same array",
+            "Is unchanged because Java is pass-by-value",
+            "Becomes null"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The reference is copied, but both copies refer to the same array object."
+        },
+        {
+          "question": "Which pair is a valid overload in Java?",
+          "options": [
+            "int f(int a) and int f(double a)",
+            "int f(int a) and double f(int a)",
+            "int f(int a) and int f(int b)",
+            "void f() and int f()"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Overloads must differ in parameter types or count; return type or parameter names alone do not count."
+        }
+      ]
+    },
+    {
+      "slug": "input-output-handling",
+      "title": "Input / Output Handling",
+      "objectives": "Read and write console input/output and files in C++, Java and Python; format output; handle common I/O pitfalls.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Console I/O: C++ uses streams `cin >> x` and `cout << x` (from <iostream>), and `getline(cin, s)` for whole lines; Java uses `Scanner sc = new Scanner(System.in); sc.nextInt();` or the faster `BufferedReader`, and `System.out.println/printf`; Python uses `input()` (always returns a **string**, so convert with `int()`) and `print()` with `sep` and `end` parameters, plus f-strings for formatting."
+        },
+        {
+          "type": "text",
+          "text": "File I/O: C++ `ifstream`/`ofstream`; Java `FileReader`, `BufferedReader`, `FileWriter` (use try-with-resources to close automatically); Python `with open(\"data.txt\", \"r\") as f:` (modes \"r\", \"w\" overwrite, \"a\" append, \"b\" binary). Files must be closed to flush buffers — `with` and try-with-resources do this automatically. A classic pitfall: in C++/Java, after reading a number with `cin >> n` or `nextInt()`, the newline stays in the buffer, so a following `getline`/`nextLine()` returns an empty string."
+        },
+        {
+          "type": "code",
+          "language": "Python",
+          "code": "name = input(\"Name: \")            # always a str\nage = int(input(\"Age: \"))\nprint(f\"{name} is {age}\", end=\"!\\n\")\nwith open(\"log.txt\", \"a\") as f:   # append, auto-close\n    f.write(\"visited\\n\")\nprint(1, 2, 3, sep=\"-\")           # 1-2-3"
+        }
+      ],
+      "urdu": "C++ mein cin/cout, Java mein Scanner aur System.out, Python mein input() aur print(). Yaad rakhein: Python ka input() hamesha string deta hai, is liye number ke liye int() lagayein. File kholne ke baad band karna zaroori hai; Python ka `with` aur Java ka try-with-resources yeh khud kar dete hain. Mode \"w\" purana data mita deta hai, \"a\" aakhir mein jodta hai.",
+      "keyPoints": [
+        "Python input() returns str; convert explicitly.",
+        "\"w\" overwrites, \"a\" appends, \"r\" reads (error if missing).",
+        "Use with / try-with-resources to close files.",
+        "Leftover newline after nextInt()/cin >> breaks the next nextLine()/getline."
+      ],
+      "mistakes": [
+        "Adding two input() values and getting string concatenation (\"2\"+\"3\" = \"23\").",
+        "Opening a file in \"w\" mode when data should be kept."
+      ],
+      "questions": [
+        {
+          "question": "In Python, if the user types 5 and 7, what does `a = input(); b = input(); print(a + b)` print?",
+          "options": [
+            "57",
+            "Error",
+            "5 7",
+            "12"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "input() returns strings, and + concatenates them.",
+          "explanationUr": "Dono string hain, is liye jod kar \"57\" banta hai."
+        },
+        {
+          "question": "What does `print(\"A\", \"B\", \"C\", sep=\"\", end=\"*\")` output?",
+          "options": [
+            "ABC",
+            "A*B*C",
+            "ABC*",
+            "A B C*"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "sep=\"\" joins without spaces; end=\"*\" replaces the newline."
+        },
+        {
+          "question": "Which Python file mode adds data to the end of an existing file without erasing it?",
+          "options": [
+            "\"w\"",
+            "\"a\"",
+            "\"r\"",
+            "\"x\""
+          ],
+          "correctIndex": 1,
+          "explanationEn": "\"a\" opens for appending; \"w\" truncates; \"x\" fails if the file exists."
+        }
+      ]
+    },
+    {
+      "slug": "strings-and-text-processing",
+      "title": "Strings and Text Processing",
+      "objectives": "Manipulate strings using indexing, slicing and common methods; explain immutability and string comparison; process text efficiently.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **string** is a sequence of characters. **Java and Python strings are immutable**: methods return new strings. C++ `std::string` is mutable. Indexing starts at 0. Python slicing `s[start:end:step]` excludes end: for s = \"PROGRAM\", `s[1:4]` = \"ROG\", `s[::-1]` = \"MARGORP\", `s[-1]` = \"M\". Common methods: length (`len(s)`, `s.length()`, `s.size()`), `upper/lower`, `find/indexOf`, `replace`, `split`, `strip/trim`, `join`, and `substring(begin, end)` in Java (end excluded) versus `substr(pos, len)` in C++ (second argument is a **length**)."
+        },
+        {
+          "type": "text",
+          "text": "**Comparison**: in Java, `==` compares references, while `equals()` compares content — string literals are interned, so `\"hi\" == \"hi\"` is true, but `new String(\"hi\") == \"hi\"` is false. Python `==` compares content and `is` compares identity. Repeated concatenation in a loop is O(n²) because each step copies; use `StringBuilder` (Java) or `\"\".join(list)` (Python). Text processing tasks include counting characters, reversing, checking palindromes and tokenising."
+        },
+        {
+          "type": "code",
+          "language": "Java",
+          "code": "String a = \"hello\";\nString b = new String(\"hello\");\nSystem.out.println(a == b);          // false (different objects)\nSystem.out.println(a.equals(b));     // true  (same content)\nSystem.out.println(a.substring(1, 3)); // \"el\"\nStringBuilder sb = new StringBuilder(\"abc\");\nSystem.out.println(sb.reverse());   // \"cba\""
+        }
+      ],
+      "urdu": "String characters ka silsila hai. Java aur Python mein string immutable hai — badalne wala method nayi string banata hai. Python slicing mein aakhri index shamil nahi: \"PROGRAM\"[1:4] = \"ROG\". Java mein string ka content compare karne ke liye equals() lagayein, == sirf reference dekhta hai. Loop mein baar baar + karne ke bajaye StringBuilder ya join use karein.",
+      "keyPoints": [
+        "Java/Python strings immutable; C++ std::string mutable.",
+        "Java substring(begin, end) excludes end; C++ substr(pos, length).",
+        "Java: use equals() for content, not ==.",
+        "s[::-1] reverses a Python string.",
+        "Use StringBuilder / join for repeated concatenation."
+      ],
+      "mistakes": [
+        "Comparing Java strings with ==.",
+        "Treating C++ substr's second argument as an end index."
+      ],
+      "questions": [
+        {
+          "question": "In Python, what is `\"COMPUTER\"[2:6]`?",
+          "options": [
+            "\"MPUTE\"",
+            "\"OMPU\"",
+            "\"PUTE\"",
+            "\"MPUT\""
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Indices 2, 3, 4, 5 → M, P, U, T.",
+          "explanationUr": "Index 2 se 5 tak: MPUT."
+        },
+        {
+          "question": "In C++, `string s = \"examination\"; cout << s.substr(2, 4);` prints:",
+          "options": [
+            "\"amin\"",
+            "\"xami\"",
+            "\"am\"",
+            "\"ami\""
+          ],
+          "correctIndex": 0,
+          "explanationEn": "substr(pos = 2, length = 4) → characters at 2..5: a, m, i, n."
+        },
+        {
+          "question": "What does `\"a,b,,c\".split(\",\")` return in Python?",
+          "options": [
+            "['a', 'b', ',', 'c']",
+            "['a', 'b', '', 'c']",
+            "['a,b,,c']",
+            "['a', 'b', 'c']"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Splitting on a specific separator keeps empty fields between consecutive commas."
+        }
+      ]
+    },
+    {
+      "slug": "arrays-and-collections",
+      "title": "Arrays and Collections",
+      "objectives": "Use arrays, dynamic arrays, lists, sets, maps and tuples; compare their performance; avoid common indexing errors.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An **array** stores elements of the same type in contiguous memory with O(1) access by index. C++ raw arrays and Java arrays have **fixed size**; Java arrays know their length (`arr.length`), C++ raw arrays do not. **Dynamic arrays** grow automatically: `std::vector` (C++), `ArrayList` (Java), `list` (Python). Appending is amortised O(1); inserting at the front is O(n)."
+        },
+        {
+          "type": "text",
+          "text": "**Collections**: sets store unique elements (`std::set` ordered tree O(log n), `unordered_set`/`HashSet`/Python `set` hash-based O(1) average); maps/dictionaries store key → value pairs (`std::map`, `HashMap`, `TreeMap`, Python `dict`, which preserves insertion order since 3.7). Python **tuples** are immutable lists. 2-D arrays are arrays of arrays: element [i][j] in row-major order is at offset i × cols + j. Python list aliasing: `b = a` copies the reference, not the list; use `a.copy()` or slicing for a shallow copy."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Need",
+            "C++",
+            "Java",
+            "Python"
+          ],
+          "rows": [
+            [
+              "Resizable list",
+              "vector",
+              "ArrayList",
+              "list"
+            ],
+            [
+              "Unique items (hash)",
+              "unordered_set",
+              "HashSet",
+              "set"
+            ],
+            [
+              "Key → value (hash)",
+              "unordered_map",
+              "HashMap",
+              "dict"
+            ],
+            [
+              "Sorted key → value",
+              "map",
+              "TreeMap",
+              "(sorted(dict))"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "Python — aliasing",
+          "code": "a = [1, 2, 3]\nb = a          # same list\nc = a[:]       # shallow copy\nb.append(4)\nprint(a, c)    # [1, 2, 3, 4] [1, 2, 3]"
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Row-major address: base + (i × cols + j) × element_size"
+          ]
+        }
+      ],
+      "urdu": "Array mein ek hi type ke elements saath saath memory mein hote hain, index se foran (O(1)) mil jate hain. Java/C++ arrays ka size fixed hai; vector/ArrayList/list khud barh jate hain. Set mein duplicate nahi hote; map/dict mein key-value jore. Python mein `b = a` likhne se nayi list nahi banti, dono ek hi list ko point karte hain.",
+      "keyPoints": [
+        "Arrays: O(1) index access; insertion in the middle is O(n).",
+        "Hash set/map: O(1) average lookup; tree set/map: O(log n), ordered.",
+        "Valid indices 0 to n−1.",
+        "Python b = a aliases; use copy() for a new list."
+      ],
+      "mistakes": [
+        "Accessing arr[n] (one past the end).",
+        "Expecting `b = a` to copy a Python list."
+      ],
+      "questions": [
+        {
+          "question": "An int array starts at address 1000; each int is 4 bytes and the array has 5 columns. What is the address of A[2][3] (row-major)?",
+          "options": [
+            "1060",
+            "1052",
+            "1013",
+            "1048"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Offset = (2 × 5 + 3) × 4 = 52 → 1052.",
+          "explanationUr": "(2×5+3) = 13 elements × 4 bytes = 52."
+        },
+        {
+          "question": "Which Java collection should be used to store unique usernames with fast average-time lookup?",
+          "options": [
+            "ArrayList",
+            "Stack",
+            "HashSet",
+            "LinkedList"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "HashSet rejects duplicates and gives O(1) average contains()."
+        },
+        {
+          "question": "What does this print? `x = [[0]*2]*2; x[0][0] = 9; print(x)`",
+          "options": [
+            "[[9, 9], [0, 0]]",
+            "[[9, 0], [9, 0]]",
+            "Error",
+            "[[9, 0], [0, 0]]"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "`[row]*2` repeats the same inner list object twice, so changing one row changes both."
+        }
+      ]
+    },
+    {
+      "slug": "object-oriented-programming",
+      "title": "Object-Oriented Programming",
+      "objectives": "Explain classes, objects, encapsulation, inheritance, polymorphism and abstraction; use constructors, access modifiers, interfaces and overriding.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**OOP** models a program as interacting **objects**, which are instances of **classes** (blueprints defining attributes and methods). Four pillars: **Encapsulation** — bundling data with methods and hiding internal state (private fields, public getters/setters). **Inheritance** — a subclass reuses and extends a superclass (\"is-a\" relationship). **Polymorphism** — one interface, many forms: compile-time (overloading) and run-time (overriding with dynamic dispatch). **Abstraction** — exposing essential behaviour through abstract classes and interfaces."
+        },
+        {
+          "type": "text",
+          "text": "**Constructors** initialise objects (same name as the class in C++/Java; `__init__` in Python); C++ also has **destructors** (`~ClassName`). Access modifiers: private (class only), protected (class and subclasses; in Java also the same package), public, and Java's default (package-private). Java supports single class inheritance but multiple **interfaces**; C++ supports multiple inheritance (diamond problem solved by virtual inheritance); Python supports multiple inheritance with MRO. In C++ a method must be declared `virtual` for run-time polymorphism; Java methods are virtual by default (except static, private and final ones). **Composition** (\"has-a\") is often preferred over inheritance."
+        },
+        {
+          "type": "code",
+          "language": "Java — run-time polymorphism",
+          "code": "class Animal { void sound() { System.out.println(\"...\"); } }\nclass Dog extends Animal { @Override void sound() { System.out.println(\"Woof\"); } }\nclass Cat extends Animal { @Override void sound() { System.out.println(\"Meow\"); } }\n\nAnimal a = new Dog();\na.sound();          // Woof  (decided at run time)"
+        },
+        {
+          "type": "code",
+          "language": "C++ — virtual matters",
+          "code": "struct Base { void f() { cout << \"B\"; } virtual void g() { cout << \"b\"; } };\nstruct Der : Base { void f() { cout << \"D\"; } void g() override { cout << \"d\"; } };\nBase* p = new Der();\np->f(); p->g();     // prints \"Bd\""
+        },
+        {
+          "type": "table",
+          "head": [
+            "Concept",
+            "Overloading",
+            "Overriding"
+          ],
+          "rows": [
+            [
+              "Where",
+              "Same class",
+              "Subclass"
+            ],
+            [
+              "Signature",
+              "Different parameters",
+              "Same signature"
+            ],
+            [
+              "Binding",
+              "Compile time",
+              "Run time"
+            ]
+          ]
+        }
+      ],
+      "urdu": "OOP mein program ko objects ki shakal mein banate hain; class naqsha hai aur object us ki asal cheez. Chaar sutoon: Encapsulation (data chhupao), Inheritance (parent ki cheezen child ko milti hain), Polymorphism (ek naam, kai roop — overloading aur overriding), Abstraction (sirf zaroori cheez dikhao). Java mein ek hi class se inherit kar sakte hain magar kai interfaces implement kar sakte hain. C++ mein overriding ke liye `virtual` lazmi hai.",
+      "keyPoints": [
+        "Four pillars: encapsulation, inheritance, polymorphism, abstraction.",
+        "Overloading = compile-time; overriding = run-time (dynamic dispatch).",
+        "Java: single class inheritance, multiple interfaces.",
+        "C++: needs virtual for dynamic dispatch; make base destructors virtual.",
+        "Abstract classes cannot be instantiated."
+      ],
+      "mistakes": [
+        "Calling a non-virtual C++ method through a base pointer and expecting the derived version.",
+        "Confusing \"is-a\" (inheritance) with \"has-a\" (composition)."
+      ],
+      "questions": [
+        {
+          "question": "In the C++ example above, why does `p->f()` print \"B\"?",
+          "options": [
+            "Der does not define f",
+            "f is not virtual, so the call is bound at compile time to Base::f",
+            "f is private",
+            "The pointer is null"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Without virtual, the static type (Base*) decides which function runs.",
+          "explanationUr": "Virtual na ho to pointer ki type (Base) ka function chalta hai."
+        },
+        {
+          "question": "Which Java statement is TRUE?",
+          "options": [
+            "A class can implement multiple interfaces",
+            "A class can extend two classes",
+            "Private methods can be overridden",
+            "Interfaces can be instantiated with new"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Java allows one superclass but any number of interfaces."
+        },
+        {
+          "question": "Making fields private and providing public getter/setter methods mainly demonstrates:",
+          "options": [
+            "Recursion",
+            "Inheritance",
+            "Encapsulation",
+            "Polymorphism"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Encapsulation hides internal state and controls access through methods."
+        }
+      ]
+    },
+    {
+      "slug": "memory-management-concepts",
+      "title": "Memory Management Concepts",
+      "objectives": "Distinguish stack and heap memory; use pointers, references, new/delete; explain garbage collection, memory leaks and dangling pointers.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A running program's memory has a **code** segment, **static/global** data, the **stack** (function call frames: parameters, local variables, return addresses — fast, automatic, limited size) and the **heap** (dynamically allocated objects — larger, flexible, must be managed). In C++, `new` allocates on the heap and returns a **pointer**; `delete` (or `delete[]` for arrays) frees it. Forgetting to delete causes a **memory leak**; using memory after deletion gives a **dangling pointer**; deleting twice is a double-free error."
+        },
+        {
+          "type": "text",
+          "text": "Modern C++ uses **RAII** and **smart pointers**: `unique_ptr` (sole ownership), `shared_ptr` (reference counted) and `weak_ptr` (breaks cycles). **Java** allocates all objects on the heap and frees them automatically with a **garbage collector** (GC) when they become unreachable; primitives and references themselves live on the stack as locals. **Python** uses reference counting plus a cyclic garbage collector. GC prevents dangling pointers but not all leaks — objects still referenced (e.g., in a static list) are never collected. Deep recursion can exhaust the stack (stack overflow)."
+        },
+        {
+          "type": "code",
+          "language": "C++",
+          "code": "int* p = new int(42);   // heap allocation\ncout << *p << endl;     // 42\ndelete p;               // free memory\np = nullptr;            // avoid dangling pointer\n\nauto q = std::make_unique<int>(7);   // freed automatically"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Aspect",
+            "Stack",
+            "Heap"
+          ],
+          "rows": [
+            [
+              "Allocation",
+              "Automatic (function call)",
+              "Explicit (new) / GC-managed"
+            ],
+            [
+              "Speed",
+              "Very fast",
+              "Slower"
+            ],
+            [
+              "Lifetime",
+              "Until function returns",
+              "Until freed / unreachable"
+            ],
+            [
+              "Size",
+              "Small, fixed",
+              "Large"
+            ],
+            [
+              "Error",
+              "Stack overflow",
+              "Leak, fragmentation, dangling pointer"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Memory ke do aham hissay: stack (function ke local variables, khud ban kar khud khatam) aur heap (new se bani cheezen, khud sambhalni parti hain C++ mein). C++ mein new ke baad delete na karo to memory leak; delete ke baad pointer istemal karo to dangling pointer. Java aur Python mein garbage collector khud memory saaf karta hai jab object tak koi reference na rahe.",
+      "keyPoints": [
+        "Locals → stack; new / Java objects → heap.",
+        "C++: every new needs a delete (or use smart pointers / RAII).",
+        "Dangling pointer = pointer to freed memory; set to nullptr after delete.",
+        "Java GC frees unreachable objects; Python uses reference counting + cycle GC.",
+        "Infinite recursion → stack overflow."
+      ],
+      "mistakes": [
+        "Using delete instead of delete[] for arrays allocated with new[].",
+        "Believing garbage collection makes memory leaks impossible."
+      ],
+      "questions": [
+        {
+          "question": "Which C++ smart pointer allows several owners using reference counting?",
+          "options": [
+            "shared_ptr",
+            "auto_ptr",
+            "unique_ptr",
+            "raw pointer"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "shared_ptr keeps a count and frees the object when the last owner goes away."
+        },
+        {
+          "question": "A C++ function allocates `int* a = new int[100];` in a loop and never frees it. The result is:",
+          "options": [
+            "Compile error",
+            "Stack overflow",
+            "Dangling pointer",
+            "Memory leak"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Heap memory is never returned, so usage grows continually.",
+          "explanationUr": "Memory wapas nahi ki gayi — leak."
+        },
+        {
+          "question": "In Java, when does an object become eligible for garbage collection?",
+          "options": [
+            "When its method returns",
+            "When no live references point to it",
+            "Immediately after creation",
+            "Only when System.exit() is called"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Unreachable objects are eligible; the GC decides when to actually reclaim them."
+        }
+      ]
+    },
+    {
+      "slug": "exception-and-error-handling",
+      "title": "Exception and Error Handling",
+      "objectives": "Use try/catch/finally (try/except/else/finally); distinguish checked and unchecked exceptions; throw and define custom exceptions.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An **exception** is an event that disrupts normal flow (invalid input, missing file, division by zero). Handling separates error-handling code from normal logic. Structure: Java/C++ `try { } catch (Type e) { }`, Java adds `finally` (always runs) and try-with-resources; Python `try: … except Type as e: … else: … finally: …` — `else` runs only if no exception occurred, and `finally` always runs. Catch blocks are checked in order, so specific exceptions must come before general ones."
+        },
+        {
+          "type": "text",
+          "text": "Java distinguishes **checked exceptions** (subclasses of Exception but not RuntimeException, e.g., IOException — must be caught or declared with `throws`) from **unchecked exceptions** (RuntimeException subclasses such as NullPointerException, ArrayIndexOutOfBoundsException, ArithmeticException) and **Errors** (OutOfMemoryError, StackOverflowError — usually not handled). Exceptions are raised with `throw` (Java/C++) or `raise` (Python); custom exceptions extend Exception. C++ functions can be marked `noexcept`. Good practice: catch specific exceptions, never silently swallow them, and clean up resources in finally/RAII."
+        },
+        {
+          "type": "code",
+          "language": "Python",
+          "code": "def safe_div(a, b):\n    try:\n        r = a / b\n    except ZeroDivisionError:\n        print(\"div0\", end=\" \")\n        return None\n    else:\n        print(\"ok\", end=\" \")\n        return r\n    finally:\n        print(\"done\", end=\" \")\n\nsafe_div(4, 2)   # ok done\nsafe_div(4, 0)   # div0 done"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Java category",
+            "Must handle?",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Checked",
+              "Yes (catch or throws)",
+              "IOException, SQLException"
+            ],
+            [
+              "Unchecked (Runtime)",
+              "No",
+              "NullPointerException, ArithmeticException"
+            ],
+            [
+              "Error",
+              "Normally not",
+              "OutOfMemoryError, StackOverflowError"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Exception aisa waqia hai jo program ke normal flow ko torr deta hai, jaise 0 se taqseem ya file na milna. try mein khatarnak code, catch/except mein us ka ilaaj, finally hamesha chalta hai. Python mein else sirf tab chalta hai jab koi exception na aaye. Java mein checked exceptions (jaise IOException) ko pakarna ya throws likhna lazmi hai; unchecked (jaise NullPointerException) ke liye nahi.",
+      "keyPoints": [
+        "finally always runs (even after return).",
+        "Python else runs only when no exception occurred.",
+        "Order catch blocks from most specific to most general.",
+        "Java checked exceptions must be caught or declared."
+      ],
+      "mistakes": [
+        "Catching Exception before a subclass in Java (compile error: unreachable catch).",
+        "Using bare `except:` and hiding real bugs."
+      ],
+      "questions": [
+        {
+          "question": "What does this Java code print? `try { int x = 5 / 0; System.out.print(\"A\"); } catch (ArithmeticException e) { System.out.print(\"B\"); } finally { System.out.print(\"C\"); }`",
+          "options": [
+            "ABC",
+            "C",
+            "AC",
+            "BC"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Division by zero throws before \"A\"; the catch prints B and finally prints C.",
+          "explanationUr": "Exception aate hi try ka baqi hissa skip; catch phir finally."
+        },
+        {
+          "question": "Which Java exception is checked?",
+          "options": [
+            "NullPointerException",
+            "ArrayIndexOutOfBoundsException",
+            "ArithmeticException",
+            "IOException"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "IOException must be caught or declared; the others are RuntimeExceptions."
+        },
+        {
+          "question": "In Python, the `else` block of a try statement runs when:",
+          "options": [
+            "An exception was raised",
+            "No exception was raised in the try block",
+            "Only if finally is absent",
+            "Always"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "else executes after try completes without an exception, before finally."
+        }
+      ]
+    },
+    {
+      "slug": "modules-packages-and-libraries",
+      "title": "Modules, Packages and Libraries",
+      "objectives": "Organise code into modules and packages; import and use standard libraries; explain linking and dependency management.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Modular programming** splits code into separately developed and reusable units. In **Python**, a module is a `.py` file; a **package** is a directory of modules (traditionally with `__init__.py`). Import forms: `import math`, `from math import sqrt`, `import numpy as np`. Code under `if __name__ == \"__main__\":` runs only when the file is executed directly, not when imported. Packages are installed with **pip** from PyPI, often inside a **virtual environment**, with dependencies listed in `requirements.txt`."
+        },
+        {
+          "type": "text",
+          "text": "In **Java**, classes are grouped into **packages** (`package com.shop.billing;`), imported with `import java.util.ArrayList;`, and distributed as **JAR** files; build tools **Maven** and **Gradle** manage dependencies. `java.lang` is imported automatically. In **C++**, declarations go in **header files** (.h) and definitions in source files (.cpp), included with `#include`; **include guards** or `#pragma once` prevent double inclusion; **namespaces** (`std::`) avoid name clashes. Libraries are **static** (.lib/.a, copied into the executable at link time) or **dynamic/shared** (.dll/.so, loaded at run time). Key standard libraries: C++ STL, Java Collections Framework, Python's standard library (os, sys, math, random, datetime, json, collections)."
+        },
+        {
+          "type": "code",
+          "language": "Python — module guard",
+          "code": "# geometry.py\ndef area(r):\n    return 3.14159 * r * r\n\nif __name__ == \"__main__\":\n    print(area(2))     # runs only when executed directly"
+        }
+      ],
+      "urdu": "Bara program chhote hisson (modules) mein banta hai taake dobara istemal ho sake. Python mein har .py file module hai, folder package. Java mein package aur import, aur Maven/Gradle se libraries aati hain. C++ mein header file (.h) aur #include; include guard se file do dafa shamil nahi hoti. Static library executable ke andar copy hoti hai, dynamic (.dll/.so) chalte waqt load hoti hai.",
+      "keyPoints": [
+        "Python: module = file, package = folder; pip + virtual environments.",
+        "`if __name__ == \"__main__\"` prevents code running on import.",
+        "Java: packages, JARs, Maven/Gradle; java.lang auto-imported.",
+        "C++: headers + include guards; namespaces; static vs dynamic libraries."
+      ],
+      "mistakes": [
+        "Using `from module import *`, which pollutes the namespace.",
+        "Defining non-inline functions in a header included by many files (multiple-definition link errors)."
+      ],
+      "questions": [
+        {
+          "question": "When `geometry.py` is imported by another file, the value of `__name__` inside geometry.py is:",
+          "options": [
+            "None",
+            "\"__main__\"",
+            "\"import\"",
+            "\"geometry\""
+          ],
+          "correctIndex": 3,
+          "explanationEn": "__name__ equals the module name when imported, and \"__main__\" only when run directly."
+        },
+        {
+          "question": "Which Java package is imported automatically?",
+          "options": [
+            "java.util",
+            "java.lang",
+            "java.net",
+            "java.io"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "java.lang (String, Math, System, etc.) is always available."
+        },
+        {
+          "question": "A shared library (.so / .dll) is:",
+          "options": [
+            "Loaded at run time and can be shared by several programs",
+            "Copied into the executable at compile time",
+            "A header file",
+            "A Python package format"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Dynamic libraries are linked at load/run time, reducing executable size and allowing updates.",
+          "explanationUr": "Dynamic library chalte waqt load hoti hai."
+        }
+      ]
+    },
+    {
+      "slug": "advanced-programming-concepts",
+      "title": "Advanced Programming Concepts",
+      "objectives": "Use generics/templates, lambdas and higher-order functions, iterators and generators; explain functional concepts and design patterns at an introductory level.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Generic programming** writes code that works with many types: C++ **templates** (`template <typename T> T max(T a, T b)`), Java **generics** (`List<String>`, implemented by type erasure), and Python duck typing with optional type hints. **Lambdas** are anonymous functions: `[](int x){ return x * x; }` (C++), `x -> x * x` (Java), `lambda x: x * x` (Python). **Higher-order functions** take or return functions: map, filter, reduce, sorted with a key."
+        },
+        {
+          "type": "text",
+          "text": "**Iterators** provide sequential access to a collection; Python **generators** use `yield` to produce values lazily, saving memory. **Closures** capture variables from an enclosing scope. Python **decorators** wrap functions to add behaviour. **List comprehensions**: `[x*x for x in range(5) if x % 2 == 0]` → [0, 4, 16]. Immutability and pure functions (no side effects) are key functional ideas. Common **design patterns** include Singleton (one instance), Factory (creates objects without exposing the class), Observer (notify subscribers) and Strategy (interchangeable algorithms)."
+        },
+        {
+          "type": "code",
+          "language": "Python",
+          "code": "nums = [1, 2, 3, 4, 5, 6]\nevens_sq = [n * n for n in nums if n % 2 == 0]   # [4, 16, 36]\ntotal = sum(map(lambda n: n * 2, nums))          # 42\ndef countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\nprint(list(countdown(3)))                        # [3, 2, 1]"
+        },
+        {
+          "type": "code",
+          "language": "Java",
+          "code": "List<String> names = List.of(\"Ali\", \"Sara\", \"Bilal\");\nnames.stream().filter(s -> s.length() > 3)\n     .map(String::toUpperCase)\n     .forEach(System.out::println);   // SARA, BILAL"
+        }
+      ],
+      "urdu": "Generics/templates ki madad se ek hi code kai types ke saath chalta hai. Lambda chhota sa be-naam function hai. map/filter/reduce functions ko argument ke tor par lete hain. Python generator `yield` se ek ek value deta hai, poori list memory mein nahi banata. List comprehension chhote loop ka khoobsurat tareeqa hai.",
+      "keyPoints": [
+        "Templates (C++) are instantiated at compile time; Java generics use type erasure.",
+        "Lambdas: C++ [](..){}, Java (x) -> ..., Python lambda x: ...",
+        "Generators (yield) are lazy and memory-efficient.",
+        "map transforms, filter selects, reduce combines.",
+        "Patterns: Singleton, Factory, Observer, Strategy."
+      ],
+      "mistakes": [
+        "Using primitive types in Java generics (List<int> is illegal; use List<Integer>).",
+        "Expecting a generator to be reusable after it has been exhausted."
+      ],
+      "questions": [
+        {
+          "question": "What is `[x for x in range(10) if x % 3 == 0]` in Python?",
+          "options": [
+            "[0, 3, 6, 9]",
+            "[1, 4, 7]",
+            "[3, 6, 9]",
+            "[0, 3, 6]"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "0 is divisible by 3, so the list is 0, 3, 6, 9."
+        },
+        {
+          "question": "Which declaration is INVALID in Java?",
+          "options": [
+            "Map<String, Integer> m;",
+            "ArrayList<Double> d;",
+            "List<int> a;",
+            "List<Integer> a;"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Generics require reference types; use the wrapper class Integer.",
+          "explanationUr": "Generics mein primitive (int) nahi, wrapper (Integer) chahiye."
+        },
+        {
+          "question": "What does this print? `g = (x * 2 for x in [1, 2, 3]); print(sum(g), sum(g))`",
+          "options": [
+            "12 12",
+            "6 6",
+            "12 0",
+            "Error"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "A generator can be iterated only once; the second sum receives no values and returns 0."
+        }
+      ]
+    },
+    {
+      "slug": "concurrency-and-parallelism-introductory",
+      "title": "Concurrency and Parallelism (Introductory)",
+      "objectives": "Distinguish concurrency and parallelism, processes and threads; create threads; explain race conditions, locks, deadlock and the Python GIL.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Concurrency** means managing multiple tasks that make progress over overlapping periods (possibly interleaved on one core). **Parallelism** means executing tasks literally at the same time on multiple cores. A **process** has its own memory space; **threads** are lighter units inside a process that share its memory. Creating threads: Java `new Thread(runnable).start()` or an `ExecutorService`; C++ `std::thread t(func); t.join();`; Python `threading.Thread(target=f).start()`."
+        },
+        {
+          "type": "text",
+          "text": "Shared data causes **race conditions**: e.g., two threads each executing `count++` (read–modify–write) can lose updates. Solutions: **mutexes/locks** (`std::mutex`, Java `synchronized`, Python `threading.Lock`), atomic variables, and thread-safe collections. Incorrect locking can cause **deadlock** (two threads each holding a lock the other needs). In CPython, the **Global Interpreter Lock (GIL)** lets only one thread execute Python bytecode at a time, so threads help I/O-bound tasks but CPU-bound work should use `multiprocessing`. **Asynchronous** programming (async/await) handles many I/O tasks on one thread."
+        },
+        {
+          "type": "code",
+          "language": "Java — fixing a race with synchronized",
+          "code": "class Counter {\n    private int count = 0;\n    public synchronized void inc() { count++; }   // one thread at a time\n    public int get() { return count; }\n}"
+        }
+      ],
+      "urdu": "Concurrency = kai kaam ek saath sambhalna (bari bari bhi ho sakta hai); parallelism = asal mein ek hi waqt mein kai cores par chalana. Threads ek process ki memory share karte hain, is liye do threads ek hi variable badlein to race condition hoti hai. Lock/mutex se ek waqt mein ek thread andar jata hai. Python ka GIL CPU wale kaam mein threads ko parallel nahi chalne deta — wahan multiprocessing istemal karein.",
+      "keyPoints": [
+        "Concurrency = dealing with many things; parallelism = doing many things at once.",
+        "Threads share memory; processes do not (by default).",
+        "count++ is not atomic → race condition.",
+        "Locks/synchronized/atomics prevent races; bad lock ordering → deadlock.",
+        "CPython GIL: threads for I/O-bound, processes for CPU-bound."
+      ],
+      "mistakes": [
+        "Assuming more threads always means faster.",
+        "Forgetting to join() threads before using their results."
+      ],
+      "questions": [
+        {
+          "question": "Two threads each increment a shared unsynchronised counter 1,000 times. The final value is:",
+          "options": [
+            "Possibly less than 2000 due to a race condition",
+            "Always 1000",
+            "Always 2000",
+            "Always more than 2000"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Interleaved read–modify–write operations can overwrite each other's updates.",
+          "explanationUr": "Dono threads ek waqt mein purani value parh kar likh dete hain, updates gum ho jati hain."
+        },
+        {
+          "question": "For a CPU-heavy image-processing task in CPython, the best way to use 4 cores is:",
+          "options": [
+            "A single while loop",
+            "asyncio",
+            "threading.Thread",
+            "multiprocessing (separate processes)"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The GIL prevents parallel bytecode execution in threads; separate processes each have their own interpreter."
+        },
+        {
+          "question": "Which Java keyword ensures only one thread at a time executes a method on the same object?",
+          "options": [
+            "volatile",
+            "static",
+            "final",
+            "synchronized"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "synchronized acquires the object's intrinsic lock."
+        }
+      ]
+    },
+    {
+      "slug": "debugging-testing-and-optimization",
+      "title": "Debugging, Testing and Optimization",
+      "objectives": "Use debuggers and logging; write unit tests; explain testing levels and coverage; profile and optimise code.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Debugging** tools: breakpoints, step over/into/out, watch expressions and call stacks (gdb for C++, IDE debuggers for Java, pdb for Python); **logging** at levels (DEBUG, INFO, WARNING, ERROR) is preferable to scattered print statements; **assertions** check assumptions during development. Static analysis tools (linters) detect bugs without running code."
+        },
+        {
+          "type": "text",
+          "text": "**Unit testing** checks individual functions in isolation using frameworks: JUnit (Java), Google Test (C++), unittest/pytest (Python). A test follows Arrange–Act–Assert. **Test-driven development (TDD)** writes a failing test first (red), makes it pass (green), then refactors. **Code coverage** measures how much code the tests execute. **Optimization**: first measure with a **profiler** to find hotspots (premature optimization is \"the root of all evil\" — Knuth); then improve the algorithm (largest gains), choose better data structures, avoid repeated work (caching/memoisation), and reduce I/O."
+        },
+        {
+          "type": "code",
+          "language": "Python — pytest unit test",
+          "code": "def is_even(n):\n    return n % 2 == 0\n\ndef test_is_even():\n    assert is_even(4)\n    assert not is_even(7)\n    assert is_even(0)      # edge case"
+        }
+      ],
+      "urdu": "Debugger se breakpoint laga kar code ko step by step chalate hain aur variables dekhte hain. Unit test ek function ko alag se check karta hai (JUnit, pytest). TDD: pehle fail hone wala test likho, phir code, phir saaf karo. Optimize karne se pehle profiler se dekho waqt kahan lag raha hai — sab se bara faida behtar algorithm se hota hai.",
+      "keyPoints": [
+        "Breakpoint, step over/into, watch, call stack.",
+        "Logging levels beat print debugging in real systems.",
+        "Unit test: Arrange–Act–Assert; JUnit, gtest, pytest.",
+        "TDD: red → green → refactor.",
+        "Profile first; algorithmic improvements give the biggest wins."
+      ],
+      "mistakes": [
+        "Optimising code before measuring where time is spent.",
+        "Tests that only check the \"happy path\" and no edge cases."
+      ],
+      "questions": [
+        {
+          "question": "In TDD, what is the first step?",
+          "options": [
+            "Write a failing test",
+            "Deploy",
+            "Refactor",
+            "Write the production code"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "TDD cycle: red (failing test) → green (minimal code) → refactor."
+        },
+        {
+          "question": "A tool that reports which functions consume the most execution time is a:",
+          "options": [
+            "Profiler",
+            "Formatter",
+            "Compiler",
+            "Linker"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Profilers measure time and calls per function to locate hotspots."
+        },
+        {
+          "question": "Replacing a linear search inside a loop (O(n²) total) with a hash-set lookup (O(n) total) is an example of:",
+          "options": [
+            "Algorithmic/data-structure optimisation",
+            "Refactoring for readability only",
+            "Premature optimisation",
+            "Micro-optimisation"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Changing the data structure changes the complexity class, the most effective optimisation.",
+          "explanationUr": "Behtar data structure se poori complexity kam hoti hai."
+        }
+      ]
+    },
+    {
+      "slug": "software-development-practices",
+      "title": "Software Development Practices",
+      "objectives": "Apply coding standards, version control with Git, code reviews, documentation, clean code and SOLID principles.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Professional development emphasises **readable, maintainable** code. **Coding standards** (PEP 8 for Python, Google Java/C++ style guides) define naming, indentation and layout: Java uses camelCase for methods and PascalCase for classes; Python uses snake_case for functions. **Clean code** principles: meaningful names, small functions doing one thing, **DRY** (Don't Repeat Yourself), **KISS** (Keep It Simple), **YAGNI** (You Aren't Gonna Need It)."
+        },
+        {
+          "type": "text",
+          "text": "**SOLID**: Single responsibility, Open/closed (open for extension, closed for modification), Liskov substitution (subtypes usable wherever the base type is expected), Interface segregation (small specific interfaces) and Dependency inversion (depend on abstractions). **Version control** with Git: `git init`, `clone`, `add` (stage), `commit` (snapshot), `push`/`pull`, `branch`, `merge`, `checkout/switch`; merge conflicts must be resolved manually. Teams use **pull requests** and **code reviews**, plus **CI/CD** pipelines that automatically build and test every change."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Git command",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "git add",
+              "Stage changes"
+            ],
+            [
+              "git commit -m",
+              "Record a snapshot locally"
+            ],
+            [
+              "git push / pull",
+              "Send to / fetch from remote"
+            ],
+            [
+              "git branch / switch",
+              "Create / change branch"
+            ],
+            [
+              "git merge",
+              "Combine branches"
+            ],
+            [
+              "git log / status",
+              "History / current state"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Achha code woh hai jo doosre asaani se parh aur badal sakein. DRY: code dobara mat likho; KISS: saada rakho. SOLID ke 5 usool yaad karein. Git mein add se file stage hoti hai, commit se snapshot banta hai, push se server par jata hai. Team mein pull request aur code review se ghaltiyan pehle pakri jati hain.",
+      "keyPoints": [
+        "DRY, KISS, YAGNI.",
+        "SOLID: SRP, OCP, LSP, ISP, DIP.",
+        "Git: add → commit → push; branch and merge.",
+        "Code review + CI catch defects early."
+      ],
+      "mistakes": [
+        "Committing directly to the main branch without review in a team.",
+        "Huge commits mixing unrelated changes."
+      ],
+      "questions": [
+        {
+          "question": "Which Git command records staged changes as a snapshot in the local repository?",
+          "options": [
+            "git commit",
+            "git clone",
+            "git add",
+            "git push"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "commit records a snapshot locally; push sends commits to a remote."
+        },
+        {
+          "question": "\"A class should have only one reason to change\" is which SOLID principle?",
+          "options": [
+            "Single Responsibility",
+            "Open/Closed",
+            "Liskov Substitution",
+            "Dependency Inversion"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "SRP states that each class should have one responsibility."
+        },
+        {
+          "question": "Copying the same validation code into five functions violates:",
+          "options": [
+            "DRY",
+            "LSP",
+            "YAGNI",
+            "KISS"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "DRY means extracting duplicated logic into a single reusable function.",
+          "explanationUr": "Ek hi code baar baar likhna DRY ke khilaaf hai."
+        }
+      ]
+    }
+  ],
+  "revision": [
+    "Compiler vs interpreter; Java bytecode → JVM (JIT); static (C++, Java) vs dynamic (Python) typing.",
+    "Java sizes: byte 1, short 2, int 4, long 8, float 4, double 8, char 2. (int) cast truncates toward 0.",
+    "Integer division: C++/Java 7/2 = 3, −7/2 = −3, −7%3 = −1. Python 7/2 = 3.5, −7//2 = −4, −7%3 = 2.",
+    "i++ returns old value; ++i returns new value. && / || short-circuit.",
+    "switch without break falls through. range(a, b) excludes b. Nested loops multiply.",
+    "Java always pass-by-value (reference copied). C++ & = reference. Python: mutation visible, rebinding not. Mutable default trap.",
+    "Python input() returns str. \"w\" overwrites, \"a\" appends; use with.",
+    "Java/Python strings immutable; Java equals() vs ==; Java substring(b, e) vs C++ substr(pos, len).",
+    "Arrays O(1) index; hash set/map O(1) avg; tree map O(log n) sorted. Python b = a aliases.",
+    "OOP pillars: encapsulation, inheritance, polymorphism, abstraction. C++ needs virtual. Java: 1 class, many interfaces.",
+    "Stack (locals, auto) vs heap (new, GC). Leak, dangling pointer, smart pointers (unique, shared, weak).",
+    "try/catch/finally; Python else; Java checked (IOException) vs unchecked (NPE, ArithmeticException).",
+    "Python module/package, __name__; Java packages, Maven; C++ headers, include guards, static vs dynamic libs.",
+    "Templates/generics (List<Integer> not List<int>), lambdas, map/filter/reduce, generators (one-pass).",
+    "Concurrency vs parallelism; race conditions, locks, deadlock; GIL → multiprocessing for CPU-bound.",
+    "Debugger, logging, unit tests (JUnit, pytest), TDD red-green-refactor, profile before optimising.",
+    "DRY, KISS, YAGNI, SOLID; Git add → commit → push; code review, CI/CD."
+  ],
+  "test": [
+    {
+      "question": "What does Python print for `print(7 // 2, 7 % 2, 7 / 2)`?",
+      "options": [
+        "3 1 3",
+        "4 1 3.5",
+        "3 1 3.5",
+        "3.5 1 3"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Floor division 3, remainder 1, true division 3.5."
+    },
+    {
+      "question": "In Java, `String s1 = \"abc\"; String s2 = \"ab\" + \"c\"; System.out.print(s1 == s2);` prints:",
+      "options": [
+        "abc",
+        "true",
+        "false",
+        "Compile error"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "\"ab\" + \"c\" is a compile-time constant, interned to the same literal, so the references are equal."
+    },
+    {
+      "question": "Which C++ declaration passes a vector without copying while preventing modification?",
+      "options": [
+        "void f(vector<int> v)",
+        "void f(vector<int>* v)",
+        "void f(vector<int>& v)",
+        "void f(const vector<int>& v)"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "A const reference avoids copying and forbids changes."
+    },
+    {
+      "question": "Which concept allows a subclass to provide its own version of a superclass method?",
+      "options": [
+        "Overriding",
+        "Overloading",
+        "Aggregation",
+        "Encapsulation"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Overriding redefines an inherited method with the same signature."
+    },
+    {
+      "question": "Output of C++: `int a = 5; int &r = a; r += 3; cout << a;`",
+      "options": [
+        "3",
+        "8",
+        "5",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "r is an alias for a, so a becomes 8."
+    },
+    {
+      "question": "What is `len(\"Hello, World\")` in Python?",
+      "options": [
+        "12",
+        "10",
+        "13",
+        "11"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "5 letters + comma + space + 5 letters = 12."
+    },
+    {
+      "question": "Which error occurs when a recursive function never reaches its base case?",
+      "options": [
+        "Syntax error",
+        "Stack overflow",
+        "Memory leak",
+        "Null pointer"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Each call adds a stack frame until the stack is exhausted."
+    },
+    {
+      "question": "In Java, `int[] a = new int[3]; System.out.print(a[1]);` prints:",
+      "options": [
+        "Garbage value",
+        "0",
+        "null",
+        "Compile error"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Java initialises int array elements to 0."
+    },
+    {
+      "question": "Which statement about abstract classes in Java is TRUE?",
+      "options": [
+        "They must be final",
+        "They can be instantiated directly",
+        "They cannot have constructors",
+        "They can contain both abstract and concrete methods"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Abstract classes may mix abstract and implemented methods, and they can have constructors."
+    },
+    {
+      "question": "What does `print([1, 2, 3] * 2)` output in Python?",
+      "options": [
+        "[2, 4, 6]",
+        "[[1, 2, 3], [1, 2, 3]]",
+        "Error",
+        "[1, 2, 3, 1, 2, 3]"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Multiplying a list repeats it."
+    },
+    {
+      "question": "A Java method declares `throws IOException`. This means:",
+      "options": [
+        "It is unchecked",
+        "Callers must handle or declare the checked exception",
+        "The exception is ignored",
+        "It always throws IOException"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The throws clause signals a checked exception that callers must deal with."
+    },
+    {
+      "question": "Python's `with open(\"f.txt\") as f:` guarantees that:",
+      "options": [
+        "The file is created if missing",
+        "Reading is faster",
+        "The file is opened in write mode",
+        "The file is closed automatically when the block ends"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "The context manager closes the file even if an exception occurs."
+    },
+    {
+      "question": "Which data structure in C++ STL keeps keys in sorted order?",
+      "options": [
+        "vector",
+        "unordered_set",
+        "map",
+        "unordered_map"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "std::map is a balanced binary search tree, so keys are ordered."
+    },
+    {
+      "question": "In C++, what does `cout << 10 / 3 * 3;` print?",
+      "options": [
+        "10.0",
+        "9",
+        "10",
+        "9.99"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "10 / 3 = 3 (integer division), then 3 × 3 = 9."
+    },
+    {
+      "question": "Which practice runs automated builds and tests on every commit?",
+      "options": [
+        "Code freeze",
+        "Waterfall",
+        "Continuous Integration",
+        "Manual testing"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "CI automatically builds and tests each change."
+    },
+    {
+      "question": "What does `s = \"abc\"; s[0] = \"z\"` do in Python?",
+      "options": [
+        "Nothing",
+        "s becomes \"zbc\"",
+        "TypeError — strings are immutable",
+        "s becomes \"z\""
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Python strings cannot be modified in place."
+    },
+    {
+      "question": "Which keyword in Python creates a generator?",
+      "options": [
+        "return",
+        "yield",
+        "async",
+        "lambda"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "A function containing yield returns a generator."
+    },
+    {
+      "question": "In Java, `Integer` is the wrapper class for `int`. Automatically converting int to Integer is called:",
+      "options": [
+        "Unboxing",
+        "Overloading",
+        "Autoboxing",
+        "Casting"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Autoboxing wraps primitives in their wrapper objects."
+    },
+    {
+      "question": "Which tool would you use to step through C++ code line by line?",
+      "options": [
+        "make",
+        "git",
+        "gdb",
+        "gcc"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "gdb is the GNU debugger."
+    },
+    {
+      "question": "A race condition is BEST prevented by:",
+      "options": [
+        "Adding more threads",
+        "Removing comments",
+        "Protecting shared data with a lock",
+        "Using larger integers"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Mutual exclusion ensures only one thread modifies shared data at a time."
+    }
+  ]
+}
