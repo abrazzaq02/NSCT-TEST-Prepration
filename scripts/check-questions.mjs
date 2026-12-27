@@ -165,10 +165,10 @@ if (!process.argv[2]) {
     formula: (block) => isTextList(block.lines),
     code: (block) => isText(block.language) && isText(block.code),
     table: (block) =>
-      Array.isArray(block.head) &&
+      isTextList(block.head) &&
       Array.isArray(block.rows) &&
       block.rows.length > 0 &&
-      block.rows.every((row) => Array.isArray(row) && row.length === block.head.length),
+      block.rows.every((row) => Array.isArray(row) && row.length === block.head.length && row.every((cell) => typeof cell === "string")),
   };
   for (const file of readdirSync(theoryFolder).filter((name) => name.endsWith(".json"))) {
     const report = (where, message) => errors.push(`theory/${file} > ${where}: ${message}`);
@@ -182,7 +182,8 @@ if (!process.argv[2]) {
     if (`${book.slug}.json` !== file) report("book", '"slug" must match the file name');
     for (const field of ["title", "introEn", "introUr"]) if (!isText(book[field])) report("book", `"${field}" is missing`);
     if (!isTextList(book.revision)) report("book", '"revision" must be a list of texts');
-    for (const slug of book.courses ?? []) {
+    if (!Array.isArray(book.courses)) report("book", '"courses" must be a list, which may be empty');
+    else for (const slug of book.courses) {
       if (!ALL_COURSES.some((course) => course.slug === slug)) report("book", `unknown course "${slug}"`);
     }
     const checkQuestions = (where, questions) => {

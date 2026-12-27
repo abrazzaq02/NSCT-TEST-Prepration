@@ -8,6 +8,8 @@ import { read, write } from "@/lib/storage";
 import type { TheoryRecord } from "@/lib/types";
 import { useStored } from "@/lib/useStored";
 
+const TEST_SIZE = 10;
+
 /** Changes what is saved for one page of the notes and keeps the rest. */
 export function saveTheory(id: string, change: TheoryRecord) {
   const all = read("theory") ?? {};
@@ -81,18 +83,21 @@ export function PractiseCourses({ courses }: { courses: string[] }) {
       <h2 id="practise-heading" className="text-xl font-bold text-olive-dark">
         Practise with the question bank
       </h2>
-      <p>10 questions, with the answer after each one. The result counts on your dashboard.</p>
+      <p>You see the answer after each question. The result counts on your dashboard.</p>
       <div className="flex flex-wrap gap-2">
-        {matching.map((slug) => (
-          <StartTest
-            key={slug}
-            programmeId={student.programmeId}
-            setup={{ mode: "course", course: slug, size: 10, feedback: "each" }}
-            label={courseName(slug)}
-            description={`Practise ${courseName(slug)}`}
-            className="btn-secondary"
-          />
-        ))}
+        {matching.map((slug) => {
+          const size = Math.min(questionCount(slug), TEST_SIZE);
+          return (
+            <StartTest
+              key={slug}
+              programmeId={student.programmeId}
+              setup={{ mode: "course", course: slug, size, feedback: "each" }}
+              label={`${courseName(slug)}: ${size} questions`}
+              description={`Practise ${courseName(slug)}: ${size} questions`}
+              className="btn-secondary"
+            />
+          );
+        })}
       </div>
     </section>
   );
