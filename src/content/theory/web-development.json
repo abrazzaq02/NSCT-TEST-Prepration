@@ -1,0 +1,1789 @@
+{
+  "slug": "web-development",
+  "title": "Web Development",
+  "courses": [
+    "web-technologies"
+  ],
+  "introEn": "This book covers all 17 topics of the Web Development area, from how the web works through HTML, CSS and JavaScript to backends, databases, security, performance, testing, deployment, APIs and modern practices. Exam questions in this area often show a short snippet of HTML, CSS or JavaScript and ask for its output or effect, so run the examples mentally and, where possible, in a browser console.",
+  "introUr": "Yeh kitaab Web Development ke 17 topics cover karti hai — web kaise chalta hai se le kar HTML, CSS, JavaScript, backend, database, security, deployment aur APIs tak. Is hissay mein aksar HTML/CSS/JavaScript ka chhota sa code de kar output poocha jata hai, is liye examples ko dimagh mein ya browser console mein chala kar dekhein.",
+  "chapters": [
+    {
+      "slug": "introduction-to-web-development",
+      "title": "Introduction to Web Development",
+      "objectives": "Describe how the web works; distinguish the Internet from the web; explain front-end, back-end and full-stack roles; outline the web development workflow.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **Internet** is the global network of networks; the **World Wide Web** (invented by Tim Berners-Lee, 1989) is a service on top of it consisting of hypertext documents identified by **URLs**, transferred by **HTTP**, and written in **HTML**. A web page is fetched by a **browser** (client) from a **web server**. **Front-end** development builds what runs in the browser (HTML for structure, CSS for presentation, JavaScript for behaviour). **Back-end** development builds server logic, databases and APIs. **Full-stack** developers work across both."
+        },
+        {
+          "type": "text",
+          "text": "Websites are **static** (fixed files served as-is) or **dynamic** (generated per request by server code or client-side JavaScript). Web 1.0 was read-only, Web 2.0 introduced user-generated content and interactivity, and \"Web3\" refers to decentralised, blockchain-based ideas. A typical workflow: requirements → wireframes/design → front-end and back-end development → testing → deployment → maintenance, using tools such as a code editor (VS Code), browser DevTools, Git and package managers (npm). Standards are maintained by **W3C** and **WHATWG** (HTML living standard); JavaScript is standardised as **ECMAScript** by Ecma International."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Layer",
+            "Technology",
+            "Role"
+          ],
+          "rows": [
+            [
+              "Structure",
+              "HTML",
+              "Content and meaning"
+            ],
+            [
+              "Presentation",
+              "CSS",
+              "Layout, colours, fonts"
+            ],
+            [
+              "Behaviour",
+              "JavaScript",
+              "Interactivity, logic in browser"
+            ],
+            [
+              "Server",
+              "Node.js, PHP, Python, Java",
+              "Business logic, data access"
+            ],
+            [
+              "Data",
+              "MySQL, PostgreSQL, MongoDB",
+              "Persistent storage"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Internet networks ka jaal hai; Web us ke upar chalne wali service hai (URL, HTTP, HTML). Front-end woh hai jo browser mein nazar aata hai (HTML = dhancha, CSS = sajawat, JavaScript = harkat). Back-end server, database aur APIs hai. Static site mein files waise hi milti hain, dynamic mein har request par page banta hai.",
+      "keyPoints": [
+        "Internet ≠ Web; the web runs over the Internet using HTTP.",
+        "HTML = structure, CSS = presentation, JS = behaviour.",
+        "Static vs dynamic websites.",
+        "Standards: W3C/WHATWG (HTML, CSS), ECMAScript (JavaScript)."
+      ],
+      "mistakes": [
+        "Using \"Internet\" and \"Web\" as synonyms.",
+        "Thinking JavaScript is related to Java beyond the name."
+      ],
+      "questions": [
+        {
+          "question": "Who invented the World Wide Web?",
+          "options": [
+            "Vint Cerf",
+            "Linus Torvalds",
+            "Tim Berners-Lee",
+            "Brendan Eich"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Tim Berners-Lee proposed the web at CERN in 1989. Brendan Eich created JavaScript.",
+          "explanationUr": "Web Tim Berners-Lee ne banaya."
+        },
+        {
+          "question": "Which technology controls the visual presentation (colours, layout) of a web page?",
+          "options": [
+            "SQL",
+            "HTML",
+            "HTTP",
+            "CSS"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "CSS handles presentation."
+        },
+        {
+          "question": "JavaScript's official language specification is called:",
+          "options": [
+            "JScript",
+            "Java SE",
+            "ECMAScript",
+            "TypeScript"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "ECMAScript (ES6/ES2015 and later yearly editions)."
+        }
+      ]
+    },
+    {
+      "slug": "web-architecture-and-protocols",
+      "title": "Web Architecture and Protocols",
+      "objectives": "Explain client–server and multi-tier architecture; describe URL structure, HTTP/HTTPS, request/response, methods, status codes, headers, cookies, and HTTP versions.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Web architecture is **client–server**, commonly **three-tier**: presentation (browser), application (web/app server) and data (database). A **URL** has parts: `scheme://host:port/path?query#fragment` (e.g., `https://shop.pk:443/items?id=7#reviews`). Loading a page: DNS lookup → TCP connection → TLS handshake (HTTPS) → HTTP request → server response → browser parses HTML, requests CSS/JS/images and renders."
+        },
+        {
+          "type": "text",
+          "text": "**HTTP** is a stateless, text-based request–response protocol. Request = method + path + headers + optional body. Methods: **GET** (read; safe and idempotent), **POST** (create/submit; not idempotent), **PUT** (replace; idempotent), **PATCH** (partial update), **DELETE** (idempotent), **HEAD**, **OPTIONS** (used in CORS preflight). Status codes: 200 OK, 201 Created, 204 No Content, 301 Moved Permanently, 302 Found, 304 Not Modified, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 405 Method Not Allowed, 429 Too Many Requests, 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable. Headers include Content-Type, Cache-Control, Authorization, Set-Cookie. **HTTP/1.1** added persistent connections; **HTTP/2** adds binary framing, multiplexing and header compression; **HTTP/3** runs over **QUIC** (UDP). **WebSockets** provide full-duplex persistent connections for real-time apps."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Method",
+            "Purpose",
+            "Idempotent",
+            "Safe"
+          ],
+          "rows": [
+            [
+              "GET",
+              "Retrieve",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "POST",
+              "Create / submit",
+              "No",
+              "No"
+            ],
+            [
+              "PUT",
+              "Replace",
+              "Yes",
+              "No"
+            ],
+            [
+              "PATCH",
+              "Partial update",
+              "Not necessarily",
+              "No"
+            ],
+            [
+              "DELETE",
+              "Remove",
+              "Yes",
+              "No"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Web client–server par chalta hai. URL ke hisse: scheme, host, port, path, query, fragment. HTTP stateless hai — har request alag; state cookies/sessions se rakhte hain. GET parhne ke liye, POST naya banane ke liye, PUT poora badalne, PATCH thora badalne, DELETE mitane ke liye. HTTP/2 mein multiplexing, HTTP/3 QUIC (UDP) par. Real-time chat ke liye WebSockets.",
+      "keyPoints": [
+        "Three tiers: presentation, application, data.",
+        "HTTP is stateless; cookies/sessions add state.",
+        "Idempotent: GET, PUT, DELETE (repeating gives same result); POST is not.",
+        "HTTP/2 multiplexing; HTTP/3 over QUIC/UDP.",
+        "WebSockets for bidirectional real-time communication."
+      ],
+      "mistakes": [
+        "Using GET requests to change data on the server.",
+        "Confusing 401 (unauthenticated) with 403 (authenticated but forbidden)."
+      ],
+      "questions": [
+        {
+          "question": "In `https://example.com:8443/docs/page?lang=ur#intro`, what is `lang=ur`?",
+          "options": [
+            "Query string",
+            "Fragment",
+            "Path",
+            "Port"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The query string follows \"?\" and carries parameters.",
+          "explanationUr": "\"?\" ke baad query string hoti hai."
+        },
+        {
+          "question": "Sending the same request twice should not create two records. Which method is idempotent and suitable for replacing a resource?",
+          "options": [
+            "POST",
+            "PUT",
+            "CONNECT",
+            "PATCH (always)"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "PUT replaces the resource; repeating it gives the same state."
+        },
+        {
+          "question": "A browser receives status 304 for a cached image. This means:",
+          "options": [
+            "The resource has not been modified; use the cached copy",
+            "The resource was deleted",
+            "Server error",
+            "Redirect to a new URL permanently"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "304 Not Modified saves bandwidth by reusing the cache."
+        }
+      ]
+    },
+    {
+      "slug": "html-fundamentals",
+      "title": "HTML Fundamentals",
+      "objectives": "Write well-structured HTML5 documents using semantic elements, text, lists, links, images, tables, forms and media; apply basic accessibility and SEO practices.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**HTML** (HyperText Markup Language) describes the structure and meaning of content using **elements** made of tags and **attributes**. A minimal HTML5 document: `<!DOCTYPE html>`, `<html lang=\"en\">`, `<head>` (metadata: `<meta charset=\"UTF-8\">`, `<title>`, `<meta name=\"viewport\">`, links to CSS) and `<body>` (visible content). Elements are **block-level** (div, p, h1–h6, ul, section) or **inline** (span, a, strong, em, img). **Void elements** have no closing tag (img, br, hr, input, meta, link)."
+        },
+        {
+          "type": "text",
+          "text": "**Semantic HTML5** elements describe meaning: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`, `<figure>`. Links: `<a href=\"url\" target=\"_blank\" rel=\"noopener\">`. Images require `alt` text. Tables: `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, `<td>`, with `colspan`/`rowspan`. **Forms**: `<form action=\"/login\" method=\"post\">` with `<label for>`, `<input type=\"text|email|password|number|date|checkbox|radio|file\">`, `<select>`, `<textarea>`, `<button type=\"submit\">`; built-in validation attributes include `required`, `min`, `max`, `pattern` and `maxlength`. Media: `<audio>`, `<video controls>`, `<canvas>`, `<svg>`. An `id` must be unique on a page; a `class` can be shared."
+        },
+        {
+          "type": "code",
+          "language": "HTML",
+          "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Student Portal</title>\n</head>\n<body>\n  <header><nav><a href=\"/\">Home</a></nav></header>\n  <main>\n    <form action=\"/login\" method=\"post\">\n      <label for=\"email\">Email</label>\n      <input id=\"email\" type=\"email\" name=\"email\" required>\n      <button type=\"submit\">Log in</button>\n    </form>\n  </main>\n</body>\n</html>"
+        }
+      ],
+      "urdu": "HTML page ka dhancha banata hai. Head mein meta maloomat, body mein nazar aane wala content. Semantic tags (header, nav, main, article, footer) matlab batate hain — SEO aur accessibility dono ke liye achhe. Image ke saath alt zaroor likhein. id poore page mein ek hi dafa, class kai elements par. Form mein required, pattern jaise attributes se browser khud validation karta hai.",
+      "keyPoints": [
+        "<!DOCTYPE html> declares HTML5.",
+        "Block vs inline elements; void elements (img, br, input, meta).",
+        "Semantic elements aid SEO and accessibility.",
+        "id unique; class reusable.",
+        "alt on images; label for inputs."
+      ],
+      "mistakes": [
+        "Using <div> for everything instead of semantic elements.",
+        "Using tables for page layout."
+      ],
+      "questions": [
+        {
+          "question": "Which HTML element is semantically intended for the main navigation links?",
+          "options": [
+            "<div>",
+            "<section>",
+            "<span>",
+            "<nav>"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "<nav> marks a block of navigation links."
+        },
+        {
+          "question": "Which of these is a void (self-closing) element?",
+          "options": [
+            "<p>",
+            "<img>",
+            "<a>",
+            "<div>"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "<img> has no content and no closing tag.",
+          "explanationUr": "img ka closing tag nahi hota."
+        },
+        {
+          "question": "Which attribute merges two table cells horizontally?",
+          "options": [
+            "merge=\"2\"",
+            "rowspan=\"2\"",
+            "colspan=\"2\"",
+            "span=\"row\""
+          ],
+          "correctIndex": 2,
+          "explanationEn": "colspan spans columns (horizontal); rowspan spans rows."
+        }
+      ]
+    },
+    {
+      "slug": "css-fundamentals",
+      "title": "CSS Fundamentals",
+      "objectives": "Apply CSS selectors, specificity and the cascade; use the box model, units, colours, typography, display and positioning.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**CSS** (Cascading Style Sheets) styles HTML. A rule = selector + declaration block: `h1 { color: navy; font-size: 2rem; }`. CSS can be **inline** (style attribute), **internal** (`<style>`) or **external** (`<link rel=\"stylesheet\">`, best for reuse and caching). **Selectors**: element (`p`), class (`.card`), id (`#main`), attribute (`[type=\"email\"]`), descendant (`div p`), child (`div > p`), adjacent sibling (`h2 + p`), general sibling (`h2 ~ p`), pseudo-classes (`:hover`, `:nth-child(2)`, `:focus`) and pseudo-elements (`::before`, `::first-line`)."
+        },
+        {
+          "type": "text",
+          "text": "The **cascade** decides which rule wins: importance (`!important`), then **specificity**, then source order (later wins). Specificity is counted as (inline, IDs, classes/attributes/pseudo-classes, elements/pseudo-elements): `#nav .item a` = (0,1,1,1). Some properties (color, font) **inherit**; others (margin, border) do not. The **box model**: content + padding + border + margin; by default `width` sets only the content (`box-sizing: content-box`), while `box-sizing: border-box` includes padding and border. Units: absolute (px) and relative (%, em — relative to the parent's font size, **rem** — relative to the root font size, vw/vh — viewport). **Display**: block, inline, inline-block, none, flex, grid. **Position**: static (default), relative (offset from its normal position), absolute (relative to the nearest positioned ancestor), fixed (relative to the viewport) and sticky. `z-index` controls stacking of positioned elements."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — box width"
+        },
+        {
+          "type": "text",
+          "text": "`.box { width: 200px; padding: 10px; border: 5px solid; margin: 20px; }`. With content-box, the rendered width (excluding margin) = 200 + 2×10 + 2×5 = **230 px**, and the space occupied including margin = 270 px. With `box-sizing: border-box`, the rendered width is exactly **200 px** (content shrinks to 170 px)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Selector",
+            "Specificity (a,b,c,d)"
+          ],
+          "rows": [
+            [
+              "p",
+              "(0,0,0,1)"
+            ],
+            [
+              ".note",
+              "(0,0,1,0)"
+            ],
+            [
+              "p.note:hover",
+              "(0,0,2,1)"
+            ],
+            [
+              "#main .note p",
+              "(0,1,1,1)"
+            ],
+            [
+              "style=\"...\"",
+              "(1,0,0,0)"
+            ]
+          ]
+        }
+      ],
+      "urdu": "CSS page ko sajata hai. Selector batata hai kis element par style lagana hai. Jab do rules takrayein to specificity faisla karti hai: inline > id > class > element; barabar hon to baad wala jeetta hai. Box model: content + padding + border + margin. border-box mein width ke andar padding aur border bhi shamil. rem root font se, em parent font se. position: absolute qareebi positioned parent ke hisaab se, fixed screen ke hisaab se.",
+      "keyPoints": [
+        "Cascade: !important → specificity → source order.",
+        "Specificity: inline > ID > class/attr/pseudo-class > element.",
+        "Box model: content, padding, border, margin.",
+        "border-box includes padding and border in width.",
+        "absolute → nearest positioned ancestor; fixed → viewport."
+      ],
+      "mistakes": [
+        "Expecting margin to be inside the element's background (it is outside the border).",
+        "Overusing !important, which makes styles hard to maintain."
+      ],
+      "questions": [
+        {
+          "question": "An element has `width: 300px; padding: 20px; border: 2px solid;` with default box-sizing. What is its total rendered width (excluding margin)?",
+          "options": [
+            "340px",
+            "300px",
+            "322px",
+            "344px"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "300 + 2×20 + 2×2 = 344 px.",
+          "explanationUr": "content-box mein padding aur border alag se jurte hain."
+        },
+        {
+          "question": "Which rule wins for a `<p class=\"x\" id=\"y\">`? Rule 1: `#y { color: red; }` Rule 2: `.x { color: blue; }` (declared later)",
+          "options": [
+            "Red, because an ID selector is more specific",
+            "Black (default)",
+            "Both colours mix",
+            "Blue, because it is later"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Specificity is compared before source order; the ID wins."
+        },
+        {
+          "question": "If the root font size is 16px and a parent's font size is 20px, `1.5rem` equals:",
+          "options": [
+            "30px",
+            "24px",
+            "20px",
+            "16px"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "rem uses the root: 1.5 × 16 = 24 px."
+        }
+      ]
+    },
+    {
+      "slug": "advanced-css-and-responsive-design",
+      "title": "Advanced CSS and Responsive Design",
+      "objectives": "Build layouts with Flexbox and Grid; write media queries; apply mobile-first design, responsive images, transitions, animations, CSS variables and preprocessors.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Flexbox** is a one-dimensional layout system (row **or** column). The container (`display: flex`) controls `flex-direction`, `justify-content` (alignment on the **main axis**: flex-start, center, space-between, space-around, space-evenly), `align-items` (alignment on the **cross axis**), `flex-wrap` and `gap`; items use `flex-grow`, `flex-shrink`, `flex-basis` (shorthand `flex: 1`) and `order`. **CSS Grid** is two-dimensional (rows **and** columns): `grid-template-columns: repeat(3, 1fr)`, where `fr` is a fraction of the free space; items can span with `grid-column: 1 / 3`; `grid-template-areas` names regions."
+        },
+        {
+          "type": "text",
+          "text": "**Responsive design** adapts to screen sizes: the viewport meta tag, fluid widths (%, fr), flexible images (`max-width: 100%`), and **media queries** — e.g., `@media (min-width: 768px) { … }`. **Mobile-first** writes base styles for small screens, then adds `min-width` breakpoints for larger ones. Responsive images use `srcset`/`sizes` and `<picture>`. Other features: **CSS custom properties** (`--primary: #1f3a5f; color: var(--primary);`), `transition`, `@keyframes` animations, `transform`, and functions like `calc()` and `clamp()`. **Preprocessors** (Sass/SCSS, Less) add variables, nesting and mixins; frameworks (Bootstrap with its 12-column grid, Tailwind CSS with utility classes) speed up development."
+        },
+        {
+          "type": "code",
+          "language": "CSS — mobile-first card grid",
+          "code": ".cards { display: grid; gap: 1rem; grid-template-columns: 1fr; }\n@media (min-width: 600px) { .cards { grid-template-columns: repeat(2, 1fr); } }\n@media (min-width: 1000px) { .cards { grid-template-columns: repeat(4, 1fr); } }\n.nav { display: flex; justify-content: space-between; align-items: center; }"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Feature",
+            "Flexbox",
+            "Grid"
+          ],
+          "rows": [
+            [
+              "Dimensions",
+              "One (row or column)",
+              "Two (rows and columns)"
+            ],
+            [
+              "Best for",
+              "Navbars, aligning items in a line",
+              "Page layouts, card galleries"
+            ],
+            [
+              "Key properties",
+              "justify-content, align-items, flex",
+              "grid-template-columns, fr, grid-area"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Flexbox ek simt (row ya column) mein layout ke liye; Grid do simt (rows aur columns) ke liye. justify-content main axis par, align-items cross axis par. Responsive design ka matlab hai har screen par sahi dikhna — media queries se. Mobile-first: pehle chhoti screen ka style, phir min-width se bari screens. CSS variables: --naam: value; aur var(--naam).",
+      "keyPoints": [
+        "Flexbox = 1-D; Grid = 2-D.",
+        "justify-content = main axis; align-items = cross axis.",
+        "Mobile-first uses min-width media queries.",
+        "fr = fraction of remaining space.",
+        "max-width: 100% makes images scale down."
+      ],
+      "mistakes": [
+        "Forgetting the viewport meta tag, so media queries seem not to work on phones.",
+        "Confusing justify-content and align-items when flex-direction is column (axes swap)."
+      ],
+      "questions": [
+        {
+          "question": "In a flex container with `flex-direction: row`, which property centres items horizontally?",
+          "options": [
+            "text-align: middle",
+            "justify-content: center",
+            "align-items: center",
+            "vertical-align: center"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "For a row, the main axis is horizontal, controlled by justify-content.",
+          "explanationUr": "Row mein horizontal = main axis = justify-content."
+        },
+        {
+          "question": "`grid-template-columns: 1fr 2fr 1fr;` in a 800px-wide container (no gaps) makes the middle column:",
+          "options": [
+            "400px",
+            "266px",
+            "200px",
+            "533px"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Total 4fr = 800 px → 1fr = 200 px; 2fr = 400 px."
+        },
+        {
+          "question": "In a mobile-first stylesheet, larger-screen styles are usually written with:",
+          "options": [
+            "@media (min-width: …)",
+            "!important",
+            "@import only",
+            "@media (max-width: …)"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Base styles target small screens; min-width queries add rules as screens grow."
+        }
+      ]
+    },
+    {
+      "slug": "javascript-fundamentals",
+      "title": "JavaScript Fundamentals",
+      "objectives": "Use variables (var, let, const), data types, operators, control flow, functions, arrays and objects; explain type coercion, equality and scope; manipulate the DOM and handle events.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**JavaScript** is a dynamically typed, interpreted (JIT-compiled) language that runs in browsers and, via Node.js, on servers. Variables: `var` (function-scoped, hoisted with value undefined), `let` (block-scoped, reassignable), `const` (block-scoped, cannot be reassigned — but objects it refers to can still be mutated). **Primitive types**: number, string, boolean, undefined, null, bigint, symbol; everything else is an object (arrays and functions included). `typeof null` returns \"object\" (a historic bug); `typeof []` is \"object\" — use `Array.isArray()`."
+        },
+        {
+          "type": "text",
+          "text": "**Equality**: `==` compares after **type coercion** (`\"5\" == 5` is true, `null == undefined` is true), while `===` compares value and type with no coercion — prefer `===`. Coercion surprises: `\"5\" + 3` = \"53\" (string concatenation), `\"5\" - 3` = 2, `[] + []` = \"\", `0.1 + 0.2 !== 0.3`. Falsy values: false, 0, \"\", null, undefined, NaN (and 0n); everything else is truthy. Functions: declarations (hoisted), expressions and **arrow functions** (`(a, b) => a + b`, which do not have their own `this`). The **DOM** (Document Object Model) represents the page as a tree: `document.getElementById`, `querySelector`, `textContent`, `innerHTML`, `classList.add`, `createElement`, `appendChild`; events via `element.addEventListener(\"click\", handler)`."
+        },
+        {
+          "type": "code",
+          "language": "JavaScript",
+          "code": "console.log(typeof null);        // \"object\"\nconsole.log(\"5\" + 3, \"5\" - 3);   // \"53\" 2\nconsole.log(1 == \"1\", 1 === \"1\"); // true false\nconst arr = [1, 2];\narr.push(3);                     // allowed: mutation\nconsole.log(arr);                // [1, 2, 3]\ndocument.querySelector(\"#btn\")\n  .addEventListener(\"click\", () => alert(\"Clicked\"));"
+        }
+      ],
+      "urdu": "JavaScript browser mein chalne wali zubaan hai. var function-scope, let aur const block-scope; const ko dobara assign nahi kar sakte magar us ke object ko badal sakte hain. == pehle type badalta hai, === nahi — hamesha === istemal karein. \"5\" + 3 = \"53\" (string), \"5\" − 3 = 2 (number). DOM page ka tree hai; addEventListener se click jaise events pakarte hain.",
+      "keyPoints": [
+        "let/const block-scoped; var function-scoped and hoisted.",
+        "const prevents reassignment, not mutation.",
+        "Prefer === over ==.",
+        "Falsy: false, 0, \"\", null, undefined, NaN.",
+        "typeof null === \"object\"; use Array.isArray for arrays."
+      ],
+      "mistakes": [
+        "Expecting \"5\" + 3 to equal 8.",
+        "Declaring loop counters with var inside closures (shared variable)."
+      ],
+      "questions": [
+        {
+          "question": "What does `console.log(2 + \"2\" - 1)` print?",
+          "options": [
+            "3",
+            "NaN",
+            "\"221\"",
+            "21"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "2 + \"2\" = \"22\" (string); \"22\" − 1 = 21 (number).",
+          "explanationUr": "Pehle jod kar \"22\" string, phir minus se number 21."
+        },
+        {
+          "question": "Which declaration throws an error when reassigned?",
+          "options": [
+            "const x = 1; x = 2;",
+            "var x = 1; x = 2;",
+            "x = 1; x = 2;",
+            "let x = 1; x = 2;"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Assigning to a const binding throws a TypeError."
+        },
+        {
+          "question": "What does `[10, 1, 3].sort()` return in JavaScript?",
+          "options": [
+            "[3, 1, 10]",
+            "[1, 3, 10]",
+            "[10, 3, 1]",
+            "[1, 10, 3]"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The default sort compares elements as strings: \"1\" < \"10\" < \"3\". Use `sort((a, b) => a - b)` for numbers."
+        }
+      ]
+    },
+    {
+      "slug": "advanced-javascript",
+      "title": "Advanced JavaScript",
+      "objectives": "Explain closures, `this`, prototypes and classes, the event loop, callbacks, promises, async/await, ES6+ features, modules and error handling.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **closure** is a function that remembers variables from the scope where it was created, even after that scope has finished — used for data privacy and function factories. `this` depends on how a function is called: in a method call it is the object; in a plain function it is undefined (strict mode) or the global object; arrow functions take `this` from the enclosing scope; `call`, `apply` and `bind` set it explicitly. JavaScript uses **prototypal inheritance**: objects inherit from a prototype chain; ES6 `class` syntax is sugar over prototypes (`class Dog extends Animal`)."
+        },
+        {
+          "type": "text",
+          "text": "JavaScript is **single-threaded** with an **event loop**: synchronous code runs on the call stack; asynchronous callbacks wait in queues. **Microtasks** (promise callbacks) run before **macrotasks** (setTimeout, I/O) after the current script finishes. **Promises** represent future values (pending → fulfilled/rejected) and chain with `.then().catch()`; **async/await** makes asynchronous code read sequentially, with try/catch for errors; `Promise.all` waits for many promises. **ES6+ features**: template literals, destructuring, spread/rest (`...`), default parameters, optional chaining (`a?.b`), nullish coalescing (`??`), `Map`/`Set`, and **modules** (`import`/`export`). Array methods: `map`, `filter`, `reduce`, `find`, `some`, `every`, `forEach`."
+        },
+        {
+          "type": "code",
+          "language": "JavaScript — event loop order",
+          "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");\n// Output: A D C B"
+        },
+        {
+          "type": "code",
+          "language": "JavaScript — closure and async/await",
+          "code": "function counter() { let n = 0; return () => ++n; }\nconst next = counter();\nnext(); console.log(next());       // 2\n\nasync function loadUser(id) {\n  try {\n    const res = await fetch(`/api/users/${id}`);\n    return await res.json();\n  } catch (err) { console.error(err); }\n}"
+        }
+      ],
+      "urdu": "Closure woh function hai jo apne banne wali jagah ke variables yaad rakhta hai. `this` is par munhasir hai ke function kaise bulaya gaya; arrow function ka apna this nahi hota. JavaScript ek hi thread par chalta hai; event loop pehle saara synchronous code chalata hai, phir promises (microtasks), phir setTimeout (macrotasks). async/await se asynchronous code seedha seedha likha jata hai.",
+      "keyPoints": [
+        "Closures capture variables, not values at creation time.",
+        "Arrow functions inherit `this` lexically.",
+        "Event loop: sync code → microtasks (promises) → macrotasks (setTimeout).",
+        "async functions always return a promise.",
+        "map transforms, filter selects, reduce accumulates."
+      ],
+      "mistakes": [
+        "Expecting setTimeout(…, 0) to run before promise callbacks.",
+        "Forgetting await, so a variable holds a Promise instead of data."
+      ],
+      "questions": [
+        {
+          "question": "What is logged? `for (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);`",
+          "options": [
+            "0 1 2",
+            "3 3 3",
+            "2 2 2",
+            "undefined ×3"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "var is function-scoped, so all callbacks share one i, which is 3 when they run. Using let would print 0 1 2.",
+          "explanationUr": "var ek hi i share karta hai jo aakhir mein 3 hota hai."
+        },
+        {
+          "question": "What does `[1, 2, 3, 4].filter(x => x % 2).map(x => x * 10)` return?",
+          "options": [
+            "[20, 40]",
+            "[1, 3]",
+            "[10, 20, 30, 40]",
+            "[10, 30]"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "filter keeps odd numbers (1, 3), and map multiplies them by 10."
+        },
+        {
+          "question": "What does `const {a, ...rest} = {a: 1, b: 2, c: 3}` give `rest`?",
+          "options": [
+            "[2, 3]",
+            "{b: 2, c: 3}",
+            "{a: 1}",
+            "undefined"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Object rest collects the remaining properties."
+        }
+      ]
+    },
+    {
+      "slug": "frontend-frameworks-and-libraries",
+      "title": "Frontend Frameworks and Libraries",
+      "objectives": "Explain why frameworks are used; describe React (components, JSX, props, state, hooks, virtual DOM), Angular and Vue; compare SPA, MPA, SSR and SSG; describe state management and build tools.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Frameworks and libraries provide structure for complex user interfaces. **React** (a library by Meta) builds UIs from **components** written in **JSX**; data flows down through **props** (read-only), while **state** holds data that changes over time. **Hooks** such as `useState` and `useEffect` add state and side effects to function components. React uses a **virtual DOM**: it diffs a lightweight copy of the DOM and applies only the necessary updates (reconciliation). Lists need unique `key` props. **Angular** (Google) is a full framework using TypeScript, components, dependency injection and two-way data binding. **Vue** is a progressive framework with reactive data and single-file components. **jQuery** is an older DOM-manipulation library."
+        },
+        {
+          "type": "text",
+          "text": "**SPA** (single-page application) loads one HTML page and updates it dynamically with client-side routing — fast after load but weaker for SEO without help. **MPA** reloads a page per navigation. **SSR** (server-side rendering, e.g., Next.js, Nuxt) renders HTML on the server for faster first paint and better SEO; **SSG** (static site generation) pre-builds pages at build time. **State management** for shared state: React Context, Redux, Zustand, Pinia/Vuex. **Build tools**: npm/yarn/pnpm (packages), bundlers (Vite, Webpack), transpilers (Babel, TypeScript compiler). **TypeScript** adds static types to JavaScript."
+        },
+        {
+          "type": "code",
+          "language": "React (JSX)",
+          "code": "import { useState } from \"react\";\nfunction Counter({ start }) {           // start is a prop\n  const [count, setCount] = useState(start);\n  return (\n    <button onClick={() => setCount(count + 1)}>\n      Clicked {count} times\n    </button>\n  );\n}"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Term",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Props",
+              "Inputs passed from parent; read-only"
+            ],
+            [
+              "State",
+              "Internal changing data; triggers re-render"
+            ],
+            [
+              "useEffect",
+              "Run side effects (fetching, subscriptions)"
+            ],
+            [
+              "Virtual DOM",
+              "In-memory tree diffed to minimise real DOM updates"
+            ],
+            [
+              "key",
+              "Stable identity for list items"
+            ]
+          ]
+        }
+      ],
+      "urdu": "React mein UI components se banta hai. Props upar se neeche data bhejte hain (sirf parhne ke liye), state component ka badalne wala data hai. useState se state, useEffect se side effects (jaise API call). Virtual DOM sirf zaroori hisse update karta hai. SPA ek page load kar ke baqi khud badalta hai; SSR server par HTML bana kar bhejta hai — SEO ke liye behtar.",
+      "keyPoints": [
+        "React: components, JSX, props (read-only), state, hooks.",
+        "Virtual DOM + diffing = efficient updates.",
+        "Angular = full TypeScript framework; Vue = progressive framework.",
+        "SPA vs MPA; SSR/SSG improve SEO and first load.",
+        "Vite/Webpack bundle; Babel transpiles; TypeScript adds types."
+      ],
+      "mistakes": [
+        "Mutating state directly (count++) instead of calling the setter.",
+        "Using array indexes as keys for lists that reorder."
+      ],
+      "questions": [
+        {
+          "question": "In React, which hook is typically used to fetch data after a component renders?",
+          "options": [
+            "useMemo",
+            "useRef",
+            "useState",
+            "useEffect"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "useEffect runs side effects after rendering.",
+          "explanationUr": "API call jaise side effects useEffect mein."
+        },
+        {
+          "question": "In React, data passed from a parent component to a child is called:",
+          "options": [
+            "State",
+            "Props",
+            "Context only",
+            "Hooks"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Props are the component's inputs from its parent."
+        },
+        {
+          "question": "Which rendering approach generates HTML on the server for each request, improving SEO?",
+          "options": [
+            "Web workers",
+            "Server-side rendering (SSR)",
+            "Inline styles",
+            "Client-side SPA only"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "SSR sends fully rendered HTML that crawlers can read immediately."
+        }
+      ]
+    },
+    {
+      "slug": "backend-development-fundamentals",
+      "title": "Backend Development Fundamentals",
+      "objectives": "Describe the role of the back end; explain web servers, application servers, request handling, routing, MVC, sessions versus tokens, and server-side technology stacks.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **back end** receives HTTP requests, applies business logic, accesses databases and returns responses (HTML or JSON). Components: a **web server** (Nginx, Apache — serves static files and acts as a reverse proxy), an **application server/runtime** (Node.js, Python with Django/Flask/FastAPI, Java with Spring Boot, PHP with Laravel, C# with ASP.NET Core), a **database** and often caches and message queues. **Routing** maps URL + method to handler functions. Many frameworks follow **MVC**. **Middleware** functions process requests in a pipeline (logging, parsing JSON, authentication)."
+        },
+        {
+          "type": "text",
+          "text": "Because HTTP is stateless, servers track users with **sessions** (the server stores session data; the browser holds a session ID in a cookie) or **tokens** such as **JWT** (JSON Web Token — header.payload.signature, signed so the server can verify it without storing session state; sent in the `Authorization: Bearer` header). Common stacks: **LAMP** (Linux, Apache, MySQL, PHP), **MEAN/MERN** (MongoDB, Express, Angular/React, Node.js). **Node.js** uses a non-blocking, event-driven model, good for I/O-heavy apps. Servers must validate all input, since client-side checks can be bypassed."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Stack",
+            "Components"
+          ],
+          "rows": [
+            [
+              "LAMP",
+              "Linux, Apache, MySQL, PHP"
+            ],
+            [
+              "MERN",
+              "MongoDB, Express, React, Node.js"
+            ],
+            [
+              "MEAN",
+              "MongoDB, Express, Angular, Node.js"
+            ],
+            [
+              "Django stack",
+              "Python, Django, PostgreSQL"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Back-end request leta hai, logic chalata hai, database se baat karta hai aur jawab (HTML ya JSON) bhejta hai. Nginx/Apache web server hain; Node.js, Django, Spring Boot, Laravel application frameworks. Routing URL ko function se jorti hai. Session mein data server par rehta hai aur cookie mein ID; JWT mein signed token client ke paas rehta hai. MERN = MongoDB, Express, React, Node.",
+      "keyPoints": [
+        "Back end = business logic + data access + APIs.",
+        "Web server (Nginx/Apache) vs application framework.",
+        "Middleware = request pipeline functions.",
+        "Session (server-side state) vs JWT (stateless signed token).",
+        "Never trust client-side validation alone."
+      ],
+      "mistakes": [
+        "Storing sensitive data unencrypted in a JWT payload (it is only base64-encoded, not encrypted).",
+        "Confusing the web server (Nginx) with the database server."
+      ],
+      "questions": [
+        {
+          "question": "A JWT consists of which three parts?",
+          "options": [
+            "Username, password, salt",
+            "Request, response, cookie",
+            "Key, value, expiry",
+            "Header, payload, signature"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Each part is base64url-encoded and separated by dots.",
+          "explanationUr": "JWT: header.payload.signature."
+        },
+        {
+          "question": "In the MERN stack, which component is the database?",
+          "options": [
+            "Node.js",
+            "MongoDB",
+            "Express",
+            "React"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "MongoDB is the document database."
+        },
+        {
+          "question": "Which statement about sessions is correct?",
+          "options": [
+            "The server stores session data and the browser keeps a session ID, usually in a cookie",
+            "Sessions make HTTP stateful by design",
+            "Sessions cannot expire",
+            "Session data is stored only in the browser"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The cookie carries only the ID; data stays on the server."
+        }
+      ]
+    },
+    {
+      "slug": "server-side-programming",
+      "title": "Server-Side Programming",
+      "objectives": "Write server-side code to handle requests, forms and files; use templating engines; perform validation, error handling and logging; build a simple REST endpoint in Node.js/Express and Python/Flask.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Server-side programs read request data — **path parameters** (`/users/42`), **query parameters** (`?page=2`), **form data** and **JSON bodies** — and produce responses with the correct status code and headers. **Templating engines** (EJS, Pug, Jinja2, Thymeleaf, Blade) render dynamic HTML by inserting data into templates and should automatically escape output to prevent XSS. File uploads use `multipart/form-data`; servers must check file type and size and store files safely."
+        },
+        {
+          "type": "text",
+          "text": "Good server code **validates input** (type, length, format) on the server, **handles errors centrally** with meaningful status codes (400 for bad input, 404 for missing resources, 500 for unexpected failures) without leaking stack traces, **logs** events, reads configuration and secrets from **environment variables** (not hard-coded), and is organised into routes, controllers, services and data-access layers. Asynchronous I/O (async/await in Node.js and Python) keeps the server responsive."
+        },
+        {
+          "type": "code",
+          "language": "JavaScript — Express REST endpoint",
+          "code": "const express = require(\"express\");\nconst app = express();\napp.use(express.json());                 // middleware: parse JSON\nconst books = [{ id: 1, title: \"DSA\" }];\n\napp.get(\"/api/books/:id\", (req, res) => {\n  const book = books.find(b => b.id === Number(req.params.id));\n  if (!book) return res.status(404).json({ error: \"Not found\" });\n  res.json(book);\n});\napp.post(\"/api/books\", (req, res) => {\n  if (!req.body.title) return res.status(400).json({ error: \"title required\" });\n  const book = { id: books.length + 1, title: req.body.title };\n  books.push(book);\n  res.status(201).json(book);\n});\napp.listen(3000);"
+        },
+        {
+          "type": "code",
+          "language": "Python — Flask equivalent",
+          "code": "from flask import Flask, jsonify, request\napp = Flask(__name__)\n@app.get(\"/api/hello\")\ndef hello():\n    name = request.args.get(\"name\", \"guest\")   # query parameter\n    return jsonify(message=f\"Hello {name}\")"
+        }
+      ],
+      "urdu": "Server request se data parhta hai: path parameter (/users/42), query (?page=2), form ya JSON body. Templating engine HTML mein data bharta hai aur escape bhi karta hai taake XSS na ho. Har input server par validate karein, ghalti par sahi status code dein (400, 404, 500), aur passwords/keys code mein likhne ke bajaye environment variables mein rakhein.",
+      "keyPoints": [
+        "Path params, query params, form data, JSON body.",
+        "201 for created, 400 for invalid input, 404 for missing.",
+        "Templates must escape output.",
+        "Secrets in environment variables.",
+        "Layered code: routes → controllers → services → data access."
+      ],
+      "mistakes": [
+        "Returning 200 with an error message instead of a proper error status.",
+        "Showing raw stack traces to users in production."
+      ],
+      "questions": [
+        {
+          "question": "In Express, how do you read `42` from the route `/users/:id` when the URL is `/users/42`?",
+          "options": [
+            "req.query.id",
+            "req.body.id",
+            "req.params.id",
+            "req.headers.id"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Route parameters are in req.params.",
+          "explanationUr": "Path ka hissa req.params mein."
+        },
+        {
+          "question": "A POST request successfully creates a new resource. The most appropriate status code is:",
+          "options": [
+            "302",
+            "200",
+            "204",
+            "201"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "201 Created."
+        },
+        {
+          "question": "Why should database passwords be stored in environment variables rather than in source code?",
+          "options": [
+            "To keep secrets out of version control and allow per-environment configuration",
+            "Environment variables run faster",
+            "Because source code cannot contain strings",
+            "To enable caching"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Hard-coded secrets leak through repositories and are hard to rotate."
+        }
+      ]
+    },
+    {
+      "slug": "databases-for-web-applications",
+      "title": "Databases for Web Applications",
+      "objectives": "Connect web applications to relational and NoSQL databases; use ORMs, connection pooling, migrations, transactions and caching; prevent SQL injection.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Web apps store persistent data in **relational databases** (MySQL, PostgreSQL, SQL Server) or **NoSQL** stores (MongoDB documents, Redis key–value, Cassandra wide-column). Applications access them through drivers or **ORMs** (Object-Relational Mappers — Sequelize/Prisma for Node.js, SQLAlchemy/Django ORM for Python, Hibernate/JPA for Java) that map tables to classes. ORMs speed development but can generate inefficient queries such as the **N+1 query problem** (one query for a list, then one per item), solved by eager loading/joins."
+        },
+        {
+          "type": "text",
+          "text": "Good practice: use **parameterised queries / prepared statements** to prevent **SQL injection**; use **connection pooling** to reuse database connections; manage schema changes with **migrations**; wrap related writes in **transactions** (ACID); add **indexes** for frequent lookups; **paginate** large results (LIMIT/OFFSET or cursor-based); and use a **cache** (Redis, Memcached) for frequently read data, with cache invalidation when data changes. CRUD operations map naturally to SQL: Create → INSERT, Read → SELECT, Update → UPDATE, Delete → DELETE."
+        },
+        {
+          "type": "code",
+          "language": "Python — unsafe vs safe query",
+          "code": "# UNSAFE: string concatenation → SQL injection\ncur.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\")\n# SAFE: parameterised query\ncur.execute(\"SELECT * FROM users WHERE name = %s\", (name,))"
+        },
+        {
+          "type": "table",
+          "head": [
+            "CRUD",
+            "HTTP method",
+            "SQL"
+          ],
+          "rows": [
+            [
+              "Create",
+              "POST",
+              "INSERT"
+            ],
+            [
+              "Read",
+              "GET",
+              "SELECT"
+            ],
+            [
+              "Update",
+              "PUT / PATCH",
+              "UPDATE"
+            ],
+            [
+              "Delete",
+              "DELETE",
+              "DELETE"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Web apps data ko relational (MySQL, PostgreSQL) ya NoSQL (MongoDB, Redis) database mein rakhti hain. ORM tables ko classes ki shakal deta hai. N+1 problem: list ke liye ek query aur har item ke liye alag query — join/eager loading se theek karein. SQL injection se bachne ke liye hamesha parameterised query. Connection pooling, migrations, indexes aur caching performance ke liye zaroori hain.",
+      "keyPoints": [
+        "Parameterised queries prevent SQL injection.",
+        "ORM maps tables ↔ objects; beware N+1 queries.",
+        "Connection pooling, migrations, indexes, pagination.",
+        "Cache frequently read data (Redis); invalidate on change.",
+        "CRUD ↔ HTTP methods ↔ SQL statements."
+      ],
+      "mistakes": [
+        "Building SQL strings by concatenating user input.",
+        "Opening a new database connection for every request without pooling."
+      ],
+      "questions": [
+        {
+          "question": "An attacker enters `' OR '1'='1` into a login field and gains access. The root cause is:",
+          "options": [
+            "Using an ORM",
+            "Weak CSS",
+            "Building SQL queries by string concatenation instead of parameterised queries",
+            "Using HTTPS"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Unescaped input changes the query logic: SQL injection.",
+          "explanationUr": "User ka input query ka hissa ban gaya — SQL injection."
+        },
+        {
+          "question": "A page lists 50 posts and then runs a separate query to fetch the author of each post (51 queries). This is called:",
+          "options": [
+            "N+1 query problem",
+            "Sharding",
+            "Normalisation",
+            "Deadlock"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Eager loading or a JOIN reduces it to one or two queries."
+        },
+        {
+          "question": "Which tool is commonly used as an in-memory cache for web applications?",
+          "options": [
+            "Nginx",
+            "Redis",
+            "Babel",
+            "Webpack"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Redis stores key–value data in memory with very fast access."
+        }
+      ]
+    },
+    {
+      "slug": "web-security",
+      "title": "Web Security",
+      "objectives": "Identify common web vulnerabilities (OWASP Top 10) — XSS, CSRF, SQL injection, broken authentication and access control; apply defences such as HTTPS, CSP, CORS, secure cookies and password hashing.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **OWASP Top 10** lists the most critical web application risks; recent editions include broken access control, cryptographic failures, injection, insecure design, security misconfiguration, vulnerable and outdated components, identification and authentication failures, software and data integrity failures, security logging and monitoring failures, and server-side request forgery (SSRF). **Cross-Site Scripting (XSS)** injects malicious scripts into pages viewed by others (stored, reflected or DOM-based); defend with **output encoding/escaping**, avoiding `innerHTML` with untrusted data, and a **Content Security Policy (CSP)**. **CSRF** (Cross-Site Request Forgery) tricks a logged-in user's browser into sending unwanted requests; defend with **anti-CSRF tokens** and **SameSite** cookies."
+        },
+        {
+          "type": "text",
+          "text": "**SQL injection** is prevented by parameterised queries. **Broken access control** (e.g., changing `/orders/101` to `/orders/102` to see another user's order — an IDOR) is prevented by checking authorisation on the server for every request. Passwords must be **hashed with a slow, salted algorithm** (bcrypt, scrypt, Argon2), never stored in plain text or with fast hashes like MD5. Cookies should be `HttpOnly` (not readable by JavaScript), `Secure` (HTTPS only) and `SameSite`. Use **HTTPS** (TLS) everywhere and **HSTS**. **CORS** (Cross-Origin Resource Sharing) lets a server state which other origins may call its APIs; the **same-origin policy** blocks other cross-origin reads by default. Rate limiting, input validation and keeping dependencies updated complete the picture."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Attack",
+            "What happens",
+            "Main defence"
+          ],
+          "rows": [
+            [
+              "SQL injection",
+              "Input alters SQL query",
+              "Parameterised queries"
+            ],
+            [
+              "XSS",
+              "Attacker script runs in victim's browser",
+              "Output encoding, CSP"
+            ],
+            [
+              "CSRF",
+              "Forged request using victim's session",
+              "CSRF tokens, SameSite cookies"
+            ],
+            [
+              "IDOR / broken access control",
+              "Accessing others' data by changing IDs",
+              "Server-side authorisation checks"
+            ],
+            [
+              "Credential stuffing",
+              "Reused passwords tried at scale",
+              "Rate limiting, MFA"
+            ]
+          ]
+        }
+      ],
+      "urdu": "OWASP Top 10 web ke sab se khatarnak masail ki list hai. XSS: hamlawar page mein apna script daal deta hai — output ko escape karein aur CSP lagayein. CSRF: logged-in user ke browser se uski marzi ke baghair request bhejna — CSRF token aur SameSite cookie se bachao. Password ko bcrypt/Argon2 se hash karein. Cookie par HttpOnly, Secure, SameSite lagayein. Har request par server khud check kare ke user ko ijazat hai ya nahi.",
+      "keyPoints": [
+        "XSS → escape output + CSP; CSRF → tokens + SameSite.",
+        "Hash passwords with bcrypt/scrypt/Argon2 plus salt.",
+        "Cookies: HttpOnly, Secure, SameSite.",
+        "CORS relaxes the same-origin policy for permitted origins.",
+        "Always enforce authorisation on the server."
+      ],
+      "mistakes": [
+        "Believing HTTPS alone prevents XSS or SQL injection.",
+        "Hashing passwords with MD5 or SHA-1 without salt."
+      ],
+      "questions": [
+        {
+          "question": "A forum displays user comments without escaping, and a comment containing `<script>` steals other users' cookies. This is:",
+          "options": [
+            "CSRF",
+            "Stored XSS",
+            "Clickjacking",
+            "SQL injection"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The malicious script is stored and executed in other users' browsers.",
+          "explanationUr": "Script save ho kar doosron ke browser mein chalta hai — stored XSS."
+        },
+        {
+          "question": "Which cookie attribute prevents JavaScript from reading the cookie?",
+          "options": [
+            "HttpOnly",
+            "SameSite",
+            "Secure",
+            "Path"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "HttpOnly cookies are not accessible through document.cookie."
+        },
+        {
+          "question": "Which is the BEST way to store user passwords?",
+          "options": [
+            "MD5 hash",
+            "Plain text in a protected table",
+            "Hashed with bcrypt or Argon2 using a unique salt",
+            "Encrypted with a key stored in the code"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Slow, salted hashing resists brute-force and rainbow-table attacks."
+        }
+      ]
+    },
+    {
+      "slug": "web-performance-and-optimization",
+      "title": "Web Performance and Optimization",
+      "objectives": "Measure web performance using Core Web Vitals and Lighthouse; apply optimisations — minification, compression, caching, CDNs, lazy loading, image optimisation, code splitting and critical rendering path.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Performance affects user experience, conversions and search ranking. Google's **Core Web Vitals**: **LCP** (Largest Contentful Paint — loading; good ≤ 2.5 s), **INP** (Interaction to Next Paint — responsiveness; good ≤ 200 ms; replaced FID in 2024) and **CLS** (Cumulative Layout Shift — visual stability; good ≤ 0.1). Tools: **Lighthouse**, PageSpeed Insights, WebPageTest and browser DevTools (Network and Performance panels)."
+        },
+        {
+          "type": "text",
+          "text": "Optimisation techniques: reduce and **minify** CSS/JS/HTML; **compress** responses (gzip, Brotli); **cache** with HTTP headers (`Cache-Control: max-age`, ETag) and service workers; serve assets from a **CDN** (Content Delivery Network) close to users; **optimise images** (correct dimensions, modern formats such as WebP/AVIF, `srcset`); **lazy-load** off-screen images (`loading=\"lazy\"`); **code splitting** and tree shaking to ship less JavaScript; place CSS in the head and use `defer`/`async` on scripts to avoid **render-blocking**; set image width/height to prevent layout shift; use HTTP/2 or HTTP/3; and on the server use database indexes, caching and efficient queries."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Metric",
+            "Measures",
+            "Good threshold"
+          ],
+          "rows": [
+            [
+              "LCP",
+              "Loading speed",
+              "≤ 2.5 s"
+            ],
+            [
+              "INP",
+              "Interaction responsiveness",
+              "≤ 200 ms"
+            ],
+            [
+              "CLS",
+              "Visual stability",
+              "≤ 0.1"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Tez website ka matlab behtar user experience aur Google ranking. Core Web Vitals: LCP (page ka bara hissa kitni jaldi aaya, ≤ 2.5 s), INP (click ka jawab kitna jaldi, ≤ 200 ms), CLS (layout kitna hilta hai, ≤ 0.1). Tareeqe: minify, gzip/Brotli compression, caching, CDN, tasveeron ko chhota aur WebP karna, lazy loading, aur scripts par defer.",
+      "keyPoints": [
+        "Core Web Vitals: LCP, INP, CLS.",
+        "CDN reduces latency by serving from nearby edge servers.",
+        "defer runs scripts after HTML parsing, in order; async runs as soon as downloaded.",
+        "Lazy loading and modern image formats save bandwidth.",
+        "Set image dimensions to avoid CLS."
+      ],
+      "mistakes": [
+        "Loading large JavaScript bundles synchronously in the <head>.",
+        "Uploading 4000-pixel photos for 400-pixel thumbnails."
+      ],
+      "questions": [
+        {
+          "question": "Images loading late push text down while the user is reading. Which metric worsens?",
+          "options": [
+            "LCP",
+            "INP",
+            "TTFB",
+            "CLS"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Unexpected layout movement increases Cumulative Layout Shift.",
+          "explanationUr": "Layout hilne ko CLS naapta hai."
+        },
+        {
+          "question": "Which attribute lets a script download in parallel but execute only after HTML parsing completes, preserving order?",
+          "options": [
+            "defer",
+            "preload",
+            "lazy",
+            "async"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "defer scripts execute in order after parsing; async scripts run as soon as they arrive."
+        },
+        {
+          "question": "A CDN improves performance mainly by:",
+          "options": [
+            "Removing JavaScript",
+            "Encrypting passwords",
+            "Compressing databases",
+            "Serving content from servers geographically close to users"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Shorter physical distance reduces latency."
+        }
+      ]
+    },
+    {
+      "slug": "web-testing-and-debugging",
+      "title": "Web Testing and Debugging",
+      "objectives": "Use browser DevTools for debugging; write unit, integration and end-to-end tests with common tools; test accessibility, cross-browser compatibility, performance and APIs.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Browser DevTools** are the primary debugging tool: the **Elements** panel (inspect and edit HTML/CSS live), **Console** (errors, `console.log`), **Sources** (breakpoints, step-through debugging), **Network** (requests, status codes, timing, headers), **Application** (cookies, localStorage, service workers) and **Performance/Lighthouse** panels. The `debugger;` statement pauses execution when DevTools is open."
+        },
+        {
+          "type": "text",
+          "text": "The **testing pyramid** recommends many fast **unit tests**, fewer **integration tests** and a small number of slow **end-to-end (E2E)** tests. Tools: **Jest** and **Vitest** (JavaScript unit tests), **React Testing Library** (component tests), **Mocha/Chai**, **pytest** (Python), **Cypress** and **Playwright** or **Selenium** (E2E browser automation), **Postman**/Newman (API tests), **axe** and Lighthouse (accessibility), **BrowserStack** (cross-browser and device testing), and **JMeter/k6** (load testing). **Mocks** and **stubs** isolate code from external services. HTML and CSS can be validated with the W3C validators."
+        },
+        {
+          "type": "code",
+          "language": "JavaScript — Jest unit test",
+          "code": "// sum.js\nexport const sum = (a, b) => a + b;\n// sum.test.js\nimport { sum } from \"./sum\";\ntest(\"adds two numbers\", () => {\n  expect(sum(2, 3)).toBe(5);\n});"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Tool",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "Jest / Vitest",
+              "JavaScript unit tests"
+            ],
+            [
+              "Cypress / Playwright / Selenium",
+              "End-to-end browser automation"
+            ],
+            [
+              "Postman",
+              "API testing"
+            ],
+            [
+              "Lighthouse / axe",
+              "Performance and accessibility audits"
+            ],
+            [
+              "JMeter / k6",
+              "Load testing"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Browser DevTools sab se bara debugging hathyar hai: Elements (HTML/CSS dekho aur badlo), Console (errors), Sources (breakpoints), Network (requests aur status codes). Testing pyramid: bohat se unit tests, kam integration, aur sab se kam end-to-end. Jest unit testing ke liye, Cypress/Playwright/Selenium browser ko khud chala kar E2E test ke liye, Postman API ke liye.",
+      "keyPoints": [
+        "DevTools: Elements, Console, Sources, Network, Application.",
+        "Testing pyramid: many unit, some integration, few E2E.",
+        "Selenium/Cypress/Playwright automate browsers.",
+        "Mocks isolate external dependencies.",
+        "Test across browsers, devices and screen sizes."
+      ],
+      "mistakes": [
+        "Relying only on manual clicking for regression testing.",
+        "Writing mostly E2E tests, which are slow and brittle."
+      ],
+      "questions": [
+        {
+          "question": "Which DevTools panel shows that an API call returned status 500 and how long it took?",
+          "options": [
+            "Application",
+            "Elements",
+            "Lighthouse",
+            "Network"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The Network panel lists every request with status and timing.",
+          "explanationUr": "Requests aur un ka status Network panel mein."
+        },
+        {
+          "question": "Which tool automates a real browser to test a full login flow end to end?",
+          "options": [
+            "Babel",
+            "Cypress or Selenium",
+            "Jest only",
+            "ESLint"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "E2E tools drive the browser like a user."
+        },
+        {
+          "question": "According to the testing pyramid, which tests should be most numerous?",
+          "options": [
+            "Unit tests",
+            "Load tests",
+            "Manual tests",
+            "End-to-end tests"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Unit tests are fast, cheap and precise."
+        }
+      ]
+    },
+    {
+      "slug": "deployment-and-hosting",
+      "title": "Deployment and Hosting",
+      "objectives": "Compare hosting options (shared, VPS, dedicated, cloud, PaaS, serverless, static hosting); configure domains, DNS and SSL; use reverse proxies, containers and CI/CD pipelines.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Hosting types**: **shared hosting** (many sites on one server; cheap, limited control), **VPS** (virtual private server; root access to a virtual machine), **dedicated servers**, **cloud IaaS** (AWS EC2, Azure VMs, Google Compute Engine), **PaaS** (Heroku, Render, Google App Engine — deploy code without managing servers), **serverless** functions (AWS Lambda, Vercel/Netlify functions) and **static hosting** (GitHub Pages, Netlify, Vercel, S3 + CloudFront) for static sites and SPAs."
+        },
+        {
+          "type": "text",
+          "text": "Going live: register a **domain**; configure **DNS** records (A/AAAA to the server IP, CNAME for aliases); install an **SSL/TLS certificate** (free from **Let's Encrypt**) for HTTPS; put a **reverse proxy** (Nginx) in front of the application server to handle TLS, compression, static files and **load balancing**; use a process manager (PM2, systemd) to keep the app running. **Containers** (Docker) package an app with its dependencies for consistent environments, orchestrated by Kubernetes. **CI/CD pipelines** (GitHub Actions, GitLab CI, Jenkins) automatically test, build and deploy. Use separate **environments** (development, staging, production), environment variables for configuration, monitoring/logging (uptime checks, error tracking) and backups. Deployment strategies include **blue-green** and **canary** releases to reduce risk."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Option",
+            "Control",
+            "Maintenance",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "Shared hosting",
+              "Low",
+              "Provider",
+              "Small sites, WordPress"
+            ],
+            [
+              "VPS / IaaS",
+              "High",
+              "You",
+              "Custom back ends"
+            ],
+            [
+              "PaaS",
+              "Medium",
+              "Provider",
+              "Quick app deployment"
+            ],
+            [
+              "Serverless",
+              "Low",
+              "Provider",
+              "Event-driven functions, APIs"
+            ],
+            [
+              "Static hosting",
+              "Low",
+              "Provider",
+              "Portfolios, docs, SPAs"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Hosting ki qismein: shared (sasti, kam ikhtiyar), VPS, dedicated, cloud (AWS), PaaS (sirf code do), serverless (sirf functions), static hosting (GitHub Pages, Netlify). Live karne ke liye domain, DNS records (A record IP ki taraf), aur HTTPS ke liye SSL certificate (Let's Encrypt muft). Nginx reverse proxy ke tor par. Docker app ko us ki dependencies ke saath pack karta hai. CI/CD khud test kar ke deploy karta hai.",
+      "keyPoints": [
+        "DNS A record → IPv4; CNAME → alias.",
+        "Let's Encrypt provides free TLS certificates.",
+        "Reverse proxy: TLS termination, load balancing, static files.",
+        "Docker ensures consistent environments.",
+        "Blue-green and canary releases reduce deployment risk."
+      ],
+      "mistakes": [
+        "Deploying directly to production without a staging environment.",
+        "Committing .env files containing secrets to the repository."
+      ],
+      "questions": [
+        {
+          "question": "Which DNS record maps a domain name to an IPv4 address?",
+          "options": [
+            "MX",
+            "A",
+            "CNAME",
+            "TXT"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "A records map names to IPv4 addresses (AAAA for IPv6)."
+        },
+        {
+          "question": "Releasing a new version to 5% of users first, then gradually to everyone, is called:",
+          "options": [
+            "Big-bang deployment",
+            "Canary release",
+            "Rollback",
+            "Blue-green deployment"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "A small \"canary\" group detects problems before a full rollout.",
+          "explanationUr": "Pehle thore logon ko — canary release."
+        },
+        {
+          "question": "A portfolio site built only with HTML, CSS and JavaScript is BEST hosted on:",
+          "options": [
+            "A dedicated server with a database",
+            "A mainframe",
+            "A static hosting service such as GitHub Pages or Netlify",
+            "An FTP-only shared host without HTTPS"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Static hosting is free or cheap, fast (CDN-backed) and needs no server management."
+        }
+      ]
+    },
+    {
+      "slug": "web-apis-and-integration",
+      "title": "Web APIs and Integration",
+      "objectives": "Design RESTful APIs; compare REST, GraphQL, SOAP and gRPC; use JSON, the Fetch API, authentication (API keys, OAuth 2.0), webhooks, rate limiting, versioning and documentation.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An **API** (Application Programming Interface) lets software components communicate. **REST** (Representational State Transfer, Roy Fielding) is an architectural style using resources identified by URLs, standard HTTP methods, stateless requests, cacheable responses and representations (usually **JSON**). Good REST design uses nouns (`/students/15/courses`), proper methods and status codes, pagination, filtering and versioning (`/api/v1/`). **GraphQL** lets clients request exactly the fields they need from a single endpoint, avoiding over- and under-fetching. **SOAP** uses XML messages with strict contracts (WSDL), common in enterprise and banking. **gRPC** uses Protocol Buffers over HTTP/2 for fast service-to-service calls."
+        },
+        {
+          "type": "text",
+          "text": "Browsers call APIs with the **Fetch API** (`fetch(url).then(r => r.json())`) or libraries such as Axios. **Authentication** options: API keys, session cookies, JWT bearer tokens and **OAuth 2.0** (delegated authorisation — e.g., \"Sign in with Google\" — using authorisation codes and access tokens; **OpenID Connect** adds identity). **Webhooks** are reverse APIs: a service sends an HTTP POST to your URL when an event occurs (e.g., payment completed). APIs should apply **rate limiting** (429 Too Many Requests), validate input and be documented using the **OpenAPI/Swagger** specification. **CORS** headers control which web origins may call the API."
+        },
+        {
+          "type": "code",
+          "language": "JavaScript — calling a REST API",
+          "code": "fetch(\"https://api.example.com/v1/students?page=1\", {\n  headers: { Authorization: \"Bearer \" + token }\n})\n  .then(res => {\n    if (!res.ok) throw new Error(\"HTTP \" + res.status);\n    return res.json();\n  })\n  .then(data => console.log(data.items))\n  .catch(err => console.error(err));"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Style",
+            "Format",
+            "Strength"
+          ],
+          "rows": [
+            [
+              "REST",
+              "JSON over HTTP",
+              "Simple, cacheable, widely used"
+            ],
+            [
+              "GraphQL",
+              "JSON, single endpoint",
+              "Client chooses fields"
+            ],
+            [
+              "SOAP",
+              "XML + WSDL",
+              "Strict contracts, enterprise features"
+            ],
+            [
+              "gRPC",
+              "Protocol Buffers, HTTP/2",
+              "High performance between services"
+            ]
+          ]
+        }
+      ],
+      "urdu": "API do software ke darmiyan baat cheet ka zariya hai. REST mein resources URLs se pehchane jate hain (/students/15) aur HTTP methods (GET, POST...) istemal hote hain; data aam tor par JSON mein. GraphQL mein client sirf wohi fields maangta hai jo chahiye. SOAP XML aur sakht contract wala hai. OAuth 2.0 \"Google se login\" jaisi ijazat deta hai. Webhook ulta API hai — event par service khud aap ko request bhejti hai.",
+      "keyPoints": [
+        "REST: resources, HTTP methods, stateless, JSON.",
+        "GraphQL avoids over-/under-fetching.",
+        "OAuth 2.0 = delegated authorisation; OpenID Connect = authentication layer.",
+        "Webhooks push events to your endpoint.",
+        "429 Too Many Requests signals rate limiting; document with OpenAPI."
+      ],
+      "mistakes": [
+        "Using verbs in REST URLs (/getStudents) instead of nouns with methods.",
+        "Assuming fetch rejects on HTTP 404/500 — it resolves; check res.ok."
+      ],
+      "questions": [
+        {
+          "question": "A mobile app needs only a user's name and photo, but the REST endpoint returns 40 fields. Which technology best avoids this over-fetching?",
+          "options": [
+            "GraphQL",
+            "FTP",
+            "WebSockets",
+            "SOAP"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "GraphQL clients specify exactly which fields they want.",
+          "explanationUr": "GraphQL mein sirf zaroori fields maangte hain."
+        },
+        {
+          "question": "A payment gateway sends an HTTP POST to your server whenever a payment succeeds. This mechanism is a:",
+          "options": [
+            "Cron job",
+            "Polling loop",
+            "Cookie",
+            "Webhook"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Webhooks deliver event notifications to a registered URL."
+        },
+        {
+          "question": "An API returns status 429. What does it mean?",
+          "options": [
+            "Server crashed",
+            "Too many requests — rate limit exceeded",
+            "Resource created",
+            "Unauthorised"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The client should slow down and retry later."
+        }
+      ]
+    },
+    {
+      "slug": "modern-web-development-practices",
+      "title": "Modern Web Development Practices",
+      "objectives": "Describe Progressive Web Apps, Jamstack, headless CMS, micro-frontends, WebAssembly, accessibility-first and mobile-first development, version control workflows, and AI-assisted development.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Progressive Web Apps (PWAs)** use a **service worker** (for offline caching and push notifications), a **web app manifest** (name, icons, installability) and HTTPS to provide app-like, installable experiences. **Jamstack** (JavaScript, APIs, Markup) pre-renders pages and serves them from CDNs, calling APIs for dynamic features — fast and secure. A **headless CMS** (Strapi, Contentful, Sanity) manages content and delivers it via APIs to any front end. **Micro-frontends** split a large front end into independently developed parts. **WebAssembly (Wasm)** runs compiled code (C++, Rust) in the browser at near-native speed."
+        },
+        {
+          "type": "text",
+          "text": "Modern teams practise **component-driven development** with design systems (Storybook), **TypeScript** for type safety, **linting and formatting** (ESLint, Prettier), **Git workflows** with pull requests and code reviews, **CI/CD**, automated testing, **accessibility-first** design (WCAG compliance), **mobile-first** responsive design, **performance budgets**, **SEO** (semantic HTML, metadata, sitemaps), privacy compliance (consent, data minimisation) and observability. **AI coding assistants** speed development but their output must be reviewed, tested and checked for security issues and licensing. **Web components** (custom elements, shadow DOM) provide framework-independent reusable widgets."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Practice / technology",
+            "Key idea"
+          ],
+          "rows": [
+            [
+              "PWA",
+              "Service worker + manifest + HTTPS → offline, installable"
+            ],
+            [
+              "Jamstack",
+              "Pre-rendered markup + APIs + CDN"
+            ],
+            [
+              "Headless CMS",
+              "Content via API, front end independent"
+            ],
+            [
+              "WebAssembly",
+              "Near-native compiled code in the browser"
+            ],
+            [
+              "Micro-frontends",
+              "Independent teams own parts of the UI"
+            ]
+          ]
+        }
+      ],
+      "urdu": "PWA website ko app jaisa banati hai: service worker se offline chalna, manifest se install hona. Jamstack mein pehle se bane pages CDN se aate hain aur dynamic kaam APIs se. Headless CMS content ko API ke zariye kisi bhi front-end ko deta hai. WebAssembly C++/Rust ka code browser mein tezi se chalata hai. Aaj kal TypeScript, ESLint, Prettier, CI/CD aur accessibility-first design aam hain. AI tools ka banaya code bhi review aur test karna zaroori hai.",
+      "keyPoints": [
+        "PWA = service worker + manifest + HTTPS.",
+        "Service workers enable offline caching and push notifications.",
+        "Jamstack: pre-rendered, CDN-served, API-driven.",
+        "WebAssembly runs compiled languages in the browser.",
+        "Linting, formatting, TypeScript, CI/CD and accessibility are standard practice."
+      ],
+      "mistakes": [
+        "Thinking a PWA must be distributed through an app store (it installs from the browser).",
+        "Accepting AI-generated code without review or tests."
+      ],
+      "questions": [
+        {
+          "question": "Which component enables a PWA to work offline?",
+          "options": [
+            "CSS Grid",
+            "Cookie",
+            "Service worker",
+            "Web app manifest"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "The service worker intercepts requests and serves cached responses.",
+          "explanationUr": "Offline chalne ki taqat service worker deta hai."
+        },
+        {
+          "question": "A CMS that stores content and delivers it only through APIs to web and mobile front ends is called:",
+          "options": [
+            "Desktop CMS",
+            "Monolithic CMS",
+            "Static CMS",
+            "Headless CMS"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "\"Headless\" means it has no built-in presentation layer."
+        },
+        {
+          "question": "Which technology lets a C++ image-processing library run in the browser at near-native speed?",
+          "options": [
+            "JSON",
+            "WebAssembly",
+            "jQuery",
+            "SOAP"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "C++ is compiled to Wasm, which browsers execute efficiently."
+        }
+      ]
+    }
+  ],
+  "revision": [
+    "Web = HTTP + URLs + HTML over the Internet. HTML structure, CSS presentation, JS behaviour.",
+    "URL: scheme://host:port/path?query#fragment. Methods GET/POST/PUT/PATCH/DELETE; idempotent GET, PUT, DELETE.",
+    "Status: 200, 201, 204, 301, 304, 400, 401, 403, 404, 429, 500, 502, 503. HTTP/2 multiplexing; HTTP/3 QUIC.",
+    "HTML5 semantic tags; void elements; id unique vs class; alt; label; form validation attributes.",
+    "Cascade: !important → specificity (inline, ID, class, element) → order. Box model; border-box. rem vs em. Position types.",
+    "Flexbox 1-D (justify = main, align = cross); Grid 2-D (fr). Mobile-first min-width media queries; viewport meta.",
+    "JS: let/const block scope; === vs ==; \"5\"+3 = \"53\"; falsy values; typeof null = \"object\"; default sort is string-based.",
+    "Closures; this; event loop (sync → microtasks → macrotasks); promises; async/await; destructuring, spread, ?., ??.",
+    "React: components, JSX, props, state, hooks (useState, useEffect), virtual DOM, keys. SPA vs SSR vs SSG.",
+    "Back end: Nginx/Apache, frameworks, routing, middleware; sessions vs JWT; LAMP, MERN.",
+    "Server code: params/query/body; validate; 201/400/404/500; env variables for secrets.",
+    "DB: parameterised queries, ORM, N+1, pooling, migrations, caching (Redis), CRUD ↔ HTTP ↔ SQL.",
+    "Security: OWASP Top 10; XSS (escape, CSP), CSRF (tokens, SameSite), SQLi, IDOR; bcrypt/Argon2; HttpOnly/Secure cookies; CORS; HTTPS/HSTS.",
+    "Performance: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1; minify, compress, cache, CDN, lazy load, defer/async.",
+    "Testing: DevTools panels; pyramid; Jest, Cypress/Playwright/Selenium, Postman, Lighthouse.",
+    "Deployment: hosting types; DNS A/CNAME; Let's Encrypt; reverse proxy; Docker; CI/CD; blue-green, canary.",
+    "APIs: REST, GraphQL, SOAP, gRPC; fetch (check res.ok); OAuth 2.0; webhooks; 429; OpenAPI.",
+    "Modern: PWA (service worker + manifest), Jamstack, headless CMS, WebAssembly, TypeScript, linting, AI code review."
+  ],
+  "test": [
+    {
+      "question": "Which HTML element should contain the page's main unique content?",
+      "options": [
+        "<footer>",
+        "<aside>",
+        "<main>",
+        "<header>"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "<main> holds the dominant content and should appear once per page."
+    },
+    {
+      "question": "What is the specificity of `ul#menu li.active`?",
+      "options": [
+        "(0,0,2,2)",
+        "(1,0,1,2)",
+        "(0,1,2,1)",
+        "(0,1,1,2)"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "One ID, one class, two elements."
+    },
+    {
+      "question": "What does `console.log(typeof NaN)` print?",
+      "options": [
+        "\"NaN\"",
+        "\"object\"",
+        "\"undefined\"",
+        "\"number\""
+      ],
+      "correctIndex": 3,
+      "explanationEn": "NaN is a special numeric value."
+    },
+    {
+      "question": "What is logged? `console.log([1, 2, 3].reduce((a, b) => a + b, 10))`",
+      "options": [
+        "6",
+        "16",
+        "10",
+        "123"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Starting at 10: 10 + 1 + 2 + 3 = 16."
+    },
+    {
+      "question": "Which HTTP status indicates the user is authenticated but not allowed to access the resource?",
+      "options": [
+        "401",
+        "500",
+        "403",
+        "404"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "403 Forbidden."
+    },
+    {
+      "question": "Which CSS layout system is designed for two-dimensional layouts?",
+      "options": [
+        "Inline-block",
+        "Float",
+        "Flexbox",
+        "Grid"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Grid handles rows and columns together."
+    },
+    {
+      "question": "Which attribute on `<img>` provides text for screen readers?",
+      "options": [
+        "alt",
+        "src",
+        "name",
+        "title"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "alt describes the image."
+    },
+    {
+      "question": "What does `0 || \"default\"` evaluate to in JavaScript?",
+      "options": [
+        "true",
+        "\"default\"",
+        "0",
+        "false"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "0 is falsy, so || returns the right operand."
+    },
+    {
+      "question": "What does `0 ?? \"default\"` evaluate to?",
+      "options": [
+        "0",
+        "undefined",
+        "null",
+        "\"default\""
+      ],
+      "correctIndex": 0,
+      "explanationEn": "?? only falls back for null or undefined, not 0."
+    },
+    {
+      "question": "In React, calling the state setter function causes:",
+      "options": [
+        "A page reload",
+        "The server to restart",
+        "The component to re-render with the new state",
+        "Nothing"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "State updates trigger re-rendering."
+    },
+    {
+      "question": "Which attack is mitigated by anti-CSRF tokens?",
+      "options": [
+        "Denial of service",
+        "Cross-site request forgery",
+        "SQL injection",
+        "Brute force"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Tokens prove the request came from the legitimate site."
+    },
+    {
+      "question": "Which HTTP version runs over QUIC?",
+      "options": [
+        "HTTP/1.0",
+        "HTTP/2",
+        "HTTP/1.1",
+        "HTTP/3"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "HTTP/3 uses QUIC over UDP."
+    },
+    {
+      "question": "A reverse proxy such as Nginx is commonly used for:",
+      "options": [
+        "Compiling JavaScript",
+        "TLS termination, load balancing and serving static files",
+        "Designing logos",
+        "Writing SQL"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "It sits in front of application servers."
+    },
+    {
+      "question": "In REST, which URL best follows conventions for fetching courses of student 15?",
+      "options": [
+        "/api?action=courses&s=15",
+        "/students/15/courses",
+        "/student_courses_get/15",
+        "/getCoursesForStudent?id=15"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Nouns and hierarchy; the method expresses the action."
+    },
+    {
+      "question": "Which Core Web Vital measures loading performance?",
+      "options": [
+        "LCP",
+        "TTI",
+        "CLS",
+        "INP"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Largest Contentful Paint."
+    },
+    {
+      "question": "In Express, which middleware parses JSON request bodies?",
+      "options": [
+        "express.json()",
+        "express.html()",
+        "express.router()",
+        "express.static()"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "express.json() populates req.body."
+    },
+    {
+      "question": "A JWT payload is:",
+      "options": [
+        "A password hash",
+        "Encrypted by default",
+        "Stored only on the server",
+        "Base64url-encoded and readable unless separately encrypted"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Signing protects integrity, not confidentiality."
+    },
+    {
+      "question": "Which tool bundles JavaScript modules for the browser?",
+      "options": [
+        "MySQL",
+        "Vite or Webpack",
+        "Postman",
+        "Nginx"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Bundlers combine and optimise modules."
+    },
+    {
+      "question": "What does `document.querySelectorAll(\".item\")` return?",
+      "options": [
+        "An array of strings",
+        "A NodeList of all matching elements",
+        "A boolean",
+        "The first matching element"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "querySelectorAll returns a static NodeList."
+    },
+    {
+      "question": "The `SameSite=Strict` cookie attribute mainly helps prevent:",
+      "options": [
+        "SQL injection",
+        "XSS",
+        "CSRF",
+        "Slow page loads"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The cookie is not sent on cross-site requests."
+    }
+  ]
+}

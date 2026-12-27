@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/theory", label: "Theory" },
   { href: "/practice", label: "Practice" },
   { href: "/prompt-writing", label: "Part B" },
   { href: "/settings", label: "Settings" },
@@ -22,13 +23,13 @@ export function SiteHeader() {
         <nav aria-label="Main">
           <ul className="flex flex-wrap sm:gap-1 max-sm:-mx-2">
             {LINKS.map(({ href, label }) => {
-              const current = pathname === href;
+              const current = pathname === href || pathname.startsWith(`${href}/`);
               return (
                 <li key={href}>
                   <Link
                     href={href}
                     aria-current={current ? "page" : undefined}
-                    className={`flex min-h-11 items-center rounded-lg px-1.5 text-sm sm:px-2 sm:text-base focus-visible:outline-card ${
+                    className={`flex min-h-11 items-center rounded-lg px-1 text-[13px] sm:px-2 sm:text-base focus-visible:outline-card ${
                       current ? "bg-card font-semibold text-olive-dark" : "hover:underline"
                     }`}
                   >

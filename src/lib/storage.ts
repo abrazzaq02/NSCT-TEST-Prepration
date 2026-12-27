@@ -44,6 +44,12 @@ const optional =
     value === undefined || check(value);
 const isProgrammeId: Check = (value) => typeof value === "string" && getProgramme(value) !== undefined;
 const isScore = shape({ correct: isCount, total: isCount });
+const isQuizScore: Check = (value) =>
+  isObject(value) &&
+  Number.isInteger(value.correct) &&
+  Number.isInteger(value.total) &&
+  Number(value.correct) >= 0 &&
+  Number(value.correct) <= Number(value.total);
 const isAttemptQuestions = listOf(
   shape({
     id: isString,
@@ -134,6 +140,7 @@ const CHECKS: Record<StorageKey, Check> = {
       }),
     ),
   }),
+  theory: recordOf(shape({ read: optional(isBoolean), score: optional(isQuizScore) })),
   language: oneOf(["en", "ur"]),
   viewing: isString,
 };

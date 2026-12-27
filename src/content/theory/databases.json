@@ -1,0 +1,2016 @@
+{
+  "slug": "databases",
+  "title": "Databases",
+  "courses": [
+    "database-systems"
+  ],
+  "introEn": "This book covers all 17 topics of the Databases area. SQL output questions, normalisation (finding keys and normal forms), relational algebra and transaction schedules (serialisability, locking) are the most frequently tested skills, so each has fully worked examples. SQL follows the ANSI standard, with notes where MySQL, PostgreSQL or SQL Server differ.",
+  "introUr": "Yeh kitaab Databases ke 17 topics cover karti hai. Sab se zyada SQL ka output, normalisation (keys aur normal forms), relational algebra aur transaction schedules (serialisability, locking) poochhe jate hain, is liye in sab ki hal shuda misaalein hain. SQL ANSI standard ke mutabiq hai, aur jahan MySQL/PostgreSQL mein farq hai wahan bataya gaya hai.",
+  "chapters": [
+    {
+      "slug": "introduction-to-database-systems",
+      "title": "Introduction to Database Systems",
+      "objectives": "Define data, information, database and DBMS; compare file-based systems with DBMS; describe DBMS functions, users and applications.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Data** are raw facts; **information** is processed, meaningful data. A **database** is an organised collection of related data; a **Database Management System (DBMS)** is software that defines, creates, maintains and controls access to databases (MySQL, PostgreSQL, Oracle, SQL Server, SQLite, MongoDB). Before DBMSs, **file-based systems** stored data in separate application files, causing **data redundancy**, **inconsistency**, difficulty accessing data, **data isolation**, integrity problems, atomicity problems, concurrent-access anomalies and security problems."
+        },
+        {
+          "type": "text",
+          "text": "DBMS advantages: controlled redundancy, consistency, data sharing, **integrity constraints**, security and authorisation, **concurrency control**, **backup and recovery**, standardised query languages and **data independence**. Disadvantages: cost, complexity and overhead for small applications. **Database users**: **DBA** (database administrator — schema, security, performance, backups), database designers, application programmers, end users (casual, naive/parametric, sophisticated) and system analysts. DBMS **languages**: **DDL** (data definition — CREATE, ALTER, DROP, TRUNCATE), **DML** (data manipulation — SELECT, INSERT, UPDATE, DELETE), **DCL** (data control — GRANT, REVOKE) and **TCL** (transaction control — COMMIT, ROLLBACK, SAVEPOINT)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Category",
+            "Commands",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "DDL",
+              "CREATE, ALTER, DROP, TRUNCATE, RENAME",
+              "Define structure"
+            ],
+            [
+              "DML",
+              "SELECT, INSERT, UPDATE, DELETE, MERGE",
+              "Manipulate data"
+            ],
+            [
+              "DCL",
+              "GRANT, REVOKE",
+              "Permissions"
+            ],
+            [
+              "TCL",
+              "COMMIT, ROLLBACK, SAVEPOINT",
+              "Transactions"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Data kachche haqaiq hain, information un se nikla matlab. DBMS woh software hai jo database banata, sambhalta aur us tak rasai control karta hai. Purane file systems mein ek hi data kai jagah (redundancy) aur aapas mein ikhtilaf (inconsistency) hota tha. DBMS ke faide: consistency, security, concurrency, backup. SQL ke hisse: DDL (CREATE, ALTER, DROP), DML (SELECT, INSERT, UPDATE, DELETE), DCL (GRANT, REVOKE), TCL (COMMIT, ROLLBACK).",
+      "keyPoints": [
+        "File systems → redundancy, inconsistency, isolation, concurrency problems.",
+        "DBA manages schema, security, backup and performance.",
+        "DDL / DML / DCL / TCL.",
+        "TRUNCATE is DDL (removes all rows, usually cannot be rolled back in many DBMSs); DELETE is DML."
+      ],
+      "mistakes": [
+        "Classifying TRUNCATE as DML.",
+        "Confusing data (raw) with information (processed)."
+      ],
+      "questions": [
+        {
+          "question": "Which SQL command belongs to DCL?",
+          "options": [
+            "UPDATE",
+            "ALTER",
+            "GRANT",
+            "COMMIT"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "GRANT and REVOKE control permissions.",
+          "explanationUr": "Ijazat dena — DCL."
+        },
+        {
+          "question": "The same customer address stored in three different files, and updated in only one, causes:",
+          "options": [
+            "Data independence",
+            "Normalisation",
+            "Atomicity",
+            "Data inconsistency"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Redundant copies diverge, producing inconsistent data."
+        },
+        {
+          "question": "Who is primarily responsible for database backup, security and performance tuning?",
+          "options": [
+            "Compiler",
+            "End user",
+            "Web designer",
+            "Database administrator (DBA)"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "The DBA manages these operational responsibilities."
+        }
+      ]
+    },
+    {
+      "slug": "database-system-architecture",
+      "title": "Database System Architecture",
+      "objectives": "Explain the ANSI/SPARC three-schema architecture; distinguish logical and physical data independence; describe DBMS components and 1-tier, 2-tier and 3-tier architectures.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **ANSI/SPARC three-schema architecture** separates user views from physical storage: the **external level** (individual user views/subschemas), the **conceptual level** (the whole database's logical structure — entities, relationships, constraints) and the **internal level** (physical storage — files, indexes, record layout). **Mappings** between levels provide **data independence**: **logical data independence** — changing the conceptual schema (e.g., adding a column) without changing external views or applications (harder to achieve); **physical data independence** — changing internal storage (e.g., adding an index, moving files) without changing the conceptual schema (easier). A **schema** is the database's structure (intension, changes rarely); an **instance/state** is the data at a moment (extension, changes frequently)."
+        },
+        {
+          "type": "text",
+          "text": "**DBMS components**: the **query processor** (DDL interpreter, DML compiler, query optimiser, query evaluation engine), the **storage manager** (authorisation and integrity manager, **transaction manager**, file manager, **buffer manager**), the **data dictionary/catalog** (metadata — data about data) and disk storage (data files, indexes, logs). **Architectures**: **1-tier** (DBMS and application on one machine), **2-tier client–server** (the client application talks directly to the database server via ODBC/JDBC), and **3-tier** (client → application server → database server; better security, scalability and maintainability — typical for web apps). Other architectures: centralised, distributed, parallel and cloud (DBaaS)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Level",
+            "Describes",
+            "Who sees it"
+          ],
+          "rows": [
+            [
+              "External",
+              "Individual user views",
+              "End users, applications"
+            ],
+            [
+              "Conceptual",
+              "Entities, relationships, constraints for the whole DB",
+              "DBA, designers"
+            ],
+            [
+              "Internal",
+              "Storage structures, indexes, file organisation",
+              "DBMS, DBA"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Teen levels: external (har user ka apna view), conceptual (poore database ka logical dhancha), internal (disk par asal storage). Logical data independence: conceptual schema badlo to applications na badlein (mushkil). Physical data independence: storage badlo (index lagao) to logical schema na badle (asaan). Schema = dhancha (kam badalta hai), instance = kisi waqt ka data (hamesha badalta hai). 3-tier web apps ka aam tareeqa hai.",
+      "keyPoints": [
+        "Three levels: external, conceptual, internal.",
+        "Physical independence (easier) vs logical independence (harder).",
+        "Schema = structure (intension); instance = data (extension).",
+        "Data dictionary stores metadata.",
+        "3-tier: client, application server, database server."
+      ],
+      "mistakes": [
+        "Saying logical independence is easier than physical independence.",
+        "Confusing schema with instance."
+      ],
+      "questions": [
+        {
+          "question": "Adding an index to speed up queries without changing any table definitions or applications demonstrates:",
+          "options": [
+            "Normalisation",
+            "Referential integrity",
+            "Logical data independence",
+            "Physical data independence"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Only the internal level changed.",
+          "explanationUr": "Sirf storage badla — physical independence."
+        },
+        {
+          "question": "The \"data about data\" stored by a DBMS is the:",
+          "options": [
+            "Buffer pool",
+            "Data dictionary (catalog)",
+            "Index file",
+            "Transaction log"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The catalog stores metadata such as table and column definitions."
+        },
+        {
+          "question": "In a 3-tier architecture, business logic usually resides in the:",
+          "options": [
+            "Application server",
+            "Database disk files",
+            "Client browser only",
+            "Network switch"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "The middle tier holds business rules between presentation and data."
+        }
+      ]
+    },
+    {
+      "slug": "data-models",
+      "title": "Data Models",
+      "objectives": "Compare hierarchical, network, relational, object-oriented, object-relational and NoSQL data models; draw ER and EER diagrams with entities, attributes, relationships, cardinality and participation; map ER to relations.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **data model** is a collection of concepts for describing data, relationships, semantics and constraints. Historical models: **hierarchical** (tree, one parent per child — IBM IMS), **network** (graph, records with multiple owners — CODASYL), **relational** (tables — E. F. Codd, 1970; dominant today), **object-oriented** and **object-relational** (PostgreSQL user-defined types), and **NoSQL** models (document, key–value, column-family, graph). Semantic modelling uses the **Entity–Relationship (ER) model** (Peter Chen, 1976)."
+        },
+        {
+          "type": "text",
+          "text": "**ER concepts**: an **entity** (a real-world object, e.g., Student) and **entity set**; a **weak entity** has no key of its own and depends on an **identifying (owner) entity** via a partial key (e.g., Dependent of Employee; double rectangle). **Attributes**: simple vs **composite** (Name → First, Last), single-valued vs **multivalued** (phone numbers; double oval), stored vs **derived** (Age from DOB; dashed oval), and **key** attributes (underlined). **Relationships** have **degree** (unary/recursive, binary, ternary), **cardinality ratio** (1:1, 1:N, M:N) and **participation** — **total** (every entity must participate; double line) or **partial**. **EER** adds **specialisation/generalisation** (superclass/subclass, disjoint or overlapping, total or partial) and aggregation. **Mapping ER → relations**: each strong entity → a table; weak entity → a table with the owner's key + partial key as its primary key; 1:N → foreign key on the N side; 1:1 → foreign key on either side (prefer the total-participation side); **M:N → a separate junction table** with both foreign keys as a composite primary key; multivalued attribute → a separate table."
+        },
+        {
+          "type": "table",
+          "head": [
+            "ER element",
+            "Notation (Chen)",
+            "Relational mapping"
+          ],
+          "rows": [
+            [
+              "Strong entity",
+              "Rectangle",
+              "Table with its own PK"
+            ],
+            [
+              "Weak entity",
+              "Double rectangle",
+              "Table with owner PK + partial key"
+            ],
+            [
+              "Multivalued attribute",
+              "Double oval",
+              "Separate table"
+            ],
+            [
+              "Derived attribute",
+              "Dashed oval",
+              "Not stored (computed)"
+            ],
+            [
+              "1:N relationship",
+              "Diamond with 1 and N",
+              "FK on the N side"
+            ],
+            [
+              "M:N relationship",
+              "Diamond with M and N",
+              "Junction table with two FKs"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Data model data ko bayan karne ka tareeqa hai: hierarchical (tree), network, relational (tables — aaj sab se aam), NoSQL. ER diagram mein entity (rectangle), attribute (oval), relationship (diamond). Weak entity ki apni key nahi hoti (double rectangle). Multivalued attribute double oval, derived (jaise age) dashed oval. Cardinality: 1:1, 1:N, M:N. M:N ko table mein badalne ke liye alag junction table banti hai.",
+      "keyPoints": [
+        "Relational model by E. F. Codd (1970); ER model by Peter Chen (1976).",
+        "Weak entity → identifying relationship and partial key.",
+        "Total participation = double line.",
+        "M:N → junction (bridge) table.",
+        "1:N → FK on the many side."
+      ],
+      "mistakes": [
+        "Putting the foreign key on the \"one\" side of a 1:N relationship.",
+        "Storing multivalued attributes as comma-separated strings in one column."
+      ],
+      "questions": [
+        {
+          "question": "Students enrol in many courses and courses have many students. How is this relationship mapped to tables?",
+          "options": [
+            "Add StudentID to the Course table",
+            "Merge the two tables",
+            "Add CourseID to the Student table",
+            "Create an Enrolment table with StudentID and CourseID as foreign keys"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "M:N relationships require a separate junction table.",
+          "explanationUr": "M:N ke liye alag table."
+        },
+        {
+          "question": "An employee's \"Age\" calculated from \"DateOfBirth\" is a:",
+          "options": [
+            "Key attribute",
+            "Multivalued attribute",
+            "Composite attribute",
+            "Derived attribute"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "It can be computed from another attribute."
+        },
+        {
+          "question": "Each Department has many Employees, and each Employee belongs to one Department. Where does the foreign key go?",
+          "options": [
+            "In Employee, referencing Department",
+            "In a separate table only",
+            "In Department, referencing Employee",
+            "No foreign key is needed"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "In 1:N, the \"many\" side holds the foreign key."
+        }
+      ]
+    },
+    {
+      "slug": "relational-database-concepts",
+      "title": "Relational Database Concepts",
+      "objectives": "Define relation, tuple, attribute, domain, degree and cardinality; identify superkeys, candidate keys, primary, alternate, foreign and composite keys; apply integrity constraints and Codd's rules.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the **relational model**, data is stored in **relations** (tables). A **tuple** is a row, an **attribute** is a column, a **domain** is the set of allowed values for an attribute, **degree** is the number of attributes (columns) and **cardinality** is the number of tuples (rows). Properties: tuples are unordered and distinct; attribute values are **atomic**; each attribute name is unique within a relation. A **relation schema** is written R(A₁, A₂, …, Aₙ)."
+        },
+        {
+          "type": "text",
+          "text": "**Keys**: a **superkey** is any set of attributes that uniquely identifies tuples; a **candidate key** is a **minimal** superkey (no proper subset is a superkey); the **primary key** is the candidate key chosen by the designer (unique and not null); other candidate keys are **alternate keys**; a **composite key** has multiple attributes; a **surrogate key** is an artificial identifier (auto-increment ID); a **foreign key** references the primary key of another (or the same) relation. **Integrity constraints**: **domain** constraints, **key** (uniqueness), **entity integrity** (a primary key cannot be NULL), **referential integrity** (a foreign key value must match an existing referenced key or be NULL) with actions ON DELETE/UPDATE CASCADE, SET NULL, SET DEFAULT, RESTRICT/NO ACTION; and CHECK, NOT NULL, UNIQUE. **NULL** means unknown or not applicable; comparisons with NULL yield UNKNOWN (three-valued logic). **Codd's 12 rules** (13 including rule 0) define what a fully relational DBMS should provide (information rule, guaranteed access, systematic NULL handling, active online catalog, etc.)."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — keys in Student(RollNo, CNIC, Email, Name)"
+        },
+        {
+          "type": "text",
+          "text": "If RollNo, CNIC and Email are each unique: superkeys include {RollNo}, {RollNo, Name}, {CNIC, Email}, …; **candidate keys** are {RollNo}, {CNIC} and {Email}; choosing RollNo as the **primary key** makes CNIC and Email **alternate keys**. With n attributes where one attribute A is a candidate key, the number of superkeys containing A is 2^(n−1) — here 2³ = 8 superkeys contain RollNo."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Term",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Degree",
+              "Number of columns"
+            ],
+            [
+              "Cardinality",
+              "Number of rows"
+            ],
+            [
+              "Candidate key",
+              "Minimal superkey"
+            ],
+            [
+              "Primary key",
+              "Chosen candidate key; unique, not null"
+            ],
+            [
+              "Foreign key",
+              "References a key in another relation"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Relation = table, tuple = row, attribute = column. Degree = columns ki tadaad, cardinality = rows ki tadaad. Superkey koi bhi set jo row ko pehchan le; candidate key sab se chhota (minimal) superkey; primary key chuni hui candidate key (NULL nahi ho sakti). Foreign key doosri table ki primary key ko refer karti hai. Referential integrity: foreign key ki value ya to mojood row se mile ya NULL ho.",
+      "keyPoints": [
+        "Degree = columns; cardinality = rows.",
+        "Candidate key = minimal superkey; PK chosen from candidates.",
+        "Entity integrity: PK not NULL; referential integrity: FK matches or NULL.",
+        "ON DELETE CASCADE deletes dependent rows automatically.",
+        "NULL comparisons give UNKNOWN; use IS NULL."
+      ],
+      "mistakes": [
+        "Writing `WHERE col = NULL` instead of `WHERE col IS NULL`.",
+        "Calling every superkey a candidate key (minimality is required)."
+      ],
+      "questions": [
+        {
+          "question": "A table has 6 columns and 250 rows. Its degree and cardinality are:",
+          "options": [
+            "Degree 6, cardinality 250",
+            "Degree 250, cardinality 250",
+            "Degree 6, cardinality 6",
+            "Degree 250, cardinality 6"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Degree counts attributes; cardinality counts tuples.",
+          "explanationUr": "Degree = columns (6), cardinality = rows (250)."
+        },
+        {
+          "question": "Which constraint ensures that an Order's CustomerID exists in the Customer table?",
+          "options": [
+            "Referential integrity",
+            "CHECK constraint",
+            "Entity integrity",
+            "Domain integrity"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Foreign keys must reference existing primary keys."
+        },
+        {
+          "question": "R(A, B, C, D) has candidate key A. How many superkeys does R have?",
+          "options": [
+            "15",
+            "8",
+            "16",
+            "4"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Any set containing A is a superkey: 2³ = 8 (A plus any subset of {B, C, D})."
+        }
+      ]
+    },
+    {
+      "slug": "relational-algebra-and-calculus",
+      "title": "Relational Algebra and Calculus",
+      "objectives": "Apply relational algebra operations — selection, projection, union, set difference, intersection, Cartesian product, rename, joins and division; write tuple and domain relational calculus queries; understand relational completeness.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Relational algebra** is a procedural query language whose operations take relations as input and produce relations. **Unary operations**: **selection σ** (filters rows: σ_salary>50000(Employee)), **projection π** (chooses columns and removes duplicates: π_name(Employee)), **rename ρ**. **Set operations** (require **union-compatible** relations — same degree and compatible domains): **union ∪**, **set difference −**, **intersection ∩** (= R − (R − S)). **Cartesian product ×** combines every tuple of R with every tuple of S: degree = deg(R) + deg(S), cardinality = |R| × |S|."
+        },
+        {
+          "type": "text",
+          "text": "**Joins**: **theta join** R ⋈_θ S = σ_θ(R × S); **equi-join** (θ uses only =); **natural join ⋈** (equi-join on all common attribute names, keeping one copy); **outer joins** (left, right and full outer join) keep unmatched tuples padded with NULLs; **semi-join**. **Division ÷** answers \"for all\" queries — e.g., students who have taken **all** courses: π_sid,cid(Enrolled) ÷ π_cid(Course). The fundamental operations are σ, π, ∪, −, ×, ρ; the others can be derived. **Relational calculus** is **declarative** (what, not how): **tuple relational calculus (TRC)** {t | Employee(t) ∧ t.salary > 50000} and **domain relational calculus (DRC)**, which uses domain variables. Safe calculus expressions, relational algebra and core SQL are equivalent in expressive power (**relational completeness**)."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — R has 3 tuples (degree 2) and S has 4 tuples (degree 3)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Expression",
+            "Degree",
+            "Cardinality"
+          ],
+          "rows": [
+            [
+              "R × S",
+              "5",
+              "12"
+            ],
+            [
+              "σ_cond(R)",
+              "2",
+              "0 to 3"
+            ],
+            [
+              "π_A(R)",
+              "1",
+              "1 to 3 (duplicates removed)"
+            ],
+            [
+              "R ⋈ S (natural, one common attribute)",
+              "4",
+              "0 to 12"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Symbol",
+            "Operation",
+            "SQL equivalent"
+          ],
+          "rows": [
+            [
+              "σ",
+              "Selection",
+              "WHERE"
+            ],
+            [
+              "π",
+              "Projection",
+              "SELECT DISTINCT columns"
+            ],
+            [
+              "×",
+              "Cartesian product",
+              "CROSS JOIN / FROM R, S"
+            ],
+            [
+              "⋈",
+              "Natural join",
+              "NATURAL JOIN / JOIN … ON"
+            ],
+            [
+              "∪, −, ∩",
+              "Set operations",
+              "UNION, EXCEPT, INTERSECT"
+            ],
+            [
+              "÷",
+              "Division",
+              "NOT EXISTS … NOT EXISTS"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Relational algebra procedural zubaan hai. σ (selection) rows chunta hai, π (projection) columns chunta hai aur duplicates hata deta hai. Union/difference ke liye dono tables ka dhancha milta julta hona chahiye. Cartesian product mein rows zarb hoti hain, columns jama. Natural join common columns par jorta hai. Division \"sab ke sab\" wale sawalon ke liye (jaise woh students jinhon ne tamam courses liye). Relational calculus batata hai kya chahiye, kaise nahi.",
+      "keyPoints": [
+        "σ filters rows; π picks columns (removes duplicates).",
+        "R × S: degrees add, cardinalities multiply.",
+        "Union, difference and intersection need union-compatibility.",
+        "Division answers \"for all\" queries.",
+        "Algebra = procedural; calculus = declarative; equally expressive."
+      ],
+      "mistakes": [
+        "Forgetting that projection removes duplicates in relational algebra (SQL SELECT does not unless DISTINCT).",
+        "Applying union to relations with different numbers of columns."
+      ],
+      "questions": [
+        {
+          "question": "R has 5 tuples and S has 4 tuples. What is the cardinality of R × S?",
+          "options": [
+            "4",
+            "20",
+            "5",
+            "9"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "5 × 4 = 20.",
+          "explanationUr": "Cartesian product mein rows zarb hoti hain."
+        },
+        {
+          "question": "Which operation is used to find students who have enrolled in ALL courses?",
+          "options": [
+            "Selection",
+            "Projection",
+            "Division",
+            "Union"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Division expresses universal quantification."
+        },
+        {
+          "question": "π_dept(Employee) applied to a table where 10 employees belong to 3 departments returns how many tuples?",
+          "options": [
+            "13",
+            "3",
+            "10",
+            "30"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Projection removes duplicate department values."
+        }
+      ]
+    },
+    {
+      "slug": "structured-query-language-sql",
+      "title": "Structured Query Language (SQL)",
+      "objectives": "Create and modify tables with constraints; insert, update and delete rows; write SELECT queries with WHERE, ORDER BY, DISTINCT, LIKE, IN, BETWEEN, IS NULL, aggregate functions, GROUP BY, HAVING and joins.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**SQL** (Structured Query Language, ANSI/ISO standard) is declarative. **DDL**: `CREATE TABLE` with data types (INT, DECIMAL(p,s), VARCHAR(n), CHAR(n), DATE, BOOLEAN) and constraints (PRIMARY KEY, FOREIGN KEY … REFERENCES, UNIQUE, NOT NULL, CHECK, DEFAULT); `ALTER TABLE` (ADD/DROP/MODIFY columns); `DROP TABLE` (removes structure and data); `TRUNCATE` (removes all rows). **DML**: `INSERT INTO … VALUES`, `UPDATE … SET … WHERE`, `DELETE FROM … WHERE` (without WHERE, all rows are affected)."
+        },
+        {
+          "type": "text",
+          "text": "**SELECT** clauses execute logically in this order: **FROM (and JOINs) → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/OFFSET (TOP/FETCH)**. Operators: comparison, AND/OR/NOT, `BETWEEN a AND b` (inclusive), `IN (…)`, `LIKE` with wildcards `%` (any sequence) and `_` (one character), `IS NULL`. **Aggregate functions**: COUNT, SUM, AVG, MIN, MAX — they ignore NULLs, except `COUNT(*)`, which counts rows; `COUNT(col)` counts non-null values. **GROUP BY** forms groups; **HAVING** filters groups (WHERE filters rows before grouping and cannot use aggregates). **Joins**: INNER JOIN (matching rows only), LEFT/RIGHT OUTER JOIN (all rows from one side, NULLs where unmatched), FULL OUTER JOIN, CROSS JOIN (Cartesian product), SELF JOIN (a table joined with itself using aliases)."
+        },
+        {
+          "type": "code",
+          "language": "SQL",
+          "code": "CREATE TABLE Dept (\n  dept_id   INT PRIMARY KEY,\n  name      VARCHAR(40) NOT NULL UNIQUE\n);\nCREATE TABLE Emp (\n  emp_id    INT PRIMARY KEY,\n  name      VARCHAR(50) NOT NULL,\n  salary    DECIMAL(10,2) CHECK (salary > 0),\n  dept_id   INT REFERENCES Dept(dept_id) ON DELETE SET NULL\n);\n-- Departments whose average salary exceeds 80,000\nSELECT d.name, COUNT(*) AS staff, AVG(e.salary) AS avg_sal\nFROM Emp e JOIN Dept d ON e.dept_id = d.dept_id\nWHERE e.salary IS NOT NULL\nGROUP BY d.name\nHAVING AVG(e.salary) > 80000\nORDER BY avg_sal DESC;"
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — Emp(salary): 50, 60, NULL, 70, 60"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Query",
+            "Result"
+          ],
+          "rows": [
+            [
+              "SELECT COUNT(*) FROM Emp",
+              "5"
+            ],
+            [
+              "SELECT COUNT(salary) FROM Emp",
+              "4"
+            ],
+            [
+              "SELECT COUNT(DISTINCT salary) FROM Emp",
+              "3"
+            ],
+            [
+              "SELECT SUM(salary) FROM Emp",
+              "240"
+            ],
+            [
+              "SELECT AVG(salary) FROM Emp",
+              "60 (240 / 4, NULL ignored)"
+            ]
+          ]
+        }
+      ],
+      "urdu": "SQL mein CREATE TABLE se table, INSERT se data, UPDATE se badlao, DELETE se mitao (WHERE bhool gaye to sab rows!). SELECT ka asal tarteeb se chalna: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. WHERE rows ko group banne se pehle chhantta hai, HAVING groups ko baad mein. COUNT(*) sab rows ginta hai, COUNT(column) sirf non-NULL. LIKE 'A%' = A se shuru, '_a%' = doosra harf a. LEFT JOIN baayein table ki tamam rows deta hai.",
+      "keyPoints": [
+        "Logical order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.",
+        "WHERE filters rows; HAVING filters groups (can use aggregates).",
+        "Aggregates ignore NULL; COUNT(*) counts all rows.",
+        "LIKE: % any sequence, _ exactly one character.",
+        "LEFT JOIN keeps all left rows; INNER JOIN only matches."
+      ],
+      "mistakes": [
+        "Using an aggregate in WHERE (`WHERE AVG(salary) > 5000` is invalid).",
+        "Selecting a non-aggregated column that is not in GROUP BY."
+      ],
+      "questions": [
+        {
+          "question": "Which pattern matches names whose SECOND letter is \"a\"?",
+          "options": [
+            "LIKE '%a%'",
+            "LIKE '%a'",
+            "LIKE 'a%'",
+            "LIKE '_a%'"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "One \"_\" for the first character, then \"a\", then anything.",
+          "explanationUr": "_ ek harf, phir a."
+        },
+        {
+          "question": "Table T has 4 rows in column x: 10, NULL, 20, NULL. What does `SELECT AVG(x) FROM T` return?",
+          "options": [
+            "15",
+            "30",
+            "7.5",
+            "NULL"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "NULLs are ignored: (10 + 20)/2 = 15."
+        },
+        {
+          "question": "Customers has 10 rows; Orders has 15 rows, and 3 customers have no orders. `SELECT COUNT(*) FROM Customers c LEFT JOIN Orders o ON c.id = o.cust_id` returns:",
+          "options": [
+            "25",
+            "18",
+            "15",
+            "10"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "All 15 orders match some customer, and the 3 order-less customers add one NULL-padded row each: 15 + 3 = 18."
+        }
+      ]
+    },
+    {
+      "slug": "advanced-sql",
+      "title": "Advanced SQL",
+      "objectives": "Write subqueries (correlated and non-correlated), EXISTS, set operations, CTEs, window functions, views, stored procedures, functions, triggers, CASE expressions and dynamic security features.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Subqueries**: a **non-correlated** subquery runs once (`WHERE salary > (SELECT AVG(salary) FROM Emp)`); a **correlated** subquery references the outer query and runs per outer row (`WHERE salary > (SELECT AVG(salary) FROM Emp e2 WHERE e2.dept_id = e1.dept_id)`). Operators: `IN`, `EXISTS`/`NOT EXISTS`, `ANY`, `ALL`. Note: `NOT IN` returns no rows if the subquery contains a NULL — prefer NOT EXISTS. **Set operations**: UNION (removes duplicates), UNION ALL (keeps them, faster), INTERSECT, EXCEPT/MINUS. **CTEs** (`WITH name AS (…)`) improve readability; **recursive CTEs** traverse hierarchies (org charts). **CASE** expressions provide conditional logic."
+        },
+        {
+          "type": "text",
+          "text": "**Window functions** compute values across related rows without collapsing them: `ROW_NUMBER()`, `RANK()` (gaps after ties: 1, 1, 3), `DENSE_RANK()` (no gaps: 1, 1, 2), `LAG/LEAD`, `NTILE`, and running totals `SUM(x) OVER (PARTITION BY … ORDER BY …)`. **Views** are stored queries (virtual tables) for security and simplicity; **materialised views** store results physically. **Stored procedures** are precompiled routines called with CALL/EXEC; **user-defined functions** return values; **triggers** fire automatically BEFORE/AFTER INSERT, UPDATE or DELETE (auditing, enforcing rules). Other features: **indexes** (`CREATE INDEX`), **sequences/identity** columns, **MERGE/UPSERT**, and **GRANT/REVOKE** for privileges. Finding the Nth highest salary is a classic exercise: `SELECT DISTINCT salary FROM Emp ORDER BY salary DESC LIMIT 1 OFFSET N−1` or DENSE_RANK."
+        },
+        {
+          "type": "code",
+          "language": "SQL",
+          "code": "-- Second highest salary\nSELECT MAX(salary) FROM Emp\nWHERE salary < (SELECT MAX(salary) FROM Emp);\n\n-- Rank employees within each department\nSELECT name, dept_id, salary,\n       RANK()       OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk,\n       DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS drnk\nFROM Emp;\n\n-- Audit trigger (MySQL syntax)\nCREATE TRIGGER trg_sal AFTER UPDATE ON Emp\nFOR EACH ROW\nINSERT INTO SalaryLog(emp_id, old_sal, new_sal, changed_at)\nVALUES (OLD.emp_id, OLD.salary, NEW.salary, NOW());"
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — salaries 90, 80, 80, 70 ordered descending"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Salary",
+            "ROW_NUMBER",
+            "RANK",
+            "DENSE_RANK"
+          ],
+          "rows": [
+            [
+              "90",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "80",
+              "2",
+              "2",
+              "2"
+            ],
+            [
+              "80",
+              "3",
+              "2",
+              "2"
+            ],
+            [
+              "70",
+              "4",
+              "4",
+              "3"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Subquery query ke andar query hai. Correlated subquery bahar wali query ki har row ke liye chalti hai. NOT IN mein agar subquery NULL de to koi row nahi aati — NOT EXISTS behtar. UNION duplicates hatata hai, UNION ALL nahi. Window functions rows ko jode baghair hisaab karte hain: RANK (1,1,3), DENSE_RANK (1,1,2), ROW_NUMBER (1,2,3). View mehfooz query hai; trigger INSERT/UPDATE/DELETE par khud chal jata hai.",
+      "keyPoints": [
+        "Correlated subqueries run once per outer row.",
+        "NOT IN with NULLs returns nothing; prefer NOT EXISTS.",
+        "UNION removes duplicates; UNION ALL keeps them.",
+        "RANK leaves gaps; DENSE_RANK does not; ROW_NUMBER is always unique.",
+        "Views = virtual tables; triggers = automatic actions on DML."
+      ],
+      "mistakes": [
+        "Expecting UNION to keep duplicate rows.",
+        "Using a correlated subquery where a join or window function would be far faster."
+      ],
+      "questions": [
+        {
+          "question": "Salaries are 100, 100, 90. What is the DENSE_RANK (descending) of 90?",
+          "options": [
+            "2",
+            "1",
+            "4",
+            "3"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Ranks are 1, 1, 2 with no gaps. RANK would give 3.",
+          "explanationUr": "DENSE_RANK mein gap nahi: 1, 1, 2."
+        },
+        {
+          "question": "Which database object executes automatically when a row is inserted into a table?",
+          "options": [
+            "Sequence only",
+            "View",
+            "Trigger",
+            "Index"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Triggers fire on INSERT, UPDATE or DELETE events."
+        },
+        {
+          "question": "A has rows {1, 2, 3} and B has {2, 3, 4}. How many rows does `SELECT x FROM A UNION ALL SELECT x FROM B` return?",
+          "options": [
+            "6",
+            "4",
+            "2",
+            "3"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "UNION ALL keeps all 3 + 3 = 6 rows (UNION would return 4)."
+        }
+      ]
+    },
+    {
+      "slug": "database-design-and-normalization",
+      "title": "Database Design and Normalization",
+      "objectives": "Explain update, insertion and deletion anomalies; compute attribute closures and candidate keys from functional dependencies; normalise to 1NF, 2NF, 3NF, BCNF, 4NF and 5NF; check lossless-join and dependency preservation; justify denormalisation.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Poorly designed relations suffer **anomalies**: **insertion** (cannot add data without other unrelated data), **deletion** (deleting one fact loses another) and **update** (the same fact stored in several rows must be changed everywhere). **Normalisation** decomposes relations using **functional dependencies (FDs)**: X → Y means each X value determines exactly one Y value. **Armstrong's axioms**: reflexivity (if Y ⊆ X then X → Y), augmentation (X → Y ⇒ XZ → YZ), transitivity (X → Y, Y → Z ⇒ X → Z); derived rules: union, decomposition and pseudo-transitivity. The **closure X⁺** is the set of all attributes determined by X; X is a superkey if X⁺ contains all attributes. Attributes never on the right-hand side of any FD must be part of every candidate key. A **prime attribute** belongs to some candidate key."
+        },
+        {
+          "type": "text",
+          "text": "**Normal forms**: **1NF** — atomic values, no repeating groups. **2NF** — 1NF and **no partial dependency** (no non-prime attribute depends on part of a composite candidate key). **3NF** — 2NF and **no transitive dependency** of non-prime attributes on a key; formally, for each X → A, either X is a superkey or A is prime. **BCNF** — for every non-trivial X → A, **X is a superkey** (stricter than 3NF). **4NF** — BCNF and no non-trivial **multivalued dependencies** (X →→ Y). **5NF** — no non-trivial join dependencies. Decompositions should be **lossless-join** (for R into R1, R2: R1 ∩ R2 → R1 or R1 ∩ R2 → R2) and preferably **dependency-preserving**; 3NF can always achieve both, while BCNF is always lossless but may not preserve dependencies. **Denormalisation** deliberately adds redundancy to speed up reads (common in data warehouses)."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — R(A, B, C, D, E) with FDs A → B, B → C, CD → E"
+        },
+        {
+          "type": "text",
+          "text": "A and D never appear on a right-hand side, so both are in every key. (AD)⁺ = {A, D} → add B (A → B) → add C (B → C) → add E (CD → E) = {A, B, C, D, E}. So **AD is the only candidate key**. A → B is a **partial dependency** (A is part of the key) → R is **not in 2NF** (it is in 1NF). Decompose by giving each FD its own relation and adding one relation that holds the key: R1(A, B) for A → B, R2(B, C) for B → C, R3(C, D, E) for CD → E, and R4(A, D) for the key. Each relation's determinant is its key, so all four are in **BCNF**; every FD is preserved, and joining R4 ⋈ R1 ⋈ R2 ⋈ R3 reconstructs R without spurious tuples (lossless)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Normal form",
+            "Condition",
+            "Removes"
+          ],
+          "rows": [
+            [
+              "1NF",
+              "Atomic values, no repeating groups",
+              "Multivalued cells"
+            ],
+            [
+              "2NF",
+              "No partial dependency on part of a candidate key",
+              "Partial dependencies"
+            ],
+            [
+              "3NF",
+              "No transitive dependency (X superkey or A prime)",
+              "Transitive dependencies"
+            ],
+            [
+              "BCNF",
+              "Every determinant is a superkey",
+              "Remaining FD anomalies"
+            ],
+            [
+              "4NF",
+              "No non-trivial multivalued dependency",
+              "MVD redundancy"
+            ],
+            [
+              "5NF",
+              "No non-trivial join dependency",
+              "Join-dependency redundancy"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "Lossless test: (R1 ∩ R2) → R1 or (R1 ∩ R2) → R2",
+            "3NF: X → A ⇒ X superkey OR A prime",
+            "BCNF: X → A ⇒ X superkey"
+          ]
+        }
+      ],
+      "urdu": "Bura design anomalies paida karta hai: insertion, deletion, update. Functional dependency X → Y: X maloom ho to Y pakka maloom. Closure X⁺ = X se jo attributes maloom ho sakein. 1NF: har cell mein ek value. 2NF: composite key ke hissay par depend karne wala attribute na ho (partial dependency nahi). 3NF: non-key attribute doosre non-key par depend na kare (transitive nahi). BCNF: har FD ka left side superkey ho.",
+      "keyPoints": [
+        "Anomalies: insertion, deletion, update.",
+        "Closure X⁺ finds keys; attributes absent from all RHS are in every key.",
+        "2NF removes partial; 3NF removes transitive; BCNF: every determinant is a superkey.",
+        "A relation with a single-attribute key (in 1NF) is automatically in 2NF.",
+        "3NF guarantees lossless + dependency preservation; BCNF may lose dependencies."
+      ],
+      "mistakes": [
+        "Saying every 3NF relation is in BCNF (the reverse is true).",
+        "Forgetting that 2NF only matters when there is a composite candidate key."
+      ],
+      "questions": [
+        {
+          "question": "R(A, B, C) has FDs AB → C and C → B. Candidate keys are AB and AC. What is the highest normal form?",
+          "options": [
+            "BCNF",
+            "3NF",
+            "1NF only",
+            "2NF"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "C → B: C is not a superkey, but B is prime, so 3NF holds; BCNF fails.",
+          "explanationUr": "B prime hai is liye 3NF, magar C superkey nahi is liye BCNF nahi."
+        },
+        {
+          "question": "Given R(A, B, C, D) and FDs A → B, B → C, C → D, what is A⁺?",
+          "options": [
+            "{A, B}",
+            "{A, B, C, D}",
+            "{A}",
+            "{A, B, C}"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Transitivity: A → B → C → D."
+        },
+        {
+          "question": "StudentCourse(StudentID, CourseID, StudentName, Grade) with key (StudentID, CourseID) and StudentID → StudentName violates:",
+          "options": [
+            "1NF",
+            "Referential integrity",
+            "2NF",
+            "Entity integrity"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "StudentName depends on only part of the composite key — a partial dependency."
+        }
+      ]
+    },
+    {
+      "slug": "transaction-management",
+      "title": "Transaction Management",
+      "objectives": "Define transactions and ACID properties; describe transaction states; analyse schedules for conflict serialisability using precedence graphs; identify recoverable, cascadeless and strict schedules.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **transaction** is a logical unit of work consisting of one or more operations that must be executed completely or not at all (e.g., transferring money: debit A, credit B). **ACID**: **Atomicity** (all or nothing — ensured by the recovery manager using logs/undo), **Consistency** (moves the database from one valid state to another — the application and integrity constraints), **Isolation** (concurrent transactions do not interfere — concurrency control), **Durability** (committed changes survive failures — recovery manager/redo, stable storage). **Transaction states**: active → partially committed → committed; or active → failed → aborted (then restart or kill); committed and aborted are terminated states."
+        },
+        {
+          "type": "text",
+          "text": "A **schedule** is an ordering of operations from concurrent transactions. **Serial schedules** run one transaction at a time; a **serialisable** schedule is equivalent to some serial schedule. Two operations **conflict** if they belong to different transactions, access the same item and at least one is a **write** (R-W, W-R, W-W). A schedule is **conflict serialisable** if its **precedence (serialisation) graph** — an edge Ti → Tj when an operation of Ti conflicts with and precedes one of Tj — is **acyclic**; a topological order gives an equivalent serial schedule. **View serialisability** is broader (every conflict-serialisable schedule is view serialisable; blind writes create the difference). **Recoverability**: a **recoverable** schedule commits Tj only after any Ti it read from commits; **cascadeless** (avoids cascading rollbacks) reads only committed data; **strict** schedules neither read nor overwrite uncommitted data. Strict ⊂ cascadeless ⊂ recoverable."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — schedule S: R1(A), R2(A), W1(A), W2(A), R1(B), W2(B)"
+        },
+        {
+          "type": "text",
+          "text": "Conflicts: R2(A) before W1(A) → edge **T2 → T1**; R1(A) before W2(A) → **T1 → T2**; W1(A) before W2(A) → T1 → T2; R1(B) before W2(B) → T1 → T2. The graph has the cycle T1 → T2 → T1, so S is **not conflict serialisable** (this is the classic lost-update pattern)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Conflict pair",
+            "Conflicts?"
+          ],
+          "rows": [
+            [
+              "R1(X), R2(X)",
+              "No (both reads)"
+            ],
+            [
+              "R1(X), W2(X)",
+              "Yes"
+            ],
+            [
+              "W1(X), R2(X)",
+              "Yes"
+            ],
+            [
+              "W1(X), W2(X)",
+              "Yes"
+            ],
+            [
+              "R1(X), W2(Y)",
+              "No (different items)"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Transaction ek mukammal kaam hai — ya poora ho ya bilkul nahi (jaise paise transfer). ACID: Atomicity (sab ya kuch nahi), Consistency (sahi halat se sahi halat), Isolation (ek doosre mein mudakhlat nahi), Durability (commit ke baad hamesha ke liye). Do operations conflict karte hain jab alag transactions, same data item, aur kam az kam ek write ho. Precedence graph mein cycle na ho to schedule conflict serialisable hai.",
+      "keyPoints": [
+        "ACID: atomicity, consistency, isolation, durability.",
+        "Conflict: different transactions, same item, at least one write.",
+        "Acyclic precedence graph ⇔ conflict serialisable.",
+        "Strict ⊂ cascadeless ⊂ recoverable.",
+        "Atomicity/durability → recovery manager; isolation → concurrency control."
+      ],
+      "mistakes": [
+        "Treating two reads of the same item as a conflict.",
+        "Drawing precedence edges in the wrong direction (from the earlier operation's transaction to the later one)."
+      ],
+      "questions": [
+        {
+          "question": "Which ACID property guarantees that a committed transfer survives a power failure?",
+          "options": [
+            "Consistency",
+            "Isolation",
+            "Atomicity",
+            "Durability"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Durability makes committed changes permanent.",
+          "explanationUr": "Commit ke baad data mehfooz — durability."
+        },
+        {
+          "question": "Schedule: R1(X), W1(X), R2(X), W2(X), R1(Y). The precedence graph has:",
+          "options": [
+            "No edges",
+            "Edge T1 → T2 only — serialisable",
+            "A cycle — not serialisable",
+            "Edge T2 → T1 only"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "All conflicts on X have T1's operation first; R1(Y) has no conflict. Equivalent serial order: T1, T2."
+        },
+        {
+          "question": "T2 reads a value written by T1, and T2 commits before T1 commits. Then T1 aborts. The schedule is:",
+          "options": [
+            "Serial",
+            "Strict",
+            "Not recoverable",
+            "Cascadeless"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "T2 committed using data from a transaction that later aborted."
+        }
+      ]
+    },
+    {
+      "slug": "concurrency-control",
+      "title": "Concurrency Control",
+      "objectives": "Identify concurrency problems (lost update, dirty read, non-repeatable read, phantom); apply lock-based protocols (2PL, strict 2PL), deadlock handling, timestamp ordering, optimistic control and MVCC; use SQL isolation levels.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Uncontrolled concurrency causes: **lost update** (two transactions overwrite each other's update), **dirty read / temporary update** (reading uncommitted data that is later rolled back), **non-repeatable read / inconsistent analysis** (reading the same row twice gives different values), and **phantom read** (re-running a query returns new rows inserted by another transaction). **Lock-based protocols**: **shared (S/read)** locks are compatible with other S locks; **exclusive (X/write)** locks are incompatible with all others. **Two-Phase Locking (2PL)**: a **growing phase** (acquire, no release) then a **shrinking phase** (release, no acquire) — guarantees conflict serialisability but not freedom from deadlock or cascading rollback. **Strict 2PL** holds X locks until commit (cascadeless); **rigorous 2PL** holds all locks until commit. **Lock granularity** (database, table, page, row) and **intention locks** (IS, IX, SIX) support multiple-granularity locking."
+        },
+        {
+          "type": "text",
+          "text": "**Deadlocks** are handled by prevention (**wait-die**: older waits, younger dies; **wound-wait**: older wounds/aborts younger, younger waits — both timestamp-based), detection using a **wait-for graph** (a cycle means deadlock; abort a victim) or timeouts. **Timestamp ordering** assigns each transaction a timestamp and rejects operations that would violate timestamp order (Thomas's write rule ignores obsolete writes). **Optimistic (validation-based) concurrency control** has read, validation and write phases — good when conflicts are rare. **MVCC** (multi-version concurrency control — PostgreSQL, Oracle, MySQL InnoDB) keeps multiple versions so readers do not block writers. **SQL isolation levels**: READ UNCOMMITTED (allows dirty reads), READ COMMITTED (prevents dirty reads), REPEATABLE READ (also prevents non-repeatable reads), SERIALIZABLE (also prevents phantoms)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Isolation level",
+            "Dirty read",
+            "Non-repeatable read",
+            "Phantom"
+          ],
+          "rows": [
+            [
+              "READ UNCOMMITTED",
+              "Possible",
+              "Possible",
+              "Possible"
+            ],
+            [
+              "READ COMMITTED",
+              "Prevented",
+              "Possible",
+              "Possible"
+            ],
+            [
+              "REPEATABLE READ",
+              "Prevented",
+              "Prevented",
+              "Possible"
+            ],
+            [
+              "SERIALIZABLE",
+              "Prevented",
+              "Prevented",
+              "Prevented"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Lock held \\ requested",
+            "S",
+            "X"
+          ],
+          "rows": [
+            [
+              "S",
+              "Compatible",
+              "Conflict"
+            ],
+            [
+              "X",
+              "Conflict",
+              "Conflict"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Concurrency ke masail: lost update, dirty read (uncommitted data parhna), non-repeatable read (dobara parho to value badal gayi), phantom (dobara query karo to nayi rows). Shared lock parhne ke liye (doosre bhi parh sakte hain), exclusive lock likhne ke liye (koi aur nahi). 2PL: pehle locks lete jao (growing), phir chhorte jao (shrinking) — serialisability pakki magar deadlock ho sakta hai. MVCC mein data ke kai versions hote hain taake parhne wale likhne walon ko na rokein.",
+      "keyPoints": [
+        "Problems: lost update, dirty read, non-repeatable read, phantom.",
+        "S–S compatible; any X conflicts.",
+        "2PL ensures serialisability; strict 2PL also avoids cascading aborts.",
+        "Wait-die and wound-wait prevent deadlock using timestamps.",
+        "Isolation levels: RU < RC < RR < SERIALIZABLE."
+      ],
+      "mistakes": [
+        "Believing 2PL prevents deadlocks.",
+        "Assuming REPEATABLE READ prevents phantom reads in standard SQL."
+      ],
+      "questions": [
+        {
+          "question": "T1 updates a row but has not committed; T2 reads the updated value; T1 then rolls back. T2 performed a:",
+          "options": [
+            "Dirty read",
+            "Lost update",
+            "Phantom read",
+            "Repeatable read"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "T2 read uncommitted data.",
+          "explanationUr": "Uncommitted data parhna — dirty read."
+        },
+        {
+          "question": "Which isolation level prevents dirty reads but still allows non-repeatable reads?",
+          "options": [
+            "READ COMMITTED",
+            "REPEATABLE READ",
+            "SERIALIZABLE",
+            "READ UNCOMMITTED"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Only committed data is read, but values may change between reads."
+        },
+        {
+          "question": "In the wait-die scheme, an OLDER transaction requests a lock held by a YOUNGER one. The older transaction:",
+          "options": [
+            "Wounds the younger",
+            "Waits",
+            "Is ignored",
+            "Dies (aborts)"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Wait-die: older waits, younger dies. (In wound-wait, the older would wound the younger.)"
+        }
+      ]
+    },
+    {
+      "slug": "recovery-management",
+      "title": "Recovery Management",
+      "objectives": "Classify failures; explain log-based recovery with write-ahead logging, deferred and immediate update, undo/redo, checkpoints, shadow paging, the ARIES algorithm and backup strategies.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Failure types: **transaction failure** (logical error, deadlock victim), **system crash** (power or OS failure — memory lost, disk intact) and **media/disk failure** (data on disk lost). The **recovery manager** ensures atomicity and durability. **Log-based recovery** records each update in a **log** on stable storage: <Ti, start>, <Ti, X, old value, new value>, <Ti, commit>/<Ti, abort>. The **Write-Ahead Logging (WAL)** rule: the log record must be written to stable storage **before** the corresponding data page is written to disk, and all log records of a transaction must be flushed before it commits."
+        },
+        {
+          "type": "text",
+          "text": "**Deferred update** (NO-UNDO/REDO): changes are written to the database only after commit, so recovery needs only **redo** of committed transactions. **Immediate update** (UNDO/REDO): changes may reach disk before commit, so recovery must **undo** uncommitted transactions (using old values, in reverse order) and **redo** committed ones (using new values, in forward order). **Checkpoints** periodically flush buffers and record active transactions, limiting how much log must be scanned: transactions committed before the checkpoint need no action. **Shadow paging** keeps a shadow page table and switches to the new table at commit (no log, but fragmentation). **ARIES** (used by many commercial DBMSs) has three passes — **analysis, redo (repeating history), undo** — using LSNs and compensation log records. Policies: **steal/no-steal** (may uncommitted pages be written to disk?) and **force/no-force** (must pages be forced at commit?); most systems use **steal + no-force**, requiring both undo and redo. Media failures need **backups** (full, incremental, differential) plus archived logs for point-in-time recovery."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — log at crash time (immediate update)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Log record",
+            "Note"
+          ],
+          "rows": [
+            [
+              "<T1 start> <T1, A, 100, 50> <T1 commit>",
+              "T1 committed before the checkpoint"
+            ],
+            [
+              "<checkpoint {T2}>",
+              "T2 active at checkpoint"
+            ],
+            [
+              "<T2, B, 20, 30>",
+              "T2 never committed"
+            ],
+            [
+              "<T3 start> <T3, C, 5, 9> <T3 commit>",
+              "T3 committed after the checkpoint"
+            ],
+            [
+              "— crash —",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Recovery: **T1** — no action (committed before the checkpoint). **T3** — **REDO** (C = 9). **T2** — **UNDO** (B restored to 20)."
+        }
+      ],
+      "urdu": "Recovery ka kaam hai crash ke baad atomicity aur durability bahal karna. Har tabdeeli pehle log mein likhi jati hai (Write-Ahead Logging) — data se pehle log. Immediate update mein crash ke baad uncommitted transactions ko UNDO (purani value) aur committed ko REDO (nayi value). Deferred update mein sirf REDO. Checkpoint se poora log parhna nahi parta. ARIES ke teen marahil: analysis, redo, undo.",
+      "keyPoints": [
+        "WAL: log before data; flush log before commit.",
+        "Immediate update → undo + redo; deferred update → redo only.",
+        "Undo backward with old values; redo forward with new values.",
+        "Checkpoints limit recovery work.",
+        "ARIES: analysis, redo, undo; steal + no-force."
+      ],
+      "mistakes": [
+        "Redoing transactions that never committed.",
+        "Thinking checkpoints replace backups for disk failure."
+      ],
+      "questions": [
+        {
+          "question": "Under immediate update, a transaction that started but did not commit before a crash must be:",
+          "options": [
+            "Ignored",
+            "Committed automatically",
+            "Redone",
+            "Undone"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Its partial changes may be on disk and must be rolled back.",
+          "explanationUr": "Commit nahi hua — UNDO."
+        },
+        {
+          "question": "The Write-Ahead Logging rule requires that:",
+          "options": [
+            "Logs are deleted at commit",
+            "Data pages are written before log records",
+            "Log records are written to stable storage before the corresponding data pages",
+            "Checkpoints happen after every write"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "This lets the system undo changes after a crash."
+        },
+        {
+          "question": "Which recovery algorithm uses analysis, redo and undo passes?",
+          "options": [
+            "Wait-die",
+            "Two-phase locking",
+            "Shadow paging",
+            "ARIES"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "ARIES repeats history and then undoes losers."
+        }
+      ]
+    },
+    {
+      "slug": "indexing-and-file-organization",
+      "title": "Indexing and File Organization",
+      "objectives": "Compare heap, sequential and hashed file organisations; explain primary, clustering, secondary, dense and sparse indexes; analyse B-tree and B+ tree indexes; choose indexes for queries.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Data is stored in **blocks/pages** on disk; I/O cost dominates query time. **File organisations**: **heap (unordered)** — fast inserts, linear search O(b) blocks; **sequential (sorted)** — fast range scans and binary search O(log₂ b), costly inserts (overflow areas); **hashed** — direct access for equality searches, poor for ranges. **Blocking factor** bfr = ⌊block size / record size⌋; number of blocks b = ⌈records / bfr⌉."
+        },
+        {
+          "type": "text",
+          "text": "An **index** is an auxiliary structure that speeds up searches. A **primary index** is on the ordering key of a sorted file (typically **sparse** — one entry per block); a **clustering index** is on a non-key ordering field; a **secondary index** is on a non-ordering field (must be **dense** — one entry per record, or per distinct value with pointers). **Dense** indexes have an entry for every search-key value; **sparse** indexes have entries for only some (block anchors). A file can have only **one** primary or clustering index but many secondary indexes. **Multilevel indexes** index the index. **B-trees** store keys and data pointers in all nodes; **B+ trees** store all data pointers in **leaf nodes**, which are linked for efficient range queries, with internal nodes holding only keys (higher fan-out, shallower tree). For order p, B+ tree internal nodes have between ⌈p/2⌉ and p children; search, insert and delete cost O(log_p n). **Hash indexes** support equality only. **Bitmap indexes** suit low-cardinality columns (gender, status) in warehouses. **Covering** and **composite** indexes (leftmost-prefix rule) further optimise queries. Indexes speed reads but slow inserts/updates and use space."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — 30,000 records, record size 100 bytes, block size 1,024 bytes"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Quantity",
+            "Calculation",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Blocking factor",
+              "⌊1024 / 100⌋",
+              "10 records/block"
+            ],
+            [
+              "Data blocks",
+              "30,000 / 10",
+              "3,000 blocks"
+            ],
+            [
+              "Linear search (avg / worst)",
+              "b/2 and b",
+              "1,500 / 3,000 block reads"
+            ],
+            [
+              "Binary search on sorted file",
+              "⌈log₂ 3000⌉",
+              "12 block reads"
+            ],
+            [
+              "Primary sparse index (entry 15 bytes)",
+              "3,000 entries; bfr 68 → ⌈3000/68⌉ = 45 blocks; ⌈log₂ 45⌉ + 1",
+              "7 block reads"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "lines": [
+            "bfr = ⌊B / R⌋",
+            "b = ⌈r / bfr⌉",
+            "Binary search cost ≈ ⌈log₂ b⌉",
+            "Index search = ⌈log₂ bᵢ⌉ + 1"
+          ]
+        }
+      ],
+      "urdu": "Disk par data blocks mein hota hai; har block parhna mehenga hai. Heap file mein bina tarteeb (insert tez, search suust); sorted file mein binary search. Index ek izafi structure hai jo search tez karta hai. Dense index mein har value ka entry, sparse mein sirf kuch (har block ka pehla). Secondary index hamesha dense. B+ tree mein saara data leaves mein aur leaves aapas mein linked — range query ke liye behtareen. Index padhna tez karta hai magar insert/update suust.",
+      "keyPoints": [
+        "Heap: fast insert; sorted: range and binary search; hash: equality only.",
+        "Primary/clustering index: one per file; secondary: many, dense.",
+        "Sparse index requires sorted data.",
+        "B+ tree: data pointers at leaves, linked leaves for ranges.",
+        "Composite index (a, b) helps queries on a or (a, b), not b alone."
+      ],
+      "mistakes": [
+        "Creating indexes on every column, slowing writes.",
+        "Expecting a hash index to speed up `BETWEEN` range queries."
+      ],
+      "questions": [
+        {
+          "question": "Which index type has an entry for every record (or every search-key value)?",
+          "options": [
+            "Dense index",
+            "Sparse index",
+            "Bitmap only",
+            "Primary sparse index"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Dense indexes contain all search-key values.",
+          "explanationUr": "Har value ka entry — dense."
+        },
+        {
+          "question": "Why are B+ trees preferred over B-trees for range queries?",
+          "options": [
+            "They have no leaves",
+            "They use hashing",
+            "They store data only in the root",
+            "All records are reachable through linked leaf nodes in key order"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "A range scan finds the first key and then follows leaf links."
+        },
+        {
+          "question": "Records are 200 bytes and blocks are 4,096 bytes (unspanned). What is the blocking factor?",
+          "options": [
+            "19",
+            "20",
+            "21",
+            "4096"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "⌊4096 / 200⌋ = 20."
+        }
+      ]
+    },
+    {
+      "slug": "query-processing-and-optimization",
+      "title": "Query Processing and Optimization",
+      "objectives": "Describe the stages of query processing; translate SQL into relational algebra; apply heuristic optimisation rules; estimate costs of selection and join algorithms; read execution plans.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Query processing** stages: (1) **parsing and translation** — check syntax and semantics, translate SQL into an internal form (relational algebra / query tree); (2) **optimisation** — choose an efficient **query execution plan**; (3) **evaluation/execution** by the query engine. **Heuristic (rule-based) optimisation** transforms the query tree using equivalence rules: **perform selections as early as possible** (push σ down), **perform projections early** to reduce tuple size, combine × followed by σ into a join, apply the most restrictive selections and joins first, and reorder joins. **Cost-based optimisation** estimates costs (mainly disk I/O, also CPU and memory) using catalog **statistics** — number of tuples, blocks, distinct values and histograms — and **selectivity** estimates; dynamic programming (System R) explores join orders."
+        },
+        {
+          "type": "text",
+          "text": "**Selection algorithms**: linear scan, binary search on sorted files, index scans (primary/secondary B+ tree), hash lookups. **Join algorithms** for R ⋈ S with b_R and b_S blocks: **nested-loop join** (cost ≈ b_R + n_R × b_S), **block nested-loop** (≈ b_R + b_R × b_S, with the smaller relation outer; better with more buffers), **indexed nested-loop** (uses an index on the inner relation), **sort-merge join** (sort both, then merge; good for sorted inputs and ranges), and **hash join** (build a hash table on the smaller relation, probe with the larger; ≈ 3(b_R + b_S) for partitioned hash join; good for equi-joins). **Pipelining** passes tuples between operators without materialising intermediate results. Developers inspect plans with `EXPLAIN` / `EXPLAIN ANALYZE` and improve queries by adding suitable indexes, avoiding functions on indexed columns in WHERE (e.g., `WHERE YEAR(date) = 2026` prevents index use), avoiding `SELECT *`, and updating statistics."
+        },
+        {
+          "type": "heading",
+          "text": "Worked example — join cost with R = 100 blocks (1,000 tuples) and S = 500 blocks"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Algorithm",
+            "Approximate block transfers"
+          ],
+          "rows": [
+            [
+              "Tuple nested loop, R outer",
+              "100 + 1000 × 500 = 500,100"
+            ],
+            [
+              "Block nested loop, R outer",
+              "100 + 100 × 500 = 50,100"
+            ],
+            [
+              "Hash join (partitioned)",
+              "3 × (100 + 500) = 1,800"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Query processing ke teen marahil: parsing (SQL ko relational algebra mein), optimisation (sab se sasta plan), execution. Heuristic: selection aur projection jitna jaldi ho sake karo taake data chhota ho jaye. Cost-based optimiser statistics se andaza lagata hai. Joins: nested loop (saada, suust), sort-merge (sorted data ke liye), hash join (barabari wale joins ke liye tez). EXPLAIN se query plan dekhte hain.",
+      "keyPoints": [
+        "Stages: parse/translate → optimise → execute.",
+        "Push selections and projections down.",
+        "Cost-based optimisers use statistics and selectivity.",
+        "Hash join for equi-joins; sort-merge for sorted inputs; block NLJ with the smaller relation outer.",
+        "Use EXPLAIN; avoid functions on indexed columns in WHERE."
+      ],
+      "mistakes": [
+        "Applying a selection after a large Cartesian product instead of before.",
+        "Assuming SQL text order determines execution order."
+      ],
+      "questions": [
+        {
+          "question": "Which heuristic optimisation rule typically gives the biggest reduction in intermediate result size?",
+          "options": [
+            "Perform Cartesian products first",
+            "Delay projections until the end",
+            "Push selection operations as early (low in the tree) as possible",
+            "Sort all relations first"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Filtering early reduces the number of tuples processed later.",
+          "explanationUr": "Pehle filter karo taake data kam ho jaye."
+        },
+        {
+          "question": "Which join algorithm is generally best for a large equi-join with no useful indexes and unsorted inputs?",
+          "options": [
+            "Tuple nested-loop join",
+            "Index scan",
+            "Cartesian product",
+            "Hash join"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Hash join builds on the smaller input and probes efficiently."
+        },
+        {
+          "question": "Which SQL command shows the execution plan chosen by the optimiser?",
+          "options": [
+            "DESCRIBE TABLE",
+            "COMMIT",
+            "EXPLAIN",
+            "SHOW GRANTS"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "EXPLAIN (or EXPLAIN ANALYZE) displays the plan."
+        }
+      ]
+    },
+    {
+      "slug": "database-security",
+      "title": "Database Security",
+      "objectives": "Identify database threats; apply authentication, authorisation (GRANT/REVOKE, roles, views), DAC/MAC/RBAC, encryption at rest and in transit, auditing, SQL injection prevention, inference control and data masking.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Database security protects **confidentiality, integrity and availability** of data. Threats: **SQL injection**, excessive privileges, privilege abuse by insiders, weak authentication, unencrypted backups, misconfiguration, denial of service, and **inference attacks** (deducing sensitive values from aggregate queries). **Access control**: authentication (passwords, integrated/Kerberos, certificates, MFA); **authorisation** with **DAC** in SQL — `GRANT SELECT, INSERT ON Emp TO ali;`, `GRANT … WITH GRANT OPTION` (lets the grantee grant further), `REVOKE … CASCADE`; **roles** (RBAC: `CREATE ROLE clerk; GRANT clerk TO ali;`); **views** to expose only certain rows/columns; **row-level security** policies; and **MAC** with security labels (multilevel security, Bell-LaPadula) in specialised systems."
+        },
+        {
+          "type": "text",
+          "text": "**Encryption**: **at rest** (Transparent Data Encryption, column-level encryption of sensitive fields), **in transit** (TLS connections) and of backups; **key management** separates keys from data. **Hash** stored passwords (bcrypt/Argon2) rather than encrypting them. **Auditing** logs who accessed or changed what (audit trails, triggers, database activity monitoring). **SQL injection prevention**: parameterised queries/prepared statements, stored procedures without dynamic SQL, input validation, least-privilege application accounts. **Data masking** (showing only the last 4 digits of a CNIC or card) and **tokenisation** protect data in non-production use. **Statistical database security** counters inference with query-size restrictions, noise addition (differential privacy) and data swapping. Compliance requirements (GDPR, PCI DSS, Pakistan's data-protection proposals) shape controls such as retention and breach notification."
+        },
+        {
+          "type": "code",
+          "language": "SQL — authorisation examples",
+          "code": "CREATE ROLE hr_clerk;\nGRANT SELECT, UPDATE (phone) ON Employee TO hr_clerk;\nGRANT hr_clerk TO ali;\nCREATE VIEW EmpPublic AS\n  SELECT emp_id, name, dept_id FROM Employee;    -- hides salary\nGRANT SELECT ON EmpPublic TO intern;\nREVOKE UPDATE ON Employee FROM hr_clerk;"
+        }
+      ],
+      "urdu": "Database security ka maqsad CIA hai. GRANT se ijazat dete hain, REVOKE se wapas lete hain; WITH GRANT OPTION se user aage bhi ijazat de sakta hai. Roles (RBAC) se kaam asaan. View se sirf zaroori columns/rows dikhayein. Data ko disk par (TDE) aur raste mein (TLS) encrypt karein. Audit log se pata chalta hai kis ne kya kiya. SQL injection se bachne ke liye parameterised queries. Inference attack: aggregate sawalon se kisi aik shakhs ki maloomat nikal lena.",
+      "keyPoints": [
+        "GRANT/REVOKE implement DAC; WITH GRANT OPTION allows re-granting.",
+        "Roles simplify privilege management (RBAC).",
+        "Views restrict columns/rows; row-level security policies.",
+        "Encrypt at rest (TDE) and in transit (TLS); hash passwords.",
+        "Inference control for statistical databases."
+      ],
+      "mistakes": [
+        "Letting the web application connect as the database administrator.",
+        "Storing passwords with reversible encryption instead of salted hashes."
+      ],
+      "questions": [
+        {
+          "question": "Which SQL clause allows a user who receives a privilege to grant it to others?",
+          "options": [
+            "WITH ADMIN ONLY",
+            "PUBLIC",
+            "CASCADE",
+            "WITH GRANT OPTION"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "WITH GRANT OPTION delegates the ability to grant.",
+          "explanationUr": "Aage ijazat dene ka haq — WITH GRANT OPTION."
+        },
+        {
+          "question": "An intern must see employee names but not salaries. The simplest database mechanism is:",
+          "options": [
+            "Full-disk encryption",
+            "A trigger",
+            "A view excluding the salary column, with SELECT granted on the view",
+            "Deleting the salary column"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Views expose only permitted columns."
+        },
+        {
+          "question": "An attacker learns one employee's salary by comparing the average salary of a department with and without that person. This is a(n):",
+          "options": [
+            "SQL injection",
+            "Deadlock",
+            "Phantom read",
+            "Inference attack"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Aggregate results revealed an individual value."
+        }
+      ]
+    },
+    {
+      "slug": "distributed-databases",
+      "title": "Distributed Databases",
+      "objectives": "Describe distributed database architecture and transparency; apply horizontal, vertical and hybrid fragmentation; explain replication strategies, distributed query processing, two-phase commit, the CAP theorem and consistency models.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **distributed database (DDB)** is a collection of logically related databases spread over sites connected by a network, managed by a **DDBMS** that makes the distribution **transparent** to users: **location**, **fragmentation**, **replication**, concurrency and failure transparency. **Homogeneous** DDBs use the same DBMS at all sites; **heterogeneous/federated** ones differ. Advantages: reliability and availability, local autonomy, performance (data near users), scalability. Challenges: complexity, distributed concurrency control and recovery, network latency and security."
+        },
+        {
+          "type": "text",
+          "text": "**Fragmentation**: **horizontal** (rows split by a selection predicate — e.g., customers by region; reconstructed by UNION), **vertical** (columns split by projection, each fragment including the key; reconstructed by JOIN) and **hybrid**. Correctness rules: completeness, reconstruction and disjointness. **Replication**: full, partial or none; **synchronous** (eager — all copies updated before commit, consistent but slower) vs **asynchronous** (lazy — faster, temporarily inconsistent); master–slave (primary–replica) vs multi-master. **Distributed query processing** minimises data transfer, e.g., with **semi-joins**. **Distributed commit**: the **Two-Phase Commit (2PC)** protocol — phase 1 (**prepare/voting**: the coordinator asks participants, who vote YES/NO after force-writing logs) and phase 2 (**commit/abort** decision broadcast); it is blocking if the coordinator fails, which **3PC** mitigates. The **CAP theorem** (Brewer): a distributed system cannot simultaneously guarantee **Consistency**, **Availability** and **Partition tolerance**; during a network partition it must choose C or A (CP systems such as HBase/MongoDB default; AP systems such as Cassandra/DynamoDB). **PACELC** extends this: else (no partition), trade Latency vs Consistency. Consistency models range from **strong** to **eventual** consistency."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Concept",
+            "Key point"
+          ],
+          "rows": [
+            [
+              "Horizontal fragmentation",
+              "Rows by predicate; rebuild with UNION"
+            ],
+            [
+              "Vertical fragmentation",
+              "Columns + key; rebuild with JOIN"
+            ],
+            [
+              "Synchronous replication",
+              "Consistent, higher latency"
+            ],
+            [
+              "Asynchronous replication",
+              "Fast, eventual consistency"
+            ],
+            [
+              "2PC",
+              "Prepare/vote, then commit/abort; blocking"
+            ],
+            [
+              "CAP",
+              "Under partition choose C or A"
+            ]
+          ]
+        }
+      ],
+      "urdu": "Distributed database data ko kai jagahon (sites) par rakhta hai magar user ko aik hi database lagta hai (transparency). Horizontal fragmentation rows ko bant'ti hai (jaise shehar ke hisaab se), vertical columns ko (har hisse mein key). Replication: data ki copies; synchronous (sab copies saath update — consistent magar suust), asynchronous (tez magar thori der ke liye mukhtalif). 2PC: pehle sab se poochho \"tayyar ho?\", phir sab ko commit ya abort ka hukm. CAP: network toot jaye to consistency ya availability mein se ek chunni parti hai.",
+      "keyPoints": [
+        "Transparency: location, fragmentation, replication.",
+        "Horizontal → UNION; vertical → JOIN (fragments keep the key).",
+        "2PC phases: prepare (voting) and commit/abort (decision).",
+        "CAP: partition ⇒ choose consistency or availability.",
+        "Eventual consistency: replicas converge over time."
+      ],
+      "mistakes": [
+        "Forgetting to include the primary key in every vertical fragment.",
+        "Thinking CAP lets a system drop partition tolerance in a real network."
+      ],
+      "questions": [
+        {
+          "question": "A bank stores Karachi customers' rows at the Karachi site and Lahore customers' rows at the Lahore site. This is:",
+          "options": [
+            "Normalisation",
+            "Horizontal fragmentation",
+            "Full replication",
+            "Vertical fragmentation"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Rows are split by a predicate on city.",
+          "explanationUr": "Rows shehar ke hisaab se — horizontal."
+        },
+        {
+          "question": "In two-phase commit, if any participant votes NO in phase 1, the coordinator:",
+          "options": [
+            "Commits anyway",
+            "Commits only at YES sites",
+            "Sends a global abort",
+            "Waits forever"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "Atomicity requires all-or-nothing across sites."
+        },
+        {
+          "question": "According to the CAP theorem, during a network partition a system must choose between:",
+          "options": [
+            "Consistency and availability",
+            "Atomicity and durability",
+            "Security and speed",
+            "Cost and performance"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Partition tolerance is unavoidable, so C or A is sacrificed."
+        }
+      ]
+    },
+    {
+      "slug": "nosql-and-modern-databases",
+      "title": "NoSQL and Modern Databases",
+      "objectives": "Explain why NoSQL emerged; compare key–value, document, column-family and graph databases; contrast ACID with BASE; describe NewSQL, time-series, in-memory, vector and cloud databases and polyglot persistence.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**NoSQL** (\"not only SQL\") databases emerged to handle web-scale volume, velocity and variety with **flexible schemas**, **horizontal scaling (sharding)** across commodity servers and high availability. Four main types: **key–value stores** (Redis, Amazon DynamoDB, Riak — simple get/put, caching, sessions); **document stores** (MongoDB, CouchDB, Firestore — JSON/BSON documents, nested structures, queries on fields — content management, catalogs); **column-family / wide-column stores** (Apache Cassandra, HBase — rows with dynamic columns grouped into families, high write throughput — time-series, IoT, logging); **graph databases** (Neo4j, Amazon Neptune — nodes, edges and properties, queried with Cypher/Gremlin — social networks, recommendations, fraud detection)."
+        },
+        {
+          "type": "text",
+          "text": "Many NoSQL systems follow **BASE** — **B**asically **A**vailable, **S**oft state, **E**ventual consistency — rather than strict **ACID**, though some (MongoDB multi-document transactions, FoundationDB) now offer ACID. **Sharding** partitions data by a shard key (range or hash) — a poor key creates hot spots; **replication** provides availability. **NewSQL** (Google Spanner, CockroachDB, TiDB) combines SQL and ACID with horizontal scalability. Specialised databases: **time-series** (InfluxDB, TimescaleDB), **in-memory** (Redis, SAP HANA), **search engines** (Elasticsearch — inverted indexes, full-text search), and **vector databases** (Pinecone, Milvus, pgvector — similarity search over embeddings for AI/RAG applications). **DBaaS** (Amazon RDS, Azure SQL, MongoDB Atlas) provides managed databases. **Polyglot persistence** uses different databases for different needs in one system. Choose relational databases for complex joins and strong consistency; NoSQL for scale, flexible schemas or specific data shapes."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "Data model",
+            "Example",
+            "Use case"
+          ],
+          "rows": [
+            [
+              "Key–value",
+              "Key → opaque value",
+              "Redis, DynamoDB",
+              "Caching, sessions"
+            ],
+            [
+              "Document",
+              "JSON/BSON documents",
+              "MongoDB",
+              "Catalogs, content, user profiles"
+            ],
+            [
+              "Column-family",
+              "Rows with column families",
+              "Cassandra, HBase",
+              "IoT, logs, time-series"
+            ],
+            [
+              "Graph",
+              "Nodes and edges",
+              "Neo4j",
+              "Social networks, fraud rings"
+            ],
+            [
+              "Vector",
+              "Embedding vectors",
+              "Pinecone, pgvector",
+              "Semantic search, RAG"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "MongoDB query",
+          "code": "db.students.find(\n  { dept: \"AI\", cgpa: { $gt: 3.5 } },     // filter\n  { name: 1, cgpa: 1, _id: 0 }            // projection\n).sort({ cgpa: -1 }).limit(5);"
+        }
+      ],
+      "urdu": "NoSQL bari tadaad, tez raftar aur mukhtalif qism ke data ke liye bana — flexible schema aur horizontal scaling. Chaar qismein: key-value (Redis — cache), document (MongoDB — JSON), column-family (Cassandra — bohat zyada writes), graph (Neo4j — social network, rishte). BASE: basically available, soft state, eventual consistency. NewSQL SQL aur ACID ko scaling ke saath jorta hai. Vector database AI embeddings ki similarity search ke liye.",
+      "keyPoints": [
+        "NoSQL types: key–value, document, column-family, graph.",
+        "BASE vs ACID; eventual consistency.",
+        "Sharding = horizontal partitioning across servers; choose a good shard key.",
+        "NewSQL = SQL + ACID + horizontal scale.",
+        "Vector databases support similarity search for AI."
+      ],
+      "mistakes": [
+        "Assuming NoSQL never supports transactions or joins.",
+        "Choosing a monotonically increasing shard key (creates write hot spots)."
+      ],
+      "questions": [
+        {
+          "question": "A social network needs to find \"friends of friends who like the same pages\" efficiently. The best database type is:",
+          "options": [
+            "Spreadsheet",
+            "Graph database",
+            "Column-family store",
+            "Key–value store"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Graph databases traverse relationships natively.",
+          "explanationUr": "Rishton ke liye graph database."
+        },
+        {
+          "question": "Which acronym describes the consistency model typical of many NoSQL systems?",
+          "options": [
+            "ACID",
+            "BASE",
+            "DORA",
+            "CRUD"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Basically Available, Soft state, Eventual consistency."
+        },
+        {
+          "question": "MongoDB stores data primarily as:",
+          "options": [
+            "Rows in fixed tables",
+            "Spreadsheet cells",
+            "Graph nodes only",
+            "BSON documents in collections"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Documents (binary JSON) are grouped into collections."
+        }
+      ]
+    },
+    {
+      "slug": "data-warehousing-and-data-mining-introductory",
+      "title": "Data Warehousing and Data Mining (Introductory)",
+      "objectives": "Distinguish OLTP and OLAP; describe data warehouse architecture, ETL/ELT, star and snowflake schemas, fact and dimension tables, OLAP operations; outline the KDD process and data mining tasks.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**OLTP** (online transaction processing) systems handle many short, concurrent transactions on current, normalised data (banking, orders). **OLAP** (online analytical processing) supports complex analytical queries over large volumes of historical, often denormalised data. A **data warehouse** (Inmon) is a **subject-oriented, integrated, time-variant, non-volatile** collection of data supporting management decisions. Data enters through **ETL** (Extract, Transform, Load) or **ELT** (load raw data first, transform inside the warehouse — common in cloud platforms such as Snowflake, BigQuery and Redshift). A **data mart** is a subset for one department. Architectures: Inmon's top-down enterprise warehouse vs Kimball's bottom-up dimensional data marts."
+        },
+        {
+          "type": "text",
+          "text": "**Dimensional modelling**: a **fact table** holds numeric measures (sales amount, quantity) and foreign keys to **dimension tables** (time, product, customer, store) holding descriptive attributes. **Star schema**: a central fact table with denormalised dimensions (simpler, faster queries); **snowflake schema**: dimensions normalised into sub-dimensions (less redundancy, more joins); **fact constellation (galaxy)**: several fact tables sharing dimensions. **Slowly changing dimensions** (Type 1 overwrite, Type 2 add a new row with history) track changes. **OLAP cube operations**: **roll-up** (aggregate to a coarser level — city → country), **drill-down** (finer detail — year → month), **slice** (fix one dimension), **dice** (select a sub-cube on several dimensions) and **pivot** (rotate axes). Implementations: ROLAP, MOLAP, HOLAP. **Data mining** discovers patterns as part of the **KDD** (Knowledge Discovery in Databases) process: selection → pre-processing → transformation → data mining → interpretation/evaluation. Tasks: classification, regression, **clustering**, **association rules** (market-basket analysis with support and confidence), anomaly detection and sequential patterns."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Aspect",
+            "OLTP",
+            "OLAP / Data warehouse"
+          ],
+          "rows": [
+            [
+              "Purpose",
+              "Day-to-day operations",
+              "Analysis and decision support"
+            ],
+            [
+              "Data",
+              "Current, detailed",
+              "Historical, summarised"
+            ],
+            [
+              "Design",
+              "Normalised (3NF)",
+              "Denormalised (star schema)"
+            ],
+            [
+              "Queries",
+              "Short reads/writes",
+              "Complex, read-heavy aggregations"
+            ],
+            [
+              "Users",
+              "Clerks, customers",
+              "Analysts, managers"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "OLAP operation",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Roll-up",
+              "Sales by city → sales by province"
+            ],
+            [
+              "Drill-down",
+              "Sales by year → sales by month"
+            ],
+            [
+              "Slice",
+              "Only year = 2025"
+            ],
+            [
+              "Dice",
+              "Year 2025, product in {laptops, phones}, region = Sindh"
+            ],
+            [
+              "Pivot",
+              "Swap rows (products) and columns (regions)"
+            ]
+          ]
+        }
+      ],
+      "urdu": "OLTP rozmarra ke chhote transactions ke liye (bank, orders), OLAP bare tajziye ke liye. Data warehouse: subject-oriented, integrated, time-variant, non-volatile (Inmon). ETL: nikaalo, badlo, daalo. Star schema mein beech mein fact table (numbers jaise sales) aur charon taraf dimension tables (waqt, product, customer). Snowflake mein dimensions mazeed tooti hui (normalised). OLAP operations: roll-up (upar ki satah), drill-down (tafseel), slice (ek dimension fix), dice (chhota cube), pivot (ghumana). Data mining KDD process ka ek marhala hai.",
+      "keyPoints": [
+        "Warehouse: subject-oriented, integrated, time-variant, non-volatile.",
+        "ETL vs ELT; data mart = departmental subset.",
+        "Star (denormalised dimensions) vs snowflake (normalised dimensions).",
+        "Fact table = measures + FKs; dimension tables = descriptive attributes.",
+        "OLAP: roll-up, drill-down, slice, dice, pivot. KDD: select, preprocess, transform, mine, interpret."
+      ],
+      "mistakes": [
+        "Running heavy analytical queries directly on the OLTP production database.",
+        "Confusing slice (one dimension fixed) with dice (sub-cube on multiple dimensions)."
+      ],
+      "questions": [
+        {
+          "question": "In a star schema, the table containing \"sales_amount\" and foreign keys to Time, Product and Store is the:",
+          "options": [
+            "Dimension table",
+            "Fact table",
+            "Junction table",
+            "Lookup table only"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Fact tables hold measures and dimension keys.",
+          "explanationUr": "Numbers wali markazi table — fact table."
+        },
+        {
+          "question": "Moving from monthly sales totals to daily sales details is which OLAP operation?",
+          "options": [
+            "Drill-down",
+            "Slice",
+            "Pivot",
+            "Roll-up"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Drill-down navigates to a finer level of detail."
+        },
+        {
+          "question": "Which property of a data warehouse means data is not normally updated or deleted once loaded?",
+          "options": [
+            "Time-variant",
+            "Subject-oriented",
+            "Integrated",
+            "Non-volatile"
+          ],
+          "correctIndex": 3,
+          "explanationEn": "Warehouses are loaded and read; operational changes are not applied in place."
+        }
+      ]
+    }
+  ],
+  "revision": [
+    "File system problems → DBMS. DDL (CREATE, ALTER, DROP, TRUNCATE), DML, DCL (GRANT, REVOKE), TCL.",
+    "ANSI/SPARC: external, conceptual, internal; physical independence easier than logical. Schema vs instance. 3-tier.",
+    "ER: weak entity (double rectangle), multivalued (double oval), derived (dashed). 1:N → FK on N side; M:N → junction table.",
+    "Degree = columns, cardinality = rows. Superkey ⊇ candidate key (minimal) → primary key. Entity and referential integrity. IS NULL.",
+    "Relational algebra: σ rows, π columns (no duplicates), × (degrees add, rows multiply), ⋈, ∪ − ∩ (union-compatible), ÷ for \"all\".",
+    "SQL order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. Aggregates ignore NULL; COUNT(*) counts rows. LIKE % and _. LEFT JOIN.",
+    "Advanced SQL: correlated subqueries, NOT EXISTS vs NOT IN with NULLs, UNION vs UNION ALL, RANK vs DENSE_RANK vs ROW_NUMBER, views, triggers, procedures, CTEs.",
+    "Normalisation: closures, keys; 1NF atomic; 2NF no partial; 3NF no transitive (X superkey or A prime); BCNF every determinant superkey; lossless test.",
+    "ACID; conflicts (different T, same item, ≥ 1 write); acyclic precedence graph; strict ⊂ cascadeless ⊂ recoverable.",
+    "Concurrency: lost update, dirty read, non-repeatable read, phantom; S/X locks; 2PL, strict 2PL; wait-die, wound-wait; MVCC; isolation levels.",
+    "Recovery: WAL; immediate (undo + redo) vs deferred (redo); checkpoints; ARIES (analysis, redo, undo).",
+    "Indexing: bfr = ⌊B/R⌋; dense vs sparse; primary/clustering (one) vs secondary (many); B+ tree linked leaves.",
+    "Query optimisation: push σ and π down; cost-based with statistics; nested loop vs sort-merge vs hash join; EXPLAIN.",
+    "Security: GRANT/REVOKE, WITH GRANT OPTION, roles, views, TDE/TLS, auditing, SQLi prevention, inference control.",
+    "Distributed: horizontal (UNION) / vertical (JOIN) fragmentation; sync vs async replication; 2PC; CAP.",
+    "NoSQL: key–value, document, column-family, graph; BASE; sharding; NewSQL; vector DBs.",
+    "Warehousing: OLTP vs OLAP; Inmon's four properties; ETL/ELT; star vs snowflake; fact vs dimension; roll-up, drill-down, slice, dice, pivot; KDD."
+  ],
+  "test": [
+    {
+      "question": "Which key uniquely identifies a tuple and cannot be NULL?",
+      "options": [
+        "Foreign key",
+        "Alternate key only",
+        "Partial key",
+        "Primary key"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Entity integrity forbids NULL primary keys."
+    },
+    {
+      "question": "Which SQL clause filters groups after aggregation?",
+      "options": [
+        "ORDER BY",
+        "HAVING",
+        "GROUP BY",
+        "WHERE"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "HAVING applies conditions to groups."
+    },
+    {
+      "question": "A relation in which every determinant is a superkey is in:",
+      "options": [
+        "2NF",
+        "3NF",
+        "BCNF",
+        "1NF only"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "That is the BCNF definition."
+    },
+    {
+      "question": "In ACID, \"all or nothing\" refers to:",
+      "options": [
+        "Durability",
+        "Isolation",
+        "Consistency",
+        "Atomicity"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "A transaction completes entirely or not at all."
+    },
+    {
+      "question": "Two transactions both read X = 100, add 10 and write X = 110; one update is lost. This is the:",
+      "options": [
+        "Lost update problem",
+        "Deadlock",
+        "Dirty read problem",
+        "Phantom problem"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "The second write overwrites the first."
+    },
+    {
+      "question": "Which concurrency protocol uses growing and shrinking phases?",
+      "options": [
+        "Two-phase locking",
+        "Two-phase commit",
+        "Timestamp ordering",
+        "Shadow paging"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "2PL acquires then releases locks."
+    },
+    {
+      "question": "`SELECT COUNT(DISTINCT dept) FROM Emp` where depts are A, A, B, NULL, C returns:",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Distinct non-NULL values: A, B, C."
+    },
+    {
+      "question": "In an ER diagram, a weak entity is shown as a:",
+      "options": [
+        "Dashed oval",
+        "Single rectangle",
+        "Double rectangle",
+        "Diamond"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Weak entities use double rectangles."
+    },
+    {
+      "question": "The natural join of R(A, B) and S(B, C) joins on:",
+      "options": [
+        "B",
+        "C",
+        "A",
+        "All columns"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Common attribute names."
+    },
+    {
+      "question": "Which index structure stores all data pointers in linked leaf nodes?",
+      "options": [
+        "B-tree",
+        "B+ tree",
+        "Hash index",
+        "Bitmap"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "B+ trees keep data at leaves for efficient range scans."
+    },
+    {
+      "question": "Which isolation level prevents phantom reads in standard SQL?",
+      "options": [
+        "REPEATABLE READ",
+        "READ UNCOMMITTED",
+        "SERIALIZABLE",
+        "READ COMMITTED"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Only SERIALIZABLE prevents phantoms by definition."
+    },
+    {
+      "question": "In log-based recovery with immediate update, committed transactions after the last checkpoint are:",
+      "options": [
+        "Undone",
+        "Ignored",
+        "Deleted",
+        "Redone"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Their changes may not have reached disk, so they are redone."
+    },
+    {
+      "question": "R(A, B, C, D) with FDs A → B and C → D. The candidate key is:",
+      "options": [
+        "AB",
+        "AC",
+        "A",
+        "CD"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "A and C never appear on the right side; (AC)⁺ = ABCD."
+    },
+    {
+      "question": "Which NoSQL type is BEST for caching user sessions?",
+      "options": [
+        "Key–value",
+        "Data warehouse",
+        "Graph",
+        "Column-family"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Simple fast get/put by key."
+    },
+    {
+      "question": "Which of these is a DDL command?",
+      "options": [
+        "ALTER",
+        "SELECT",
+        "GRANT",
+        "INSERT"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "ALTER changes structure."
+    },
+    {
+      "question": "A schedule whose precedence graph contains a cycle is:",
+      "options": [
+        "Serial",
+        "Always strict",
+        "Not conflict serialisable",
+        "Conflict serialisable"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Acyclicity is required."
+    },
+    {
+      "question": "In the three-schema architecture, user views belong to the:",
+      "options": [
+        "External level",
+        "Internal level",
+        "Conceptual level",
+        "Physical level"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "External schemas describe individual views."
+    },
+    {
+      "question": "Which OLAP operation selects a single value for one dimension?",
+      "options": [
+        "Slice",
+        "Roll-up",
+        "Pivot",
+        "Dice"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Slice fixes one dimension."
+    },
+    {
+      "question": "In two-phase commit, phase 1 is the:",
+      "options": [
+        "Prepare (voting) phase",
+        "Undo phase",
+        "Shrinking phase",
+        "Commit phase"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Participants vote to commit or abort."
+    },
+    {
+      "question": "Which query returns employees with no department assigned?",
+      "options": [
+        "SELECT * FROM Emp WHERE NOT dept_id",
+        "SELECT * FROM Emp WHERE dept_id = 'NULL'",
+        "SELECT * FROM Emp WHERE dept_id = NULL",
+        "SELECT * FROM Emp WHERE dept_id IS NULL"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "NULL must be tested with IS NULL."
+    }
+  ]
+}
